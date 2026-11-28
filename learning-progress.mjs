@@ -1,5 +1,5 @@
 import './learning-league.mjs?v=2026.10.14-league1';
-import {installLessonChecklist,isTextbookReadingTask} from './lesson-task-checklist.mjs?v=2027-year12-reading';
+import {installLessonChecklist,isTextbookReadingTask} from './lesson-task-checklist.mjs?v=2027-lower-science';
 import {isComplete,taskProgress,prebuiltCourse} from './lesson-task-tools.mjs?v=2026.10.13-year12-complete';
 import {getAccessState,waitForAccess} from './access-client.mjs?v=2026.10.9-classes';
 import {saveProgress,loadTask} from './class-client.mjs?v=2026.10.14-league1';
@@ -10,7 +10,7 @@ if(location.pathname.endsWith('topic-hub.html')&&params.get('activity')!=='stand
 let status;function message(text){if(!status){status=document.createElement('p');status.className='class-message';status.setAttribute('role','status');document.querySelector('main')?.prepend(status)}status.textContent=text}
 window.addEventListener('vault-quiz-submitted',async e=>{try{const saved=await saveProgress(e.detail);message(saved?'Progress saved for your class teacher.':'Your result is shown here. Join an approved class to share progress with your teacher.')}catch(error){message(error.message+' Your result is still available on this page.')}});
 if(location.pathname.endsWith('topic-hub.html')&&params.get('activity')!=='standalone'){const state=await waitForAccess();if(state.member?.role==='student'&&state.member.status==='active'){const box=document.createElement('section');box.className='learning-save';const p=document.createElement('p');p.textContent=assignment?'Assigned task: '+assignment.title+' — '+assignment.instructions:'Save your lesson progress for your enrolled class teachers. Completion marked here is student-reported.';const b=document.createElement('button');b.type='button';b.textContent='Submit lesson completion';b.disabled=true;const masterPassed=task=>isTextbookReadingTask(task)
- ? document.querySelector('#lesson [data-physics-reading], #lesson [data-year11-reading], #lesson [data-year12-reading]')?.dataset.masterPassed==='true'
+ ? document.querySelector('#lesson [data-physics-reading], #lesson [data-year11-reading], #lesson [data-year12-reading], #lesson [data-lower-science-reading]')?.dataset.masterPassed==='true'
  : !!window.LessonJourney?.current()?.masterPassed;
 const needsChecklist=task=>task&&!isTextbookReadingTask(task)&&prebuiltCourse(task.course)&&!isComplete(taskProgress(state.user.uid,task));
 function refresh(task){box.hidden=isTextbookReadingTask(task)&&!assignment;b.disabled=!task||!masterPassed(task)||needsChecklist(task);}

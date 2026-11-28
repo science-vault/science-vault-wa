@@ -182,7 +182,7 @@ function mount(host,course,m,data,player,storagePrefix) {
     if(legacy.passed===true)record.masterPassed=true;
   }
   const year=String(m.year);
-  const marker=year==='12'?'data-year12-reading':'data-year11-reading';
+  const marker=course==='Science'?'data-lower-science-reading':year==='12'?'data-year12-reading':'data-year11-reading';
   const sections = [...data.outline,['textbook-worked','Worked examples'],['textbook-practice','Practice questions'],['textbook-check','Check understanding']];
   host.innerHTML = '<article class="sv-screen science-textbook" '+marker+'><header><p class="science-textbook-course">YEAR '+e(year)+' · '+
     e(course.toUpperCase())+'</p><h2>'+title(m.title)+'</h2><p>'+e(m.unit)+'</p></header>'+
