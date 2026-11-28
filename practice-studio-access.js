@@ -12,7 +12,7 @@
  notice.style='font-size:13px;line-height:1.6';$('content').before(notice);
  Promise.all([
   import('./access-client.mjs?v=2026.10.9-classes'),
-  import('./registration-options.mjs?v=2026.10.11-geography'),
+  import('./registration-options.mjs?v=2026.11.28-humanities2'),
   import('./access-policy.mjs?v=2026.10.9-classes'),
   import('./page-catalog.mjs?v=2026.10.24-discover')
  ]).then(([client,registration,policy,catalog])=>{
@@ -32,7 +32,7 @@
    else if($('year').selectedOptions[0]?.disabled)$('year').value='all';
    notice.replaceChildren();
    notice.textContent=!access.ready?'Loading your subjects…':!allowed?'Your approved account is required to practise.':available.length?'Your Practice Studio follows the subjects and year in your approved account.':'No Practice Studio subjects are available for your account.';
-   if(available.length===1&&available[0][0]!=='Mathematics'){
+   if(available.length===1&&!['Mathematics','Ancient History'].includes(available[0][0])){
     const link=document.createElement('a');
     const params=new URLSearchParams({course:available[0][0]+' ATAR'});
     if(student)params.set('year',String(access.member.yearGroup));
