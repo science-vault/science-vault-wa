@@ -1,5 +1,5 @@
 import './learning-league.mjs?v=2026.10.14-league1';
-import {installLessonChecklist,isTextbookReadingTask} from './lesson-task-checklist.mjs?v=2027-year11-textbooks';
+import {installLessonChecklist,isTextbookReadingTask} from './lesson-task-checklist.mjs?v=2027-all-year11-textbooks';
 import {isComplete,taskProgress,prebuiltCourse} from './lesson-task-tools.mjs?v=2026.10.13-year12-complete';
 import {getAccessState,waitForAccess} from './access-client.mjs?v=2026.10.9-classes';
 import {saveProgress,loadTask} from './class-client.mjs?v=2026.10.14-league1';
@@ -17,6 +17,7 @@ function refresh(task){box.hidden=isTextbookReadingTask(task)&&!assignment;b.dis
 const checklist=installLessonChecklist(state,refresh);
 window.addEventListener('vault-journey-updated',()=>refresh(checklist.currentTask()));
 box.append(p,b);document.getElementById('lesson')?.appendChild(box);b.addEventListener('click',async()=>{const task=checklist.currentTask();if(!masterPassed(task)){p.textContent=isTextbookReadingTask(task)?'Pass Check understanding before submitting this assignment.':'Finish every slide and pass the lesson mastery check before submitting completion.';return}if(!task||needsChecklist(task)){p.textContent='Complete and tick Learn, Practise and Check before submitting.';return}const current=window.vaultCurrentTopic;if(!current){p.textContent='Open a lesson before marking it complete.';return}if(assignment&&assignment.kind!=='lesson'){p.textContent='This task must be completed as a quiz.';return}if(assignment&&(assignment.course!==task.course||Number(assignment.yearGroup)!==task.yearGroup||assignment.unit&&assignment.unit!==task.unit||assignment.topic&&![current.id,current.title].includes(assignment.topic)&&!(task.course==='Human Biology ATAR'&&task.yearGroup===12&&window.HBUnit4Catalog?.resolve(assignment.topic)===current.id))){p.textContent='Open the assigned topic '+assignment.topic+' before saving completion.';return}b.disabled=true;try{const saved=await saveProgress({kind:'lesson',title:String(current.title||current.id).slice(0,120),course:canonicalCourse(document.getElementById('course').value,document.getElementById('year').value),yearGroup:Number(document.getElementById('year').value),earned:0,max:0,manualCount:0,completed:true,selfReported:true,seconds:0,responses:[]});p.textContent=saved?'Lesson completion saved for your class teacher.':'Task completed in your independent learning plan. Your checklist is saved in this browser.'}catch(error){p.textContent=error.message}finally{refresh(checklist.currentTask())}})}}
+
 
 
 

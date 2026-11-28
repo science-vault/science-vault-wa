@@ -29,9 +29,9 @@ function chapterSection(heading, content, id) {
 
 function quiz(questions, key, index) {
   return '<div data-textbook-quiz="' + key + '">' + questions.map(([question, options], i) =>
-    '<fieldset><legend>' + (questions.length > 1 ? (i + 1) + '. ' : '') + e(question) + '</legend>' +
+    '<fieldset><legend>' + (questions.length > 1 ? (i + 1) + '. ' : '') + (questions[i][4]?.qHtml || e(question)) + '</legend>' +
     options.map((option, j) => '<label><input type="radio" name="textbook-' + index + '-' + i +
-      '" value="' + j + '"> ' + e(option) + '</label>').join('') +
+      '" value="' + j + '"> ' + (questions[i][4]?.oHtml?.[j] || e(option)) + '</label>').join('') +
     '<p data-explanation aria-live="polite"></p></fieldset>').join('') +
     '<button class="btn" type="button">Check ' + (questions.length > 1 ? 'answers' : 'answer') +
     '</button><p data-score role="status"></p></div>';
@@ -41,12 +41,14 @@ function wireQuiz(root, questions, marked = () => {}) {
   root.querySelector('button').onclick = () => {
     let correct = 0;
     root.querySelectorAll('fieldset').forEach((field, i) => {
-      const [, options, answer, explanation] = questions[i];
+      const [, options, answer, explanation, rich] = questions[i];
       const selected = field.querySelector('input:checked');
       const right = selected && Number(selected.value) === answer;
       if (right) correct++;
-      field.querySelector('[data-explanation]').textContent = right ? 'Correct. ' + explanation :
-        (selected ? 'Review. ' : 'Unanswered. ') + 'Answer: ' + options[answer] + '. ' + explanation;
+      const feedback = field.querySelector('[data-explanation]');
+      const reason = rich?.whyHtml || e(explanation);
+      feedback.innerHTML = right ? 'Correct. ' + reason :
+        (selected ? 'Review. ' : 'Unanswered. ') + 'Answer: ' + (rich?.oHtml?.[answer] || e(options[answer])) + '. ' + reason;
     });
     if (questions.length > 1) root.querySelector('[data-score]').textContent =
       correct + ' of ' + questions.length + ' correct. ' +
@@ -166,11 +168,14 @@ function open(topic,host,course) {
   const modules = chem ? window.ChemistryATAR : window.HBYear11Course?.modules;
   const m = modules?.find(module => String(module.year)==='11' && module.id===topic.id);
   if (!m) return false;
+  return mount(host,course,m,chem ? chemistry(m,player) : humanBiology(m),chem?player:window.HumanBiologyATARPlayer,chem?'sv-chemistry-v1-':'sv-human-biology-textbook-');
+}
+
+function mount(host,course,m,data,player,storagePrefix) {
   document.body.classList.add('senior-lms-open');
-  const data = chem ? chemistry(m,player) : humanBiology(m);
-  const key = 'sv-account:'+window.LessonJourneyAccountUid+':'+(chem?'sv-chemistry-v1-':'sv-human-biology-textbook-')+m.id;
+  const key = 'sv-account:'+window.LessonJourneyAccountUid+':'+storagePrefix+m.id;
   const record = saved(key);
-  if(!chem&&!record.drafts){
+  if(course==='Human Biology ATAR'&&!record.drafts){
     const legacy=saved('hb-textbook:v2:'+window.LessonJourneyAccountUid+':'+m.id);
     record.drafts=Object.fromEntries(Object.entries(legacy.answers || {}).map(([i,answer])=>['hb-practice-'+i,answer]));
     if(legacy.passed===true)record.masterPassed=true;
@@ -216,8 +221,8 @@ function open(topic,host,course) {
   for(const [i,questions] of data.checksHere || []) wireQuiz(root.querySelector('[data-textbook-quiz="'+i+'"]'),questions);
   for(const [i,model] of data.interactive || []) player.wireInteractive(root.querySelector('[data-chemistry-model="'+i+'"]'),model);
   const active = {practice:()=>openSection('textbook-practice'),mastery:()=>openSection('textbook-check')};
-  if(chem) player.current=active;
-  else window.HumanBiologyATARPlayer.current=active;
+  if(data.afterMount)data.afterMount(root);
+  player.current=active;
   return true;
 }
 
@@ -276,5 +281,5 @@ document.head.append(style);
 for(const m of window.ChemistryATAR || []){
   if(String(m.year)==='11')m.subtitle=m.screens.filter(s=>s.kind==='learn').length+' reading sections · labelled diagrams · worked examples';
 }
-window.Year11ScienceTextbooks={open};
+window.Year11ScienceTextbooks={open,mount,chapterSection,quiz,wireQuiz,example};
 })();
