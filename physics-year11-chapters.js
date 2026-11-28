@@ -359,6 +359,40 @@ function topicFigure(id) {
   return [processFigure(flow), flow[4]];
 }
 
+function workedDiagram(id,index) {
+  let figure='', caption='';
+  if (id==='newton' && index===0) {
+    [figure,caption]=technicalFigure('newton');
+  }
+  if (id==='newton' && index===1) {
+    figure=svg('Free-body diagram for the 4.0 kg cart',line(174,203,562,203,grey)+
+      '<rect x="303" y="102" width="100" height="65" rx="8" fill="#d4ebe8" stroke="#557786"/>'+
+      text(320,160,'4.0 kg')+arrow(353,125,353,41)+arrow(353,125,353,198)+arrow(353,125,520,125)+
+      text(365,41,'Normal force')+text(365,193,'Weight')+text(531,132,'Contact force'),225);
+    caption='On the front cart only the contact force acts horizontally. The original 18 N push acts on the rear cart.';
+  }
+  if (id==='friction-slopes') {
+    const angle=index===0?20:30,t=angle*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+    const x=355,y=118;
+    figure=svg('Free-body diagram on a '+angle+' degree ramp',
+      line(x-155*c,y+32+155*s,x+155*c,y+32-155*s,grey)+
+      '<circle cx="'+x+'" cy="'+y+'" r="7" fill="#18374d"/>'+
+      arrow(x,y,x-83*s,y-83*c)+arrow(x,y,x+118*c,y-118*s)+arrow(x,y,x,y+98)+
+      text(235,36,'Normal force')+text(482,68,index===0?'Static friction':'Kinetic friction')+
+      text(366,214,'Weight mg')+text(190,222,angle+'° ramp'),245);
+    caption=index===0?'Use the downhill component mg sin 20° to find the required static friction. Then compare it with μₛN.':
+      'Choose downhill as positive. Subtract uphill kinetic friction from mg sin 30° and use the result in ΣF = ma.';
+  }
+  if (id==='momentum-impulse' && index===0) {
+    figure=svg('Horizontal forces and motion in the rebound example',
+      line(550,40,550,220,grey)+text(559,51,'Wall')+arrow(236,78,406,78,'#245e96')+
+      text(212,65,'Before: +9.0 m/s')+arrow(422,126,286,126,'#245e96')+
+      text(247,154,'After: −6.0 m/s')+arrow(422,197,281,197)+text(160,220,'Average horizontal force on the ball'),238);
+    caption='The rebound velocity has the opposite sign to the approach velocity. During contact the wall exerts a force away from itself.';
+  }
+  return figure?'<div class="physics-chapter-art">'+figure+'<p class="physics-chapter-caption">'+esc(caption)+'</p></div>':'';
+}
+
 function forTopic(id) {
   id = id.replace(/^y11-/, "");
   const entry = entries[id];
@@ -376,7 +410,7 @@ function forTopic(id) {
     '</p><p><strong>Solution.</strong> ' + esc(solution) + '</p></div>' +
     examples[id].map(([name, problem, plan, working, check], i) =>
        '<div class="physics-worked"><h4>Example ' + (i + 2) + ' · ' + esc(name) + '</h4><p>' + esc(problem) +
-       '</p><ol><li><strong>Choose a method.</strong> ' + esc(plan) +
+       '</p>' + workedDiagram(id,i) + '<ol><li><strong>Choose a method.</strong> ' + esc(plan) +
        '</li><li><strong>Show the working.</strong> ' + esc(working) +
        '</li><li><strong>Check and interpret.</strong> ' + esc(check) + '</li></ol></div>').join('') +
     '<p class="physics-chapter-key"><strong>Common error.</strong> ' + esc(mistake) +

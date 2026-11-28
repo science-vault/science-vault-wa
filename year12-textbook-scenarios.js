@@ -248,21 +248,86 @@ const sketches={
  '<text x="34" y="50">Response time</text><text x="77" y="72">(ms)</text><text x="127" y="222">0</text><text x="255" y="98">280</text><text x="458" y="69">350</text><text x="213" y="243">Normal sleep</text><text x="411" y="243">Reduced sleep</text>',
  'Fictional median response times, drawn from a zero baseline. The height difference shows slower median responding after reduced sleep in this example.'],
  quantum:['<path d="M100 214V45 M100 214H650 M238 214L603 60 M238 208V222 M446 205V222 M446 125L446 214 M100 125H446" fill="none" stroke="#16756b" stroke-width="3"/><circle cx="446" cy="125" r="5" fill="#245e96"/>',
- '<text x="108" y="47">Maximum kinetic energy</text><text x="556" y="245">Photon energy</text><text x="194" y="243">Threshold</text><text x="411" y="242">3.10 eV</text><text x="106" y="119">0.80 eV</text>',
+ '<text x="108" y="47">Maximum kinetic energy</text><text x="556" y="245">Photon energy</text><text x="182" y="243">2.30 eV threshold</text><text x="411" y="242">3.10 eV</text><text x="106" y="119">0.80 eV</text>',
  'Energy relationship, schematic. The threshold is the work function. Above threshold the slope is one when both axes use the same energy unit.']
 };
+
+const forceInk='#9c3918', blue='#245e96', green='#16756b';
+const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+const dot=(x,y,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#18374d"/>';
+const path=(d,stroke=green,dash='')=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="3"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+function vec(x,y,dx,dy,colour=forceInk){
+ const m=Math.hypot(dx,dy),ux=dx/m,uy=dy/m,X=x+dx,Y=y+dy;
+ const baseX=X-11*ux,baseY=Y-11*uy;
+ return path('M'+x+' '+y+'L'+X+' '+Y,colour)+'<polygon fill="'+colour+'" points="'+
+   [X+','+Y,(baseX-5*uy)+','+(baseY+5*ux),(baseX+5*uy)+','+(baseY-5*ux)].join(' ')+'"/>';
+}
+function model(labels,body,cap){return [body,labels.map(([x,y,s])=>label(x,y,s)).join(''),cap];}
+function comparison(a,b,c,cap){
+ const points=[a,b,c];
+ return model(points.flatMap(([title,detail],i)=>[[27+i*226,114,title],[27+i*226,147,detail]]),
+   points.map((_,i)=>'<rect x="'+(15+i*226)+'" y="80" width="211" height="90" rx="10" fill="#e4f3f1" stroke="#16756b"/>').join(''),cap);
+}
+Object.assign(sketches,{
+ projectile:model([[54,130,'Platform'],[80,202,'15.0 m'],[245,105,'u at 30°'],[293,151,'+x'],[178,76,'+y'],[544,207,'Impact'],[460,60,'In flight'],[478,148,'mg only']],
+  path('M54 150H200V228H646 M200 150Q345 66 540 228')+vec(200,150,84,-48,blue)+vec(200,150,87,0,blue)+vec(200,150,0,-67,blue)+dot(540,228)+dot(460,79)+vec(460,79,0,61),
+  'Resolve u into +x and +y. After release, the separate free-body diagram shows weight alone, so aₓ = 0 and aᵧ = −g.'),
+ 'inclined-planes':model([[51,201,'Ramp rises to the right'],[372,62,'N perpendicular to ramp'],[488,99,'f up the ramp'],[384,225,'mg vertically down'],[61,139,'Down-slope axis'],[94,156,'for ΣF = ma']],
+  path('M215 214L530 47','#7a9aa6')+dot(354,135)+vec(354,135,-44,-83)+vec(354,135,111,-59)+vec(354,135,0,79)+vec(219,158,-64,34,blue),
+  'Free-body diagram for a block tending to slide downhill. Test maximum static friction first. If it slides, use kinetic friction up the ramp.'),
+ circular:model([[90,41,'At the top'],[113,224,'T and mg point inward'],[402,41,'At the bottom'],[387,224,'T inward, mg outward'],[195,108,'T'],[142,154,'mg'],[532,89,'T'],[532,192,'mg']],
+  dot(181,67)+vec(185,67,0,53)+vec(177,67,0,83)+dot(511,146)+vec(511,146,0,-71)+vec(511,146,0,48),
+  'The centre lies down from the top and up from the bottom. Choose inward separately at each position; mv²/r is the net inward force.'),
+ 'static-equilibrium':model([[72,151,'Hinge'],[123,104,'Hᵧ'],[190,152,'Hₓ'],[289,229,'200 N'],[412,229,'300 N'],[466,64,'Cable tension T'],[518,137,'35°'],[603,153,'4.00 m'],[283,152,'2.00 m'],[402,152,'3.00 m']],
+  path('M135 167H589')+dot(135,167)+vec(135,167,54,0)+vec(135,167,0,-52)+vec(362,167,0,49)+vec(475,167,0,49)+vec(589,167,-128,-90),
+  'Free-body diagram of the beam. Taking moments about the hinge removes Hₓ and Hᵧ; the cable contribution is 4.00T sin 35°.'),
+ 'grav-fields':model([[102,158,'M'],[291,158,'Null point'],[567,158,'4M'],[177,127,'3 m'],[434,127,'6 m'],[218,67,'g from M'],[365,67,'g from 4M']],
+  path('M115 138H585','#7a9aa6')+dot(115,138,9)+dot(272,138)+dot(585,138,16)+vec(272,85,-81,0)+vec(272,85,81,0),
+  'The two gravitational fields point towards their respective masses and have equal magnitudes at the null point.'),
+ orbits:model([[48,58,'Inner orbit'],[44,218,'Outer orbit'],[420,84,'v tangent to orbit'],[429,170,'Gravity towards centre'],[216,160,'Planet']],
+  '<circle cx="275" cy="132" r="31" fill="none" stroke="#7a9aa6"/><circle cx="275" cy="132" r="112" fill="none" stroke="#7a9aa6"/>'+dot(275,132,9)+dot(387,132)+vec(387,132,0,-62,blue)+vec(387,132,-65,0)+path('M275 132L385 132','#7a9aa6','5 4'),
+  'Use radius from the planet centre. Gravity is the inward force and instantaneous orbital velocity is tangential.'),
+ 'grav-energy':comparison(['Circular orbit','K = +18, U = −36'],['Total energy','E = −18'],['Minimum escape','E = 0, K = +36'],
+  'Energy per unit mass in MJ/kg at the same radius. Only kinetic energy changes for an instantaneous speed increase there.'),
+ 'relativity-foundations':comparison(['Lab marker A','Probe passes A'],['Marker separation','900 m in the lab'],['Lab marker B','Probe passes B'],
+  'The marker separation is proper length in the lab frame. Both crossing events share a position in the probe frame, so its clock measures proper time.'),
+ 'relativity-effects':comparison(['Muon frame','Lifetime 2.20 μs'],['Earth frame','Lifetime about 11.1 μs'],['Earth-frame distance','0.98c × 11.1 μs'],
+  'Identify the frame for each measured quantity. Proper time and Earth-frame travel distance are combined only after a frame conversion.'),
+ 'relativity-energy':comparison(['Rest energy','mc² = 0.511 MeV'],['Total energy','γmc² = 0.852 MeV'],['Kinetic energy','Total − rest'],
+  'Use the relativistic total energy before subtracting rest energy. The approximation ½mv² is a separate comparison.'),
+ 'general-relativity':comparison(['Higher clock','Gravitational rate up'],['Orbital motion','Motion rate down'],['Compare rates','Combine both effects'],
+  'Compare both contributions against the same reference clock. The arrows describe contributions to clock rate, not forces.'),
+ 'magnetic-fields':model([[285,63,'B direction'],[247,167,'v∥'],[127,107,'v⊥'],[244,103,'v'],[436,145,'F perpendicular to v and B']],
+  dot(190,145)+vec(190,145,320,0,green)+vec(190,145,52,0,blue)+vec(190,145,0,-90,blue)+vec(190,145,52,-90,blue)+path('M242 146V55H190',blue,'5 4'),
+  'Resolve the velocity relative to the field. v⊥ sets the radius; v∥ sets the forward advance per turn. The force is perpendicular to the page at this instant.'),
+ motors:model([[215,56,'Coil normal'],[434,120,'Magnetic field B'],[299,102,'θ = 60°'],[142,220,'Coil plane, schematic']],
+  path('M139 170L284 171L410 202L265 201Z')+dot(275,155)+vec(275,155,57,-99,blue)+vec(275,155,225,0,green)+path('M328 155Q322 126 302 105',forceInk),
+  'Use the angle between the normal and the field in NIAB sin θ. An angle given from the plane must be converted to its complement.'),
+ induction:model([[100,57,'Increasing B through coil'],[413,95,'Normal aligned with B'],[65,218,'ΔΦ = AΔB per turn'],[414,199,'Use N|ΔΦ|/Δt']],
+  '<ellipse cx="328" cy="131" rx="46" ry="72" fill="none" stroke="#16756b" stroke-width="4"/>'+vec(151,108,211,0,blue)+vec(151,151,211,0,blue)+vec(328,131,226,0),
+  'The viewing angle shows the coil edge-on. Use the area normal to choose the flux angle, then use the change in flux and elapsed time.'),
+ generators:comparison(['Initial alignment','Normal parallel to B'],['After a quarter turn','Flux zero, |emf| peaks'],['After a half turn','Flux reversed, emf zero'],
+  'EMF depends on how fast flux changes. A maximum flux and a maximum emf occur at different times.'),
+ transformers:comparison(['Low-voltage side','250 V, 20 A'],['Ideal step-up','Voltage ×10'],['High-voltage line','2,500 V, 2 A'],
+  'Track current on the transmission line. With the same line resistance, reducing current to one tenth reduces I²R loss to one hundredth.'),
+ 'particle-physics':comparison(['Neutron','udd, charge 0'],['Proton and electron','uud; +1 and −1'],['Antineutrino','Lepton number −1'],
+  'Check electric charge, baryon number and lepton number independently for neutron beta-minus decay.'),
+ cosmology:model([[73,70,'Rest spectrum'],[72,171,'Observed spectrum'],[267,73,'656.3 nm'],[338,174,'669.4 nm'],[487,226,'Wavelength increases →']],
+  path('M70 118H632 M70 200H632','#7a9aa6')+path('M304 90V118 M373 172V200',forceInk)+vec(304,140,69,0,blue),
+  'Use the wavelength shift relative to the rest wavelength. Both spectra share the same schematic wavelength scale.')
+});
 
 function art(id){
  const s=sketches[id];if(!s)return '';
  return '<figure class="science-textbook-original"><div class="science-textbook-table"><svg viewBox="0 0 700 260" role="img" aria-label="'+s[2]+'"><title>'+s[2]+'</title>'+s[0]+'<g fill="#18374d" font-family="system-ui,sans-serif" font-size="16">'+s[1]+'</g></svg></div><figcaption>'+s[2]+'</figcaption></figure>';
 }
 const escape=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function worked([title,question,steps]) {
- return '<section class="science-textbook-example"><h4>'+escape(title)+'</h4><p>'+escape(question)+'</p><details><summary>Show fully worked solution</summary><ol>'+steps.map(step=>'<li>'+escape(step)+'</li>').join('')+'</ol></details></section>';
+function worked([title,question,steps],figure='') {
+ return '<section class="science-textbook-example"><h4>'+escape(title)+'</h4><p>'+escape(question)+'</p>'+figure+'<details><summary>Show fully worked solution</summary><ol>'+steps.map(step=>'<li>'+escape(step)+'</li>').join('')+'</ol></details></section>';
 }
 window.Year12TextbookScenarios={
  forPhysics(parent){
-  return physics[parent]?'<section class="physics-textbook" aria-labelledby="physics-textbook-heading"><h2 id="physics-textbook-heading" tabindex="-1">Worked scenario and transfer</h2>'+art(parent)+worked(physics[parent])+'</section>':'';
+  return physics[parent]?'<section class="physics-textbook" aria-labelledby="physics-textbook-heading"><h2 id="physics-textbook-heading" tabindex="-1">Worked scenario and transfer</h2>' +worked(physics[parent],art(parent))+'</section>':'';
  },
  forCourse(id){return courseCases[id]?art(id)+worked(courseCases[id]):''}
 };
