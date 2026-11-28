@@ -118,7 +118,7 @@ function humanBiology(m) {
   return {content:content+glossary, worked: worked.map(([q,a],i) => example(q,a,'Example ' + (i + 1))).join(''),
     practice:m.practice.map(([q,a,marks],i) => example(q,a,'Question ' + (i + 1),marks,'hb-practice-'+i)).join(''),
     check:[m.quiz,...(m.quizzes || [])],
-    links:m.references?.length?m.references:[['SCSA Human Biology ATAR Year 11 syllabus',hbSyllabus],['OpenStax Anatomy and Physiology 2e','https://openstax.org/details/books/anatomy-and-physiology-2e']], outline:m.sections.map(([heading],i)=>['textbook-theory-'+i,heading])};
+    links:m.references?.length?m.references:[(String(m.year)==='12'?['SCSA Human Biology ATAR Year 12 syllabus and support','https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/human-biology']:['SCSA Human Biology ATAR Year 11 syllabus',hbSyllabus]),['OpenStax Anatomy and Physiology 2e','https://openstax.org/details/books/anatomy-and-physiology-2e']], outline:m.sections.map(([heading],i)=>['textbook-theory-'+i,heading])};
 }
 
 function chemistry(m, player) {
@@ -159,14 +159,15 @@ function chemistry(m, player) {
       (additional[m.id] || []).map(([q,a],i)=>example(q,a,'Example '+(worked.length+i+1))).join(''),
     practice:practice.map((q,i)=>example(q.prompt,q.steps,'Question '+(i+1)+' · '+q.title,q.marks,q.id)).join(''),
     check:checks, outline, checksHere, interactive,
-    links:[['SCSA Chemistry ATAR Year 11 syllabus',cSyllabus],['OpenStax Chemistry 2e','https://openstax.org/details/books/chemistry-2e']]};
+    links:[(String(m.year)==='12'?['SCSA Chemistry ATAR Year 12 syllabus and support','https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/chemistry']:['SCSA Chemistry ATAR Year 11 syllabus',cSyllabus]),['OpenStax Chemistry 2e','https://openstax.org/details/books/chemistry-2e']]};
 }
 
 function open(topic,host,course) {
   const chem = course === 'Chemistry ATAR';
   const player = window.ChemistryATARPlayer;
-  const modules = chem ? window.ChemistryATAR : window.HBYear11Course?.modules;
-  const m = modules?.find(module => String(module.year)==='11' && module.id===topic.id);
+  const year=String(topic.year || document.getElementById('year')?.value || '11');
+  const modules = chem ? window.ChemistryATAR : year==='12' ? window.HBFreshCourse?.modules : window.HBYear11Course?.modules;
+  const m = modules?.find(module => String(module.year)===year && module.id===topic.id);
   if (!m) return false;
   return mount(host,course,m,chem ? chemistry(m,player) : humanBiology(m),chem?player:window.HumanBiologyATARPlayer,chem?'sv-chemistry-v1-':'sv-human-biology-textbook-');
 }
@@ -180,16 +181,18 @@ function mount(host,course,m,data,player,storagePrefix) {
     record.drafts=Object.fromEntries(Object.entries(legacy.answers || {}).map(([i,answer])=>['hb-practice-'+i,answer]));
     if(legacy.passed===true)record.masterPassed=true;
   }
+  const year=String(m.year);
+  const marker=year==='12'?'data-year12-reading':'data-year11-reading';
   const sections = [...data.outline,['textbook-worked','Worked examples'],['textbook-practice','Practice questions'],['textbook-check','Check understanding']];
-  host.innerHTML = '<article class="sv-screen science-textbook" data-year11-reading><header><p class="science-textbook-course">YEAR 11 · '+
+  host.innerHTML = '<article class="sv-screen science-textbook" '+marker+'><header><p class="science-textbook-course">YEAR '+e(year)+' · '+
     e(course.toUpperCase())+'</p><h2>'+title(m.title)+'</h2><p>'+e(m.unit)+'</p></header>'+
     '<nav aria-label="In this lesson"><details><summary>In this lesson</summary><ul>'+
     sections.map(([id,name])=>'<li><a href="#'+id+'">'+e(name)+'</a></li>').join('')+'</ul></details></nav>'+
-    data.content+chapterSection('Worked examples',addedFigure(m.id)+data.worked,'textbook-worked')+
+    data.content+chapterSection('Worked examples',addedFigure(m.id)+data.worked+(window.Year12TextbookScenarios?.forCourse(m.id)||''),'textbook-worked')+
     chapterSection('Practice questions',data.practice,'textbook-practice')+
     chapterSection('Check understanding',quiz(data.check,'final','final'),'textbook-check')+
     chapterSection('References','<ul>'+data.links.map(([name,url])=>'<li><a href="'+e(url)+'">'+e(name)+'</a></li>').join('')+'</ul>')+'</article>';
-  const root = host.querySelector('[data-year11-reading]');
+  const root = host.querySelector('['+marker+']');
   const persist=()=>{try{localStorage.setItem(key,JSON.stringify(record));}catch{}};
   record.drafts ||= {};
   root.querySelectorAll('[data-textbook-draft]').forEach(field=>{

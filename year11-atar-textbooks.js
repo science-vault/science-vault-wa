@@ -1,4 +1,4 @@
-/* Reading edition for the other Year 11 ATAR courses in Learning Vault. */
+/* Reading edition for the ATAR courses that use the shared module catalogue. */
 (() => {
 'use strict';
 const {mount,chapterSection,quiz,wireQuiz,example}=window.Year11ScienceTextbooks;
@@ -17,7 +17,7 @@ const courses={
   'Psychology ATAR':['Psychology','psychology','science/psychology']
 };
 const businessCourse='Business Management and Enterprise ATAR';
-const businessModules=new Map((window.BusinessATAR || []).filter(m=>String(m.year)==='11').map(m=>[m.id,m]));
+const businessModules=new Map((window.BusinessATAR || []).map(m=>[m.id,m]));
 
 const businessMapping={
   'business-structures':'1-sole-traders-and-partnerships',
@@ -60,7 +60,41 @@ const businessMapping={
   'non-financial-indicators':'2-quality-and-customer-satisfaction-kpis',
   'leadership-styles':'2-autocratic-participative-and-situational-leadership',
   'motivation':'2-financial-and-non-financial-incentives',
-  'motivation-theories':'2-maslow-and-herzberg-motivation-models'
+  'motivation-theories':'2-maslow-and-herzberg-motivation-models',
+  'drivers-of-global-business-development':'3-global-growth-opportunities-and-purchasing-patterns',
+  'globalisation-and-home-grown-products':'3-home-grown-products-and-ethical-sourcing',
+  'ethics-and-incentives-in-international-growth':'3-government-trade-incentives',
+  'free-trade-agreements':'3-aanzfta-and-anzcerta',
+  'e-commerce-and-international-market-entry':'3-e-commerce-in-international-markets',
+  'global-brands-and-market-feasibility':'3-global-brands-and-market-feasibility',
+  'standardising-and-adapting-global-brands':'3-standardisation-and-adaptation-of-global-marketing',
+  'global-strategic-alliances':'3-strategic-outsourcing-and-global-alliances',
+  'financial-risk-in-export-markets':'3-currency-fluctuations-and-export-receipts',
+  'minimising-export-financial-risk':'3-insurance-and-hedging-export-risk',
+  'innovation-and-international-competitiveness':'3-innovation-in-products-processes-and-services',
+  'drivers-of-organisational-change':'3-change-drivers-and-resistance',
+  'resistance-to-change':'3-lewin-forcefield-analysis',
+  'preparing-people-for-change':'3-kotter-change-leadership',
+  'managing-diversity-for-business-growth':'3-managing-diversity-for-business-growth',
+  'cultural-considerations':'4-cultural-research-and-business-etiquette',
+  'ethical-practice-and-sustainability':'4-corporate-social-responsibility-and-environmental-sustainability',
+  'economic-factors-in-global-markets':'4-global-economic-activity-and-discretionary-spending',
+  'financial-institutions':'4-financial-institutions-and-funding-fit',
+  'internal-funding':'4-retained-profits-and-internal-funding',
+  'external-funding':'4-share-capital-and-venture-capital',
+  'political-factors':'4-political-stability-and-legal-differences',
+  'legal-systems-and-global-operations':'4-political-stability-and-legal-differences',
+  'technology-security-and-privacy':'4-technology-e-commerce-security-and-privacy',
+  'purpose-of-strategic-planning':'4-strategic-planning-mission-and-objectives',
+  'features-of-strategic-plans':'4-strategy-formulation-implementation-and-control',
+  'financial-ratios':'4-current-ratio-and-liquidity',
+  'production-management-systems':'4-production-management-and-product-development',
+  'product-development':'4-production-management-and-product-development',
+  'quality-management':'4-quality-control-assurance-and-improvement',
+  'inventory-control':'4-just-in-time-and-just-in-case-inventory',
+  'technology-in-global-marketing':'4-global-digital-distribution-and-social-campaigns',
+  'cross-cultural-leadership-styles':'4-cross-cultural-leadership-and-management-traits',
+  'leadership-traits-in-global-teams':'4-cross-cultural-leadership-and-management-traits'
 };
 
 function cleanTitle(title){
@@ -111,7 +145,7 @@ function questionMarkup(q,i,practice,player){
 
 function courseData(m,player,name,syllabus,nativePages){
   const bank=m.bank.map(q=>[q.q,q.o,q.a,q.why,q]);
-  const outline=[], formChecks=[], models=[], references=new Map([['SCSA Year 11 course syllabus and support',scsa+syllabus]]);
+  const outline=[], formChecks=[], models=[], references=new Map([['SCSA course syllabus and support',scsa+syllabus]]);
   const source=nativePages?.map((page,i)=>{
     const id='textbook-source-'+i;
     outline.push([id,page.title]);
@@ -137,7 +171,7 @@ function courseData(m,player,name,syllabus,nativePages){
       return chapterSection(title,quiz(check,String(i),i));
     }
     if(s.kind==='interactive'||s.kind==='activity'){
-      models.push([i,s]);return chapterSection(title,'<div data-subject-model="'+i+'"></div>');
+      models.push([i,s]);return chapterSection(title,'<details data-subject-model="'+i+'"><summary>Open interactive model</summary><div></div></details>');
     }
     return '';
   }).join('');
@@ -149,23 +183,27 @@ function courseData(m,player,name,syllabus,nativePages){
     practice:practice.map((q,i)=>questionMarkup(q,i,true,player)).join(''),
     afterMount(root){
       for(const [i,s] of models){
-        const target=root.querySelector('[data-subject-model="'+i+'"]');
-        const interactive=window[name+'Interactives'];
-        if(interactive)interactive.mount(s.kind==='activity'?m:s.model,target,{module:m,screen:s});
-        else if(player.wireInteractive){
-          target.innerHTML=player.interactiveHtml(s.model);
-          player.wireInteractive(target,s.model);
-        }
+        const panel=root.querySelector('[data-subject-model="'+i+'"]');
+        panel.addEventListener('toggle',()=>{
+          if(!panel.open||panel.dataset.mounted)return;
+          panel.dataset.mounted='true';
+          const target=panel.lastElementChild,interactive=window[name+'Interactives'];
+          if(interactive)interactive.mount(s.kind==='activity'?m:s.model,target,{module:m,screen:s});
+          else if(player.wireInteractive){
+            target.innerHTML=player.interactiveHtml(s.model);
+            player.wireInteractive(target,s.model);
+          }
+        });
       }
     }};
 }
 
 function open(topic,host,course,nativePages){
   const config=courses[course];
-  if(!config||String(topic.year)!=='11')return false;
+  if(!config||!['11','12'].includes(String(topic.year)))return false;
   const [name,key,syllabus]=config, player=window[name+'ATARPlayer'];
-  const supplemental=businessMapping[topic.id.replace(/^bme-y11-u[12]-/,'')];
-  const original=course===businessCourse?businessModules.get(supplemental?'bme-'+supplemental:topic.id):window[name+'ATAR']?.find(m=>m.id===topic.id&&String(m.year)==='11');
+  const supplemental=businessMapping[topic.id.replace(/^bme-y(?:11|12)-u[1-4]-/,'')];
+  const original=course===businessCourse?businessModules.get(supplemental?'bme-'+supplemental:topic.id):window[name+'ATAR']?.find(m=>m.id===topic.id&&String(m.year)===String(topic.year));
   if(!original || !player)return false;
   const m=nativePages?{...original,id:topic.id,title:topic.title,unit:topic.unit}:original;
   return mount(host,course,m,courseData(m,player,name,syllabus,nativePages),player,'sv-'+key+'-v1-');
@@ -247,7 +285,7 @@ const extensions={
 
 for(const [course,[name]] of Object.entries(courses)){
   for(const m of window[name+'ATAR'] || []){
-    if(String(m.year)==='11')m.subtitle='Textbook reading · diagrams and worked examples · practice';
+    if(['11','12'].includes(String(m.year)))m.subtitle='Textbook reading · diagrams and worked examples · practice';
   }
 }
 window.Year11ATARTextbooks={open,supports:course=>Object.hasOwn(courses,course)};
