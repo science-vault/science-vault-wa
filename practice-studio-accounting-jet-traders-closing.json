@@ -1,0 +1,146 @@
+[
+ {
+  "id": "accounting-jet-traders-closing-1-a",
+  "subject": "Accounting and Finance",
+  "area": "Accounting and Finance",
+  "year": 11,
+  "originalYear": 11,
+  "examYear": 2019,
+  "units": "1",
+  "number": 1,
+  "sourceQuestionLabel": "1(a)",
+  "source": "Jet Traders — Closing Entries Practice",
+  "section": "Application",
+  "sourceSection": "Application",
+  "types": [
+   "Short answer"
+  ],
+  "responseTypes": [
+   "Short answer"
+  ],
+  "marks": 2,
+  "topics": [
+   "Closing entries"
+  ],
+  "subtopics": [
+   "Closing entries"
+  ],
+  "bankFile": "practice-studio-accounting-jet-traders-closing.json",
+  "mixed": false,
+  "text": "Calculate opening capital using the trial-balance figures.",
+  "html": "<p>Jet Traders — balances for the year ended 30 June 2019.</p><table><thead><tr><th>Account</th><th>Amount ($)</th></tr></thead><tbody><tr><td>Motor vehicle</td><td>22,000</td></tr><tr><td>Office equipment</td><td>9,000</td></tr><tr><td>Inventory</td><td>8,000</td></tr><tr><td>Accounts receivable</td><td>15,000</td></tr><tr><td>Cash at bank</td><td>22,000</td></tr><tr><td>Drawings</td><td>11,000</td></tr><tr><td>Rent expense</td><td>12,000</td></tr><tr><td>Cost of sales</td><td>60,000</td></tr><tr><td>Wages</td><td>19,000</td></tr><tr><td>Interest on loan</td><td>1,000</td></tr><tr><td>Advertising</td><td>5,000</td></tr><tr><td>Telephone</td><td>5,000</td></tr><tr><td>Electricity</td><td>2,000</td></tr><tr><td>Discount allowed</td><td>1,000</td></tr><tr><td>Sales</td><td>120,000</td></tr><tr><td>Discount received</td><td>1,000</td></tr><tr><td>ABC Bank loan</td><td>12,000</td></tr><tr><td>Accounts payable</td><td>6,000</td></tr></tbody></table><p>The capital balance has been omitted.</p><p>Calculate opening capital using the trial-balance figures.</p>",
+  "answerHtml": "<p>Debits $192,000; known credits $139,000 (1). The missing capital balance is $53,000 credit (1).</p>",
+  "figures": 0,
+  "markingMode": "self-review",
+  "sourceFile": "Closing Entries 2020 test practice q.docx",
+  "solutionSource": "Closing entries 2020 test practice q Solution.docx",
+  "sourceAttribution": "Adapted from the supplied assessment and solution material.",
+  "solutionOrigin": "independently-reviewed",
+  "addedAt": "2026-11-28T04:45:00Z",
+  "scsa": {
+   "curriculum": "Western Australian Accounting and Finance ATAR",
+   "strand": "Financial systems",
+   "subStrand": "Closing entries",
+   "year": 11,
+   "optional": false,
+   "url": "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0005/1090094/Accounting-and-Finance-ATAR-Year-11-Syllabus-for-teaching-from-January-2024_pdf.PDF"
+  },
+  "hash": "4229c92f68237d73fa9d0e459841a5853c6cf657c43092675e0fa5026abe75dd"
+ },
+ {
+  "id": "accounting-jet-traders-closing-1-b",
+  "subject": "Accounting and Finance",
+  "area": "Accounting and Finance",
+  "year": 11,
+  "originalYear": 11,
+  "examYear": 2019,
+  "units": "1",
+  "number": 1,
+  "sourceQuestionLabel": "1(b)",
+  "source": "Jet Traders — Closing Entries Practice",
+  "section": "Application",
+  "sourceSection": "Application",
+  "types": [
+   "Extended answer"
+  ],
+  "responseTypes": [
+   "Extended answer"
+  ],
+  "marks": 16,
+  "topics": [
+   "Closing entries"
+  ],
+  "subtopics": [
+   "Closing entries"
+  ],
+  "bankFile": "practice-studio-accounting-jet-traders-closing.json",
+  "mixed": false,
+  "text": "Prepare the general journal entries to close income, expenses, profit and drawings.",
+  "html": "<p>Jet Traders — balances for the year ended 30 June 2019.</p><table><thead><tr><th>Account</th><th>Amount ($)</th></tr></thead><tbody><tr><td>Motor vehicle</td><td>22,000</td></tr><tr><td>Office equipment</td><td>9,000</td></tr><tr><td>Inventory</td><td>8,000</td></tr><tr><td>Accounts receivable</td><td>15,000</td></tr><tr><td>Cash at bank</td><td>22,000</td></tr><tr><td>Drawings</td><td>11,000</td></tr><tr><td>Rent expense</td><td>12,000</td></tr><tr><td>Cost of sales</td><td>60,000</td></tr><tr><td>Wages</td><td>19,000</td></tr><tr><td>Interest on loan</td><td>1,000</td></tr><tr><td>Advertising</td><td>5,000</td></tr><tr><td>Telephone</td><td>5,000</td></tr><tr><td>Electricity</td><td>2,000</td></tr><tr><td>Discount allowed</td><td>1,000</td></tr><tr><td>Sales</td><td>120,000</td></tr><tr><td>Discount received</td><td>1,000</td></tr><tr><td>ABC Bank loan</td><td>12,000</td></tr><tr><td>Accounts payable</td><td>6,000</td></tr></tbody></table><p>The capital balance has been omitted.</p><p>Prepare the general journal entries to close income, expenses, profit and drawings.</p>",
+  "answerHtml": "<table><thead><tr><th>Date</th><th>Account / narration</th><th>Debit ($)</th><th>Credit ($)</th></tr></thead><tbody><tr><td>30 Jun 2019</td><td>Sales</td><td>120,000</td><td></td></tr><tr><td></td><td>Discount received</td><td>1,000</td><td></td></tr><tr><td></td><td>Profit and loss summary</td><td></td><td>121,000</td></tr><tr><td></td><td>Close income accounts</td><td></td><td></td></tr><tr><td>30 Jun 2019</td><td>Profit and loss summary</td><td>105,000</td><td></td></tr><tr><td></td><td>Rent expense</td><td></td><td>12,000</td></tr><tr><td></td><td>Cost of sales</td><td></td><td>60,000</td></tr><tr><td></td><td>Wages</td><td></td><td>19,000</td></tr><tr><td></td><td>Interest on loan</td><td></td><td>1,000</td></tr><tr><td></td><td>Advertising</td><td></td><td>5,000</td></tr><tr><td></td><td>Telephone</td><td></td><td>5,000</td></tr><tr><td></td><td>Electricity</td><td></td><td>2,000</td></tr><tr><td></td><td>Discount allowed</td><td></td><td>1,000</td></tr><tr><td></td><td>Close expense accounts</td><td></td><td></td></tr><tr><td>30 Jun 2019</td><td>Profit and loss summary</td><td>16,000</td><td></td></tr><tr><td></td><td>Capital</td><td></td><td>16,000</td></tr><tr><td></td><td>Transfer profit to capital</td><td></td><td></td></tr><tr><td>30 Jun 2019</td><td>Capital</td><td>11,000</td><td></td></tr><tr><td></td><td>Drawings</td><td></td><td>11,000</td></tr><tr><td></td><td>Close drawings to capital</td><td></td><td></td></tr></tbody></table><p>1 mark per account line, including the $16,000 profit transfer and the $11,000 drawings transfer.</p>",
+  "figures": 0,
+  "markingMode": "self-review",
+  "sourceFile": "Closing Entries 2020 test practice q.docx",
+  "solutionSource": "Closing entries 2020 test practice q Solution.docx",
+  "sourceAttribution": "Adapted from the supplied assessment and solution material.",
+  "solutionOrigin": "independently-reviewed",
+  "addedAt": "2026-11-28T04:45:00Z",
+  "scsa": {
+   "curriculum": "Western Australian Accounting and Finance ATAR",
+   "strand": "Financial systems",
+   "subStrand": "Closing entries",
+   "year": 11,
+   "optional": false,
+   "url": "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0005/1090094/Accounting-and-Finance-ATAR-Year-11-Syllabus-for-teaching-from-January-2024_pdf.PDF"
+  },
+  "hash": "22b55ee64218ca2f3a21f7cd84d09ce0a7c8936d33dca489ae7038e1c732828b"
+ },
+ {
+  "id": "accounting-jet-traders-closing-1-c",
+  "subject": "Accounting and Finance",
+  "area": "Accounting and Finance",
+  "year": 11,
+  "originalYear": 11,
+  "examYear": 2019,
+  "units": "1",
+  "number": 1,
+  "sourceQuestionLabel": "1(c)",
+  "source": "Jet Traders — Closing Entries Practice",
+  "section": "Application",
+  "sourceSection": "Application",
+  "types": [
+   "Extended answer"
+  ],
+  "responseTypes": [
+   "Extended answer"
+  ],
+  "marks": 17,
+  "topics": [
+   "Closing entries"
+  ],
+  "subtopics": [
+   "Closing entries"
+  ],
+  "bankFile": "practice-studio-accounting-jet-traders-closing.json",
+  "mixed": false,
+  "text": "Post to Profit and Loss Summary, Drawings and Capital. Show opening balances where necessary and balance the accounts.",
+  "html": "<p>Jet Traders — balances for the year ended 30 June 2019.</p><table><thead><tr><th>Account</th><th>Amount ($)</th></tr></thead><tbody><tr><td>Motor vehicle</td><td>22,000</td></tr><tr><td>Office equipment</td><td>9,000</td></tr><tr><td>Inventory</td><td>8,000</td></tr><tr><td>Accounts receivable</td><td>15,000</td></tr><tr><td>Cash at bank</td><td>22,000</td></tr><tr><td>Drawings</td><td>11,000</td></tr><tr><td>Rent expense</td><td>12,000</td></tr><tr><td>Cost of sales</td><td>60,000</td></tr><tr><td>Wages</td><td>19,000</td></tr><tr><td>Interest on loan</td><td>1,000</td></tr><tr><td>Advertising</td><td>5,000</td></tr><tr><td>Telephone</td><td>5,000</td></tr><tr><td>Electricity</td><td>2,000</td></tr><tr><td>Discount allowed</td><td>1,000</td></tr><tr><td>Sales</td><td>120,000</td></tr><tr><td>Discount received</td><td>1,000</td></tr><tr><td>ABC Bank loan</td><td>12,000</td></tr><tr><td>Accounts payable</td><td>6,000</td></tr></tbody></table><p>The capital balance has been omitted.</p><p>Post to Profit and Loss Summary, Drawings and Capital. Show opening balances where necessary and balance the accounts.</p>",
+  "answerHtml": "<p>Profit and loss summary</p><table><thead><tr><th>Date</th><th>Details</th><th>Debit ($)</th><th>Credit ($)</th></tr></thead><tbody><tr><td>30 Jun 2019</td><td>Sales, Discount received — Close income accounts</td><td></td><td>121,000</td></tr><tr><td>30 Jun 2019</td><td>Rent expense, Cost of sales, Wages, Interest on loan, Advertising, Telephone, Electricity, Discount allowed — Close expense accounts</td><td>105,000</td><td></td></tr><tr><td>30 Jun 2019</td><td>Capital — Transfer profit to capital</td><td>16,000</td><td></td></tr><tr><td></td><td>Total</td><td>121,000</td><td>121,000</td></tr></tbody></table><p>Capital</p><table><thead><tr><th>Date</th><th>Details</th><th>Debit ($)</th><th>Credit ($)</th></tr></thead><tbody><tr><td>30 Jun 2019</td><td>Opening balance</td><td></td><td>53,000</td></tr><tr><td>30 Jun 2019</td><td>Profit and loss summary — Transfer profit to capital</td><td></td><td>16,000</td></tr><tr><td>30 Jun 2019</td><td>Drawings — Close drawings to capital</td><td>11,000</td><td></td></tr><tr><td>30 Jun 2019</td><td>Balance carried down</td><td>58,000</td><td></td></tr><tr><td></td><td>Total</td><td>69,000</td><td>69,000</td></tr><tr><td>1 Jul</td><td>Balance brought down</td><td></td><td>58,000</td></tr></tbody></table><p>Drawings</p><table><thead><tr><th>Date</th><th>Details</th><th>Debit ($)</th><th>Credit ($)</th></tr></thead><tbody><tr><td>30 Jun 2019</td><td>Opening balance</td><td>11,000</td><td></td></tr><tr><td>30 Jun 2019</td><td>Capital — Close drawings to capital</td><td></td><td>11,000</td></tr><tr><td></td><td>Total</td><td>11,000</td><td>11,000</td></tr></tbody></table><p>Profit and Loss Summary 8 marks, Drawings 3, Capital 6. Closing capital is $58,000.</p>",
+  "figures": 0,
+  "markingMode": "self-review",
+  "sourceFile": "Closing Entries 2020 test practice q.docx",
+  "solutionSource": "Closing entries 2020 test practice q Solution.docx",
+  "sourceAttribution": "Adapted from the supplied assessment and solution material.",
+  "solutionOrigin": "independently-reviewed",
+  "addedAt": "2026-11-28T04:45:00Z",
+  "scsa": {
+   "curriculum": "Western Australian Accounting and Finance ATAR",
+   "strand": "Financial systems",
+   "subStrand": "Closing entries",
+   "year": 11,
+   "optional": false,
+   "url": "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0005/1090094/Accounting-and-Finance-ATAR-Year-11-Syllabus-for-teaching-from-January-2024_pdf.PDF"
+  },
+  "hash": "0038f8efaffb26245e52950c9a6331cb5649ac690b850acfef7a18ef1871b405"
+ }
+]

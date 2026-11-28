@@ -1,0 +1,146 @@
+[
+ {
+  "id": "accounting-scsa-sample-ratios-1-a",
+  "subject": "Accounting and Finance",
+  "area": "Accounting and Finance",
+  "year": 11,
+  "originalYear": 11,
+  "examYear": 2022,
+  "units": "2",
+  "number": 1,
+  "sourceQuestionLabel": "1(a)",
+  "source": "SCSA Sample — Profitability and Liquidity Ratios",
+  "section": "Application",
+  "sourceSection": "Application",
+  "types": [
+   "Extended answer"
+  ],
+  "responseTypes": [
+   "Extended answer"
+  ],
+  "marks": 11,
+  "topics": [
+   "Profitability and liquidity ratios"
+  ],
+  "subtopics": [
+   "Profitability and liquidity ratios"
+  ],
+  "bankFile": "practice-studio-accounting-scsa-sample-ratios.json",
+  "mixed": false,
+  "text": "Calculate the four profitability ratios as percentages to two decimal places.",
+  "html": "<p>Gravity Enterprises, year ended 30 June 2022. Opening assets $28,000 and closing assets $40,000. The industry averages are the comparison figures supplied in this sample.</p><table><thead><tr><th>Account</th><th>Amount ($)</th></tr></thead><tbody><tr><td>Net sales</td><td>250,000</td></tr><tr><td>Gross profit</td><td>60,000</td></tr><tr><td>Loss for the period</td><td>-10,500</td></tr></tbody></table><table><thead><tr><th>Ratio</th><th>Formula</th><th>Industry average</th></tr></thead><tbody><tr><td>Profit</td><td>Profit ÷ net sales</td><td>14.00%</td></tr><tr><td>Gross profit</td><td>Gross profit ÷ net sales</td><td>35.00%</td></tr><tr><td>Expense</td><td>Operating expenses ÷ net sales</td><td>21.00%</td></tr><tr><td>Return on assets</td><td>Profit ÷ average total assets</td><td>200.00%</td></tr></tbody></table><p>Calculate the four profitability ratios as percentages to two decimal places.</p>",
+  "answerHtml": "<table><thead><tr><th>Ratio</th><th>Working</th><th>Result</th><th>Marks</th></tr></thead><tbody><tr><td>Profit</td><td>−10,500 ÷ 250,000 × 100</td><td>−4.20%</td><td>2</td></tr><tr><td>Gross profit</td><td>60,000 ÷ 250,000 × 100</td><td>24.00%</td><td>2</td></tr><tr><td>Expense</td><td>(60,000 − (−10,500)) ÷ 250,000 × 100</td><td>28.20%</td><td>3</td></tr><tr><td>Return on assets</td><td>−10,500 ÷ ((28,000 + 40,000) ÷ 2) × 100</td><td>−30.88%</td><td>4</td></tr></tbody></table>",
+  "figures": 0,
+  "markingMode": "self-review",
+  "sourceFile": "Ratio - SCSA - sample test with solutions.docx",
+  "solutionSource": "Ratio - SCSA - sample test with solutions.docx",
+  "sourceAttribution": "Adapted from the supplied assessment and solution material.",
+  "solutionOrigin": "independently-reviewed",
+  "addedAt": "2026-11-28T04:45:00Z",
+  "scsa": {
+   "curriculum": "Western Australian Accounting and Finance ATAR",
+   "strand": "Financial systems",
+   "subStrand": "Profitability and liquidity ratios",
+   "year": 11,
+   "optional": false,
+   "url": "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0005/1090094/Accounting-and-Finance-ATAR-Year-11-Syllabus-for-teaching-from-January-2024_pdf.PDF"
+  },
+  "hash": "b3c550595640fbe558d1ad35adca7b4a59d45b0871a7e2ed2df7ab005471f31c"
+ },
+ {
+  "id": "accounting-scsa-sample-ratios-1-b",
+  "subject": "Accounting and Finance",
+  "area": "Accounting and Finance",
+  "year": 11,
+  "originalYear": 11,
+  "examYear": 2022,
+  "units": "2",
+  "number": 1,
+  "sourceQuestionLabel": "1(b)",
+  "source": "SCSA Sample — Profitability and Liquidity Ratios",
+  "section": "Application",
+  "sourceSection": "Application",
+  "types": [
+   "Extended answer"
+  ],
+  "responseTypes": [
+   "Extended answer"
+  ],
+  "marks": 8,
+  "topics": [
+   "Profitability and liquidity ratios"
+  ],
+  "subtopics": [
+   "Profitability and liquidity ratios"
+  ],
+  "bankFile": "practice-studio-accounting-scsa-sample-ratios.json",
+  "mixed": false,
+  "text": "Compare each profitability ratio with the supplied industry average and explain what it suggests.",
+  "html": "<p>Gravity Enterprises, year ended 30 June 2022. Opening assets $28,000 and closing assets $40,000. The industry averages are the comparison figures supplied in this sample.</p><table><thead><tr><th>Account</th><th>Amount ($)</th></tr></thead><tbody><tr><td>Net sales</td><td>250,000</td></tr><tr><td>Gross profit</td><td>60,000</td></tr><tr><td>Loss for the period</td><td>-10,500</td></tr></tbody></table><table><thead><tr><th>Ratio</th><th>Formula</th><th>Industry average</th></tr></thead><tbody><tr><td>Profit</td><td>Profit ÷ net sales</td><td>14.00%</td></tr><tr><td>Gross profit</td><td>Gross profit ÷ net sales</td><td>35.00%</td></tr><tr><td>Expense</td><td>Operating expenses ÷ net sales</td><td>21.00%</td></tr><tr><td>Return on assets</td><td>Profit ÷ average total assets</td><td>200.00%</td></tr></tbody></table><p>Compare each profitability ratio with the supplied industry average and explain what it suggests.</p>",
+  "answerHtml": "<table><thead><tr><th>Ratio</th><th>Interpretation (2 marks each)</th></tr></thead><tbody><tr><td>Profit</td><td>−4.20% vs 14.00%, 18.20 percentage points lower. Gravity made a loss for every sales dollar.</td></tr><tr><td>Gross profit</td><td>24.00% vs 35.00%, 11 percentage points lower. It retains less from sales after cost of sales. Pricing or cost of sales warrants review.</td></tr><tr><td>Expense</td><td>28.20% vs 21.00%, 7.20 percentage points higher. A greater share of sales is absorbed by operating expenses.</td></tr><tr><td>Return on assets</td><td>−30.88% vs the supplied 200.00%. Average assets generated a loss rather than a positive return. Investigate asset use and confirm the benchmark is comparable.</td></tr></tbody></table><p>1 mark for an accurate comparison and 1 for a relevant interpretation for each ratio.</p>",
+  "figures": 0,
+  "markingMode": "self-review",
+  "sourceFile": "Ratio - SCSA - sample test with solutions.docx",
+  "solutionSource": "Ratio - SCSA - sample test with solutions.docx",
+  "sourceAttribution": "Adapted from the supplied assessment and solution material.",
+  "solutionOrigin": "independently-reviewed",
+  "addedAt": "2026-11-28T04:45:00Z",
+  "scsa": {
+   "curriculum": "Western Australian Accounting and Finance ATAR",
+   "strand": "Financial systems",
+   "subStrand": "Profitability and liquidity ratios",
+   "year": 11,
+   "optional": false,
+   "url": "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0005/1090094/Accounting-and-Finance-ATAR-Year-11-Syllabus-for-teaching-from-January-2024_pdf.PDF"
+  },
+  "hash": "6a429b3d99c9175091ce9b0c74ff88ade228530206f65279b822c80d9e845bdd"
+ },
+ {
+  "id": "accounting-scsa-sample-ratios-2",
+  "subject": "Accounting and Finance",
+  "area": "Accounting and Finance",
+  "year": 11,
+  "originalYear": 11,
+  "examYear": 2022,
+  "units": "2",
+  "number": 2,
+  "sourceQuestionLabel": "2",
+  "source": "SCSA Sample — Profitability and Liquidity Ratios",
+  "section": "Application",
+  "sourceSection": "Application",
+  "types": [
+   "Extended answer"
+  ],
+  "responseTypes": [
+   "Extended answer"
+  ],
+  "marks": 11,
+  "topics": [
+   "Profitability and liquidity ratios"
+  ],
+  "subtopics": [
+   "Profitability and liquidity ratios"
+  ],
+  "bankFile": "practice-studio-accounting-scsa-sample-ratios.json",
+  "mixed": false,
+  "text": "Identify and calculate the two liquidity ratios. Round each to two decimal places.",
+  "html": "<p>Levitation Industries — account extracts. There is no bank overdraft.</p><table><thead><tr><th>Account</th><th>Amount</th></tr></thead><tbody><tr><td>Cash at bank</td><td>$12,000</td></tr><tr><td>Accounts payable</td><td>$1,900</td></tr><tr><td>Accounts receivable</td><td>$2,750</td></tr><tr><td>Capital</td><td>$16,900</td></tr><tr><td>Sales (net)</td><td>$150,000</td></tr><tr><td>Cost of sales</td><td>$74,000</td></tr><tr><td>Equipment</td><td>$36,000</td></tr><tr><td>Inventory</td><td>$29,450</td></tr><tr><td>Accrued wages</td><td>$16,000</td></tr><tr><td>Prepaid insurance</td><td>$3,400</td></tr><tr><td>Bad debts</td><td>$190</td></tr><tr><td>Loan (due 5 months)</td><td>$11,000</td></tr><tr><td>Mortgage (due 5 years)</td><td>$190,000</td></tr><tr><td>Stationery expense</td><td>$800</td></tr><tr><td>Drawings</td><td>$6,000</td></tr></tbody></table><p>Working capital ratio = current assets ÷ current liabilities. Quick asset ratio = (current assets − inventory − prepayments) ÷ (current liabilities − bank overdraft).</p><p>Identify and calculate the two liquidity ratios. Round each to two decimal places.</p>",
+  "answerHtml": "<p>Working capital ratio (7 marks): current assets = $12,000 + $2,750 + $29,450 + $3,400 = $47,600. Current liabilities = $1,900 + $16,000 + $11,000 = $28,900. Ratio 1.65:1 (164.71%).</p><p>Quick asset ratio (4 marks): quick assets = $47,600 − $29,450 − $3,400 = $14,750. Denominator remains $28,900. Ratio 0.51:1 (51.04%).</p>",
+  "figures": 0,
+  "markingMode": "self-review",
+  "sourceFile": "Ratio - SCSA - sample test with solutions.docx",
+  "solutionSource": "Ratio - SCSA - sample test with solutions.docx",
+  "sourceAttribution": "Adapted from the supplied assessment and solution material.",
+  "solutionOrigin": "independently-reviewed",
+  "addedAt": "2026-11-28T04:45:00Z",
+  "scsa": {
+   "curriculum": "Western Australian Accounting and Finance ATAR",
+   "strand": "Financial systems",
+   "subStrand": "Profitability and liquidity ratios",
+   "year": 11,
+   "optional": false,
+   "url": "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0005/1090094/Accounting-and-Finance-ATAR-Year-11-Syllabus-for-teaching-from-January-2024_pdf.PDF"
+  },
+  "hash": "1b4476ba37eaa26556e7314330d9c77e230573ff36476a0cb3419681a877736f"
+ }
+]
