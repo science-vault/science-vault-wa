@@ -143,10 +143,18 @@ function newLesson(host,entry,player){
 function activityMarkup(panels){
   return panels.map(({html,index,title})=>'<section data-lower-activity="'+index+'"><h4>'+escape(title)+'</h4>'+html+'</section>').join('');
 }
+const rates=window.RatesHomeschool;
+if(rates){
+  const chemistry=editors[10][2]['Chemical Sciences'];
+  const index=chemistry.findIndex(topic=>topic.id==='y10-reaction-rate');
+  chemistry.splice(index<0?chemistry.length:index,0,...rates.topics);
+}
+
 function open(topic,host,rawYear){
   const year=Number(rawYear), config=editors[year];
   if(!config)return false;
   const [modules,player]=config;
+  if(year===10&&rates?.open(topic.id,host,player))return true;
   const fresh=authored.get(topic.id);
   if(fresh)return newLesson(host,fresh,player);
   const existing=modules[topic.id];
@@ -178,7 +186,8 @@ function open(topic,host,rawYear){
   const extra=lowerCases[m.id];
   const solution=example(m.example,m.solution,'Worked example 1')+(extra?
     (m.id==='y10-second-law'?forceFigure():'')+example(extra[1],extra[2],'Worked example 2 · '+extra[0]):'');
-  return mount(host,'Science',m,{content:intro+html.join(''),outline,
+  const ratesIndex=rates&&['y10-reaction-rate','y10-rate-factors'].includes(m.id)?rates.links():'';
+  return mount(host,'Science',m,{content:ratesIndex+intro+html.join(''),outline,
     worked:solution,practice:activityMarkup(activities),
     check:player.bank(existing).map(q=>[q.q,q.o,q.a,q.why]),
     links:[['WA Science curriculum scope and sequence',syllabus]],
