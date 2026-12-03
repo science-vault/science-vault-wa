@@ -1,0 +1,44 @@
+.national-physics {
+  width: min(100% - 2rem, 50rem);
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.national-physics a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.national-contents {
+  padding-block: 0.75rem;
+}
+.national-lesson {
+  border-top: 1px solid currentColor;
+  padding-block: 1rem 1.5rem;
+}
+.national-lesson h2 {
+  scroll-margin-top: 6rem;
+}
+.national-lesson h3 {
+  margin-top: 1.5rem;
+}
+.national-lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.national-lesson th,
+.national-lesson td {
+  padding: 0.5rem;
+  border: 1px solid currentColor;
+  text-align: start;
+  vertical-align: top;
+}
+.national-lesson details {
+  margin-block: 1.25rem;
+}
+.national-lesson summary {
+  cursor: pointer;
+  font-weight: 700;
+}
