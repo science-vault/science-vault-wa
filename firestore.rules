@@ -340,6 +340,22 @@ service cloud.firestore {
    allow delete: if false;
   }
 
+  // Billing and pilot grants are written by trusted server credentials.
+  match /subscriptionEntitlements/{uid} {
+   allow get: if signedIn() && request.auth.uid == uid;
+   allow list, write: if false;
+  }
+
+  match /subscriberLessons/{lessonId} {
+   function hasSubjectAccess() {
+    let entitlement = get(/databases/$(database)/documents/subscriptionEntitlements/$(request.auth.uid)).data;
+    return entitlement.enabled == true && entitlement.accessUntil > request.time
+     && (entitlement.allAccess == true || resource.data.subject in entitlement.subjects);
+   }
+   allow get: if active() && request.auth.token.email_verified == true && hasSubjectAccess();
+   allow list, write: if false;
+  }
+
   match /{document=**} { allow read, write: if false; }
  }
 }
