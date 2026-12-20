@@ -16,3 +16,14 @@ Deploy the Firestore rules to a test project and verify with approved, pending, 
 1. Seed a test lesson and entitlement in a test Firebase project. Keep subscriber lesson content and private media outside GitHub Pages. Treat existing public copies and Git history as public.
 2. Configure Stripe test-mode products and prices. Connect authenticated Checkout and the customer portal. A verified Stripe webhook should update grants from current subscription state, including renewals, cancellations and expiration.
 3. Verify success, cancellation, renewal and wrong-subject access end to end. Publish prices and enable live checkout after the test flow passes.
+
+## Local Physics pilot
+
+Run from the repository root with Node and Java installed:
+
+```sh
+npm install --prefix tests/subscriptions
+npx --yes --package firebase-tools@14.27.0 firebase emulators:exec --only auth,firestore --project demo-learning-vault 'node tests/subscriptions/pilot.test.mjs'
+```
+
+The test seeds a demonstration lesson and checks free, Physics, Chemistry, all-access and expired memberships with email-verified accounts in the Auth emulator.
