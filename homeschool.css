@@ -1,0 +1,18 @@
+.homeschool-lessons { display: grid; gap: 16px; }
+.homeschool-lessons fieldset { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.homeschool-lessons legend { font-weight: 700; }
+.homeschool-lessons fieldset label { display: block; padding: 4px 0; }
+.feedback { margin-bottom: 0; }
+#parent-notes { width: 100%; font: inherit; resize: vertical; }
+#print-notes { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media print {
+  .lv-header, .lv-footer, .skip-link, .hero-copy, #week, .homeschool-checkpoint, #parent-notes,
+  label[for="parent-notes"], #print-record, .homeschool-membership { display: none; }
+  #parent-preview { padding: 0; }
+  #parent-preview .feature-grid { display: block; }
+  #parent-preview .feature-card { break-inside: avoid; }
+  #print-notes { display: block; }
+}
+
+.homeschool-checkpoint form { display: grid; gap: 16px; justify-items: start; }
+.homeschool-checkpoint .homeschool-lessons { width: 100%; }

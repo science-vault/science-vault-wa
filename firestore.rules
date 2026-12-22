@@ -125,6 +125,22 @@ service cloud.firestore {
      && request.resource.data.url is string && request.resource.data.url.size() <= 1500 && request.resource.data.url.matches('^(topic-hub|student-quiz)\\.html(\\?.*)?$');
     allow update: if owner(code) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','instructions','dueDate','minutes','topic','unit']) && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 120 && request.resource.data.instructions is string && request.resource.data.instructions.size() <= 2000 && request.resource.data.dueDate is string && request.resource.data.dueDate.size() <= 10 && request.resource.data.minutes is int && request.resource.data.minutes >= 0 && request.resource.data.minutes <= 180 && request.resource.data.topic is string && request.resource.data.topic.size() <= 120 && request.resource.data.unit is string && request.resource.data.unit.size() <= 120;
     allow delete: if owner(code);
+
+    match /rankRelease/{releaseId} {
+     allow get: if owner(code);
+     allow create, update: if owner(code) && releaseId == 'current'
+      && get(/databases/$(database)/documents/classes/$(code)/tasks/$(taskId)).data.kind == 'assessment'
+      && request.resource.data.keys().hasOnly(['release'])
+      && request.resource.data.release is string && request.resource.data.release.size() == 36;
+     allow delete: if owner(code);
+    }
+
+    match /privateRanks/{uid} {
+     allow get: if enrolled(code) && request.auth.uid == uid
+      && get(/databases/$(database)/documents/classes/$(code)/tasks/$(taskId)).data.kind == 'assessment'
+      && resource.data.release == get(/databases/$(database)/documents/classes/$(code)/tasks/$(taskId)/rankRelease/current).data.release;
+     allow create, update: if owner(code);
+    }
    }
    match /progress/{attemptId} {
     allow read: if owner(code) || isAdmin() || (enrolled(code) && resource.data.studentUid == request.auth.uid);
@@ -338,6 +354,22 @@ service cloud.firestore {
     && validWebsitePoints(request.resource.data)
     && (!exists(/databases/$(database)/documents/subjectLeaderboards/$(scope)/participants/$(uid)) || request.resource.data.xp >= resource.data.xp);
    allow delete: if false;
+  }
+
+  // Billing and pilot grants are written by trusted server credentials.
+  match /subscriptionEntitlements/{uid} {
+   allow get: if signedIn() && request.auth.uid == uid;
+   allow list, write: if false;
+  }
+
+  match /subscriberLessons/{lessonId} {
+   function hasSubjectAccess() {
+    let entitlement = get(/databases/$(database)/documents/subscriptionEntitlements/$(request.auth.uid)).data;
+    return entitlement.enabled == true && entitlement.accessUntil > request.time
+     && (entitlement.allAccess == true || resource.data.subject in entitlement.subjects);
+   }
+   allow get: if active() && request.auth.token.email_verified == true && hasSubjectAccess();
+   allow list, write: if false;
   }
 
   match /{document=**} { allow read, write: if false; }
