@@ -41,6 +41,7 @@ jobs:
             assets/champions
             assets/labelling
             assets/lessons
+            learning-vault-assets
             scripts
             tests
           sparse-checkout-cone-mode: true
@@ -71,6 +72,20 @@ jobs:
             cp -R assets/labelling _site/assets/
             cp -R assets/lessons _site/assets/
           fi
+
+          cp -R learning-vault-assets _site/
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          site = Path('_site')
+          topic_hub = (site / 'topic-hub.html').read_text(encoding='utf-8')
+          references = re.findall(r'(?:src|href)="(learning-vault-assets/[^"?]+)', topic_hub)
+          assert references, 'Topic Hub has no lesson asset references'
+          missing = sorted({ref for ref in references if not (site / ref).is_file()})
+          if missing:
+              raise SystemExit('Missing Topic Hub assets: ' + ', '.join(missing))
+          PY
 
           # Vault pages load these catalogues directly in the browser.
           # Validate every catalogue used by the public vaults before publishing.
