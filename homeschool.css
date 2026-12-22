@@ -6,10 +6,13 @@
 #parent-notes { width: 100%; font: inherit; resize: vertical; }
 #print-notes { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media print {
-  .lv-header, .lv-footer, .skip-link, .hero-copy, #week, #parent-notes,
+  .lv-header, .lv-footer, .skip-link, .hero-copy, #week, .homeschool-checkpoint, #parent-notes,
   label[for="parent-notes"], #print-record, .homeschool-membership { display: none; }
   #parent-preview { padding: 0; }
   #parent-preview .feature-grid { display: block; }
   #parent-preview .feature-card { break-inside: avoid; }
   #print-notes { display: block; }
 }
+
+.homeschool-checkpoint form { display: grid; gap: 16px; justify-items: start; }
+.homeschool-checkpoint .homeschool-lessons { width: 100%; }

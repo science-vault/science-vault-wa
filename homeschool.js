@@ -11,6 +11,19 @@
     find('storage-status').textContent = 'Saved progress could not be loaded.';
   }
 
+  const checkpoints = Array.from(document.querySelectorAll('[data-checkpoint]'));
+  const submitted = {};
+  for (const form of checkpoints) {
+    const stage = form.dataset.checkpoint;
+    submitted[stage] = saved.submitted?.[stage] === true;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (submitted[stage] || !form.reportValidity()) return;
+      submitted[stage] = true;
+      save();
+    });
+  }
+
   function render() {
     const remaining = activities.filter(activity => !activity.checked);
     const next = find('next-lesson');
@@ -23,36 +36,59 @@
       next.textContent = 'Next: ' + article.querySelector('h3').textContent;
     }
 
-    let answered = 0;
-    let correct = 0;
-    const revisit = [];
+    const scores = {
+      starting: { answered: 0, correct: 0, total: 0 },
+      practice: { answered: 0, correct: 0, total: 0 },
+      review: { answered: 0, correct: 0, total: 0 },
+    };
+    const revisit = new Set();
     const answers = {};
     for (const quiz of quizzes) {
+      const stage = quiz.dataset.stage;
+      const score = scores[stage];
+      score.total++;
       const feedback = quiz.querySelector('.feedback');
       const selection = quiz.querySelector('input:checked');
       feedback.textContent = '';
       if (!selection) continue;
       answers[quiz.dataset.lesson] = selection.value;
-      answered++;
+      if (stage !== 'practice' && !submitted[stage]) continue;
+      score.answered++;
       if (selection.value === quiz.dataset.answer) {
-        correct++;
+        score.correct++;
         feedback.textContent = 'Correct. ' + feedback.dataset.explanation;
       } else {
-        revisit.push(quiz.closest('article').querySelector('h3').textContent);
-        feedback.textContent = 'Try again. ' + feedback.dataset.explanation;
+        if (stage === 'review' || (stage === 'practice' && !submitted.review)) revisit.add(quiz.dataset.topic);
+        feedback.textContent = (stage === 'practice' ? 'Try again. ' : 'Revisit this idea. ') + feedback.dataset.explanation;
       }
     }
-    find('quiz-progress').textContent = answered + ' of ' + quizzes.length
-      + ' checks answered. ' + correct + ' currently correct.';
+
+    for (const form of checkpoints) {
+      const stage = form.dataset.checkpoint;
+      const done = submitted[stage];
+      const score = scores[stage];
+      for (const fieldset of form.querySelectorAll('fieldset')) fieldset.disabled = done;
+      form.querySelector('button').disabled = done;
+      find(stage + '-status').textContent = done
+        ? 'Submitted. ' + score.correct + ' of ' + score.total + ' correct.'
+        : '';
+      const title = stage === 'starting' ? 'Starting quiz' : 'End-of-week review';
+      find(stage + '-progress').textContent = done
+        ? title + ' — ' + score.correct + ' of ' + score.total + ' correct.'
+        : title + ' pending.';
+    }
+    const practice = scores.practice;
+    find('quiz-progress').textContent = practice.answered + ' of ' + practice.total
+      + ' lesson questions answered. ' + practice.correct + ' currently correct.';
     const list = find('revisit');
     list.replaceChildren();
-    for (const topic of revisit.length ? revisit : ['No topics to revisit yet.']) {
+    for (const topic of revisit.size ? revisit : ['No topics to revisit yet.']) {
       const item = document.createElement('li');
       item.textContent = topic;
       list.append(item);
     }
     find('print-notes').textContent = notes.value || 'No parent notes recorded.';
-    return { completed: activities.filter(activity => activity.checked).map(activity => activity.dataset.complete), answers, notes: notes.value };
+    return { completed: activities.filter(activity => activity.checked).map(activity => activity.dataset.complete), answers, submitted, notes: notes.value };
   }
 
   function save() {
