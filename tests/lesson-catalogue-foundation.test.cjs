@@ -58,4 +58,22 @@ test('Lesson account return is confined to the local topic hub',()=>{
  for(const bad of ['https://bad.example','//bad.example','../topic-hub.html','topic-hub.html/../evil.html','topic-hub.html.evil','javascript:alert(1)'])assert.equal(check(bad),null,bad);
 });
 
-test('Interactive physics sample is public, linked and leaves full lesson access intact',()=>{const page=read('interactive-physics-motion.html');assert.ok(!/access-bootstrap\.js|site-shell\.js/.test(page),'Public sample unexpectedly gated or wrapped');assert.equal([...page.matchAll(/data-stage="\d"/g)].length,8);assert.match(page,/topic-hub\.html\?course=Physics\+ATAR&year=11&unit=All\+strands&topic=y11-t1-w05-l1/);assert.ok(manifest(11)['Physics ATAR'].some(r=>r[0]==='y11-t1-w05-l1'));assert.match(read('curriculum-library.js'),/interactive-physics-motion\.html/);new vm.Script(read('interactive-physics-motion.js'));});
+test('Interactive physics sample is public, linked and leaves full lesson access intact',()=>{const page=read('interactive-physics-motion.html');assert.ok(!/access-bootstrap\.js|site-shell\.js/.test(page),'Public sample unexpectedly gated or wrapped');assert.deepEqual([...page.matchAll(/data-stage="(\d+)"/g)].map(m=>Number(m[1])),Array.from({length:15},(_,i)=>i));assert.match(page,/topic-hub\.html\?course=Physics\+ATAR&year=11&unit=All\+strands&topic=y11-t1-w05-l1/);assert.ok(manifest(11)['Physics ATAR'].some(r=>r[0]==='y11-t1-w05-l1'));assert.match(read('curriculum-library.js'),/interactive-physics-motion\.html/);new vm.Script(read('interactive-physics-motion.js'));});
+
+test('Expanded lesson preserves theory and practice, and has a ten-item mastery check',()=>{
+ const html=read('interactive-physics-motion.html'),js=read('interactive-physics-motion.js');
+ for(const term of ['Equation 1','Equation 2','Equation 3','Equation 4','Vertical motion','ATAR-style examination practice','written-answer','reading-content'])assert.ok(html.toLowerCase().includes(term.toLowerCase()),'Missing '+term);
+ const catalog=js.slice(js.indexOf('const $='),js.indexOf('let state=fresh()'));
+ const evaluation=js.slice(js.indexOf('function valid('),js.indexOf('function mark('));
+ const model=vm.runInNewContext(catalog+';let state=fresh();'+evaluation+';({questions,state,valid,correct,isFinished,groups,TOTAL,PASS,stages})');
+ assert.equal(model.stages.length,15);assert.equal(model.TOTAL,10);assert.equal(model.PASS,8);
+ const ids=new Set();
+ for(const [group,questions] of Object.entries(model.questions)){
+  assert.match(html,new RegExp('id="'+group+'-questions"'));
+  for(const q of questions){assert.ok(!ids.has(q.id));ids.add(q.id);model.state.answers[q.id]=q.options?q.answer:String(q.answer);assert.ok(model.correct(q),q.id);model.state.checked[q.id]=true}
+ }
+ assert.equal(ids.size,42);
+ model.state.mastery=7;assert.equal(model.isFinished(13),false);
+ model.state.mastery=8;assert.equal(model.isFinished(13),true);
+ assert.equal(model.isFinished(12),false);model.state.written='Written attempt';model.state.examReviewed=true;assert.equal(model.isFinished(12),true);
+});
