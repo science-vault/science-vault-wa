@@ -432,3 +432,43 @@ test('Physics assessment entry points retain original lesson modes and student a
  for(const file of ['student-area.html','student-results.html']){const s=read(file);assert.ok(s.includes('id="physics-outcomes"')&&s.includes('outcomes-2027/dashboard.mjs')&&s.includes('access-bootstrap.js'))}
  const player=read('learning-vault-assets/physics-2027/interactive-player.js');assert.ok(player.includes('Textbook mode')&&player.includes('PhysicsOutcome2027?.lessonControls'));assert.ok(hub.includes('outcomes-2027/engine.js'));assert.ok(read('learning-vault-assets/mastery-2027/mastery.js').includes('PhysicsOutcome2027?.recordLessonEvidence'))
 });
+
+
+test('All non-Physics course strands map exactly to the 2027 lesson catalogue, with separate assessment banks',()=>{
+ const W={},ctx=vm.createContext({window:W});vm.runInContext(read('learning-vault-assets/course-outcomes-2027/map.js'),ctx);vm.runInContext(read('learning-vault-assets/course-outcomes-2027/engine.js'),ctx);
+ const O=W.CourseOutcome2027,rows=O.rows,ids=new Set(),prompts=new Set();let courses=0,lessons=0,topics=0,qs=0;
+ for(let y=7;y<=12;y++){
+  const manifest=json('learning-vault-assets/curriculum-planner/year'+y+'.json'),bank=json('learning-vault-assets/course-outcomes-2027/year'+y+'.json');
+  assert.equal(O.registerBank(y,bank),true);
+  for(const [c,rs] of Object.entries(manifest)){if(c==='Physics ATAR')continue;courses++;
+   const groups=rows.filter(o=>o.year===y&&o.course===c),strands=[...new Set(rs.map(r=>r[2]))];assert.equal(groups.length,strands.length,c+' '+y);
+   for(const s of strands){const matches=groups.filter(o=>o.strand===s);assert.equal(matches.length,1,c+' '+y+' '+s);const o=matches[0],l=rs.filter(r=>r[2]===s);assert.equal(o.lessonCount,l.length);assert.equal(o.topicCount,new Set(l.map(r=>r[3])).size);lessons+=l.length;topics+=o.topicCount;
+    const items=bank[o.id];assert.equal(items.length,7);for(const q of items){assert.ok(!ids.has(q.id)&&!prompts.has(q.prompt.toLowerCase()),q.id);assert.ok(q.why.length>=10,q.id);ids.add(q.id);prompts.add(q.prompt.toLowerCase());qs++}
+   }
+  }
+ }
+ assert.equal(courses,58);assert.equal(rows.length,228);assert.equal(lessons,8600);assert.equal(topics,2069);assert.equal(qs,1596);
+});
+test('Universal core check engine validates access, transfer evidence, delayed fresh form and browser account isolation',()=>{
+ const storage=new Map(),W={localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},dispatchEvent(){},CustomEvent:function(){}},ctx=vm.createContext({window:W,console});
+ for(const p of ['learning-vault-assets/course-outcomes-2027/map.js','learning-vault-assets/course-outcomes-2027/engine.js'])vm.runInContext(read(p),ctx);const O=W.CourseOutcome2027;
+ for(const y of [7,11,12])assert.ok(O.registerBank(y,json('learning-vault-assets/course-outcomes-2027/year'+y+'.json')));
+ const access=(uid,year,subjects,role='student')=>({ready:true,user:{uid},member:{yearGroup:year,status:'active',role,subjects}}),can=(m,c,y)=>m.role==='student'&&m.yearGroup===y&&(y<=10||m.subjects.includes(c));
+ O.setAccess(access('a',11,['Chemistry ATAR']),can);assert.equal(O.list().length,8);
+ const id='y11-ch11stoich',other='y11-bio11eco',answers=(id,phase)=>Object.fromEntries(O.questions(id,phase).map(q=>[q.id,String(q.answer)])),now=1700000000000;
+ assert.equal(O.stage(other),'unavailable');assert.equal(O.questions(other,'initial').length,0);assert.equal(O.submit(other,'initial',{},'a',now),null);
+ assert.equal(O.submit(id,'followup',answers(id,'followup'),'a',now),null);
+ assert.equal(O.submit(id,'initial',{},'a',now),null);
+ const weak='y11-ch11atom',wa=answers(weak,'initial'),transfer=O.questions(weak,'initial').find(q=>q.level==='T');wa[transfer.id]=String((transfer.answer+1)%transfer.options.length);
+ const fail=O.submit(weak,'initial',wa,'a',now);assert.equal(fail.earned,4);assert.equal(fail.pass,false);assert.equal(O.stage(weak,O.load(),now),'review');assert.equal(O.submit(weak,'initial',answers(weak,'initial'),'a',now+1),null);
+ const r=O.submit(id,'initial',answers(id,'initial'),'a',now);assert.ok(r?.saved&&r.pass);assert.equal(O.stage(id,O.load(),now+O.DAY-1),'waiting');assert.equal(O.submit(id,'followup',answers(id,'followup'),'a',now+O.DAY-1),null);assert.ok(O.submit(id,'followup',answers(id,'followup'),'a',now+O.DAY).pass);assert.equal(O.stage(id,O.load(),now+O.DAY),'secure');assert.equal(O.submit(id,'followup',answers(id,'followup'),'a',now+O.DAY+1),null);
+ O.setAccess(access('b',11,['Chemistry ATAR']),can);assert.equal(Object.keys(O.load().checks).length,0);assert.equal(Object.keys(O.load('a').checks).length,0);
+ O.setAccess(access('c',7,[]),can);assert.equal(O.list().length,21);assert.equal(O.stage(id),'unavailable');
+ O.setAccess(access('d',12,['Mathematics Methods ATAR']),can);assert.equal(O.list().length,6);
+ const q=O.questions('y12-discrete12','initial').find(q=>q.type==='number');assert.equal(O.correct(q,'0x2'),false);assert.equal(O.correct(q,String(q.answer)),true);
+ O.setAccess(access('e',11,['Chemistry ATAR'],'teacher'),can);assert.equal(O.list().length,0)
+});
+test('Universal subject mastery entry points retain Physics and all lesson modes',()=>{
+ for(const name of ['student-area.html','student-results.html']){const h=read(name);assert.ok(h.includes('id="physics-outcomes"')&&h.includes('id="course-outcomes"')&&h.includes('course-outcomes-2027/dashboard.mjs')&&h.includes('access-bootstrap.js'))}
+ const player=read('learning-vault-assets/interactive-2027/lesson-player.js');assert.ok(player.includes('Textbook mode')&&player.includes('courseOutcomeLesson:x.id'));assert.ok(hub.includes('interactive-2027/lesson-player.js?v=4-course-outcomes'));
+});
