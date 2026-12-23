@@ -1,0 +1,57 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib=require('node:zlib');
+const root=path.resolve(process.env.LV_SITE_ROOT||path.join(__dirname,'..')),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
+const hub=read('topic-hub.html');
+const scripts=[...hub.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
+const manifest=y=>json('learning-vault-assets/curriculum-planner/year'+y+'.json');
+const physics=json('learning-vault-assets/physics-2027/catalogue.json');
+const htmlRefs=source=>[...source.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1].split(/[?#]/)[0]).filter(p=>/\.(?:js|mjs|css)$/.test(p)&&!/^https?:/.test(p));
+test('Deployed lesson hub and curriculum catalogue have their local scripts and styles',()=>{
+ for(const file of ['topic-hub.html','curriculum-library.html','curriculum-planner.html']){
+   for(const ref of htmlRefs(read(file)))assert.ok(fs.statSync(path.join(root,ref)).isFile(),file+' missing '+ref);
+ }
+});
+test('Every Physics lesson ID has a non-empty, decompressible teaching document',()=>{
+ const byFile=new Map();
+ for(const lesson of physics){assert.match(lesson.id,/^y(11|12)-t[1-4]-w\d{2}-l[1-4]$/);assert.ok(!lesson.file.includes('..'));const group=byFile.get(lesson.file)||[];group.push(lesson.id);byFile.set(lesson.file,group)}
+ for(const [file,ids] of byFile){
+  let content=jsonPhysics(file);assert.deepEqual(Object.keys(content).sort(),ids.slice().sort(),file+' lesson IDs differ from catalogue');
+  for(const id of ids)assert.ok(typeof content[id]==='string'&&content[id].trim().length>100,id+' empty teaching document');
+ }
+ function jsonPhysics(file){return JSON.parse(zlib.gunzipSync(Buffer.from(read('learning-vault-assets/physics-2027/'+file).trim(),'base64')).toString('utf8'))}
+});
+test('Planner and public catalogue match live reader IDs and lesson titles for every course',()=>{
+ const W={},D={readyState:'loading',getElementById:()=>null,addEventListener:()=>{},querySelector:()=>null,querySelectorAll:()=>[]},sandbox=vm.createContext({window:W,document:D});
+ const included=scripts.filter(p=>/-atar-course\.js$|^year[789]|^year10-student-lessons|^human-biology-(fresh|textbook|year11)|^business-year1[12]-catalog|learning-vault-assets\/(?:browse-2027|lower-science-2027|lower-hass-maths-2027|senior-hass-maths-2027|science-2027|english-2027|health-2027|quality-2027\/health-pe-models)/.test(p)&&!/player|visuals|\.css$/.test(p)&&!p.includes('physics-2027'));
+ for(const p of included)vm.runInContext(read(p),sandbox,{filename:p,timeout:10000});
+ assert.ok(W.LVAuthoredBusinessATAR.length>0,'authored Business source was not preserved');
+ assert.ok(W.LVAuthoredBusinessATAR.every(m=>m.screens.length>0),'authored Business teaching screens missing');
+ assert.ok(W.BusinessATAR.some(m=>m.sourceLesson),'legacy Business references unexpectedly lost');
+ let total=0,combinations=0;
+ for(const y of [7,8,9,10,11,12]){
+  const data=manifest(y);
+  for(const [c,rows] of Object.entries(data)){
+   combinations++;total+=rows.length;assert.ok(rows.length,c+' empty');
+   let items;
+   if(c==='Physics ATAR')items=physics.filter(x=>x.year===y);
+   else if(c==='Science')items=[...W.LowerScience2027Reader.dataset.values()].flat().filter(x=>x.year===y);
+   else if(['Mathematics','Humanities and Social Sciences'].includes(c))items=[...W.LowerHassMathReader.dataset.values()].flat().filter(x=>x.course===c&&x.year===y);
+   else if(W.Science2027Reader.has(c))items=W.Science2027Reader.build(c,y);
+   else if(W.SeniorHassMathReader.courses.includes(c))items=W.SeniorHassMathReader.catalogue(c,y);
+   else if(c.includes('English'))items=W.English2027Reader.catalogue(c,y);
+   else items=W.Health2027Reader.catalogue(c,y);
+   const map=new Map(items.map(x=>[x.id,x.title]));
+   assert.equal(items.length,map.size,c+' reader has duplicate IDs');
+   assert.equal(rows.length,map.size,'Year '+y+' '+c+' reader and manifest count differ');
+   const unique=new Set();
+   for(const row of rows){const [id,title,strand,topic,term,week,slot]=row;assert.ok(id&&title&&strand&&topic,'incomplete metadata '+c+' '+id);assert.ok(!unique.has(id),'duplicate catalogue ID '+c+' '+id);unique.add(id);assert.ok(Number.isInteger(week)&&Number.isInteger(slot),'invalid lesson sequence '+id);assert.equal(map.get(id),title,'Year '+y+' '+c+' '+id+' title or ID mismatch')}
+  }
+ }
+ assert.ok(total>=8880,'lessons disappeared from current catalogue');assert.ok(combinations>=60,'course/year combinations disappeared');
+ console.log('Verified '+total+' distinct lesson routes across '+combinations+' course/year combinations.');
+});
+test('Lesson account return is confined to the local topic hub',()=>{
+ let account=read('account.mjs'),start=account.indexOf('function lessonReturn()'),end=account.indexOf('async function returnIfAllowed',start);assert.ok(start>0&&end>start);const source=account.slice(start,end);
+ const check=nextParam=>vm.runInNewContext(source+';lessonReturn()',{nextParam,location:{href:'https://example.test/science-vault-wa/account.html'},URL});
+ assert.equal(check('topic-hub.html?course=Physics+ATAR&year=11&topic=y11-t1-w01-l1'),'https://example.test/science-vault-wa/topic-hub.html?course=Physics+ATAR&year=11&topic=y11-t1-w01-l1');
+ for(const bad of ['https://bad.example','//bad.example','../topic-hub.html','topic-hub.html/../evil.html','topic-hub.html.evil','javascript:alert(1)'])assert.equal(check(bad),null,bad);
+});
