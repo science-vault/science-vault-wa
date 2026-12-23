@@ -8,7 +8,7 @@ const manifest=y=>json('learning-vault-assets/curriculum-planner/year'+y+'.json'
 const physics=json('learning-vault-assets/physics-2027/catalogue.json');
 const htmlRefs=source=>[...source.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1].split(/[?#]/)[0]).filter(p=>/\.(?:js|mjs|css)$/.test(p)&&!/^https?:/.test(p));
 test('Deployed lesson hub and curriculum catalogue have their local scripts and styles',()=>{
- for(const file of ['topic-hub.html','curriculum-library.html','curriculum-planner.html']){
+ for(const file of ['topic-hub.html','curriculum-library.html','curriculum-planner.html','interactive-physics-motion.html']){
    for(const ref of htmlRefs(read(file)))assert.ok(fs.statSync(path.join(root,ref)).isFile(),file+' missing '+ref);
  }
 });
@@ -57,3 +57,5 @@ test('Lesson account return is confined to the local topic hub',()=>{
  assert.equal(check('topic-hub.html?course=Physics+ATAR&year=11&topic=y11-t1-w01-l1'),'https://example.test/science-vault-wa/topic-hub.html?course=Physics+ATAR&year=11&topic=y11-t1-w01-l1');
  for(const bad of ['https://bad.example','//bad.example','../topic-hub.html','topic-hub.html/../evil.html','topic-hub.html.evil','javascript:alert(1)'])assert.equal(check(bad),null,bad);
 });
+
+test('Interactive physics sample is public, linked and leaves full lesson access intact',()=>{const page=read('interactive-physics-motion.html');assert.ok(!/access-bootstrap\.js|site-shell\.js/.test(page),'Public sample unexpectedly gated or wrapped');assert.equal([...page.matchAll(/data-stage="\d"/g)].length,8);assert.match(page,/topic-hub\.html\?course=Physics\+ATAR&year=11&unit=All\+strands&topic=y11-t1-w05-l1/);assert.ok(manifest(11)['Physics ATAR'].some(r=>r[0]==='y11-t1-w05-l1'));assert.match(read('curriculum-library.js'),/interactive-physics-motion\.html/);new vm.Script(read('interactive-physics-motion.js'));});
