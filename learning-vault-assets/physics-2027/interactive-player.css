@@ -1,0 +1,51 @@
+/* All styles are scoped to the Physics reader. The textbook remains the original document. */
+#physics-2027 .p27-page:has(.p27-ip-active){max-width:1140px;padding-inline:clamp(6px,2vw,22px)}
+#physics-2027 .p27-ip-toolbar{margin:20px 0 22px;border:1px solid #dbe6ea;border-radius:16px;background:#f6fafb;padding:14px 16px}
+#physics-2027 .p27-ip-modes{display:flex;flex-wrap:wrap;gap:8px}
+#physics-2027 .p27-ip-mode{background:#fff;color:#23495b;border:1px solid #bdcfd8;padding:9px 15px}
+#physics-2027 .p27-ip-mode[aria-pressed=true]{background:#096e68;border-color:#096e68;color:#fff}
+#physics-2027 .p27-ip-mode-desc{font-size:14px;color:#476574;margin:8px 0 0;line-height:1.5}
+#physics-2027 .p27-ip-warning{background:#fff3d8;color:#75520a;padding:10px 12px;border-radius:8px;font-size:14px;line-height:1.5}
+#physics-2027 .p27-ip-active> :not(.p27-ip-layout){display:none!important}
+#physics-2027 .p27-ip-layout{display:grid;grid-template-columns:minmax(185px,235px) minmax(0,1fr);gap:22px;scroll-margin-top:20px;align-items:start}
+#physics-2027 .p27-ip-sidebar{background:#f5f9fa;border:1px solid #d7e5e9;border-radius:14px;padding:12px;position:sticky;top:16px;max-height:80vh;overflow:auto}
+#physics-2027 .p27-ip-progress{font-size:13px;color:#2c5967;padding:5px 4px 13px}
+#physics-2027 .p27-ip-track{height:8px;background:#d6e6e8;border-radius:10px;margin-top:8px;overflow:hidden}
+#physics-2027 .p27-ip-bar{height:100%;background:#128576;transition:width .18s}
+#physics-2027 .p27-ip-steps{display:grid;gap:4px}
+#physics-2027 .p27-ip-step{color:#385c6c;background:transparent;text-align:left;font-size:13px;font-weight:600;line-height:1.4;padding:10px 8px;white-space:normal;overflow-wrap:anywhere}
+#physics-2027 .p27-ip-step[aria-current=step]{background:#d6efea;color:#075e56;box-shadow:inset 3px 0 #128576}
+#physics-2027 .p27-ip-main{min-width:0;background:#fff;border:1px solid #dbe6ea;border-radius:16px;padding:clamp(13px,2.7vw,28px);box-shadow:0 5px 22px #1436460a}
+#physics-2027 .p27-ip-stage-top{border-bottom:1px solid #e0e9ec;padding-bottom:15px;margin-bottom:18px}
+#physics-2027 .p27-ip-counter{color:#08766a;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+#physics-2027 .p27-ip-heading{font-size:clamp(21px,3vw,30px);color:#12394a;margin:6px 0 0;line-height:1.25}
+#physics-2027 .p27-ip-stage{min-width:0;overflow-wrap:anywhere}
+#physics-2027 .p27-ip-stage>section{margin:0 0 12px}
+#physics-2027 .p27-ip-stage>section>h2:first-of-type{font-size:21px}
+#physics-2027 .p27-ip-work,#physics-2027 .p27-ip-reason,#physics-2027 .p27-ip-lab{background:#f1f8f7;border:1px solid #cee3e1;border-radius:12px;padding:16px;margin:16px 0}
+#physics-2027 .p27-ip-work h3,#physics-2027 .p27-ip-reason h3,#physics-2027 .p27-ip-lab h3{margin:0 0 8px}
+#physics-2027 .p27-ip-prompt{color:#45646d;font-size:14px}
+#physics-2027 .p27-ip-notes{width:100%;max-width:100%;box-sizing:border-box;border:1px solid #a9c4c9;border-radius:8px;background:#fff;padding:10px;font:inherit;resize:vertical}
+#physics-2027 .p27-ip-check,#physics-2027 .p27-ip-option{display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:15px;line-height:1.5;font-weight:400;margin:10px 0}
+#physics-2027 .p27-ip-check input,#physics-2027 .p27-ip-option input{min-width:0;width:18px;height:18px;margin:3px 0 0;flex:0 0 18px;accent-color:#08766a}
+#physics-2027 .p27-ip-question{margin:16px 0;border:1px solid #dce6ea;border-radius:10px;min-width:0;padding:14px}
+#physics-2027 .p27-ip-question legend{font-size:16px;font-weight:700;padding:0 5px;color:#193c50;max-width:100%;overflow-wrap:anywhere}
+#physics-2027 .p27-ip-option{border:1px solid #dbe7e9;border-radius:8px;padding:9px 11px;cursor:pointer;background:#fff}
+#physics-2027 .p27-ip-option:has(input:checked){background:#e2f3ef;border-color:#168576}
+#physics-2027 .p27-ip-numeric input{width:min(100%,220px);min-width:0}
+#physics-2027 .p27-ip-feedback,#physics-2027 .p27-ip-result{border-radius:8px;padding:10px 12px;margin:12px 0;font-size:14px}
+#physics-2027 .p27-ip-feedback p{margin:5px 0}
+#physics-2027 .is-correct{background:#e4f5e9;color:#145b35}
+#physics-2027 .is-retry{background:#fff2db;color:#805115}
+#physics-2027 .p27-ip-result{font-size:17px;font-weight:800}
+#physics-2027 .p27-ip-footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e0e9ec;padding-top:16px;margin-top:16px}
+#physics-2027 .p27-ip-primary{background:#096e68;color:#fff}
+#physics-2027 .p27-ip-secondary{background:#fff;border:1px solid #b6ced3;color:#285765}
+#physics-2027 .p27-ip-message{color:#81530b;font-size:14px;font-weight:600}
+#physics-2027 .p27-ip-message:empty{display:none}
+#physics-2027 .p27-ip-slider-label{margin:12px 0}
+#physics-2027 .p27-ip-slider-label input{padding:0;min-width:0;accent-color:#08766a}
+#physics-2027 .p27-ip-lab-result{display:flex;flex-wrap:wrap;gap:10px;padding:12px;background:#fff;border-radius:8px;color:#096e68}
+#physics-2027 .p27-ip-lab-result strong{flex:1 1 160px}
+@media(max-width:730px){#physics-2027 .p27-ip-layout{grid-template-columns:1fr;gap:12px}#physics-2027 .p27-ip-sidebar{position:static;max-height:190px}#physics-2027 .p27-ip-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#physics-2027 .p27-ip-main{padding:14px}}
+@media print{#physics-2027 .p27-ip-toolbar,#physics-2027 .p27-ip-layout{display:none!important}}

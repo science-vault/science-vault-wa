@@ -77,3 +77,25 @@ test('Expanded lesson preserves theory and practice, and has a ten-item mastery 
  model.state.mastery=8;assert.equal(model.isFinished(13),true);
  assert.equal(model.isFinished(12),false);model.state.written='Written attempt';model.state.examReviewed=true;assert.equal(model.isFinished(12),true);
 });
+
+test('All 280 Physics lessons load interactive mastery without replacing the textbook',()=>{
+ const W={},sandbox=vm.createContext({window:W});
+ for(const p of ['mastery-bank.js','interactive-index.js','interactive-player.js'])vm.runInContext(read('learning-vault-assets/physics-2027/'+p),sandbox,{filename:p});
+ const index=W.PhysicsInteractiveIndex2027,bank=W.PhysicsMasteryBank2027.topics,api=W.PhysicsInteractive2027;
+ assert.equal(Object.keys(bank).length,100);
+ for(const [k,v] of Object.entries(bank)){assert.ok(v.reason.length>40,k);assert.equal(v.items.length,3,k)}
+ assert.deepEqual(Object.keys(index).sort(),physics.map(m=>m.id).sort());
+ let total=0;
+ for(const m of physics){
+  const row=index[m.id];assert.ok(row.keys.length);for(const k of row.keys)assert.ok(bank[k],m.id+' missing '+k);
+  const questions=api.buildMastery(m.id);assert.ok(questions.length>=5&&questions.length<=10,m.id);total+=questions.length;
+  const all={};for(const q of questions){assert.ok(q.explanation&&q.prompt);if(q.type==='number')assert.ok(Number.isFinite(q.answer));else assert.ok(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);all[q.id]=q.answer}
+  assert.equal(api.scoreMastery(questions,all),questions.length,m.id);assert.equal(api.scoreMastery(questions,{}),0,m.id);
+ }
+ assert.ok(total>=1400);
+ assert.equal(Object.values(index).filter(r=>['test','exam','portfolio'].includes(r.mode)).length,25);
+ assert.match(read('learning-vault-assets/physics-2027/reader.js'),/PhysicsInteractive2027\?\.mount\(page,content,m\)/);
+ assert.match(read('learning-vault-assets/physics-2027/interactive-player.js'),/Textbook mode/);
+ assert.match(read('learning-vault-assets/physics-2027/interactive-player.js'),/anchor\.replaceWith\(node\)/);
+ console.log('Verified '+physics.length+' Physics lessons, '+total+' lesson mastery items and '+Object.keys(bank).length+' topic models.');
+});
