@@ -1,0 +1,60 @@
+
+/* Learning Vault interactive lesson player, shared by the six non-Physics readers. */
+.lv-ip-ui[hidden],.lv-ip-ui [hidden]{display:none!important}
+.lv-ip-active .lv-ip-off{display:none!important}
+.lv-ip-ui{font-family:inherit;box-sizing:border-box;max-width:100%;color:#163047}
+.lv-ip-toolbar{position:sticky;top:0;z-index:8;margin:1.15rem 0 1rem;padding:.75rem;background:#fff;border:1px solid #cbdce4;border-radius:16px;box-shadow:0 5px 20px #162d3e12;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lv-ip-mode{display:inline-flex;flex:0 1 auto;align-items:stretch;gap:4px;background:#eaf2f6;border-radius:10px;padding:4px}
+.lv-ip-ui button{font-family:inherit;font-size:.92rem;font-weight:700;line-height:1.4;cursor:pointer;white-space:normal;text-align:center;min-height:44px;padding:10px 15px;border-radius:9px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.lv-ip-ui button:focus-visible,.lv-ip-select:focus-visible,.lv-ip-response:focus-visible{outline:3px solid #0d77ae;outline-offset:3px}
+.lv-ip-ui button:disabled{opacity:.45;cursor:not-allowed}
+.lv-ip-mode-btn{background:transparent;color:#3f5566}
+.lv-ip-mode-btn[aria-pressed=true]{background:#ffffff;color:#0b536e;border-color:#b9d7e2;box-shadow:0 2px 5px #183d4c14}
+.lv-ip-summary{display:flex;flex:1 1 140px;flex-direction:column;gap:5px;max-width:250px}
+.lv-ip-status{font-size:.78rem;color:#36596a;font-weight:650}
+.lv-ip-progress{width:100%;height:9px;accent-color:#128275;border:0;border-radius:6px;background:#e6edf1;overflow:hidden}
+.lv-ip-progress::-webkit-progress-bar{background:#e6edf1;border-radius:6px}
+.lv-ip-progress::-webkit-progress-value{background:#128275;border-radius:6px}
+.lv-ip-progress::-moz-progress-bar{background:#128275;border-radius:6px}
+.lv-ip-stage{margin:0 0 1.25rem;padding:1.15rem 1.4rem 1.1rem;background:linear-gradient(120deg,#eaf7fb,#f6fbfd);border:1px solid #c6dfe8;border-left:5px solid #16869c;border-radius:14px}
+.lv-ip-stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lv-ip-kicker{font-size:.8rem;color:#11657b;font-weight:800;letter-spacing:.035em;text-transform:uppercase}
+.lv-ip-select{max-width:min(100%,360px);width:auto;min-width:0;min-height:40px;border:1px solid #a8c7d4;border-radius:8px;padding:7px 10px;background:#fff;color:#1f4961;font:inherit;font-size:.86rem;cursor:pointer}
+.lv-ip-title{margin:.6rem 0 .2rem!important;color:#143a50!important;font-size:clamp(1.25rem,3vw,1.7rem)!important;line-height:1.25!important;border:0!important;padding:0!important}
+.lv-ip-instruction{margin:.4rem 0 0!important;font-size:.95rem;color:#345466!important;line-height:1.55}
+.lv-ip-visual:empty{display:none}
+.lv-ip-cover{margin:1rem 0 0!important;padding:0!important;max-width:360px;border:0!important;background:transparent!important}
+.lv-ip-cover .lv-cover{display:block!important;position:relative;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+.lv-ip-cover .lv-cover-tile{position:absolute;inset:0;background-size:400% 400%;background-repeat:no-repeat}
+.lv-ip-cover figcaption{font-size:.75rem;color:#3e6373;margin-top:5px}
+.lv-ip-active .lv-ip-key{background:#d9efff;color:#095a90;border-radius:3px;padding:.04em .14em;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lv-ip-active .lv-ip-section-active{min-height:0!important}
+.lv-ip-active figure{max-width:100%}
+.lv-ip-active figure img{max-width:100%;height:auto}
+.lv-ip-active .s27-question,.lv-ip-active .e27-question{border-left:4px solid #d58b22}
+.lv-ip-active .s27-examples.lv-ip-section-active{border-left:3px solid #8669bc;padding-left:clamp(.6rem,2vw,1rem)}
+.lv-ip-active .s27-question details,.lv-ip-active .e27-question details{border-color:#86c6b4}
+.lv-ip-footer{margin:1.2rem 0 1.8rem;padding:1rem;border:1px solid #cbdce4;border-radius:14px;background:#f8fbfd}
+.lv-ip-activity:empty{display:none}
+.lv-ip-response{box-sizing:border-box;width:100%;min-height:90px;padding:12px;border:1px solid #b8cbd5;border-radius:9px;background:#fff;color:#163047;font:inherit;resize:vertical}
+.lv-ip-self{display:flex;align-items:flex-start;gap:9px;line-height:1.5;color:#345466;font-size:.9rem;cursor:pointer;margin:.65rem 0}
+.lv-ip-self input{width:19px;height:19px;flex:0 0 19px;accent-color:#128275;margin:2px 0}
+.lv-ip-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lv-ip-primary{background:#0c6d84!important;color:#fff!important;border-color:#0c6d84!important}
+.lv-ip-primary:hover:not(:disabled){background:#09536b!important}
+.lv-ip-secondary{color:#245670!important;background:#fff!important;border-color:#b8cbd5!important}
+.lv-ip-secondary:hover:not(:disabled){background:#e6f4fa!important}
+.lv-ip-quiz{display:grid;gap:1rem;margin-bottom:1rem}
+.lv-ip-quiz-item{min-width:0;border:1px solid #cfdee6;border-radius:12px;background:#fff;padding:1rem;display:grid;gap:8px;margin:0}
+.lv-ip-quiz-item legend{font-size:1rem;font-weight:750;color:#173b53;line-height:1.45;padding:0 6px}
+.lv-ip-option{background:#f7fafc!important;color:#254c63!important;border-color:#c1d4df!important;text-align:left!important;width:100%;overflow-wrap:anywhere}
+.lv-ip-option:hover,.lv-ip-option[aria-pressed=true]{border-color:#16718e!important;background:#e4f1f8!important}
+.lv-ip-option.is-correct{background:#e7f6ee!important;border-color:#4ca27d!important;color:#116441!important}
+.lv-ip-option.is-incorrect{background:#fff2e7!important;border-color:#c38547!important;color:#8c4310!important}
+.lv-ip-correct,.lv-ip-incorrect,.lv-ip-result,.lv-ip-score{margin:.35rem 0!important;padding:.7rem .85rem;border-radius:7px;font-weight:650;line-height:1.5}
+.lv-ip-correct,.lv-ip-result,.lv-ip-score{background:#e4f4e9;color:#146444}
+.lv-ip-incorrect{background:#fff0de;color:#8a4b15}
+@media(max-width:600px){.lv-ip-toolbar{position:static;padding:8px;gap:8px}.lv-ip-mode{width:100%;display:grid;grid-template-columns:1fr 1fr}.lv-ip-summary{max-width:none}.lv-ip-stage{padding:12px}.lv-ip-select{width:100%;max-width:100%}.lv-ip-controls button{flex:1}.lv-ip-footer{padding:11px}.lv-ip-ui button{padding:10px;font-size:.86rem}}
+@media print{.lv-ip-ui{display:none!important}.lv-ip-active .lv-ip-off{display:revert!important}.lv-ip-key{background:transparent!important;color:inherit!important}}
+
+.lv-ip-active .lv-ip-key.lv-ip-method{color:#135c40;background:#d7f3e3}.lv-ip-active .lv-ip-key.lv-ip-caution{color:#854509;background:#ffedd0}.lv-ip-active .lv-ip-key.lv-ip-relation{color:#604396;background:#eee3fc}

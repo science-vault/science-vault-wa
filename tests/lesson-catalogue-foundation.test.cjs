@@ -197,3 +197,55 @@ async function exercise(id,assessment){
 
 await exercise('y11-t1-w05-l1',false);await exercise(Object.entries(W.PhysicsInteractiveIndex2027).find(([,r])=>r.mode==='test')[0],true);
 });
+
+
+test('Shared interactive player preserves original teaching and questions in all six reader families',()=>{
+ const base='learning-vault-assets/', player=base+'interactive-2027/lesson-player.js';
+ const readers=['science-2027','lower-science-2027','lower-hass-maths-2027','senior-hass-maths-2027','english-2027','health-2027'];
+ assert.ok(scripts.includes(player));for(const r of readers){const file=base+r+'/reader.js';assert.ok(scripts.indexOf(player)<scripts.indexOf(file),r+' loaded before shared player');assert.match(read(file),/LessonInteractive2027\?\.mount\(/);new vm.Script(read(file))}
+ class N{
+  constructor(tag,txt=''){this.tagName=tag.toUpperCase();this.textContent=txt;this.className='';this._children=[];this.parentNode=null;this.attrs={};this.events={};this.hidden=false;this.value='';this.checked=false}
+  get children(){return this._children.filter(x=>x.tagName!=='#TEXT')}
+  get isConnected(){return true}
+  get classList(){const n=this;return {contains:c=>n.className.split(' ').includes(c),add(...cs){n.className=Array.from(new Set([...n.className.split(' ').filter(Boolean),...cs])).join(' ')},remove(...cs){n.className=n.className.split(' ').filter(c=>!cs.includes(c)).join(' ')},toggle(c,v){const add=v??!this.contains(c);this[add?'add':'remove'](c);return add}}}
+  detach(){if(this.parentNode){this.parentNode._children.splice(this.parentNode._children.indexOf(this),1);this.parentNode=null}}
+  append(...a){a.forEach(n=>{n.detach();n.parentNode=this;this._children.push(n)})}
+  prepend(...a){a.reverse().forEach(n=>{n.detach();n.parentNode=this;this._children.unshift(n)})}
+  after(...a){let parent=this.parentNode,pos=parent._children.indexOf(this)+1;for(let n of a){n.detach();n.parentNode=parent;parent._children.splice(pos++,0,n)}}
+  remove(){this.detach()}
+  replaceChildren(...a){this._children.slice().forEach(n=>n.detach());this.append(...a)}
+  replaceWith(n){const p=this.parentNode,i=p._children.indexOf(this);this.detach();p._children.splice(i,0,n);n.parentNode=p}
+  matches(q){return q.split(',').some(raw=>{const s=raw.trim();if(s==='[role="img"]')return this.attrs.role==='img';if(s.startsWith('.'))return this.classList.contains(s.slice(1));const [tag,cls]=s.split('.');return this.tagName===tag.toUpperCase()&&(!cls||this.classList.contains(cls))})}
+  contains(n){return this===n||this._children.some(x=>x.contains(n))}
+  descendants(){return this.children.flatMap(x=>[x,...x.descendants()])}
+  querySelectorAll(q){return this.descendants().filter(x=>x.matches(q))}
+  querySelector(q){return this.querySelectorAll(q)[0]||null}
+  setAttribute(k,v){this.attrs[k]=String(v)}
+  addEventListener(k,f){this.events[k]=f}
+  click(){this.events.click?.()}
+  scrollIntoView(){}
+ }
+ const map=new Map(),listeners={},document={createElement:t=>new N(t),createTextNode:s=>new N('#text',s)};
+ const W={localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)},addEventListener:(k,fn)=>listeners[k]=fn};
+ const ctx=vm.createContext({window:W,document,console});vm.runInContext(read(player),ctx);
+ const A=W.LessonInteractive2027;
+ const bank=A.getBank({title:'Cell membrane',m:{bank:[{q:'What crosses the cell membrane?',o:['Water','A whole cell'],a:0,why:'Water can move by osmosis.'},['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.'],{q:'Invalid',o:['A','B'],a:8}]}});
+ assert.equal(bank.length,2);assert.equal(bank[0].correct,0);
+ for(const name of readers){
+  const page=new N('article'),mk=(tag,cls,txt)=>{const n=new N(tag,txt);n.className=cls||'';return n};
+  const english=/english|health/.test(name),header=mk('header',english?'e27-chapter':'s27-chapter-head');header.append(new N('h1','Cell membrane'));page.append(header);
+  const goal=mk('section','s27-goal-grid');goal.append(new N('h2','Learning goals'),new N('p','Describe the membrane.'));page.append(goal);
+  const wrap=mk('section','s27-reading');const heading=new N('h2','Concept instruction'),sub=mk('div','s27-subsection');const para=new N('p','Water can cross a membrane.'),figure=new N('figure'),img=new N('img');figure.append(img);sub.append(new N('h3','Membrane structure'),para,figure);wrap.append(heading,sub);page.append(wrap);
+  const practice=mk('section',english?'e27-practice':'s27-worksheet'),question=mk('div',english?'e27-question':'s27-question'),solution=new N('details');question.append(new N('p','Explain why water crosses the membrane.'),solution);practice.append(new N('h2','Independent practice'),question);page.append(practice);
+  const ref=mk('section','s27-references');ref.append(new N('h2','References'),new N('p','Resource link'));page.append(ref);
+  const original=page.descendants().slice(),meta={id:name,title:'Cell membrane',m:{bank:[['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.']]}};
+  const plan=A.plan(page);assert.ok(plan.stages.length>=3);assert.equal(new Set(plan.stages.flatMap(s=>Array.from(s.nodes))).size,plan.units.length);assert.ok(plan.units.includes(sub));assert.ok(plan.units.includes(question));
+  const inst=A.mount(page,meta,{course:name,year:11});assert.ok(inst,name+' did not mount');assert.ok(page.classList.contains('lv-ip-active'));
+  const pick=page.querySelector('.lv-ip-select'),visited=new Set();
+  for(let i=0;i<pick.children.length;i++){pick.value=String(i);pick.events.change();for(const n of plan.units)if(!n.classList.contains('lv-ip-off'))visited.add(n)}
+  assert.equal(visited.size,plan.units.length,name+' hides an original teaching block permanently');assert.ok(page.querySelector('.lv-ip-quiz'));page.querySelector('.lv-ip-option').click();assert.ok(page.querySelector('.lv-ip-correct'));assert.match(page.querySelector('.lv-ip-score').textContent,/1 \/ 1/);
+  const modes=page.querySelector('.lv-ip-mode').children;modes[1].click();assert.ok(!page.classList.contains('lv-ip-active'));assert.equal(page.querySelectorAll('.lv-ip-off').length,0);assert.deepEqual(page.descendants().filter(n=>original.includes(n)),original);assert.ok(page.querySelector('details')===solution);assert.ok(page.querySelector('img')===img);
+  modes[0].click();listeners.beforeprint();assert.equal(page.querySelectorAll('.lv-ip-off').length,0);listeners.afterprint();assert.ok(page.classList.contains('lv-ip-active'));
+  modes[1].click();map.delete('lv-interactive-2027:mode');
+ }
+});

@@ -1,0 +1,164 @@
+(function(W,D){
+'use strict';
+const key='lv-interactive-2027:', instances=new WeakMap(), live=new Set();
+const safeGet=(k,d)=>{try{return JSON.parse(W.localStorage.getItem(key+k))??d}catch{return d}};
+const safeSet=(k,v)=>{try{W.localStorage.setItem(key+k,JSON.stringify(v))}catch{}};
+const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
+const all=(n,s)=>Array.from(n.querySelectorAll(s));
+const el=(tag,cls,txt)=>{const x=D.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;return x};
+const btn=(txt,fn,cls='')=>{const b=el('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b};
+const HEAD='header.s27-chapter-head,header.e27-chapter';
+const NAV='nav.s27-chapter-nav';
+const WRAP='.s27-reading,.s27-examples,.s27-worksheet,.s27-daily,.e27-practice';
+const QUESTION='.s27-question,.e27-question';
+const VIS='figure,img,svg,canvas,.lv-cover,[role="img"],.e27-original-diagram';
+const stop=/^(lesson|topic|part|section|student|students|learning|practice|question|questions|revision|review|answer|answers|understand|apply|analyse|analysis|evaluate|explain|introduction|concept|content|worked|examples|example|using|about|with|from|into|through|your|their|this|that|these|those|what|where|which|when|year|week|term|assessment|study|general|ATAR)$/i;
+const vocab=('acceleration velocity displacement momentum force inertia friction gravity energy power voltage current resistance circuit frequency wavelength refraction reflection diffraction interference density pressure temperature conduction convection radiation atom atomic ion ionic covalent molecule compound element isotope electron proton neutron reaction reactant product catalyst equilibrium oxidation reduction electrolysis precipitation solution solubility concentration stoichiometry titration acid base enzyme substrate protein photosynthesis respiration membrane mitochondria nucleus chromosome allele genotype phenotype inheritance meiosis mitosis evolution selection adaptation ecosystem population competition biodiversity food web osmosis diffusion homeostasis hormone stimulus receptor neuron synapse immunity antibody antigen pathogen plate tectonics erosion deposition weathering strata climate atmosphere sustainability carbon cycle variables independent dependent reliability validity accuracy precision uncertainty correlation causation gradient intercept equation inequality function quadratic polynomial exponential logarithm derivative integral differentiation integration probability distribution mean median variance deviation sample proportion percentage ratio fraction decimal factor multiple reciprocal perimeter area volume angle congruent similarity trigonometry sine cosine tangent vector matrix sequence annuity interest depreciation inflation demand supply elasticity scarcity opportunity cost market equilibrium fiscal monetary taxation budget trade tariff exchange rate externality productivity democracy parliament constitution federation legislation jurisdiction precedent sovereignty citizenship migration settlement urbanisation liveability geography source evidence continuity change perspective bias reliability chronology primary source secondary source colonisation industrialisation revolution globalisation audience purpose register tone imagery metaphor simile personification symbolism motif narrative characterisation setting theme voice syntax diction rhetoric alliteration juxtaposition irony context connotation denotation cohesion thesis contention argument inference interpretation representation discourse identity wellbeing resilience protective factor consent empathy communication nutrition hydration fitness endurance strength flexibility agility coordination balance biomechanics aerobic anaerobic overload recovery intensity tactics strategy performance skill feedback').split('|').flatMap(s=>s.split(' ')).filter(x=>x.length>3&&!stop.test(x));
+function words(s){return clean(s).toLowerCase().match(/[a-z][a-z-]{3,}/g)?.filter(t=>!stop.test(t))||[]}
+function getBank(meta={}){
+ const raw=[meta.m?.bank,meta.m?.checks,meta.bank,meta.checks,meta.question?[meta.question]:[]].flatMap(x=>Array.isArray(x)?x:[]);
+ const out=[],seen=new Set();
+ for(const v of raw){if(!v)continue;let q,o,a,why;if(Array.isArray(v)){[q,o,a,why]=v}else{q=v.q??v.question??v.prompt;o=v.o??v.options??v.choices;a=v.a??v.answerIndex??v.correctIndex??v.correct;why=v.why??v.explanation??v.feedback}
+  if(typeof q!=='string'||!Array.isArray(o)||o.length<2||o.length>6||!o.every(x=>typeof x==='string'&&clean(x)))continue;
+  if(typeof a==='string'){const match=o.findIndex(x=>clean(x)===clean(a));a=match}if(!Number.isInteger(a)||a<0||a>=o.length||new Set(o.map(clean)).size!==o.length||seen.has(clean(q)))continue;
+  seen.add(clean(q));out.push({q:clean(q),options:o.map(clean),correct:a,why:typeof why==='string'?clean(why):''});
+ }
+ const title=new Set(words(meta.title||meta.m?.title));const relevance=x=>words(x.q).filter(t=>title.has(t)).length;
+ return out.sort((a,b)=>relevance(b)-relevance(a)).slice(0,6);
+}
+function describe(n){return clean(n.matches('h2,h3,h4')?n.textContent:n.querySelector('h2,h3,h4')?.textContent||'')}
+function kind(title,nodes){
+ const s=title.toLowerCase();if(/learning intention|learning goal|success criter|lesson overview|lesson plan|getting started|pre-reading/.test(s))return 'start';
+ if(/resource|reference|bibliograph|source links/.test(s))return 'reference';
+ if(/daily review|retrieval|prior knowledge|warm.up/.test(s))return 'review';
+ if(/worked|model response|model answer|demonstration/.test(s))return 'worked';
+ if(/exit ticket|exit reflection|reflection|self.assess/.test(s))return 'practice';
+ if(/practice|worksheet|check for understanding|concept check|your turn|independent|questions|apply|task|investigation/.test(s)||nodes.some(n=>n.matches(QUESTION)||n.querySelector(QUESTION)))return 'practice';
+ return 'learn';
+}
+function plan(page){
+ const stages=[],units=[],wrappers=[],nav=[];let current=null;
+ const flush=()=>{if(current?.nodes.length){let title=current.title||'Explore the lesson';stages.push({...current,title,kind:kind(title,current.nodes)})}current=null};
+ const start=title=>{flush();current={title,nodes:[]}};
+ function add(n,title,split){if(split||!current){start(title|| (stages.length?'Explore the lesson':'Getting started'))}else if(title&&current.title==='Getting started'&&!current.nodes.length)current.title=title;current.nodes.push(n);units.push(n)}
+ function walk(parent){
+  for(const n of Array.from(parent.children)){
+   if(n.matches(HEAD))continue;
+   if(n.matches(NAV)){nav.push(n);continue}
+   if(n.matches('script,style,.lv-ip-ui'))continue;
+   if(n.matches(WRAP)&&n.children.length>1){
+    flush();wrappers.push(n);let label=describe(n)|| (n.matches('.s27-worksheet,.e27-practice')?'Independent practice':n.matches('.s27-examples')?'Worked examples':'Explore the lesson');current={title:label,nodes:[]};walk(n);flush();continue
+   }
+   const title=describe(n);
+   if(n.matches('h2,h3')){if(current?.nodes.length&&current.nodes.every(x=>x.matches('h2,h3,h4'))) {current.title=title||current.title;add(n,'',false)} else add(n,title,true);continue}
+   const major=n.matches('.s27-goal-grid,.s27-preread,.s27-subsection,.s27-visual-study,.s27-references,.e27-question');
+   if(n.matches(QUESTION)){
+    if(!current?.nodes.length||current.nodes.every(x=>x.matches('h2,h3,h4')))add(n,title||'Practice',false);
+    else if(current.nodes.some(x=>x.matches(QUESTION)))add(n,title||'Practice',true);
+    else add(n,title||'Practice',false);
+   }else if(major){
+    if(n.matches('.s27-goal-grid')&&current?.title==='Getting started'){add(n,'',false)}
+    else add(n,title|| (n.matches('.s27-subsection')?'Concept explanation':'Explore the lesson'),true);
+   }else add(n,title,false);
+  }
+ }
+ walk(page);flush();
+ // Preserve every section, including any trailing heading; combine brief heading-only steps with the next step.
+ for(let i=0;i<stages.length-1;i++){if(stages[i].nodes.every(n=>n.matches('h2,h3,h4'))){stages[i+1].nodes.unshift(...stages[i].nodes);stages.splice(i--,1)}}
+ return {stages,units,wrappers,nav};
+}
+const methodTerms=new Set('calculate factor substitute rearrange solve equation inequality gradient derivative integral differentiation integration ratio fraction probability measure measurement method procedure evidence compare justify analyse inference interpretation evaluate'.split(' '));
+const cautionTerms=new Set('uncertainty limitation bias error misconception risk hazard safety reliability validity'.split(' '));
+const relationTerms=new Set('cause consequence change effect correlation causation influence dependent independent equilibrium adaptation competition'.split(' '));
+const colourClass=k=>cautionTerms.has(k)?'lv-ip-key lv-ip-caution':methodTerms.has(k)?'lv-ip-key lv-ip-method':relationTerms.has(k)?'lv-ip-key lv-ip-relation':'lv-ip-key';
+const clearColours=page=>all(page,'.lv-ip-colour-wrap').forEach(s=>s.replaceWith(D.createTextNode(s.textContent)));
+function colour(stage,meta){
+ if(!D.createTreeWalker||!W.NodeFilter)return;
+ const preferred=Array.from(new Set([...words(meta.title||meta.m?.title),...words(stage.title),...vocab,...methodTerms,...cautionTerms,...relationTerms])).filter(x=>x.length>=4).sort((a,b)=>b.length-a.length);
+ if(!preferred.length)return;
+ const rx=new RegExp('\\b('+preferred.map(x=>x.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')).join('|')+')\\b','gi'),seen=new Set();
+ for(const root of stage.nodes){
+  if(root.matches('figure,table,details,'+QUESTION))continue;
+  const ps=root.matches('p,li,dd,dt')?[root]:all(root,'p,li,dd,dt');
+  for(const p of ps){
+   if(seen.size>=14)return;
+   if(p.closest('a,button,summary,details,figure,table,code,pre,svg,math,'+QUESTION)||p.closest('.lv-ip-ui'))continue;
+   const walker=D.createTreeWalker(p,W.NodeFilter.SHOW_TEXT),list=[];let text;
+   while((text=walker.nextNode()))if(!text.parentElement?.closest('a,button,summary,details,code,pre,svg,math,.lv-ip-colour-wrap'))list.push(text);
+   for(const node of list){let s=node.nodeValue,match,last=0,frag=el('span','lv-ip-colour-wrap'),count=0;rx.lastIndex=0;
+    while((match=rx.exec(s))&&seen.size<14){let k=match[0].toLowerCase();if(seen.has(k))continue;seen.add(k);frag.append(D.createTextNode(s.slice(last,match.index)),el('span',colourClass(k),match[0]));last=match.index+match[0].length;count++}
+    if(count){frag.append(D.createTextNode(s.slice(last)));node.replaceWith(frag)}
+   }
+  }
+ }
+}
+const typeLabel={start:'Learning goals',review:'Recall',learn:'Learn',worked:'Worked example',practice:'Your turn',reference:'Resources',quiz:'Quick check'};
+const prompt={start:'Read the learning intentions and look at the lesson visual.',review:'Try to recall the ideas before checking the notes.',learn:'Read the explanation. Pay attention to highlighted subject vocabulary and the diagrams.',worked:'Follow each step of the model before trying the method on your own.',practice:'Attempt the questions in your notebook or response box before revealing the original solutions.',reference:'Use these source links and references to extend your learning.',quiz:'Choose an answer and check the explanation.'};
+function createInstance(page,meta,options){
+ for(const old of Array.from(live))if(!old.page.isConnected||old.page===page){old.dispose();live.delete(old)}
+ page.classList.remove('lv-ip-active');
+ all(page,'.lv-ip-off,.lv-ip-section-active').forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));
+ all(page,'.lv-ip-ui').forEach(n=>n.remove());clearColours(page);
+ const p=plan(page);if(!p.stages.length)return null;
+ const bank=getBank(meta);
+ if(bank.length)p.stages.push({title:'Check your understanding',kind:'quiz',nodes:[]});
+ const course=options.course||meta.course||meta.c||'Lesson',year=options.year||meta.year||meta.y||'';
+ const id=String(meta.id||meta.m?.id||meta.title||page.querySelector('h1')?.textContent||'lesson'), sid='lesson:'+course+':'+year+':'+id;
+ let saved=safeGet(sid,{});if(!saved||typeof saved!=='object')saved={};
+ let stage=Math.max(0,Math.min(p.stages.length-1,Number.isInteger(saved.stage)?saved.stage:0));
+ let done=new Set((Array.isArray(saved.done)?saved.done:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<p.stages.length)),notes=saved.notes&&typeof saved.notes==='object'?saved.notes:{},rv=saved.quiz&&typeof saved.quiz==='object'?saved.quiz:{};
+ let active=false,printing=false;
+ const tool=el('div','lv-ip-ui lv-ip-toolbar'), modes=el('div','lv-ip-mode'), summary=el('div','lv-ip-summary'), progress=el('progress','lv-ip-progress');progress.max=p.stages.length;progress.setAttribute('aria-label','Lesson steps completed');
+ const interactive=btn('Interactive lesson',()=>mode(true),'lv-ip-mode-btn'), textbook=btn('Textbook mode',()=>mode(false),'lv-ip-mode-btn');modes.append(interactive,textbook);
+ const status=el('span','lv-ip-status');status.setAttribute('aria-live','polite');summary.append(status,progress);tool.append(modes,summary);
+ const bar=el('div','lv-ip-ui lv-ip-stage'), top=el('div','lv-ip-stage-top'), kicker=el('span','lv-ip-kicker'), select=el('select','lv-ip-select');select.setAttribute('aria-label','Jump to lesson step');
+ p.stages.forEach((s,i)=>{const o=el('option','',(i+1)+'. '+s.title);o.value=String(i);select.append(o)});
+ select.addEventListener('change',()=>go(Number(select.value)));top.append(kicker,select);
+ const title=el('h2','lv-ip-title'), desc=el('p','lv-ip-instruction'), visual=el('div','lv-ip-visual');bar.append(top,title,desc,visual);
+ const bottom=el('div','lv-ip-ui lv-ip-footer'), activity=el('div','lv-ip-activity'), feedback=el('div','lv-ip-feedback'), controls=el('div','lv-ip-controls');
+ const prev=btn('← Previous',()=>go(stage-1),'lv-ip-secondary'), next=btn('Continue →',advance,'lv-ip-primary');
+ const note=el('textarea','lv-ip-response');note.rows=4;note.placeholder='Write your response or working here (optional).';note.setAttribute('aria-label','Your response or working');note.addEventListener('input',()=>{notes[stage]=note.value;save()});
+ const self=el('input');self.type='checkbox';self.addEventListener('change',()=>{if(self.checked){done.add(stage)}else done.delete(stage);save();update()});
+ const selfLabel=el('label','lv-ip-self');selfLabel.append(self,D.createTextNode(' I attempted this activity and checked my reasoning against the lesson guidance.'));
+ const written=el('div','lv-ip-written');written.append(note,selfLabel);activity.append(written,feedback);controls.append(prev,next);bottom.append(activity,controls);
+ const header=page.querySelector(HEAD);if(header&&header.parentNode===page)header.after(tool,bar);else page.prepend(tool,bar);page.append(bottom);
+ function save(){safeSet(sid,{stage,done:Array.from(done),notes,quiz:rv})}
+ function update(){progress.value=done.size;status.textContent=done.size+' of '+p.stages.length+' steps completed';prev.disabled=stage===0;next.textContent=stage===p.stages.length-1?'Finish lesson':'Continue →';if(active&&p.stages[stage].kind==='quiz')next.disabled=!bank.every((q,i)=>Number.isInteger(rv[i]));else if(active&&p.stages[stage].kind==='practice')next.disabled=!self.checked;else next.disabled=false}
+ function clear(){clearColours(page);p.units.forEach(n=>n.classList.remove('lv-ip-off'));p.wrappers.forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));p.nav.forEach(n=>n.classList.remove('lv-ip-off'))}
+ function quiz(){
+  const quizBox=el('div','lv-ip-quiz');let score=0;
+  bank.forEach((q,i)=>{const item=el('fieldset','lv-ip-quiz-item');item.append(el('legend','',(i+1)+'. '+q.q));q.options.forEach((option,j)=>{
+    const b=btn(option,()=>{rv[i]=j;save();render(false)},'lv-ip-option');b.setAttribute('aria-pressed',String(rv[i]===j));
+    if(Number.isInteger(rv[i])){if(rv[i]===j)b.classList.add(j===q.correct?'is-correct':'is-incorrect');if(j===q.correct)b.classList.add('is-correct')}item.append(b)
+   });
+   if(Number.isInteger(rv[i])){const correct=rv[i]===q.correct;if(correct)score++;item.append(el('p',correct?'lv-ip-correct':'lv-ip-incorrect',(correct?'Correct. ':'Not quite. Correct answer: '+q.options[q.correct]+'. ')+(q.why||'')))}
+   quizBox.append(item)
+  });
+  if(bank.every((q,i)=>Number.isInteger(rv[i]))){quizBox.append(el('p','lv-ip-score','Result: '+score+' / '+bank.length+' correct'),btn('Try again',()=>{rv={};done.delete(stage);save();render(false)},'lv-ip-secondary'))}
+  feedback.replaceChildren(quizBox)
+ }
+ function render(scroll){
+  if(!active)return;clear();const s=p.stages[stage],selected=new Set(s.nodes);
+  p.units.forEach(n=>n.classList.toggle('lv-ip-off',!selected.has(n)));
+  p.wrappers.forEach(n=>{const visible=s.nodes.some(x=>n.contains(x));n.classList.toggle('lv-ip-off',!visible);n.classList.toggle('lv-ip-section-active',visible)});
+  p.nav.forEach(n=>n.classList.add('lv-ip-off'));select.value=String(stage);kicker.textContent=typeLabel[s.kind]+' · Step '+(stage+1)+' of '+p.stages.length;title.textContent=s.title;desc.textContent=prompt[s.kind];visual.replaceChildren();feedback.replaceChildren();
+  // Preserve the authored photographs, diagrams, graphs, and visual texts in the active step.
+  if(stage===0&&!s.nodes.some(n=>n.matches(VIS)||n.querySelector(VIS))&&W.LessonCover2027){const fig=el('figure','lv-ip-cover');fig.innerHTML=W.LessonCover2027.render({...meta,title:meta.title||page.querySelector('h1')?.textContent},course);fig.append(el('figcaption','','Topic illustration'));visual.append(fig)}
+  if(s.kind==='learn'||s.kind==='worked'||s.kind==='review'||s.kind==='start')colour(s,meta);
+  written.hidden=s.kind!=='practice';self.checked=done.has(stage);note.value=notes[stage]||'';
+  if(s.kind==='quiz')quiz();
+  update();if(scroll)tool.scrollIntoView({block:'start',behavior:'auto'})
+ }
+ function go(i){stage=Math.max(0,Math.min(p.stages.length-1,i));save();render(true)}
+ function advance(){done.add(stage);save();if(stage<p.stages.length-1)go(stage+1);else {update();feedback.append(el('p','lv-ip-result',done.size===p.stages.length?'Lesson steps complete. Revisit any step or switch to textbook mode.':'Progress saved. You have '+(p.stages.length-done.size)+' unfinished step(s); revisit them using the step selector.'))}}
+ function mode(on,persist=true){active=on;if(persist)safeSet('mode',on?'interactive':'textbook');page.classList.toggle('lv-ip-active',on);bar.hidden=bottom.hidden=!on;summary.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on));if(on)render(false);else clear()}
+ const assessment=/^(test|exam|portfolio|assessment)$/i.test(String(meta.mode||meta.m?.mode||''))||/^scheduled (assessment|exam|test)/i.test(String(meta.title||''));
+ mode(!assessment&&safeGet('mode','interactive')!=='textbook',false);
+ const inst={page,mode,dispose(){clear();page.classList.remove('lv-ip-active')},beforePrint(){printing=active;if(active)mode(false,false)},afterPrint(){if(printing)mode(true,false);printing=false}};
+ live.add(inst);return inst;
+}
+function mount(page,meta={},options={}){if(!page)return null;try{const x=createInstance(page,meta,options);if(x)instances.set(page,x);return x}catch(err){console.warn('Interactive lesson unavailable; textbook retained.',err);page.classList.remove('lv-ip-active');all(page,'.lv-ip-off,.lv-ip-section-active').forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));all(page,'.lv-ip-ui').forEach(n=>n.remove());clearColours(page);return null}}
+W.addEventListener('beforeprint',()=>live.forEach(x=>{if(x.page.isConnected&&!x.page.hidden)x.beforePrint()}));
+W.addEventListener('afterprint',()=>live.forEach(x=>{if(x.page.isConnected&&!x.page.hidden)x.afterPrint()}));
+W.LessonInteractive2027={mount,plan,getBank};
+})(window,document);
