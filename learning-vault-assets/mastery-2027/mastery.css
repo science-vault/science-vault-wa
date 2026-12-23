@@ -1,0 +1,27 @@
+
+/* Lesson mastery controls and student report; consistent with Learning Vault's teal and navy identity. */
+.lv-mastery-check,.lv-mastery-dash{color:#17354a;font:inherit;background:#fff;border:1px solid #ccdee3;border-radius:16px;padding:clamp(14px,2.5vw,24px);margin:16px 0}
+.lv-mastery-check{background:#f7fbfc;padding:16px}
+.lv-mastery-check .lv-mastery-heading,.lv-mastery-dash h2,.lv-mastery-dash h3{color:#153e50!important;margin:0 0 8px!important;line-height:1.3;border:0!important}
+.lv-mastery-muted{font-size:.9rem;color:#506a78!important;line-height:1.55;margin:8px 0!important}
+.lv-mastery-btn{font:inherit;font-size:.9rem;font-weight:750;min-height:42px;padding:10px 14px;background:#08786c;color:white;border:1px solid #08786c;border-radius:9px;cursor:pointer;display:inline-block;margin:6px 6px 6px 0}
+.lv-mastery-btn:disabled{opacity:.55;cursor:default}.lv-mastery-secondary{background:white;color:#12665f;border-color:#bcd6d2}
+.lv-mastery-btn:focus-visible,.lv-mastery-tools select:focus-visible,.lv-mastery-option input:focus-visible{outline:3px solid #287fa8;outline-offset:3px}
+.lv-mastery-link{display:inline-block;color:#086f67!important;text-decoration:underline;font-weight:700;font-size:.91rem;margin:4px 9px 4px 0;overflow-wrap:anywhere}
+.lv-mastery-question{padding:14px;border:1px solid #d4e2e7;border-radius:12px;background:#fff;margin:12px 0;min-width:0}
+.lv-mastery-question legend{font-weight:750;color:#173a53;max-width:100%;line-height:1.45;padding:0 6px}
+.lv-mastery-option{display:flex;align-items:flex-start;gap:8px;background:#f5f9fb;border:1px solid #d8e4e9;border-radius:8px;padding:10px 12px;margin:7px 0;line-height:1.45;cursor:pointer}
+.lv-mastery-option input{margin:4px 0 0;accent-color:#0c8073;flex:0 0 auto}
+.lv-mastery-numeric{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lv-mastery-numeric input{max-width:100%;padding:10px;border:1px solid #b7cdd6;border-radius:8px;background:white;color:#17354a}
+.lv-mastery-feedback,.lv-mastery-result,.lv-mastery-notice{padding:12px;border-radius:9px;margin:9px 0;line-height:1.45}.lv-mastery-feedback p{margin:5px 0!important}.lv-mastery-ok,.lv-mastery-result{background:#e3f3ec;color:#135b40}.lv-mastery-review{background:#fff1de;color:#835012}.lv-mastery-notice{background:#e6f1f7;color:#24556d}
+.lv-mastery-dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.lv-mastery-dash-head h2{font-size:clamp(1.4rem,3vw,2rem)}
+.lv-mastery-tools{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.lv-mastery-tools label{display:flex;flex-direction:column;font-size:.84rem;font-weight:700;flex:1 1 180px;gap:6px}.lv-mastery-tools select{font:inherit;padding:10px;background:#fff;color:#193e51;border:1px solid #bcd0d8;border-radius:9px;width:100%}
+.lv-mastery-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
+.lv-mastery-metric{padding:14px;background:#f4f9fa;border:1px solid #dce8eb;border-radius:12px;display:flex;flex-direction:column;gap:7px}.lv-mastery-metric span{font-weight:700;font-size:.85rem}.lv-mastery-metric strong{font-size:clamp(1.45rem,3vw,2rem);line-height:1.1;color:#0a7368}.lv-mastery-metric small{color:#506a78;font-size:.78rem}
+.lv-mastery-progress{display:block;width:100%;height:9px;accent-color:#118378;border:0;overflow:hidden;border-radius:8px}.lv-mastery-progress::-webkit-progress-bar{background:#e4edef;border-radius:8px}.lv-mastery-progress::-webkit-progress-value{background:#118378;border-radius:8px}
+.lv-mastery-revisions{margin:18px 0;padding:14px;border:1px solid #d5e4e8;border-radius:12px;background:#f9fcfc}.lv-mastery-revision{display:grid;gap:3px;padding:11px 0;border-top:1px solid #dce7eb}.lv-mastery-revision small{color:#4e6676}
+.lv-mastery-badge{color:#28556d;background:#e7f0f6;display:inline-block;width:fit-content;font-size:.76rem;font-weight:750;border-radius:20px;padding:4px 8px;margin:3px 0}.lv-mastery-badge[data-grade=secure]{background:#dff4e8;color:#125f40}.lv-mastery-badge[data-grade=review]{background:#fff0d6;color:#82520a}
+.lv-mastery-topic-list{margin:10px 0}.lv-mastery-topic{border:1px solid #d9e5e9;border-radius:10px;margin:7px 0;background:#fff}.lv-mastery-topic summary{cursor:pointer;padding:13px;overflow-wrap:anywhere}.lv-mastery-topic-label{display:inline-flex;flex-direction:column;gap:4px;width:calc(100% - 22px)}.lv-mastery-topic-label small{color:#58707c;font-weight:500}.lv-mastery-topic summary progress{margin:10px 0 0}
+.lv-mastery-lesson-row{border-top:1px solid #e1e9ed;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.lv-mastery-lesson-row>div{min-width:0;display:flex;flex-direction:column;gap:4px}.lv-mastery-lesson-row button{flex:0 0 auto}.lv-mastery-dash small{line-height:1.45}
+@media(max-width:740px){.lv-mastery-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-mastery-lesson-row{align-items:flex-start;flex-direction:column}.lv-mastery-check{padding:12px}.lv-mastery-dash{padding:14px}}
+@media print{body{background:white!important}.lv-mastery-dash{border:0;padding:0}.lv-mastery-btn,.lv-mastery-tools,.lv-mastery-check,.lv-mastery-dash-head>a,.lv-mastery-revision>a{display:none!important}.lv-mastery-topic{break-inside:avoid}.lv-mastery-progress{print-color-adjust:exact}.lv-mastery-topic:not([open]) .lv-mastery-lesson-row{display:none}}

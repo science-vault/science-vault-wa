@@ -52,10 +52,11 @@ function mount(page,content,meta,options={}){
  const row=index[meta.id];if(!row||!content)return false;
  const stages=stagePlan(content,row),items=buildMastery(meta.id);
  if(stages.length<2||items.length<1)return false;
- const assessment=['test','exam','portfolio'].includes(row.mode),key='lv-physics-interactive-v1:'+meta.id;
+ const M=W.LessonMastery2027,x=M?.context(meta,{course:'Physics ATAR',year:meta.year}),uid=M?.account(),pool=items.map(q=>({...q,tolerance:q.type==='number'?Math.max(Math.abs(q.answer)*.015,1e-12):0}));
+ const assessment=['test','exam','portfolio'].includes(row.mode),key='lv-physics-interactive-v1:'+(M?(uid||'preview')+':' :'')+meta.id;
  const defaults={stage:0,done:{},answers:{},notes:{},self:{},score:null,submitted:false};
- let state={...defaults,...stored(key,{})};for(const k of ['done','answers','notes','self'])if(!state[k]||typeof state[k]!=='object')state[k]={};
- let cur=Math.min(stages.length-1,Math.max(0,Number(state.stage)||0)),moves=[],active=false,clearColours=()=>{};
+ let state={...defaults,...(M&&!uid?{}:stored(key,{}))};for(const k of ['done','answers','notes','self'])if(!state[k]||typeof state[k]!=='object')state[k]={};
+ let cur=Math.min(stages.length-1,Math.max(0,Number(state.stage)||0)),moves=[],active=false,clearColours=()=>{},quizView=null,diagView=null;
  const firstConcept=stages.findIndex(s=>s.concept);const loadPhoto=options.photo;
  function safeVisual(fn){try{return fn()}catch(e){console.warn('Optional Physics lesson visual unavailable.',e);return false}}
  const toolbar=el('div','p27-ip-toolbar'),modes=el('div','p27-ip-modes'),modeStatus=el('p','p27-ip-mode-desc');
@@ -69,7 +70,8 @@ function mount(page,content,meta,options={}){
  const back=button('Previous step',()=>go(cur-1),'p27-ip-secondary'),next=button('Continue',advance,'p27-ip-primary');
  foot.append(back,next);top.append(counter,heading);side.append(progress,nav);main.append(top,host,msg,foot);layout.append(side,main);
  content.append(layout);page.insertBefore(toolbar,content);layout.hidden=true;
- function persist(){state.stage=cur;save(key,state)}
+ function persist(){state.stage=cur;if(!M||uid&&uid===M.account())save(key,state)}
+ function record(){M?.recordProgress(x,stages.filter(s=>state.done[s.id]).length,stages.length,uid)}
  function restore(){safeVisual(clearColours);clearColours=()=>{};for(const {node,anchor} of moves)if(anchor.parentNode)anchor.replaceWith(node);moves=[];host.replaceChildren()}
  function move(nodes){for(const node of nodes){if(!node.parentNode)continue;const anchor=document.createComment('physics interactive stage');node.before(anchor);moves.push({node,anchor});host.append(node)}}
  function updateProgress(){
@@ -83,7 +85,7 @@ function mount(page,content,meta,options={}){
   if(s.kind==='reason')p.textContent='Explain the idea in your own words, including when the model can be used.';
   const textarea=el('textarea','p27-ip-notes');textarea.rows=3;textarea.placeholder='Write your reasoning, setup or calculation…';textarea.setAttribute('aria-label','Your working for '+s.title);textarea.value=state.notes[s.id]||'';
   textarea.addEventListener('input',()=>{state.notes[s.id]=textarea.value;persist()});
-  const label=el('label','p27-ip-check'),check=el('input');check.type='checkbox';check.checked=!!state.self[s.id];check.addEventListener('change',()=>{state.self[s.id]=check.checked;if(!check.checked)delete state.done[s.id];persist();updateProgress()});
+  const label=el('label','p27-ip-check'),check=el('input');check.type='checkbox';check.checked=!!state.self[s.id];check.addEventListener('change',()=>{state.self[s.id]=check.checked;if(!check.checked)delete state.done[s.id];persist();record();updateProgress()});
   label.append(check,document.createTextNode(s.kind==='reason'?' I explained the principle and checked my reasoning against the explanation.':' I attempted the questions and checked my reasoning against the worked answers.'));panel.append(h,p,textarea,label);host.append(panel);
  }
  const labs={
@@ -106,6 +108,10 @@ function mount(page,content,meta,options={}){
  for(let i=0;i<2;i++){const off=i*4+1,label=el('label','p27-ip-slider-label'),caption=el('span',''),slider=el('input');slider.type='range';slider.min=d[off+1];slider.max=d[off+2];slider.step='1';slider.value=d[off+3];const refresh=()=>{values[i]=+slider.value;caption.textContent=d[off]+': '+slider.value;result.replaceChildren(...d[9](...values).map(x=>el('strong','',x)))};slider.addEventListener('input',refresh);label.append(caption,slider);panel.append(label);refresh()}panel.append(result,el('p','',d[10]));host.append(panel)}
  function reason(s){const a=bank[s.key],p=el('div','p27-ip-reason');p.append(el('h3','','The principle behind the calculation'),el('p','',a.reason),el('p','p27-ip-prompt','Before continuing, explain the principle in your own words. What assumption or condition makes it valid?'));host.append(p);safeVisual(()=>visuals?.model(host,s.key,loadPhoto));lab(s.key);working(s)}
  function mastery(){
+  if(x){
+   if(!quizView)quizView=M.createCheck(x,pool,'mastery',{onResult(result){state.score=result.earned;state.masterMax=result.max;state.submitted=true;if(result.earned>=Math.ceil(result.max*.8))state.done[stages[cur].id]=true;else delete state.done[stages[cur].id];persist();record();updateProgress()},onRetry(){state.score=null;state.submitted=false;delete state.done[stages[cur].id];persist();record();updateProgress()}});
+   if(quizView)host.append(quizView);return
+  }
   const target=Math.ceil(items.length*.8),panel=el('div','p27-ip-mastery');
   panel.append(el('p','p27-ip-prompt','Answer all '+items.length+' questions. Achieve at least '+target+' correct to complete this step. Numerical answers are accepted within 1.5% of the expected value.'));
   for(const [i,q] of items.entries()){
@@ -122,11 +128,12 @@ function mount(page,content,meta,options={}){
  function render(){
   restore();const s=stages[cur];counter.textContent='Step '+(cur+1)+' of '+stages.length;heading.textContent=s.title;msg.textContent='';
   if(s.kind==='reason')reason(s);else if(s.kind==='mastery')mastery();else{move(s.nodes);if(s.kind==='attempt'||s.kind==='example')working(s);else if(cur===0||(cur===firstConcept&&!host.querySelector('figure,img,svg,canvas')))safeVisual(()=>visuals?.photo(host,loadPhoto,cur===0));}
+  if(cur===0&&x&&pool.length>=6){if(!diagView)diagView=M.createCheck(x,pool,'diagnostic');if(diagView)host.prepend(diagView)}
   if(s.kind==='reason'||(s.kind==='read'&&(s.concept||cur===0)))clearColours=safeVisual(()=>visuals?.highlight(host,s.key?[s.key]:row.keys))||(()=>{});
   back.disabled=cur===0;next.textContent=cur===stages.length-1?'Finish lesson':'Continue';updateProgress();persist();
  }
  function go(i){if(i<0||i>=stages.length)return;cur=i;render();heading.focus({preventScroll:true});layout.scrollIntoView({block:'start',behavior:'smooth'})}
- function advance(){const s=stages[cur];if(['attempt','example','reason'].includes(s.kind)&&!state.self[s.id]){msg.textContent='Complete the attempt and confirm your self-check before continuing.';return}if(s.kind==='mastery'&&(!state.submitted||state.score<Math.ceil(items.length*.8))){msg.textContent='Complete the mastery check and reach the target score before finishing.';return}state.done[s.id]=true;persist();updateProgress();if(cur<stages.length-1){go(cur+1);return}let outstanding=stages.findIndex(t=>!state.done[t.id]);if(outstanding>=0){go(outstanding);msg.textContent='Mastery achieved. Complete the remaining steps to finish the lesson.';return}msg.textContent='Lesson complete! You can return to any step or review the full textbook.';next.textContent='Completed';}
+ function advance(){const s=stages[cur];if(['attempt','example','reason'].includes(s.kind)&&!state.self[s.id]){msg.textContent='Complete the attempt and confirm your self-check before continuing.';return}if(s.kind==='mastery'&&(!state.submitted||state.score<Math.ceil((state.masterMax||items.length)*.8))){msg.textContent='Complete the mastery check and reach the target score before finishing.';return}state.done[s.id]=true;persist();record();updateProgress();if(cur<stages.length-1){go(cur+1);return}let outstanding=stages.findIndex(t=>!state.done[t.id]);if(outstanding>=0){go(outstanding);msg.textContent='Mastery achieved. Complete the remaining steps to finish the lesson.';return}msg.textContent='Lesson complete! You can return to any step or review the full textbook.';next.textContent='Completed';}
  function setMode(on,remember=true){active=on;colourKey.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on));if(on){layout.hidden=false;content.classList.add('p27-ip-active');render();modeStatus.textContent='Learn in short steps, apply the physics, and check your mastery. Progress is saved on this device.'}else{restore();layout.hidden=true;content.classList.remove('p27-ip-active');modeStatus.textContent='Read the original complete lesson, including explanations, diagrams, practice questions and worked solutions.'}if(remember&&!assessment)save('lv-physics-view-mode',on?'interactive':'textbook')}
  api.showTextbook=()=>{if(page.contains(toolbar))setMode(false,false)};
  try{setMode(!assessment&&stored('lv-physics-view-mode','interactive')!=='textbook',false)}catch(e){restore();content.classList.remove('p27-ip-active');layout.remove();toolbar.remove();return false}

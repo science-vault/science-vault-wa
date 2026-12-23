@@ -11,7 +11,7 @@
  toolbar.append(start,resume,end);const message=el('p');message.setAttribute('role','status');
  const map=el('div',undefined,'pathway-map');host.append(toolbar,message,map,el('p','Mastery uses automatically checked questions, not written self-reviews. Pathway progress is saved for your account in this browser.','pathway-note'));
  document.querySelector('.stats').after(host);
- let access=null,uid=null,model=core.fresh(),running=false,opening=false,saveError=false,notice='',subjectTouched=false;
+ let access=null,uid=null,model=core.fresh(),running=false,opening=false,saveError=false,notice='',subjectTouched=false,yearTouched=false;
  const allowed=(s,y)=>!!uid&&!!window.studioCanStudy?.(s,y);
  const pool=()=>physicsLoaded?core.candidates(questions,allowed):[];
  const find=id=>pool().find(x=>x.id===id);
@@ -46,8 +46,8 @@
  function paint(){
   const available=pool(),subjects=[...new Set(available.map(x=>x.subject))];
   options(subject,subjects,typeof filter==='string'&&filter!=='all'?filter:subjects[0]);
-  if(!subjectTouched&&subjects.includes(filter))subject.value=filter;
-  options(year,[...new Set(available.filter(x=>x.subject===subject.value).map(x=>x.year))].sort(),$('year').value);
+  if(!subjectTouched){const wanted=route.get('subject');const match=subjects.find(s=>String(s).replace(/ ATAR$/i,'').toLowerCase()===String(wanted||'').replace(/ ATAR$/i,'').toLowerCase());if(match)subject.value=match;else if(subjects.includes(filter))subject.value=filter;}
+  options(year,[...new Set(available.filter(x=>x.subject===subject.value).map(x=>x.year))].sort(),$('year').value);if(!yearTouched&&!subjectTouched&&[...year.options].some(o=>o.value===route.get('year')))year.value=route.get('year');
   start.disabled=!uid||!available.length||!!model.session;resume.hidden=!model.session;resume.disabled=running;end.hidden=!model.session;
   const session=model.session;
   message.textContent=saveError?'Progress could not be saved in this browser. Keep this page open and try again.':notice||(!uid?'Log in with an approved account to build your pathway.':session?(running?'Session in progress. Close the question to pause.':'Paused session: '+Object.keys(session.answers).length+' of '+session.entries.length+' answered.'):'Diagnostics use up to eight questions across available topics. Follow-up checks become available after one day.');
@@ -115,7 +115,7 @@
  start.onclick=()=>launch('diagnostic');
  resume.onclick=()=>{if(model.session){const entry=model.session.entries[model.session.cursor];if(Object.hasOwn(model.session.answers,entry.question)){if(model.session.cursor+1<model.session.entries.length)model.session.cursor++;else{core.finish(model);commit();notice='Session complete. Your pathway is up to date.';paint();return}}running=true;commit();showEntry()}};
  end.onclick=()=>{model.session=null;running=false;commit();closePlayer();notice='Session ended. Answered questions remain in your pathway.';paint()};
- subject.onchange=()=>{subjectTouched=true;year.value='';paint()};year.onchange=paint;
+ subject.onchange=()=>{subjectTouched=true;year.value='';paint()};year.onchange=()=>{yearTouched=true;paint()};
  window.addEventListener('vault-studio-bank-ready',()=>{paint();maybeRoute()});
  const route=new URLSearchParams(location.search);
  function maybeRoute(){

@@ -16,7 +16,7 @@ const stop=/^(lesson|topic|part|section|student|students|learning|practice|quest
 const vocab=('acceleration velocity displacement momentum force inertia friction gravity energy power voltage current resistance circuit frequency wavelength refraction reflection diffraction interference density pressure temperature conduction convection radiation atom atomic ion ionic covalent molecule compound element isotope electron proton neutron reaction reactant product catalyst equilibrium oxidation reduction electrolysis precipitation solution solubility concentration stoichiometry titration acid base enzyme substrate protein photosynthesis respiration membrane mitochondria nucleus chromosome allele genotype phenotype inheritance meiosis mitosis evolution selection adaptation ecosystem population competition biodiversity food web osmosis diffusion homeostasis hormone stimulus receptor neuron synapse immunity antibody antigen pathogen plate tectonics erosion deposition weathering strata climate atmosphere sustainability carbon cycle variables independent dependent reliability validity accuracy precision uncertainty correlation causation gradient intercept equation inequality function quadratic polynomial exponential logarithm derivative integral differentiation integration probability distribution mean median variance deviation sample proportion percentage ratio fraction decimal factor multiple reciprocal perimeter area volume angle congruent similarity trigonometry sine cosine tangent vector matrix sequence annuity interest depreciation inflation demand supply elasticity scarcity opportunity cost market equilibrium fiscal monetary taxation budget trade tariff exchange rate externality productivity democracy parliament constitution federation legislation jurisdiction precedent sovereignty citizenship migration settlement urbanisation liveability geography source evidence continuity change perspective bias reliability chronology primary source secondary source colonisation industrialisation revolution globalisation audience purpose register tone imagery metaphor simile personification symbolism motif narrative characterisation setting theme voice syntax diction rhetoric alliteration juxtaposition irony context connotation denotation cohesion thesis contention argument inference interpretation representation discourse identity wellbeing resilience protective factor consent empathy communication nutrition hydration fitness endurance strength flexibility agility coordination balance biomechanics aerobic anaerobic overload recovery intensity tactics strategy performance skill feedback').split('|').flatMap(s=>s.split(' ')).filter(x=>x.length>3&&!stop.test(x));
 function words(s){return clean(s).toLowerCase().match(/[a-z][a-z-]{3,}/g)?.filter(t=>!stop.test(t))||[]}
 function getBank(meta={}){
- const raw=[meta.m?.bank,meta.m?.checks,meta.bank,meta.checks,meta.question?[meta.question]:[]].flatMap(x=>Array.isArray(x)?x:[]);
+ const raw=[meta.m?.bank,meta.m?.checks,meta.m?.questions,meta.bank,meta.checks,meta.question?[meta.question]:[]].flatMap(x=>Array.isArray(x)?x:[]);
  const out=[],seen=new Set();
  for(const v of raw){if(!v)continue;let q,o,a,why;if(Array.isArray(v)){[q,o,a,why]=v}else{q=v.q??v.question??v.prompt;o=v.o??v.options??v.choices;a=v.a??v.answerIndex??v.correctIndex??v.correct;why=v.why??v.explanation??v.feedback}
   if(typeof q!=='string'||!Array.isArray(o)||o.length<2||o.length>6||!o.every(x=>typeof x==='string'&&clean(x)))continue;
@@ -24,7 +24,16 @@ function getBank(meta={}){
   seen.add(clean(q));out.push({q:clean(q),options:o.map(clean),correct:a,why:typeof why==='string'?clean(why):''});
  }
  const title=new Set(words(meta.title||meta.m?.title));const relevance=x=>words(x.q).filter(t=>title.has(t)).length;
- return out.sort((a,b)=>relevance(b)-relevance(a)).slice(0,6);
+ const ranked=out.sort((a,b)=>relevance(b)-relevance(a)).slice(0,12);
+ // Lower-school maths uses the exact answers from its authored problem generators.
+ if(/^Mathematics$/i.test(String(meta.course||''))&&typeof meta.m?.[2]==='function'&&Number.isFinite(meta.seed)){
+  const numeric=[],seenPrompts=new Set();for(let n=0;n<32;n++){let raw;try{raw=meta.m[2](meta.seed*3+101+n)}catch{continue}
+   if(!Array.isArray(raw)||typeof raw[0]!=='string'||typeof raw[3]!=='string'||/\b(explain|justify|describe|draw|sketch|interpret|and find|and calculate|write an equation)\b/i.test(raw[0]))continue;
+   const a=raw[3].trim().replace(/−/g,'-');if(!/^-?\d+(?:\.\d+)?$/.test(a)||seenPrompts.has(raw[0]))continue;
+   seenPrompts.add(raw[0]);numeric.push({type:'number',prompt:raw[0],answer:Number(a),tolerance:0,why:[raw[1],raw[2]].filter(Boolean).join(' ')});if(numeric.length>=10)break
+  }ranked.push(...numeric)
+ }
+ return ranked;
 }
 function describe(n){return clean(n.matches('h2,h3,h4')?n.textContent:n.querySelector('h2,h3,h4')?.textContent||'')}
 function kind(title,nodes){
@@ -100,14 +109,14 @@ function createInstance(page,meta,options){
  all(page,'.lv-ip-off,.lv-ip-section-active').forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));
  all(page,'.lv-ip-ui').forEach(n=>n.remove());clearColours(page);
  const p=plan(page);if(!p.stages.length)return null;
- const bank=getBank(meta);
- if(bank.length)p.stages.push({title:'Check your understanding',kind:'quiz',nodes:[]});
+ const M=W.LessonMastery2027,bank=getBank(meta),x=M?.context(meta,options),uid=M?.account(),record=()=>M?.recordProgress(x,done.size,p.stages.length,uid);
+ if(bank.length||x)p.stages.push({title:'Check your understanding',kind:'quiz',nodes:[]});
  const course=options.course||meta.course||meta.c||'Lesson',year=options.year||meta.year||meta.y||'';
- const id=String(meta.id||meta.m?.id||meta.title||page.querySelector('h1')?.textContent||'lesson'), sid='lesson:'+course+':'+year+':'+id;
- let saved=safeGet(sid,{});if(!saved||typeof saved!=='object')saved={};
+ const id=String(meta.id||meta.m?.id||meta.title||page.querySelector('h1')?.textContent||'lesson'), sid='lesson:'+(M?(uid||'preview')+':' :'')+course+':'+year+':'+id;
+ let saved=M&&!uid?{}:safeGet(sid,{});if(!saved||typeof saved!=='object')saved={};
  let stage=Math.max(0,Math.min(p.stages.length-1,Number.isInteger(saved.stage)?saved.stage:0));
  let done=new Set((Array.isArray(saved.done)?saved.done:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<p.stages.length)),notes=saved.notes&&typeof saved.notes==='object'?saved.notes:{},rv=saved.quiz&&typeof saved.quiz==='object'?saved.quiz:{};
- let active=false,printing=false;
+ let active=false,printing=false,quizSubmitted=!!saved.quizSubmitted,quizView=null,diagView=null;
  const tool=el('div','lv-ip-ui lv-ip-toolbar'), modes=el('div','lv-ip-mode'), summary=el('div','lv-ip-summary'), progress=el('progress','lv-ip-progress');progress.max=p.stages.length;progress.setAttribute('aria-label','Lesson steps completed');
  const interactive=btn('Interactive lesson',()=>mode(true),'lv-ip-mode-btn'), textbook=btn('Textbook mode',()=>mode(false),'lv-ip-mode-btn');modes.append(interactive,textbook);
  const status=el('span','lv-ip-status');status.setAttribute('aria-live','polite');summary.append(status,progress);tool.append(modes,summary);
@@ -118,14 +127,15 @@ function createInstance(page,meta,options){
  const bottom=el('div','lv-ip-ui lv-ip-footer'), activity=el('div','lv-ip-activity'), feedback=el('div','lv-ip-feedback'), controls=el('div','lv-ip-controls');
  const prev=btn('← Previous',()=>go(stage-1),'lv-ip-secondary'), next=btn('Continue →',advance,'lv-ip-primary');
  const note=el('textarea','lv-ip-response');note.rows=4;note.placeholder='Write your response or working here (optional).';note.setAttribute('aria-label','Your response or working');note.addEventListener('input',()=>{notes[stage]=note.value;save()});
- const self=el('input');self.type='checkbox';self.addEventListener('change',()=>{if(self.checked){done.add(stage)}else done.delete(stage);save();update()});
+ const self=el('input');self.type='checkbox';self.addEventListener('change',()=>{if(self.checked){done.add(stage)}else done.delete(stage);save();record();update()});
  const selfLabel=el('label','lv-ip-self');selfLabel.append(self,D.createTextNode(' I attempted this activity and checked my reasoning against the lesson guidance.'));
  const written=el('div','lv-ip-written');written.append(note,selfLabel);activity.append(written,feedback);controls.append(prev,next);bottom.append(activity,controls);
  const header=page.querySelector(HEAD);if(header&&header.parentNode===page)header.after(tool,bar);else page.prepend(tool,bar);page.append(bottom);
- function save(){safeSet(sid,{stage,done:Array.from(done),notes,quiz:rv})}
- function update(){progress.value=done.size;status.textContent=done.size+' of '+p.stages.length+' steps completed';prev.disabled=stage===0;next.textContent=stage===p.stages.length-1?'Finish lesson':'Continue →';if(active&&p.stages[stage].kind==='quiz')next.disabled=!bank.every((q,i)=>Number.isInteger(rv[i]));else if(active&&p.stages[stage].kind==='practice')next.disabled=!self.checked;else next.disabled=false}
+ function save(){if(!M||uid&&uid===M.account())safeSet(sid,{stage,done:Array.from(done),notes,quiz:rv,quizSubmitted})}
+ function update(){progress.value=done.size;status.textContent=done.size+' of '+p.stages.length+' steps completed';prev.disabled=stage===0;next.textContent=stage===p.stages.length-1?'Finish lesson':'Continue →';if(active&&p.stages[stage].kind==='quiz')next.disabled=x?(bank.length>0&&!quizSubmitted&&!done.has(stage)):!bank.every((q,i)=>Number.isInteger(rv[i]));else if(active&&p.stages[stage].kind==='practice')next.disabled=!self.checked;else next.disabled=false}
  function clear(){clearColours(page);p.units.forEach(n=>n.classList.remove('lv-ip-off'));p.wrappers.forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));p.nav.forEach(n=>n.classList.remove('lv-ip-off'))}
  function quiz(){
+  if(x){if(!quizView)quizView=M.createCheck(x,bank,'mastery',{onResult(result){quizSubmitted=true;save();update()},onRetry(){quizSubmitted=false;done.delete(stage);save();record();update()}});if(quizView)feedback.replaceChildren(quizView);return}
   const quizBox=el('div','lv-ip-quiz');let score=0;
   bank.forEach((q,i)=>{const item=el('fieldset','lv-ip-quiz-item');item.append(el('legend','',(i+1)+'. '+q.q));q.options.forEach((option,j)=>{
     const b=btn(option,()=>{rv[i]=j;save();render(false)},'lv-ip-option');b.setAttribute('aria-pressed',String(rv[i]===j));
@@ -144,13 +154,14 @@ function createInstance(page,meta,options){
   p.nav.forEach(n=>n.classList.add('lv-ip-off'));select.value=String(stage);kicker.textContent=typeLabel[s.kind]+' · Step '+(stage+1)+' of '+p.stages.length;title.textContent=s.title;desc.textContent=prompt[s.kind];visual.replaceChildren();feedback.replaceChildren();
   // Preserve the authored photographs, diagrams, graphs, and visual texts in the active step.
   if(stage===0&&!s.nodes.some(n=>n.matches(VIS)||n.querySelector(VIS))&&W.LessonCover2027){const fig=el('figure','lv-ip-cover');fig.innerHTML=W.LessonCover2027.render({...meta,title:meta.title||page.querySelector('h1')?.textContent},course);fig.append(el('figcaption','','Topic illustration'));visual.append(fig)}
+  if(stage===0&&x&&bank.length>=6){if(!diagView)diagView=M.createCheck(x,bank,'diagnostic');if(diagView)visual.append(diagView)}
   if(s.kind==='learn'||s.kind==='worked'||s.kind==='review'||s.kind==='start')colour(s,meta);
   written.hidden=s.kind!=='practice';self.checked=done.has(stage);note.value=notes[stage]||'';
   if(s.kind==='quiz')quiz();
   update();if(scroll)tool.scrollIntoView({block:'start',behavior:'auto'})
  }
  function go(i){stage=Math.max(0,Math.min(p.stages.length-1,i));save();render(true)}
- function advance(){done.add(stage);save();if(stage<p.stages.length-1)go(stage+1);else {update();feedback.append(el('p','lv-ip-result',done.size===p.stages.length?'Lesson steps complete. Revisit any step or switch to textbook mode.':'Progress saved. You have '+(p.stages.length-done.size)+' unfinished step(s); revisit them using the step selector.'))}}
+ function advance(){if(next.disabled)return;done.add(stage);save();record();if(stage<p.stages.length-1)go(stage+1);else {update();feedback.append(el('p','lv-ip-result',done.size===p.stages.length?'Lesson steps complete. Revisit any step or switch to textbook mode.':'Progress saved. You have '+(p.stages.length-done.size)+' unfinished step(s); revisit them using the step selector.'))}}
  function mode(on,persist=true){active=on;if(persist)safeSet('mode',on?'interactive':'textbook');page.classList.toggle('lv-ip-active',on);bar.hidden=bottom.hidden=!on;summary.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on));if(on)render(false);else clear()}
  const assessment=/^(test|exam|portfolio|assessment)$/i.test(String(meta.mode||meta.m?.mode||''))||/^scheduled (assessment|exam|test)/i.test(String(meta.title||''));
  mode(!assessment&&safeGet('mode','interactive')!=='textbook',false);

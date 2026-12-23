@@ -228,7 +228,7 @@ test('Shared interactive player preserves original teaching and questions in all
  const map=new Map(),listeners={},document={createElement:t=>new N(t),createTextNode:s=>new N('#text',s)};
  const W={localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)},addEventListener:(k,fn)=>listeners[k]=fn};
  const ctx=vm.createContext({window:W,document,console});vm.runInContext(read(player),ctx);
- const A=W.LessonInteractive2027;
+ vm.runInContext(read('learning-vault-assets/mastery-2027/mastery.js'),ctx); W.LessonMastery2027.setAccount({ready:true,user:{uid:'student'},member:{role:'student',status:'active'}},()=>true); const A=W.LessonInteractive2027;
  const bank=A.getBank({title:'Cell membrane',m:{bank:[{q:'What crosses the cell membrane?',o:['Water','A whole cell'],a:0,why:'Water can move by osmosis.'},['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.'],{q:'Invalid',o:['A','B'],a:8}]}});
  assert.equal(bank.length,2);assert.equal(bank[0].correct,0);
  for(const name of readers){
@@ -243,9 +243,65 @@ test('Shared interactive player preserves original teaching and questions in all
   const inst=A.mount(page,meta,{course:name,year:11});assert.ok(inst,name+' did not mount');assert.ok(page.classList.contains('lv-ip-active'));
   const pick=page.querySelector('.lv-ip-select'),visited=new Set();
   for(let i=0;i<pick.children.length;i++){pick.value=String(i);pick.events.change();for(const n of plan.units)if(!n.classList.contains('lv-ip-off'))visited.add(n)}
-  assert.equal(visited.size,plan.units.length,name+' hides an original teaching block permanently');assert.ok(page.querySelector('.lv-ip-quiz'));page.querySelector('.lv-ip-option').click();assert.ok(page.querySelector('.lv-ip-correct'));assert.match(page.querySelector('.lv-ip-score').textContent,/1 \/ 1/);
+  assert.equal(visited.size,plan.units.length,name+' hides an original teaching block permanently');assert.ok(page.querySelector('.lv-mastery-check'));const check=page.querySelector('.lv-mastery-check');check.querySelector('.lv-mastery-btn').click();const radios=check.querySelectorAll('input');const correct=radios.find(r=>String(r.parentNode._children[1]?.textContent).trim()==='Membrane');assert.ok(correct);correct.events.change();check.querySelector('.lv-mastery-btn').click();assert.match(check.querySelector('.lv-mastery-result').textContent,/1 \/ 1 correct/);assert.equal(W.LessonMastery2027.load().lessons[W.LessonMastery2027.key({course:name,year:11,id:name})].attempts.at(-1).earned,1);
   const modes=page.querySelector('.lv-ip-mode').children;modes[1].click();assert.ok(!page.classList.contains('lv-ip-active'));assert.equal(page.querySelectorAll('.lv-ip-off').length,0);assert.deepEqual(page.descendants().filter(n=>original.includes(n)),original);assert.ok(page.querySelector('details')===solution);assert.ok(page.querySelector('img')===img);
   modes[0].click();listeners.beforeprint();assert.equal(page.querySelectorAll('.lv-ip-off').length,0);listeners.afterprint();assert.ok(page.classList.contains('lv-ip-active'));
   modes[1].click();map.delete('lv-interactive-2027:mode');
  }
+});
+
+
+test('Lesson mastery distinguishes diagnostic, fresh assessment evidence, repeats, progress, and account isolation',()=>{
+ const storage=new Map(),W={localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}};
+ const ctx=vm.createContext({window:W,document:{},URLSearchParams});vm.runInContext(read('learning-vault-assets/mastery-2027/mastery.js'),ctx);const M=W.LessonMastery2027;
+ const access=uid=>({ready:true,user:{uid},member:{role:'student',status:'active',yearGroup:11}}),allowed=(m,c,y)=>y===m.yearGroup&&c==='Physics ATAR';
+ const a={id:'y11-t1-w01-l1',title:'SI units',course:'Physics ATAR',year:11};
+ const b={...a,id:'y11-t1-w01-l2',title:'Unit conversions'};
+ const raw=Array.from({length:12},(_,i)=>({prompt:'Convert practice measurement '+i,options:['Correct unit '+i,'Wrong unit '+i],answer:0,explanation:'Use the SI unit.'}));
+ const bank=M.normalise(raw),answers=(items,yes=true)=>Object.fromEntries(Array.from(items,q=>[q.id,yes?q.answer:1-q.answer]));
+ M.setAccount(access('one'),allowed);assert.equal(M.account(),'one');
+ let d=M.select(M.load(),a,bank,'diagnostic');assert.equal(d.length,3);
+ let da=M.recordAttempt(a,'diagnostic',d,answers(d),M.account(),1000);assert.equal(da.earned,3);assert.equal(da.status,'Diagnostic completed');
+ let m=M.select(M.load(),a,bank,'mastery');assert.equal(m.length,6);assert.ok(m.every(q=>!d.some(x=>x.id===q.id)));
+ assert.equal(M.recordAttempt(a,'mastery',m,{},M.account(),2000),null,'incomplete answers must not score');
+ let r=M.recordAttempt(a,'mastery',m,answers(m),M.account(),2000);
+ assert.equal(r.fresh,6);assert.equal(r.status,'Mastery demonstrated');
+ const retry=M.recordAttempt(b,'mastery',m,answers(m),M.account(),3000);assert.equal(retry.fresh,0);assert.equal(retry.status,'Developing','repeated module questions never increase mastery in a sibling lesson');
+ const review=M.recordAttempt(a,'mastery',m,answers(m,false),M.account(),4000);assert.equal(review.fresh,0);assert.equal(review.status,'Mastery demonstrated','practice repeats do not replace independent evidence');
+ const later=M.select(M.load(),a,bank,'mastery');assert.equal(later.filter(q=>![...d,...m].some(x=>x.id===q.id)).length,3);
+ const follow=M.recordAttempt(a,'mastery',later,answers(later),M.account(),86400000+3000);assert.equal(follow.status,'Secure');assert.equal(follow.fresh,3);
+ assert.equal(M.status(M.load().lessons[M.key(a)],86400000*9),'Follow-up due');
+ assert.equal(M.recordProgress(a,4,4),true);assert.equal(M.load().lessons[M.key(a)].finished,true);
+ assert.equal(M.recordProgress({...a,year:12},1,4),false,'outside approved year');
+ assert.equal(M.recordProgress(a,5,4),false);
+ assert.equal(M.markShared(a,follow.id),true);assert.equal(M.load().lessons[M.key(a)].attempts.at(-1).shared,true);
+ const n=M.normalise([{prompt:'Calculate force in N',type:'number',answer:24,tolerance:.36,unit:'N',why:'Multiply mass by acceleration.'}])[0];
+ assert.ok(M.mark(n,'24.2'));assert.equal(M.mark(n,'25'),false);assert.equal(M.mark(n,''),false);
+ assert.equal(M.normalise([raw[0],raw[0],{q:'Invalid',options:['A','B'],answer:4}]).length,1);
+ assert.match(M.href(a),/topic=y11-t1-w01-l1/);
+ M.setAccount(access('two'),allowed);assert.equal(Object.keys(M.load().lessons).length,0);assert.equal(M.recordProgress(a,1,4,'one'),false);
+ assert.equal(M.recordAttempt(a,'mastery',m,answers(m),'one'),null);
+ M.setAccount({ready:true,user:{uid:'teacher'},member:{role:'teacher',status:'active'}},allowed);assert.equal(M.account(),null);assert.equal(M.recordProgress(a,1,4),false);
+ M.setAccount(access('one'),allowed);assert.ok(M.load().lessons[M.key(a)].finished);
+ assert.ok([...storage.keys()].every(k=>k.startsWith('lv-mastery-v1:')));
+});
+test('Mastery learner dashboard and all lesson player integrations are linked without replacing the login gate',()=>{
+ const p='learning-vault-assets/mastery-2027/mastery.js';
+ assert.ok(scripts.indexOf(p)>=0&&scripts.indexOf(p)<scripts.indexOf('learning-vault-assets/physics-2027/interactive-player.js'));
+ assert.ok(scripts.indexOf(p)<scripts.indexOf('learning-vault-assets/interactive-2027/lesson-player.js'));
+ assert.match(hub,/LessonMastery2027\?\.setAccount\(access,canStudy\)/);
+ for(const file of ['student-area.html','student-results.html']){
+  const html=read(file);assert.match(html,/access-bootstrap\.js/);assert.match(html,/id="lesson-mastery"/);
+  for(const ref of htmlRefs(html).filter(p=>p.includes('mastery-2027')))assert.ok(fs.statSync(path.join(root,ref)).isFile(),ref);
+ }
+ const player=read('learning-vault-assets/interactive-2027/lesson-player.js'),physicsPlayer=read('learning-vault-assets/physics-2027/interactive-player.js');
+ for(const source of [player,physicsPlayer]){assert.match(source,/M\.createCheck\(x,.*'mastery'/);assert.match(source,/M\.createCheck\(x,.*'diagnostic'/);assert.match(source,/recordProgress/);new vm.Script(source)}
+});
+
+test('Lower Mathematics includes authentic numeric questions with worked answer evidence',()=>{
+ const W={},ctx=vm.createContext({window:W,document:{}});W.addEventListener=()=>{};
+ vm.runInContext(read('learning-vault-assets/lower-hass-maths-2027/maths.js'),ctx);
+ vm.runInContext(read('learning-vault-assets/interactive-2027/lesson-player.js'),ctx);
+ const bank=W.LessonInteractive2027.getBank({course:'Mathematics',title:'Operations with integers',seed:3,m:W.LowerMathData.types.integer});
+ assert.ok(bank.length>=4);assert.ok(bank.every(q=>q.type==='number'&&Number.isFinite(q.answer)&&q.why.length>10));
 });
