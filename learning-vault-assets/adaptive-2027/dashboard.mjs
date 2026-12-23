@@ -1,3 +1,4 @@
+import {A as Progress,syncEnabled,savePrivate,autoClass,listStudentClasses,saveClass,syncMessage} from '../progress-2027/data.mjs?v=1';
 import {observeAccess} from '../../access-client.mjs?v=2026.10.9-classes';
 import {canStudy} from '../../registration-options.mjs?v=2026.10.11-geography';
 const E=window.LVAdaptive2027,host=document.getElementById('adaptive-assessment');
@@ -46,7 +47,7 @@ function list(){
  try{
  const s=model();activeView='list';host.replaceChildren();
  const label=el('label','Subject','lv-ad-select'),sel=el('select');sel.setAttribute('aria-label','Select adaptive subject');for(const c of courses()){const opt=el('option',c);opt.value=c;sel.append(opt)}sel.value=course;sel.addEventListener('change',()=>openCourse(sel.value));label.append(sel);host.append(label);
- const intro=card();intro.append(el('h2','Choose a topic'),el('p','Year '+year+' '+course+' · nine questions in three testlets'),el('p','Everyone starts at curriculum level. Each testlet adjusts the next set: 0–1 correct moves down a level; 2 stays at the same level; 3 moves up. Answers and explanations appear only after the last testlet.','lv-ad-note'),el('p',course==='Physics ATAR'?'This is a Learning Vault diagnostic, not an official or calibrated NAPLAN result. It does not award mastery. Results and question exposure are saved on this browser for this student account only.':'Adaptive practice uses lesson examples and worked cases; difficulty levels are editorial, not calibrated. It does not award mastery. Results stay in this browser for this student account.','lv-ad-muted'));
+ const intro=card();intro.append(el('h2','Choose a topic'),el('p','Year '+year+' '+course+' · nine questions in three testlets'),el('p','Everyone starts at curriculum level. Each testlet adjusts the next set: 0–1 correct moves down a level; 2 stays at the same level; 3 moves up. Answers and explanations appear only after the last testlet.','lv-ad-note'),el('p',course==='Physics ATAR'?'This is a Learning Vault diagnostic, not an official or calibrated NAPLAN result. It does not award mastery. Results and question exposure are saved in this browser. You can opt in to private summary sync or share a result with a class from My results.':'Adaptive practice uses lesson examples and worked cases; difficulty levels are editorial, not calibrated. It does not award mastery. Results are saved in this browser. Private summary sync and explicit class sharing are available from My results.','lv-ad-muted'));
  host.append(intro);
  const grid=el('div',null,'lv-ad-grid');
  for(const o of E.source.outcomes.filter(o=>o.year===year&&o.course===course)){
@@ -87,17 +88,23 @@ function showTest(a){
  form.addEventListener('submit',e=>{
   e.preventDefault();if(owner!==uid||!validTopic(a.id)){notice.textContent='Your account changed. Please reopen your assessment.';return}
   submit.disabled=true;
-  try{const r=E.submit(window.localStorage,uid,a.id,a.started,index,answers);if(r.done)showReport(r.report);else showTest(r.attempt);host.scrollIntoView({block:'start'})}catch(err){notice.textContent=err.message;submit.disabled=false}
+  try{const r=E.submit(window.localStorage,uid,a.id,a.started,index,answers);if(r.done)showReport(r.report,true);else showTest(r.attempt);host.scrollIntoView({block:'start'})}catch(err){notice.textContent=err.message;submit.disabled=false}
  });host.append(form)
 }
-function showReport(r){
+function showReport(r,newlyCompleted=false){
  if(!uid||!validTopic(r.id))return list();activeView='report';const o=E.byId.get(r.id);
  host.replaceChildren(button('← All topics',list,true));const top=card();
  top.append(el('h2',o.title+' · '+(o.mode==='practice'?'adaptive practice report':'diagnostic report')),el('p',date(r.completed),'lv-ad-muted'),el('div',r.correct+' / '+r.total+' correct','lv-ad-stat'),el('p',r.highest?'Highest testlet level with at least 2/3 correct: '+E.labels[r.highest]:'No testlet reached 2/3 correct yet.'),el('p','Difficulty-weighted points: '+r.points+' / '+r.maxPoints+' (specific to your path; not comparable as a scaled score).','lv-ad-muted'));
  const path=el('div',null,'lv-ad-path');for(const [i,s] of r.stages.entries()){const d=el('div');d.append(el('small','Testlet '+(i+1)),el('strong',E.labels[s.level]),el('span',s.correct+'/3 correct'));path.append(d)}top.append(path);
  if(r.repeatCount)top.append(el('p',r.repeatCount+' of '+r.total+' questions were previously exposed. Treat this attempt as practice evidence, not independent mastery evidence.','lv-ad-note'));
  else top.append(el('p',o.mode==='practice'?'All nine question IDs were new to this account in this browser. Cases and structures may be familiar from lessons or other questions.':'All nine questions were new to this account in this browser. Some numerical questions share a problem structure.','lv-ad-note'));
- top.append(el('p',o.mode==='practice'?'These lesson-based questions are formative practice, not an independent mastery award, school grade or calibrated score. Written responses and performance tasks require teacher evaluation. Your independent mastery and delayed retention checks are unchanged.':'This diagnostic is not a mastery award, a school grade or a calibrated ability score. Your separate topic mastery and delayed retention checks remain unchanged.','lv-ad-muted'));host.append(top);
+ top.append(el('p',o.mode==='practice'?'These lesson-based questions are formative practice, not an independent mastery award, school grade or calibrated score. Written responses and performance tasks require teacher evaluation. Your independent mastery and delayed retention checks are unchanged.':'This diagnostic is not a mastery award, a school grade or a calibrated ability score. Your separate topic mastery and delayed retention checks remain unchanged.','lv-ad-muted'));top.append(link('View learning analytics / share with teacher →','student-results.html#adaptive-analytics',true));host.append(top);
+ if(newlyCompleted){
+  const owner=uid,summary=Progress.fromReport(r),target=autoClass(owner,o.course);
+  const send=(p,what)=>{const note=el('p','Saving '+what+'…','lv-ad-muted');note.setAttribute('role','status');top.append(note);p.then(()=>{if(uid===owner&&note.isConnected)note.textContent=what+' saved.'},e=>{if(uid===owner&&note.isConnected)note.textContent=syncMessage(e)})};
+  if(summary&&syncEnabled(owner))send(savePrivate(owner,summary),'Private account summary');
+  if(summary&&target)send(listStudentClasses(owner).then(rooms=>saveClass(owner,summary,target,rooms)),'Class adaptive summary');
+ }
  const skills=card();skills.append(el('h2','Skills to work on'));
  const entries=Object.entries(r.skills);
  for(const [skill,v] of entries){const p=el('p',skill+': '+v.correct+'/'+v.total+' correct'+(v.correct<v.total?' · Review recommended':' · Correct on sampled questions'));skills.append(p)}

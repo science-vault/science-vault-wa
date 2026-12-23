@@ -472,3 +472,6 @@ test('Universal subject mastery entry points retain Physics and all lesson modes
  for(const name of ['student-area.html','student-results.html']){const h=read(name);assert.ok(h.includes('id="physics-outcomes"')&&h.includes('id="course-outcomes"')&&h.includes('course-outcomes-2027/dashboard.mjs')&&h.includes('access-bootstrap.js'))}
  const player=read('learning-vault-assets/interactive-2027/lesson-player.js');assert.ok(player.includes('Textbook mode')&&player.includes('courseOutcomeLesson:x.id')&&player.includes('Adaptive practice →'));assert.ok(hub.includes('interactive-2027/lesson-player.js?v=5-all-adaptive'));
 });
+
+// Run adaptive analytics regressions against the published artifact.
+require('./progress-analytics.test.cjs');
