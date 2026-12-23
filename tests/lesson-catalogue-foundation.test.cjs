@@ -227,7 +227,7 @@ test('Shared interactive player preserves original teaching and questions in all
  }
  const map=new Map(),listeners={},document={createElement:t=>new N(t),createTextNode:s=>new N('#text',s)};
  const W={localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)},addEventListener:(k,fn)=>listeners[k]=fn};
- const ctx=vm.createContext({window:W,document,console});vm.runInContext(read(player),ctx);
+ const ctx=vm.createContext({window:W,document,console,URLSearchParams});vm.runInContext(read(player),ctx);
  vm.runInContext(read('learning-vault-assets/mastery-2027/mastery.js'),ctx); W.LessonMastery2027.setAccount({ready:true,user:{uid:'student'},member:{role:'student',status:'active',yearGroup:11,subjects:readers}},()=>true);vm.runInContext(read('learning-vault-assets/revision-2027/revision.js'),ctx); const A=W.LessonInteractive2027;
  const bank=A.getBank({title:'Cell membrane',m:{bank:[{q:'What crosses the cell membrane?',o:['Water','A whole cell'],a:0,why:'Water can move by osmosis.'},['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.'],{q:'Invalid',o:['A','B'],a:8}]}});
  assert.equal(bank.length,2);assert.equal(bank[0].correct,0);
@@ -240,7 +240,7 @@ test('Shared interactive player preserves original teaching and questions in all
   const ref=mk('section','s27-references');ref.append(new N('h2','References'),new N('p','Resource link'));page.append(ref);
   const original=page.descendants().slice(),meta={id:name,title:'Cell membrane',m:{bank:[['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.']]}};
   const plan=A.plan(page);assert.ok(plan.stages.length>=3);assert.equal(new Set(plan.stages.flatMap(s=>Array.from(s.nodes))).size,plan.units.length);assert.ok(plan.units.includes(sub));assert.ok(plan.units.includes(question));
-  const inst=A.mount(page,meta,{course:name,year:11});assert.ok(inst,name+' did not mount');assert.ok(page.classList.contains('lv-ip-active'));assert.ok(page.querySelector('.lv-revision-lesson'));
+  const inst=A.mount(page,meta,{course:name,year:11});assert.ok(inst,name+' did not mount');assert.ok(page.classList.contains('lv-ip-active'));assert.ok(page.querySelector('.lv-revision-lesson'));assert.ok(page.querySelectorAll('.lv-co-lesson-link').some(a=>a.href?.startsWith('adaptive-assessment.html?')),name+' missing adaptive practice link');
   const pick=page.querySelector('.lv-ip-select'),visited=new Set();
   for(let i=0;i<pick.children.length;i++){pick.value=String(i);pick.events.change();for(const n of plan.units)if(!n.classList.contains('lv-ip-off'))visited.add(n)}
   assert.equal(visited.size,plan.units.length,name+' hides an original teaching block permanently');assert.ok(page.querySelector('.lv-mastery-check'));const check=page.querySelector('.lv-mastery-check');check.querySelector('.lv-mastery-btn').click();const radios=check.querySelectorAll('input');const correct=radios.find(r=>String(r.parentNode._children[1]?.textContent).trim()==='Membrane');assert.ok(correct);correct.events.change();check.querySelector('.lv-mastery-btn').click();assert.match(check.querySelector('.lv-mastery-result').textContent,/1 \/ 1 correct/);assert.equal(W.LessonMastery2027.load().lessons[W.LessonMastery2027.key({course:name,year:11,id:name})].attempts.at(-1).earned,1);assert.ok(Object.values(W.LessonRevision2027.load().cards).some(c=>c.lesson.course===name&&c.question.prompt==='Which is a cell structure?'));
@@ -470,5 +470,5 @@ test('Universal core check engine validates access, transfer evidence, delayed f
 });
 test('Universal subject mastery entry points retain Physics and all lesson modes',()=>{
  for(const name of ['student-area.html','student-results.html']){const h=read(name);assert.ok(h.includes('id="physics-outcomes"')&&h.includes('id="course-outcomes"')&&h.includes('course-outcomes-2027/dashboard.mjs')&&h.includes('access-bootstrap.js'))}
- const player=read('learning-vault-assets/interactive-2027/lesson-player.js');assert.ok(player.includes('Textbook mode')&&player.includes('courseOutcomeLesson:x.id'));assert.ok(hub.includes('interactive-2027/lesson-player.js?v=4-course-outcomes'));
+ const player=read('learning-vault-assets/interactive-2027/lesson-player.js');assert.ok(player.includes('Textbook mode')&&player.includes('courseOutcomeLesson:x.id')&&player.includes('Adaptive practice →'));assert.ok(hub.includes('interactive-2027/lesson-player.js?v=5-all-adaptive'));
 });
