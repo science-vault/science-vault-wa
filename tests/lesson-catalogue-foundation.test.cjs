@@ -99,3 +99,34 @@ test('All 280 Physics lessons load interactive mastery without replacing the tex
  assert.match(read('learning-vault-assets/physics-2027/interactive-player.js'),/anchor\.replaceWith\(node\)/);
  console.log('Verified '+physics.length+' Physics lessons, '+total+' lesson mastery items and '+Object.keys(bank).length+' topic models.');
 });
+
+test('Physics reader starts, lists and opens both year levels, including print controls',async()=>{
+ const prefix='learning-vault-assets/physics-2027/',els=new Map();
+ class Element{
+  constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.events={};this.dataset={};this.hidden=false;this.value='';this.className='';this.textContent=''}
+  append(...nodes){this.children.push(...nodes)}
+  replaceChildren(...nodes){this.children=nodes}
+  querySelector(s){if(s.startsWith('.'))return this.children.find(n=>n.className===s.slice(1))||null;return null}
+  addEventListener(name,fn){this.events[name]=fn}
+  focus(){}
+  scrollIntoView(){}
+ }
+ const rootEl=new Element('section');rootEl.querySelector=s=>{if(!els.has(s))els.set(s,new Element());return els.get(s)};
+ const D={currentScript:{src:'https://example.test/science-vault-wa/'+prefix+'reader.js'},getElementById:id=>id==='physics-2027'?rootEl:null,createElement:tag=>new Element(tag)};
+ const opened=[],mounts=[],listed=[],printed=[];
+ const W={LessonBrowse2027:{matches:()=>true,topics:()=>{},topic:()=>'',group:()=> 'Physics'},PhysicsQuality2027:{render:async(content,meta,raw)=>{assert.ok(raw.length>100);return true}},PhysicsInteractive2027:{mount(page,content,meta){mounts.push(meta.id)},showTextbook(){printed.push('textbook')}},print(){printed.push('print')}};
+ const fetch=async u=>{const p=new URL(u).pathname.split('/'+prefix)[1];if(p.startsWith('thumbs/'))return{ok:false};const body=read(prefix+p);return{ok:true,json:async()=>JSON.parse(body),text:async()=>body}};
+ const ctx=vm.createContext({window:W,document:D,fetch,URL,Response,Blob,DecompressionStream,Uint8Array,atob,console,location:{href:'https://example.test/science-vault-wa/topic-hub.html'},history:{pushState(){}}});
+ vm.runInContext(read(prefix+'reader.js'),ctx,{filename:prefix+'reader.js'});
+ assert.ok(W.Physics2027Reader,'Reader failed to register; lesson catalogue cannot open');
+ for(const year of [11,12]){
+  const first=physics.find(x=>x.year===year);await W.Physics2027Reader.select(year,'All strands',{onList:items=>listed.push(items.length),onOpen:m=>opened.push(m.id)},first.id);
+  assert.equal(W.Physics2027Reader.active().id,first.id);
+  assert.equal(els.get('.p27-page').children[0].textContent,first.title);
+  assert.equal(els.get('.p27-status').textContent,'');
+ }
+ assert.deepEqual(listed,[144,136]);
+ assert.deepEqual(mounts,opened);
+ assert.equal(opened.length,2);
+ els.get('.p27-print').events.click();assert.deepEqual(printed,['textbook','print']);
+});
