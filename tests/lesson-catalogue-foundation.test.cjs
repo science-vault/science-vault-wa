@@ -475,3 +475,6 @@ test('Universal subject mastery entry points retain Physics and all lesson modes
 
 // Run adaptive analytics regressions against the published artifact.
 require('./progress-analytics.test.cjs');
+
+// Verify personalised pathways against the actual Pages artifact.
+require('./personalised-pathways.test.cjs');

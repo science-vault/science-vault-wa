@@ -18,7 +18,7 @@ function routeScope(){
  if(c&&les&&courses().includes(c)&&manifest){const row=(manifest[c]||[]).find(r=>r[0]===les);return entries().find(e=>e.course===c)?.scopes.find(o=>o.strand===row?.[2])||null}
  return null
 }
-async function openCourse(c,requested=null){
+async function openCourse(c,requested=null,mode=''){
  if(!uid||!courses().includes(c))return;
  const t=++ticket,owner=uid;course=c;activeView='loading';host.replaceChildren(el('p','Loading '+c+' adaptive practice…','lv-ad-muted'));
  try{
@@ -26,7 +26,7 @@ async function openCourse(c,requested=null){
   if(e&&!banks.has(e.file))banks.set(e.file,getJson(new URL(e.file+'?v=3-all-subjects',import.meta.url)).then(b=>E.registerPractice(b,e)).catch(err=>{banks.delete(e.file);throw err}));
   if(e)await banks.get(e.file);
   if(t!==ticket||owner!==uid)return;
-  if(requested&&validTopic(requested)){const s=model();if(s.active[requested])showTest(s.active[requested]);else if(s.reports[requested]?.[0])showReport(s.reports[requested][0]);else topicDetail(requested)}
+  if(requested&&validTopic(requested)){const s=model();if(s.active[requested])showTest(s.active[requested]);else if(s.targeted.active[requested])showTargeted(s.targeted.active[requested]);else if(mode==='targeted')targetIntro(requested);else if(mode==='reassess')topicDetail(requested);else if(s.reports[requested]?.[0])showReport(s.reports[requested][0]);else topicDetail(requested)}
   else list()
  }catch(e){if(t===ticket&&owner===uid)fail(e)}
 }
@@ -35,7 +35,7 @@ async function initialise(){
  if(!dossiers.has(y))dossiers.set(y,getJson(new URL('../curriculum-planner/year'+y+'.json',import.meta.url)).catch(e=>{dossiers.delete(y);return null}));
  const m=await dossiers.get(y);if(t!==ticket||owner!==uid)return;manifest=m;
  const cs=courses();if(!cs.length){activeView='empty';host.replaceChildren(el('h2','No adaptive subjects available'),el('p','Check that your student account has the correct year and subject enrolments.'),link('Go to my account','account.html',true));return}
- const p=routeUsed?null:routeScope();const c=p?.course||(!routeUsed&&cs.includes(params.get('course'))?params.get('course'):cs[0]);routeUsed=true;await openCourse(c,p?.id);
+ const p=routeUsed?null:routeScope();const c=p?.course||(!routeUsed&&cs.includes(params.get('course'))?params.get('course'):cs[0]);routeUsed=true;await openCourse(c,p?.id,params.get('mode')||'');
 }
 
 function card(){return el('section',null,'lv-ad-card')}
@@ -51,11 +51,12 @@ function list(){
  host.append(intro);
  const grid=el('div',null,'lv-ad-grid');
  for(const o of E.source.outcomes.filter(o=>o.year===year&&o.course===course)){
-  const block=card(),r=s.reports[o.id]?.[0],a=s.active[o.id];
+  const block=card(),r=s.reports[o.id]?.[0],a=s.active[o.id],t=s.targeted.active[o.id];
   block.append(el('h3',o.title),el('p',o.objective),el('p',E.source.bank[o.id].flat().length+' questions in pool · 5 difficulty levels','lv-ad-muted'));
   if(a)block.append(el('p','In progress · Testlet '+a.stages.length+' of 3','lv-ad-muted'));
+  else if(t)block.append(el('p','Targeted practice in progress','lv-ad-muted'));
   else if(r)block.append(el('p','Latest: '+r.correct+'/'+r.total+' correct · '+date(r.completed),'lv-ad-muted'));
-  block.append(button(a?'Resume assessment':r?'Start another assessment':'Start assessment',()=>start(o.id)));
+  block.append(button(a?'Resume assessment':t?'Resume targeted practice':r?'Start another assessment':'Start assessment',()=>start(o.id)));if(!a&&!t)block.append(button('Targeted practice',()=>targetIntro(o.id),true));
   if(r)block.append(button('Latest report',()=>showReport(r),true));grid.append(block)
  }
  host.append(grid)
@@ -63,11 +64,42 @@ function list(){
 }
 function topicDetail(id){
  if(!uid||!validTopic(id))return list();
- try{activeView='topic';const o=E.byId.get(id),s=model(),a=s.active[id],r=s.reports[id]?.[0];host.replaceChildren(button('← All topics',list,true));const p=card();p.append(el('h2',o.title),el('p',o.objective),el('p','Nine questions in three testlets. Difficulty adjusts twice according to your answers. You will see explanations at the end.','lv-ad-note'),el('p','33 questions in pool · 5 levels · '+(o.mode==='practice'?'formative practice only':'diagnostic evidence only'),'lv-ad-muted'),button(a?'Resume assessment':'Start assessment',()=>start(id)));if(r)p.append(button('Latest report',()=>showReport(r),true));host.append(p)}catch(e){fail(e)}
+ try{activeView='topic';const o=E.byId.get(id),s=model(),a=s.active[id],r=s.reports[id]?.[0];host.replaceChildren(button('← All topics',list,true));const p=card();p.append(el('h2',o.title),el('p',o.objective),el('p','Nine questions in three testlets. Difficulty adjusts twice according to your answers. You will see explanations at the end.','lv-ad-note'),el('p','33 questions in pool · 5 levels · '+(o.mode==='practice'?'formative practice only':'diagnostic evidence only'),'lv-ad-muted'),button(a?'Resume assessment':'Start assessment',()=>start(id)));if(r)p.append(button('Latest report',()=>showReport(r),true));if(!a)p.append(button('Targeted practice',()=>targetIntro(id),true));host.append(p)}catch(e){fail(e)}
 }
 function start(id){
  if(!uid||!validTopic(id))return list();
- try{showTest(E.start(window.localStorage,uid,id))}catch(e){fail(e)}
+ try{const s=model();if(s.targeted.active[id])showTargeted(s.targeted.active[id]);else showTest(E.start(window.localStorage,uid,id))}catch(e){fail(e)}
+}
+function targetIntro(id){
+ if(!uid||!validTopic(id))return list();try{
+  const s=model(),o=E.byId.get(id);if(s.active[id])return showTest(s.active[id]);if(s.targeted.active[id])return showTargeted(s.targeted.active[id]);
+  activeView='target-intro';host.replaceChildren(button('← All topics',list,true));const p=card(),a=s.reports[id]?.[0],t=s.targeted.reports[id]?.[0],latest=t&&(!a||t.completed>a.completed)?t:a,focus=Object.entries(latest?.skills||{}).filter(([,v])=>v.correct<v.total).sort((x,y)=>(y[1].total-y[1].correct)-(x[1].total-x[1].correct)||x[1].correct/x[1].total-y[1].correct/y[1].total).slice(0,4).map(([name])=>name);
+  p.append(el('h2',o.title+' · Targeted practice'),el('p','Five questions selected from this scope’s existing practice bank, prioritising missed skill labels where available and previously unseen IDs within those skills. If matching questions are limited, other scope questions are included.','lv-ad-note'));
+  if(focus.length)p.append(el('p','Review focus: '+focus.join(' · ')));
+  else p.append(el('p','No missed skill labels are available in this browser. This set will practise the selected scope.','lv-ad-muted'));
+  p.append(el('p','This practice is not independent mastery evidence. Displayed questions are counted as exposed in future adaptive assessments.','lv-ad-muted'),button('Start five-question practice',()=>{try{showTargeted(E.startTargeted(window.localStorage,uid,id))}catch(e){fail(e)}}));
+  if(t)p.append(button('View latest targeted practice report',()=>showTargetReport(t),true));p.append(link('Return to personalised pathway','student-results.html#personalised-pathway',true));host.append(p)
+ }catch(e){fail(e)}
+}
+function showTargeted(a){
+ if(!uid||!validTopic(a.id))return list();activeView='target-practice';const owner=uid,o=E.byId.get(a.id),qs=E.targetedQuestions(a),answers={};
+ host.replaceChildren(button('← All topics (save and exit)',list,true));const p=card();p.append(el('h2',o.title+' · Targeted practice'),el('p',a.targetedCount+' of 5 questions match or relate to the available missed skill labels. '+a.seen.filter(Boolean).length+' question IDs have been seen before.','lv-ad-muted'),el('p','Answer all five questions. Feedback and explanations appear after submission. This practice does not change your independent mastery record.','lv-ad-note'));
+ if(a.focus.length)p.append(el('p','Focus: '+a.focus.join(' · ')));
+ p.append(button('Discard this practice',()=>{if(owner===uid&&validTopic(a.id)&&window.confirm('Discard this set? Questions already displayed will still count as exposed.')){try{E.discardTargeted(window.localStorage,uid,a.id,a.started);targetIntro(a.id)}catch(e){fail(e)}}},true));host.append(p);
+ const form=el('form');
+ for(const [i,q] of qs.entries()){const field=el('fieldset',null,'lv-ad-question');field.append(el('legend',(i+1)+'. '+q.prompt),el('p',E.labels[q.level]+' · '+q.skill,'lv-ad-muted'));
+  if(q.type==='choice'){for(const [j,opt] of q.options.entries()){const label=el('label',null,'lv-ad-choice'),input=el('input');input.type='radio';input.required=true;input.name=q.id;input.value=String(j);input.addEventListener('change',()=>answers[q.id]=input.value);label.append(input,el('span',opt));field.append(label)}}
+  else{const label=el('label','Answer ('+q.unit+')','lv-ad-number'),input=el('input');input.type='text';input.autocomplete='off';input.required=true;input.placeholder='e.g. 1.2e-6';input.addEventListener('input',()=>answers[q.id]=input.value);label.append(input);field.append(label)}form.append(field)
+ }
+ const note=el('p',null,'lv-ad-error');note.setAttribute('role','alert');const submit=el('button','Submit targeted practice','lv-ad-btn');submit.type='submit';form.append(note,submit);
+ form.addEventListener('submit',e=>{e.preventDefault();if(owner!==uid||!validTopic(a.id)){note.textContent='Your account changed. Reopen practice.';return}submit.disabled=true;try{showTargetReport(E.submitTargeted(window.localStorage,uid,a.id,a.started,answers));host.scrollIntoView({block:'start'})}catch(err){note.textContent=err.message;submit.disabled=false}});host.append(form)
+}
+function showTargetReport(r){
+ if(!uid||!validTopic(r.id))return list();activeView='target-report';const o=E.byId.get(r.id);host.replaceChildren(button('← All topics',list,true));const p=card();
+ p.append(el('h2',o.title+' · Practice feedback'),el('div',r.correct+' / '+r.total+' correct','lv-ad-stat'),el('p',r.targetedCount+' of '+r.total+' questions matched or related to the missed labels; '+r.repeatCount+' question IDs previously seen.','lv-ad-muted'),el('p',r.correct>=4?'Good practice result. Try a new adaptive assessment to check understanding across this scope.':'Revisit the linked lesson explanations, then try targeted practice again.','lv-ad-note'),el('p','Practice evidence only. A high practice score does not award mastery or a school grade.','lv-ad-muted'),button('Start adaptive reassessment',()=>start(r.id)),button('Try targeted practice again',()=>targetIntro(r.id),true),link('Return to personalised pathway','student-results.html#personalised-pathway',true));host.append(p);
+ const skills=card();skills.append(el('h3','Skill feedback'));for(const [name,v] of Object.entries(r.skills))skills.append(el('p',name+' · '+v.correct+'/'+v.total+' correct'+(v.correct<v.total?' · review recommended':'')));host.append(skills);
+ const details=el('details',null,'lv-ad-card');details.open=true;details.append(el('summary','Review answers and explanations'));
+ for(const [i,q] of E.targetedReview(r).entries()){const item=el('article',null,'lv-ad-question');item.append(el('h3',(i+1)+'. '+q.prompt),el('p',q.correct?'Correct':'Needs review',q.correct?'lv-ad-correct':'lv-ad-error'),el('p','Your answer: '+q.answerText),el('p','Expected answer: '+q.expected),el('p',q.why));details.append(item)}host.append(details)
 }
 function showTest(a){
  if(!uid||!validTopic(a.id))return list();
@@ -98,7 +130,7 @@ function showReport(r,newlyCompleted=false){
  const path=el('div',null,'lv-ad-path');for(const [i,s] of r.stages.entries()){const d=el('div');d.append(el('small','Testlet '+(i+1)),el('strong',E.labels[s.level]),el('span',s.correct+'/3 correct'));path.append(d)}top.append(path);
  if(r.repeatCount)top.append(el('p',r.repeatCount+' of '+r.total+' questions were previously exposed. Treat this attempt as practice evidence, not independent mastery evidence.','lv-ad-note'));
  else top.append(el('p',o.mode==='practice'?'All nine question IDs were new to this account in this browser. Cases and structures may be familiar from lessons or other questions.':'All nine questions were new to this account in this browser. Some numerical questions share a problem structure.','lv-ad-note'));
- top.append(el('p',o.mode==='practice'?'These lesson-based questions are formative practice, not an independent mastery award, school grade or calibrated score. Written responses and performance tasks require teacher evaluation. Your independent mastery and delayed retention checks are unchanged.':'This diagnostic is not a mastery award, a school grade or a calibrated ability score. Your separate topic mastery and delayed retention checks remain unchanged.','lv-ad-muted'));top.append(link('View learning analytics / share with teacher →','student-results.html#adaptive-analytics',true));host.append(top);
+ top.append(el('p',o.mode==='practice'?'These lesson-based questions are formative practice, not an independent mastery award, school grade or calibrated score. Written responses and performance tasks require teacher evaluation. Your independent mastery and delayed retention checks are unchanged.':'This diagnostic is not a mastery award, a school grade or a calibrated ability score. Your separate topic mastery and delayed retention checks remain unchanged.','lv-ad-muted'));top.append(button('Open targeted practice',()=>targetIntro(r.id),true),link('View personalised next steps →','student-results.html#personalised-pathway',true),link('View learning analytics / share with teacher →','student-results.html#adaptive-analytics',true));host.append(top);
  if(newlyCompleted){
   const owner=uid,summary=Progress.fromReport(r),target=autoClass(owner,o.course);
   const send=(p,what)=>{const note=el('p','Saving '+what+'…','lv-ad-muted');note.setAttribute('role','status');top.append(note);p.then(()=>{if(uid===owner&&note.isConnected)note.textContent=what+' saved.'},e=>{if(uid===owner&&note.isConnected)note.textContent=syncMessage(e)})};

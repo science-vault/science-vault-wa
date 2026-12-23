@@ -6,8 +6,8 @@ const initial=G.LVAdaptiveBank2027;
 const source={...initial,outcomes:[...initial.outcomes],bank:{...initial.bank}}, byId=new Map(source.outcomes.map(o=>[o.id,o]));
 const all=new Map(Object.values(source.bank).flat(2).map(q=>[q.id,q]));
 const key=uid=>'lv-adaptive-2027:v1:'+encodeURIComponent(uid);
-const empty=()=>({version:1,exposure:{},active:{},reports:{}});
-function read(storage,uid){if(!uid)throw Error('Sign in first.');const raw=storage.getItem(key(uid));if(!raw)return empty();const s=JSON.parse(raw);if(s.version!==1||!s.exposure||!s.active||!s.reports)throw Error('Adaptive data is unavailable in this browser.');return s}
+const empty=()=>({version:1,exposure:{},active:{},reports:{},targeted:{active:{},reports:{}}});
+function read(storage,uid){if(!uid)throw Error('Sign in first.');const raw=storage.getItem(key(uid));if(!raw)return empty();const s=JSON.parse(raw);if(s.version!==1||!s.exposure||!s.active||!s.reports)throw Error('Adaptive data is unavailable in this browser.');if(!s.targeted)s.targeted={active:{},reports:{}};if(!s.targeted.active||!s.targeted.reports)throw Error('Targeted practice data is unavailable in this browser.');return s}
 function write(storage,uid,s){storage.setItem(key(uid),JSON.stringify(s))}
 function shuffle(a,rand){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.max(0,Math.min(.999999999,rand()))*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function branch(level,correct){return Math.max(1,Math.min(5,level+(correct===3?1:correct<=1?-1:0)))}
@@ -31,7 +31,7 @@ function select(model,id,level,attempt,rand){
 }
 function start(storage,uid,id,rand=Math.random,now=Date.now()){
  if(!byId.has(id))throw Error('This topic is not available for your course.');
- const model=read(storage,uid);if(model.active[id])return model.active[id];
+ const model=read(storage,uid);if(model.active[id])return model.active[id];if(model.targeted.active[id])throw Error('Finish or discard your targeted practice before starting another assessment for this scope.');
  const attempt={id,started:now,stages:[]};
  attempt.stages.push(select(model,id,3,attempt,rand));model.active[id]=attempt;write(storage,uid,model);return attempt
 }
@@ -88,5 +88,37 @@ function registerPractice(bundle,entry){
  assert(expected.size===0);
  for(const [m,pool] of built){source.outcomes.push(m);source.bank[m.id]=pool;byId.set(m.id,m);for(const q of pool.flat())all.set(q.id,q);}
 }
-G.LVAdaptive2027={registerPractice,labels,source,byId,key,read,start,questions,submit,review,branch,validate,mark};
+// Five-question formative practice. Shares exposure with adaptive tests, never their scores or independent mastery records.
+function focusSkills(model,id){
+ const a=model.reports[id]?.[0],t=model.targeted.reports[id]?.[0],r=t&&(!a||t.completed>a.completed)?t:a;
+ return Object.entries(r?.skills||{}).filter(([name,v])=>typeof name==='string'&&Number.isInteger(v?.total)&&Number.isInteger(v.correct)&&v.total>v.correct&&v.correct>=0).sort((a,b)=>(b[1].total-b[1].correct)-(a[1].total-a[1].correct)||a[1].correct/a[1].total-b[1].correct/b[1].total).slice(0,4).map(([name])=>name);
+}
+function targetMatch(q,focus){
+ if(focus.includes(q.skill))return 2;const parts=String(q.skill).split(' + ');return focus.some(s=>s.split(' + ').some(x=>parts.includes(x)))?1:0
+}
+function startTargeted(storage,uid,id,rand=Math.random,now=Date.now()){
+ if(!byId.has(id))throw Error('This topic is not available for your course.');
+ const m=read(storage,uid);if(m.active[id])throw Error('Complete the in-progress adaptive assessment first.');if(m.targeted.active[id])return m.targeted.active[id];
+ const focus=focusSkills(m,id),a=m.reports[id]?.[0],old=m.targeted.reports[id]?.[0];const wanted=Math.max(1,Math.min(4,a?(a.highest||1):2));
+ const pool=shuffle(source.bank[id].flat(),rand),picked=[],used=new Set(),families=new Set();
+ const prior=new Set(old?.items?.map(x=>x.id)||[]),overlap=q=>(q.coverage||[]).filter(x=>used.has(x)).length;
+ while(picked.length<5){
+  if(!pool.length)throw Error('Insufficient practice questions.');
+  pool.sort((x,y)=>Number(targetMatch(y,focus)>0)-Number(targetMatch(x,focus)>0)||Number(!!m.exposure[x.id])-Number(!!m.exposure[y.id])||overlap(x)-overlap(y)||Math.abs(x.level-wanted)-Math.abs(y.level-wanted)||targetMatch(y,focus)-targetMatch(x,focus)||Number(prior.has(x.id))-Number(prior.has(y.id))||Number(families.has(x.family))-Number(families.has(y.family))||Number(m.exposure[x.id]||0)-Number(m.exposure[y.id]||0));
+  const q=pool.shift();picked.push(q);families.add(q.family);for(const c of q.coverage||[])used.add(c)
+ }
+ const seen=picked.map(q=>!!m.exposure[q.id]),order={};for(const q of picked){m.exposure[q.id]=(m.exposure[q.id]||0)+1;if(q.type==='choice')order[q.id]=shuffle(q.options.map((_,i)=>i),rand)}
+ const attempt={id,started:now,ids:picked.map(q=>q.id),seen,order,focus,targetedCount:picked.filter(q=>targetMatch(q,focus)>0).length};m.targeted.active[id]=attempt;write(storage,uid,m);return attempt
+}
+function targetedQuestions(a){return a.ids.map(id=>{const q=all.get(id);if(!q)throw Error('Practice question unavailable.');return{id:q.id,prompt:q.prompt,type:q.type,unit:q.unit,level:q.level,skill:q.skill,options:q.type==='choice'?a.order[id].map(i=>q.options[i]):undefined}})}
+function submitTargeted(storage,uid,id,started,answers,now=Date.now()){
+ const m=read(storage,uid),a=m.targeted.active[id];if(!a||a.started!==started||m.active[id])throw Error('Practice has changed. Reopen it.');
+ const items=a.ids.map((qid,i)=>{const q=all.get(qid),raw=answers[qid];if(!validate(q,raw))throw Error('Enter a valid answer for every question.');const value=q.type==='choice'?a.order[qid][Number(raw)]:Number(raw);return {id:qid,answer:value,correct:mark(q,value),seen:a.seen[i]}});
+ const skills={};for(const item of items){const k=skills[all.get(item.id).skill]??={correct:0,total:0};k.total++;if(item.correct)k.correct++}
+ const result={id,started,completed:now,items,correct:items.filter(i=>i.correct).length,total:items.length,repeatCount:items.filter(i=>i.seen).length,focus:[...a.focus],targetedCount:a.targetedCount,skills};
+ delete m.targeted.active[id];m.targeted.reports[id]=[result,...(m.targeted.reports[id]||[])].slice(0,5);write(storage,uid,m);return result
+}
+function discardTargeted(storage,uid,id,started){const m=read(storage,uid),a=m.targeted.active[id];if(!a||a.started!==started)return false;delete m.targeted.active[id];write(storage,uid,m);return true}
+function targetedReview(r){return r.items.map(i=>{const q=all.get(i.id);return {...i,level:q.level,prompt:q.prompt,skill:q.skill,answerText:q.type==='choice'?q.options[i.answer]:i.answer+' '+q.unit,expected:q.type==='choice'?q.options[q.answer]:q.answer+' '+q.unit,why:q.why}})}
+G.LVAdaptive2027={startTargeted,targetedQuestions,submitTargeted,discardTargeted,targetedReview,registerPractice,labels,source,byId,key,read,start,questions,submit,review,branch,validate,mark};
 })(globalThis);
