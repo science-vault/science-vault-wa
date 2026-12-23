@@ -164,6 +164,7 @@ function createInstance(page,meta,options){
  function advance(){if(next.disabled)return;done.add(stage);save();record();if(stage<p.stages.length-1)go(stage+1);else {update();feedback.append(el('p','lv-ip-result',done.size===p.stages.length?'Lesson steps complete. Revisit any step or switch to textbook mode.':'Progress saved. You have '+(p.stages.length-done.size)+' unfinished step(s); revisit them using the step selector.'))}}
  function mode(on,persist=true){active=on;if(persist)safeSet('mode',on?'interactive':'textbook');page.classList.toggle('lv-ip-active',on);bar.hidden=bottom.hidden=!on;summary.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on));if(on)render(false);else clear()}
  const assessment=/^(test|exam|portfolio|assessment)$/i.test(String(meta.mode||meta.m?.mode||''))||/^scheduled (assessment|exam|test)/i.test(String(meta.title||''));
+ try{const revision=W.LessonRevision2027?.lessonControls(page,x,bank,uid,!assessment);if(revision)tool.append(revision)}catch(error){console.warn('Optional revision tools unavailable.',error)}
  mode(!assessment&&safeGet('mode','interactive')!=='textbook',false);
  const inst={page,mode,dispose(){clear();page.classList.remove('lv-ip-active')},beforePrint(){printing=active;if(active)mode(false,false)},afterPrint(){if(printing)mode(true,false);printing=false}};
  live.add(inst);return inst;

@@ -1,0 +1,39 @@
+
+.lv-revision{font:inherit;color:#183b4d;background:#fff;border:1px solid #cce0e4;border-radius:17px;padding:clamp(14px,3vw,25px);margin:18px 0}
+.lv-revision h2,.lv-revision h3{color:#163f51!important;margin:0 0 9px!important;line-height:1.35}
+.lv-revision h2{font-size:clamp(1.45rem,3vw,2rem)}
+.lv-revision-muted{font-size:.88rem;color:#526d7a!important;line-height:1.55;margin:7px 0!important}
+.lv-revision-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.lv-revision-link{color:#08746c!important;text-decoration:underline;font-weight:750;font-size:.9rem;display:inline-block;overflow-wrap:anywhere;margin:5px 10px 4px 0}
+.lv-revision-btn,.lv-revision-small{font:inherit;font-weight:750;font-size:.9rem;border:1px solid #0b7a70;background:#0b7a70;color:white;border-radius:9px;padding:11px 15px;cursor:pointer;min-height:44px}
+.lv-revision-small{min-height:36px;padding:7px 10px;font-size:.82rem}
+.lv-revision-outline{background:white;color:#0b7269;border-color:#b9d8d5}
+.lv-revision-btn:focus-visible,.lv-revision-small:focus-visible,.lv-revision select:focus-visible,.lv-revision input:focus-visible{outline:3px solid #247dab;outline-offset:3px}
+.lv-revision-btn:disabled,.lv-revision-small:disabled{opacity:.5;cursor:default}
+.lv-revision-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.lv-revision-stat{display:flex;flex-direction:column;gap:5px;background:#f1f8f8;border:1px solid #d6e8e9;border-radius:11px;padding:14px}
+.lv-revision-stat span{font-weight:700;font-size:.84rem}.lv-revision-stat strong{color:#0c7569;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2}.lv-revision-stat small{color:#5b7280;font-size:.77rem}
+.lv-revision-progress{display:block;width:100%;height:10px;border:0;accent-color:#168778;border-radius:8px;overflow:hidden;background:#e2edef}
+.lv-revision-progress::-webkit-progress-bar{background:#e2edef;border-radius:8px}.lv-revision-progress::-webkit-progress-value{background:#168778;border-radius:8px}
+.lv-revision-tools{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.lv-revision-tools label{display:flex;flex-direction:column;flex:1 1 150px;font-weight:700;font-size:.82rem;gap:5px}.lv-revision-tools select,.lv-revision-manage input{font:inherit;background:white;color:#153b4e;border:1px solid #bbd1d9;border-radius:9px;padding:10px;width:100%;box-sizing:border-box}
+.lv-revision-start{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}.lv-revision-start p{margin:0}
+.lv-revision-result,.lv-revision-notice{padding:13px;border-radius:10px;background:#e3f4e9;color:#145e43;font-weight:700;margin:10px 0}.lv-revision-notice:empty{display:none}.lv-revision-notice{background:#e5f2f6;color:#27566b}.lv-revision-needs{background:#fff1df;color:#885014}
+.lv-revision-schedule,.lv-revision-followups{margin:19px 0;padding:14px;border:1px solid #d6e4e8;border-radius:12px;background:#f8fbfc}
+.lv-revision-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.lv-revision-day{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 3px;background:white;border:1px solid #dbe6ea;border-radius:8px;color:#30576b;text-align:center}.lv-revision-day:first-child{border-color:#3ea090;background:#e3f3ef}.lv-revision-day small{font-size:.72rem;font-weight:700}.lv-revision-day strong{font-size:1.3rem;color:#106e64}.lv-revision-day span{font-size:.68rem}
+.lv-revision-followup{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #dce8ea;padding:10px 0}.lv-revision-follow-title{font-weight:700;flex:1 1 200px}.lv-revision-followup small{color:#58727d}
+.lv-revision-card{padding:clamp(15px,3vw,26px);border:1px solid #c9dfe3;border-radius:15px;background:#f8fbfc;margin:14px 0}
+.lv-revision-card-meta{display:flex;justify-content:space-between;gap:10px;color:#416577;font-size:.8rem;font-weight:700;margin-bottom:8px}
+.lv-revision-prompt{font-size:clamp(1rem,2.8vw,1.35rem);line-height:1.55!important;overflow-wrap:anywhere;margin-top:12px!important}
+.lv-revision-work{margin:14px 0 0}.lv-revision-answer{font-weight:650;font-size:1.05rem;line-height:1.65;padding:14px;border-radius:10px;background:#e5f4ec;color:#14583e;white-space:pre-wrap;overflow-wrap:anywhere}
+.lv-revision-label{font-size:.8rem;font-weight:800;color:#417063;display:block;margin:8px 0}.lv-revision-explanation{color:#36576a;line-height:1.65}
+.lv-revision-ratings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lv-revision-ratings button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:10px 4px}.lv-revision-ratings small{font-size:.69rem;font-weight:500}
+.lv-revision-ratings button[data-rating=again]{background:#fff0de;color:#8a4f17;border-color:#e3c69e}
+.lv-revision-question{border:1px solid #cddfe5;background:white;border-radius:10px;padding:13px;min-width:0}.lv-revision-question legend{font-weight:700;color:#245369}
+.lv-revision-choice{display:flex;gap:8px;align-items:flex-start;background:#f4f9fa;border:1px solid #d5e2e7;border-radius:8px;margin:8px 0;padding:11px;cursor:pointer}.lv-revision-choice input{accent-color:#128173;margin:4px 0 0;flex:0 0 auto}
+.lv-revision-question input[type=number]{display:block;padding:10px;border:1px solid #b9cdd6;border-radius:8px;font:inherit;max-width:100%;margin:8px 0}
+.lv-revision-manage{border:1px solid #d8e5e9;border-radius:10px;padding:12px;margin:15px 0}.lv-revision-manage summary{font-weight:700;cursor:pointer;margin-bottom:8px}.lv-revision-managed{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #dce6e8;padding:10px 0}.lv-revision-managed>div{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere}.lv-revision-managed small{color:#58717e}.lv-revision-managed button{flex:0 0 auto}
+.lv-revision-lesson{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #d9e6e9;padding:8px 0;margin-top:8px}.lv-revision-lesson span{font-size:.82rem;color:#426271}
+@media(max-width:650px){.lv-revision-stat{padding:9px}.lv-revision-stat small{display:none}.lv-revision-days{grid-template-columns:repeat(4,minmax(0,1fr))}.lv-revision-ratings{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-revision-managed{align-items:flex-start;flex-direction:column}.lv-revision-followups{padding:10px}}
+@media print{.lv-revision,.lv-revision-lesson{display:none!important}}
+
+.lv-ip-toolbar .lv-revision-lesson{flex:1 0 100%;min-width:0}

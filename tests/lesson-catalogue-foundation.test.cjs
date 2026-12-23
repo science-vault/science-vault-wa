@@ -228,7 +228,7 @@ test('Shared interactive player preserves original teaching and questions in all
  const map=new Map(),listeners={},document={createElement:t=>new N(t),createTextNode:s=>new N('#text',s)};
  const W={localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)},addEventListener:(k,fn)=>listeners[k]=fn};
  const ctx=vm.createContext({window:W,document,console});vm.runInContext(read(player),ctx);
- vm.runInContext(read('learning-vault-assets/mastery-2027/mastery.js'),ctx); W.LessonMastery2027.setAccount({ready:true,user:{uid:'student'},member:{role:'student',status:'active'}},()=>true); const A=W.LessonInteractive2027;
+ vm.runInContext(read('learning-vault-assets/mastery-2027/mastery.js'),ctx); W.LessonMastery2027.setAccount({ready:true,user:{uid:'student'},member:{role:'student',status:'active',yearGroup:11,subjects:readers}},()=>true);vm.runInContext(read('learning-vault-assets/revision-2027/revision.js'),ctx); const A=W.LessonInteractive2027;
  const bank=A.getBank({title:'Cell membrane',m:{bank:[{q:'What crosses the cell membrane?',o:['Water','A whole cell'],a:0,why:'Water can move by osmosis.'},['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.'],{q:'Invalid',o:['A','B'],a:8}]}});
  assert.equal(bank.length,2);assert.equal(bank[0].correct,0);
  for(const name of readers){
@@ -240,10 +240,10 @@ test('Shared interactive player preserves original teaching and questions in all
   const ref=mk('section','s27-references');ref.append(new N('h2','References'),new N('p','Resource link'));page.append(ref);
   const original=page.descendants().slice(),meta={id:name,title:'Cell membrane',m:{bank:[['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.']]}};
   const plan=A.plan(page);assert.ok(plan.stages.length>=3);assert.equal(new Set(plan.stages.flatMap(s=>Array.from(s.nodes))).size,plan.units.length);assert.ok(plan.units.includes(sub));assert.ok(plan.units.includes(question));
-  const inst=A.mount(page,meta,{course:name,year:11});assert.ok(inst,name+' did not mount');assert.ok(page.classList.contains('lv-ip-active'));
+  const inst=A.mount(page,meta,{course:name,year:11});assert.ok(inst,name+' did not mount');assert.ok(page.classList.contains('lv-ip-active'));assert.ok(page.querySelector('.lv-revision-lesson'));
   const pick=page.querySelector('.lv-ip-select'),visited=new Set();
   for(let i=0;i<pick.children.length;i++){pick.value=String(i);pick.events.change();for(const n of plan.units)if(!n.classList.contains('lv-ip-off'))visited.add(n)}
-  assert.equal(visited.size,plan.units.length,name+' hides an original teaching block permanently');assert.ok(page.querySelector('.lv-mastery-check'));const check=page.querySelector('.lv-mastery-check');check.querySelector('.lv-mastery-btn').click();const radios=check.querySelectorAll('input');const correct=radios.find(r=>String(r.parentNode._children[1]?.textContent).trim()==='Membrane');assert.ok(correct);correct.events.change();check.querySelector('.lv-mastery-btn').click();assert.match(check.querySelector('.lv-mastery-result').textContent,/1 \/ 1 correct/);assert.equal(W.LessonMastery2027.load().lessons[W.LessonMastery2027.key({course:name,year:11,id:name})].attempts.at(-1).earned,1);
+  assert.equal(visited.size,plan.units.length,name+' hides an original teaching block permanently');assert.ok(page.querySelector('.lv-mastery-check'));const check=page.querySelector('.lv-mastery-check');check.querySelector('.lv-mastery-btn').click();const radios=check.querySelectorAll('input');const correct=radios.find(r=>String(r.parentNode._children[1]?.textContent).trim()==='Membrane');assert.ok(correct);correct.events.change();check.querySelector('.lv-mastery-btn').click();assert.match(check.querySelector('.lv-mastery-result').textContent,/1 \/ 1 correct/);assert.equal(W.LessonMastery2027.load().lessons[W.LessonMastery2027.key({course:name,year:11,id:name})].attempts.at(-1).earned,1);assert.ok(Object.values(W.LessonRevision2027.load().cards).some(c=>c.lesson.course===name&&c.question.prompt==='Which is a cell structure?'));
   const modes=page.querySelector('.lv-ip-mode').children;modes[1].click();assert.ok(!page.classList.contains('lv-ip-active'));assert.equal(page.querySelectorAll('.lv-ip-off').length,0);assert.deepEqual(page.descendants().filter(n=>original.includes(n)),original);assert.ok(page.querySelector('details')===solution);assert.ok(page.querySelector('img')===img);
   modes[0].click();listeners.beforeprint();assert.equal(page.querySelectorAll('.lv-ip-off').length,0);listeners.afterprint();assert.ok(page.classList.contains('lv-ip-active'));
   modes[1].click();map.delete('lv-interactive-2027:mode');
@@ -305,3 +305,98 @@ test('Lower Mathematics includes authentic numeric questions with worked answer 
  const bank=W.LessonInteractive2027.getBank({course:'Mathematics',title:'Operations with integers',seed:3,m:W.LowerMathData.types.integer});
  assert.ok(bank.length>=4);assert.ok(bank.every(q=>q.type==='number'&&Number.isFinite(q.answer)&&q.why.length>10));
 });
+
+
+test('Personalised revision schedules real attempted questions, recall, and writes no new mastery evidence',()=>{
+ const map=new Map(),W={localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}},ctx=vm.createContext({window:W,document:{},URLSearchParams,console});
+ for(const p of ['mastery-2027/mastery.js','revision-2027/revision.js'])vm.runInContext(read('learning-vault-assets/'+p),ctx);
+ const M=W.LessonMastery2027,R=W.LessonRevision2027,account=uid=>({ready:true,user:{uid},member:{role:'student',status:'active',yearGroup:11,subjects:['Physics ATAR']}});
+ M.setAccount(account('student-a'),(m,c,y)=>m.subjects.includes(c)&&y===m.yearGroup);
+ const x={id:'y11-t1-w01-l1',title:'Units and measurement',course:'Physics ATAR',year:11},now=Date.UTC(2026,11,23,8);
+ const qs=M.normalise([{prompt:'Which is the SI unit of length?',options:['metre','second'],answer:0,why:'Length is measured in metres.'},{type:'number',prompt:'Convert 2 km to m.',answer:2000,unit:'m',why:'Multiply kilometres by 1000.'}]);
+ const answers={[qs[0].id]:1,[qs[1].id]:2000};
+ assert.ok(M.recordAttempt(x,'mastery',qs,answers,M.account(),now).saved);
+ let model=R.load(),cards=Object.values(model.cards);
+ assert.equal(cards.length,2);assert.equal(R.due(model,()=>true,now).length,1);assert.equal(R.upcoming(model,()=>true,now).length,1);
+ const missed=cards.find(c=>c.question.type==='choice'),correct=cards.find(c=>c.question.type==='number');
+ assert.equal(missed.due,now);assert.equal(correct.due,now+R.DAY);
+ const evidence=JSON.stringify(M.load());
+ assert.equal(R.review(missed.id,'again',M.account(),now).due,now+10*R.MIN);
+ assert.equal(R.review(missed.id,'good',M.account(),now),null,'a card cannot be rescheduled before it is due');
+ assert.equal(R.review(missed.id,'good',M.account(),now+10*R.MIN).due,now+10*R.MIN+R.DAY);
+ assert.equal(R.review(correct.id,'good',M.account(),now+R.DAY).due,now+4*R.DAY);
+ assert.equal(JSON.stringify(M.load()),evidence,'revision is not independent mastery evidence');
+ assert.equal(R.reviewedToday(R.load(),()=>true,now),1);
+ assert.ok(R.setGoal(5));assert.equal(R.load().goal,5);assert.equal(R.setGoal(7),false);
+ const long=R.schedule({stage:5,reviews:12,lapses:1},'easy',now);assert.equal(long.due,now+60*R.DAY);
+ const modelPrompt='Explain how measurement uncertainty affects the precision of a reported quantity.';
+ const written=R.writtenPair(modelPrompt,'State the range of possible values.\nReport the estimated uncertainty alongside the result.');
+ assert.equal(written.type,'written');assert.match(written.answer,/alongside the result/);
+ assert.equal(R.addWritten(x,[written],M.account(),now).added,1);
+ assert.equal(R.addWritten(x,[written],M.account(),now).added,0,'written cards are deduplicated');
+ assert.equal(R.addWritten({...x,year:12},[written],M.account(),now).saved,false);
+ assert.ok(R.plan(R.load(),()=>true,now,5).some(c=>c.question.type==='written'));
+ assert.equal(R.plan(R.load(),()=>false,now,5).length,0);
+ const old=R;delete W.LessonRevision2027;const older=M.normalise([{prompt:'Convert 5 s to milliseconds.',type:'number',answer:5000,unit:'ms',why:'Multiply seconds by 1000.'}]);
+ M.recordAttempt(x,'diagnostic',older,{[older[0].id]:5000},M.account(),now);W.LessonRevision2027=old;
+ assert.equal(R.hydrate(x,older,M.account(),now+R.DAY),1);assert.equal(R.hydrate(x,older,M.account(),now+R.DAY),0);
+ assert.ok(R.remove(missed.id));assert.equal(R.hydrate(x,qs,M.account(),now+R.DAY),0,'opening a lesson does not resurrect a removed card');
+ assert.ok(!R.load().cards[missed.id]);
+ M.setAccount(account('student-b'),(m,c,y)=>m.subjects.includes(c)&&y===m.yearGroup);
+ assert.equal(Object.keys(R.load().cards).length,0);assert.equal(Object.keys(R.load('student-a').cards).length,0);
+ assert.equal(R.review(correct.id,'good','student-a',now+R.DAY),null);
+ assert.equal(R.addWritten(x,[written],'student-a',now).saved,false);
+ M.setAccount(account('student-a'),(m,c,y)=>m.subjects.includes(c)&&y===m.yearGroup);
+ assert.ok(Object.keys(R.load().cards).length>=2);
+ const keys=[];JSON.stringify(R.load(),(key,value)=>{keys.push(key);return value});assert.ok(!keys.some(k=>['studentAnswer','responses','answers','drafts'].includes(k)),'no student answers persisted');
+});
+test('Written review cards use actual standalone question and revealed solution, not generated filler',()=>{
+ const W={},ctx=vm.createContext({window:W,document:{},console});vm.runInContext(read('learning-vault-assets/mastery-2027/mastery.js'),ctx);vm.runInContext(read('learning-vault-assets/revision-2027/revision.js'),ctx);
+ const R=W.LessonRevision2027;
+ const elem=(tag,t,children=[],cls='')=>({tagName:tag,textContent:t,children,classList:{contains:s=>s===cls},matches:()=>false,querySelector:()=>null});
+ const h=elem('H3','Question'),prompt=elem('P','Explain the role of an independent judiciary in the separation of powers.'),
+ model=elem('P','An independent judiciary interprets and applies laws impartially, without direction from the executive.'),
+ solution=elem('DETAILS','Reveal model answer',[elem('SUMMARY','Reveal model answer'),model],'lv-solution'),
+ wrapper=elem('SECTION','',[h,prompt,solution]);
+ const cards=R.extractWritten({querySelectorAll:()=>[wrapper]},[]);
+ assert.equal(cards.length,1);assert.equal(cards[0].prompt,prompt.textContent);assert.equal(cards[0].answer,model.textContent);
+ prompt.querySelector=()=>({tagName:'IMG'});assert.equal(R.extractWritten({querySelectorAll:()=>[wrapper]},[]).length,0,'image-dependent question must remain in original lesson');
+});
+test('Revision tools are loaded after mastery, before lesson readers, and on existing protected student dashboards',()=>{
+ const p='learning-vault-assets/revision-2027/revision.js',mastery='learning-vault-assets/mastery-2027/mastery.js';
+ assert.ok(scripts.indexOf(mastery)>=0&&scripts.indexOf(mastery)<scripts.indexOf(p)&&scripts.indexOf(p)<scripts.indexOf('learning-vault-assets/interactive-2027/lesson-player.js'));
+ assert.ok(scripts.indexOf(p)<scripts.indexOf('learning-vault-assets/physics-2027/interactive-player.js'));
+ for(const file of ['student-area.html','student-results.html']){
+  const html=read(file);assert.match(html,/access-bootstrap\.js/);assert.match(html,/id="daily-revision"/);
+  for(const ref of htmlRefs(html).filter(p=>p.includes('revision-2027')))assert.ok(fs.statSync(path.join(root,ref)).isFile(),ref);
+ }
+ assert.match(read(mastery),/LessonRevision2027\?\.recordAttempt/);
+ for(const player of ['interactive-2027/lesson-player.js','physics-2027/interactive-player.js'])assert.match(read('learning-vault-assets/'+player),/LessonRevision2027\?\.lessonControls/);
+});
+
+test('Daily revision dashboard performs a real recall session and marked retrieval practice',()=>{
+const revisionRead=p=>read('learning-vault-assets/'+p);
+class N{
+ constructor(tag,t=''){this.tagName=tag.toUpperCase();this._text=t;this.children=[];this.dataset={};this.events={};this.attrs={};this.value='';this.open=false;this.className=''}
+ get textContent(){return this._text+this.children.map(x=>x.textContent).join('')}set textContent(t){this._text=t;this.children=[]}
+ append(...a){this.children.push(...a)}replaceChildren(...a){this._text='';this.children=a}setAttribute(k,v){this.attrs[k]=v}addEventListener(k,fn){this.events[k]=fn}
+ descendants(){return this.children.flatMap(x=>[x,...x.descendants()])}click(){this.events.click?.()}contains(n){return n===this||this.descendants().includes(n)}
+}
+const host=new N('section'),document={getElementById:id=>id==='daily-revision'?host:null,createElement:t=>new N(t),createTextNode:t=>new N('#text',t),activeElement:null},map=new Map();
+const W={localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)},addEventListener(){}};
+const access={ready:true,user:{uid:'student'},member:{role:'student',status:'active',yearGroup:11,subjects:['Physics ATAR']}};
+const canStudy=(m,c,y)=>m.subjects.includes(c)&&m.yearGroup===y;
+const ctx=vm.createContext({window:W,document,URLSearchParams,console,setInterval(){},observeAccess:fn=>fn(access),canStudy,readPathway:()=>({skills:{}})});
+for(const p of ['mastery-2027/mastery.js','revision-2027/revision.js'])vm.runInContext(revisionRead(p),ctx);
+const M=W.LessonMastery2027,R=W.LessonRevision2027,x={id:'y11-t1-w01-l1',course:'Physics ATAR',year:11,title:'Units'};
+M.setAccount(access,canStudy);const q=M.normalise([{prompt:'Which is the SI unit of time?',options:['second','meter'],answer:0,why:'Time is measured in seconds.'}]);M.recordAttempt(x,'mastery',q,{[q[0].id]:1});
+R.addWritten(x,[{prompt:'Explain why consistent units are useful in measuring physical quantities.',answer:'Consistent units make measurements comparable.'}]);
+vm.runInContext(revisionRead('revision-2027/dashboard.mjs').replace(/^import .*$/gm,''),ctx);
+const find=(tag,prefix)=>host.descendants().find(n=>n.tagName===tag.toUpperCase()&&n.textContent.trim().startsWith(prefix));assert.ok(find('button','Start revision'));find('button','Start revision').click();assert.ok(find('button','Reveal answer'));find('button','Reveal answer').click();assert.ok(find('button','Good'));find('button','Good').click();find('button','Reveal answer').click();find('button','Good').click();assert.ok(host.textContent.includes('Session complete'));assert.equal(R.reviewedToday(R.load()),2);assert.equal(R.due(R.load()).length,0);
+find('button','Back to revision plan').click();
+// Another genuine missed objective item becomes available immediately.
+const q2=M.normalise([{prompt:'Convert 10 seconds to milliseconds.',type:'number',answer:10000,unit:'ms',why:'Multiply seconds by 1000.'}]);M.recordAttempt(x,'mastery',q2,{[q2[0].id]:10});
+const selects=host.descendants().filter(n=>n.tagName==='SELECT'),style=selects.at(-1);style.value='practice';style.events.change();
+find('button','Start revision').click();const input=host.descendants().find(n=>n.tagName==='INPUT'&&n.type==='number');assert.ok(input);input.value='10000';input.events.input();find('button','Check my answer').click();assert.ok(host.textContent.includes('Correct'));find('button','Next · schedule').click();assert.ok(host.textContent.includes('Session complete'));assert.equal(R.reviewedToday(R.load()),3);
+});
+

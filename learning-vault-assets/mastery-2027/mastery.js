@@ -73,7 +73,7 @@ function recordAttempt(x,mode,items,answers,uid=account,now=Date.now()){
   else if(previous?.pass&&now-previous.time>=DAY){r.secure=true;r.fresh={earned:freshCorrect,max:fresh.length,time:now,pass:true};}
   else if(!previous?.pass){r.fresh={earned:freshCorrect,max:fresh.length,time:now,pass:false,limited:true};}
  }
- const saved=save(uid,model);return {...attempt,saved,status:status(r,now),correctness:evaluated}
+ const saved=save(uid,model);if(saved){try{W.LessonRevision2027?.recordAttempt(x,items,evaluated,uid,now)}catch(error){console.warn('Revision cards could not be saved.',error)}}return {...attempt,saved,status:status(r,now),correctness:evaluated}
 }
 function status(r,now=Date.now()){
  if(!r)return 'Not started';
