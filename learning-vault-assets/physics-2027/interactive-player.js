@@ -2,6 +2,7 @@
 'use strict';
 const W=window, index=W.PhysicsInteractiveIndex2027||{}, bank=W.PhysicsMasteryBank2027?.topics||{};
 const api={mount,buildMastery,scoreMastery};
+const visuals=W.PhysicsLessonVisuals2027;
 W.PhysicsInteractive2027=api;
 if(typeof W.addEventListener==="function")W.addEventListener("beforeprint",()=>api.showTextbook?.());
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
@@ -29,14 +30,14 @@ function stagePlan(content,row){
  if(concepts){
   const kids=[...concepts.children].filter(n=>n.tagName!=='H2'&&!n.classList.contains('timing'));
   let group=[],title='Understand the concept';for(const n of kids){
-   if(n.tagName==='H3'&&group.length){add(title,'read',group);group=[]}
+   if(n.tagName==='H3'&&group.length){add(title,'read',group,{concept:true});group=[]}
    if(n.tagName==='H3')title=n.textContent.replace(/^\s*\d+\.\s*/,'');
-   if(n.classList.contains('qquiz')){if(group.length)add(title,'read',group);group=[];add('Check your understanding','attempt',[n]);title='Important details'}else group.push(n);
-  }if(group.length)add(title,'read',group);
+   if(n.classList.contains('qquiz')){if(group.length)add(title,'read',group,{concept:true});group=[];add('Check your understanding','attempt',[n]);title='Important details'}else group.push(n);
+  }if(group.length)add(title,'read',group,{concept:true});
  }
  // Preserve intact sections (including the projectile simulation) and all original event handlers.
  const sim=sec('sim');if(sim)add('Explore the simulation','read',[sim]);
- for(const k of row.keys)if(bank[k])add('Explore · '+(labels[k]||k.charAt(0).toUpperCase()+k.slice(1)),'reason',[],{key:k});
+ for(const k of row.keys)if(bank[k])add('Explore · '+(visuals?.specs?.[k]?.title||labels[k]||k.charAt(0).toUpperCase()+k.slice(1)),'reason',[],{key:k});
  for(const [id,title,kind] of [['examples','Worked example','example'],['practice','Independent practice','attempt'],['exam','Exam-style application','attempt'],['exit','Exit ticket','attempt'],['resources','Further reading','read']]){
   const s=sec(id);if(!s)continue;
   const cards=[...s.children].filter(n=>n.classList.contains('example'));
@@ -47,18 +48,21 @@ function stagePlan(content,row){
  if(!goals&&!concepts&&!review){let group=[],title='Read and understand';for(const n of [...content.children]){if(n.tagName==='H2'&&group.length){add(title,'read',group);group=[]}if(n.tagName==='H2')title=n.textContent;group.push(n)}if(group.length)add(title,'read',group)}
  add('Mastery check','mastery');return stages;
 }
-function mount(page,content,meta){
+function mount(page,content,meta,options={}){
  const row=index[meta.id];if(!row||!content)return false;
  const stages=stagePlan(content,row),items=buildMastery(meta.id);
  if(stages.length<2||items.length<1)return false;
  const assessment=['test','exam','portfolio'].includes(row.mode),key='lv-physics-interactive-v1:'+meta.id;
  const defaults={stage:0,done:{},answers:{},notes:{},self:{},score:null,submitted:false};
  let state={...defaults,...stored(key,{})};for(const k of ['done','answers','notes','self'])if(!state[k]||typeof state[k]!=='object')state[k]={};
- let cur=Math.min(stages.length-1,Math.max(0,Number(state.stage)||0)),moves=[],active=false;
+ let cur=Math.min(stages.length-1,Math.max(0,Number(state.stage)||0)),moves=[],active=false,clearColours=()=>{};
+ const firstConcept=stages.findIndex(s=>s.concept);const loadPhoto=options.photo;
+ function safeVisual(fn){try{return fn()}catch(e){console.warn('Optional Physics lesson visual unavailable.',e);return false}}
  const toolbar=el('div','p27-ip-toolbar'),modes=el('div','p27-ip-modes'),modeStatus=el('p','p27-ip-mode-desc');
  const interactive=button(assessment?'Revision pathway':'Interactive lesson',()=>setMode(true),'p27-ip-mode'),textbook=button('Textbook mode',()=>setMode(false),'p27-ip-mode');
  modes.setAttribute('role','group');modes.setAttribute('aria-label','Lesson display mode');modes.append(interactive,textbook);
  toolbar.append(modes,modeStatus);
+ const colourKey=el('div','p27-ip-colour-key');colourKey.append(el('span','p27-ip-key-term','Key vocabulary'),el('span','p27-ip-key-equation','Key relationships'),el('span','p27-ip-key-condition','Conditions & misconceptions'));toolbar.append(colourKey);colourKey.hidden=true;
  if(assessment)toolbar.append(el('p','p27-ip-warning','Scheduled assessment: follow your teacher’s instructions. The interactive pathway contains revision and preparation only; it is not the actual assessment and its results are not assessment marks.'));
  const layout=el('div','p27-ip-layout'),side=el('aside','p27-ip-sidebar'),progress=el('div','p27-ip-progress'),nav=el('nav','p27-ip-steps'),main=el('div','p27-ip-main'),top=el('div','p27-ip-stage-top'),heading=el('h2','p27-ip-heading'),counter=el('span','p27-ip-counter'),host=el('div','p27-ip-stage'),foot=el('div','p27-ip-footer'),msg=el('p','p27-ip-message');
  nav.setAttribute('aria-label','Lesson steps');msg.setAttribute('aria-live','polite');heading.tabIndex=-1;
@@ -66,7 +70,7 @@ function mount(page,content,meta){
  foot.append(back,next);top.append(counter,heading);side.append(progress,nav);main.append(top,host,msg,foot);layout.append(side,main);
  content.append(layout);page.insertBefore(toolbar,content);layout.hidden=true;
  function persist(){state.stage=cur;save(key,state)}
- function restore(){for(const {node,anchor} of moves)if(anchor.parentNode)anchor.replaceWith(node);moves=[];host.replaceChildren()}
+ function restore(){safeVisual(clearColours);clearColours=()=>{};for(const {node,anchor} of moves)if(anchor.parentNode)anchor.replaceWith(node);moves=[];host.replaceChildren()}
  function move(nodes){for(const node of nodes){if(!node.parentNode)continue;const anchor=document.createComment('physics interactive stage');node.before(anchor);moves.push({node,anchor});host.append(node)}}
  function updateProgress(){
   const complete=stages.filter(s=>state.done[s.id]).length,percent=Math.round(complete/stages.length*100);
@@ -100,7 +104,7 @@ function mount(page,content,meta){
  labs.time=labs.gamma; labs.accel=labs.circle; labs.decay=labs.half; labs.calorimetry=labs.thermal;
  function lab(k){const d=labs[k];if(!d)return;const panel=el('div','p27-ip-lab'),values=[d[4],d[8]],result=el('div','p27-ip-lab-result');panel.append(el('h3','',d[0]),el('p','','Predict the change before adjusting either slider.'));
  for(let i=0;i<2;i++){const off=i*4+1,label=el('label','p27-ip-slider-label'),caption=el('span',''),slider=el('input');slider.type='range';slider.min=d[off+1];slider.max=d[off+2];slider.step='1';slider.value=d[off+3];const refresh=()=>{values[i]=+slider.value;caption.textContent=d[off]+': '+slider.value;result.replaceChildren(...d[9](...values).map(x=>el('strong','',x)))};slider.addEventListener('input',refresh);label.append(caption,slider);panel.append(label);refresh()}panel.append(result,el('p','',d[10]));host.append(panel)}
- function reason(s){const a=bank[s.key],p=el('div','p27-ip-reason');p.append(el('h3','','The principle behind the calculation'),el('p','',a.reason),el('p','p27-ip-prompt','Before continuing, explain the principle in your own words. What assumption or condition makes it valid?'));host.append(p);lab(s.key);working(s)}
+ function reason(s){const a=bank[s.key],p=el('div','p27-ip-reason');p.append(el('h3','','The principle behind the calculation'),el('p','',a.reason),el('p','p27-ip-prompt','Before continuing, explain the principle in your own words. What assumption or condition makes it valid?'));host.append(p);safeVisual(()=>visuals?.model(host,s.key,loadPhoto));lab(s.key);working(s)}
  function mastery(){
   const target=Math.ceil(items.length*.8),panel=el('div','p27-ip-mastery');
   panel.append(el('p','p27-ip-prompt','Answer all '+items.length+' questions. Achieve at least '+target+' correct to complete this step. Numerical answers are accepted within 1.5% of the expected value.'));
@@ -117,12 +121,13 @@ function mount(page,content,meta){
  }
  function render(){
   restore();const s=stages[cur];counter.textContent='Step '+(cur+1)+' of '+stages.length;heading.textContent=s.title;msg.textContent='';
-  if(s.kind==='reason')reason(s);else if(s.kind==='mastery')mastery();else{move(s.nodes);if(s.kind==='attempt'||s.kind==='example')working(s)}
+  if(s.kind==='reason')reason(s);else if(s.kind==='mastery')mastery();else{move(s.nodes);if(s.kind==='attempt'||s.kind==='example')working(s);else if(cur===0||(cur===firstConcept&&!host.querySelector('figure,img,svg,canvas')))safeVisual(()=>visuals?.photo(host,loadPhoto,cur===0));}
+  if(s.kind==='reason'||(s.kind==='read'&&(s.concept||cur===0)))clearColours=safeVisual(()=>visuals?.highlight(host,s.key?[s.key]:row.keys))||(()=>{});
   back.disabled=cur===0;next.textContent=cur===stages.length-1?'Finish lesson':'Continue';updateProgress();persist();
  }
  function go(i){if(i<0||i>=stages.length)return;cur=i;render();heading.focus({preventScroll:true});layout.scrollIntoView({block:'start',behavior:'smooth'})}
  function advance(){const s=stages[cur];if(['attempt','example','reason'].includes(s.kind)&&!state.self[s.id]){msg.textContent='Complete the attempt and confirm your self-check before continuing.';return}if(s.kind==='mastery'&&(!state.submitted||state.score<Math.ceil(items.length*.8))){msg.textContent='Complete the mastery check and reach the target score before finishing.';return}state.done[s.id]=true;persist();updateProgress();if(cur<stages.length-1){go(cur+1);return}let outstanding=stages.findIndex(t=>!state.done[t.id]);if(outstanding>=0){go(outstanding);msg.textContent='Mastery achieved. Complete the remaining steps to finish the lesson.';return}msg.textContent='Lesson complete! You can return to any step or review the full textbook.';next.textContent='Completed';}
- function setMode(on,remember=true){active=on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on));if(on){layout.hidden=false;content.classList.add('p27-ip-active');render();modeStatus.textContent='Learn in short steps, apply the physics, and check your mastery. Progress is saved on this device.'}else{restore();layout.hidden=true;content.classList.remove('p27-ip-active');modeStatus.textContent='Read the original complete lesson, including explanations, diagrams, practice questions and worked solutions.'}if(remember&&!assessment)save('lv-physics-view-mode',on?'interactive':'textbook')}
+ function setMode(on,remember=true){active=on;colourKey.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on));if(on){layout.hidden=false;content.classList.add('p27-ip-active');render();modeStatus.textContent='Learn in short steps, apply the physics, and check your mastery. Progress is saved on this device.'}else{restore();layout.hidden=true;content.classList.remove('p27-ip-active');modeStatus.textContent='Read the original complete lesson, including explanations, diagrams, practice questions and worked solutions.'}if(remember&&!assessment)save('lv-physics-view-mode',on?'interactive':'textbook')}
  api.showTextbook=()=>{if(page.contains(toolbar))setMode(false,false)};
  try{setMode(!assessment&&stored('lv-physics-view-mode','interactive')!=='textbook',false)}catch(e){restore();content.classList.remove('p27-ip-active');layout.remove();toolbar.remove();return false}
  return true;

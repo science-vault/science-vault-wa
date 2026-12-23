@@ -94,7 +94,7 @@ test('All 280 Physics lessons load interactive mastery without replacing the tex
  }
  assert.ok(total>=1400);
  assert.equal(Object.values(index).filter(r=>['test','exam','portfolio'].includes(r.mode)).length,25);
- assert.match(read('learning-vault-assets/physics-2027/reader.js'),/PhysicsInteractive2027\?\.mount\(page,content,m\)/);
+ assert.match(read('learning-vault-assets/physics-2027/reader.js'),/PhysicsInteractive2027\?\.mount\(page,content,m,\{photo:/);
  assert.match(read('learning-vault-assets/physics-2027/interactive-player.js'),/Textbook mode/);
  assert.match(read('learning-vault-assets/physics-2027/interactive-player.js'),/anchor\.replaceWith\(node\)/);
  console.log('Verified '+physics.length+' Physics lessons, '+total+' lesson mastery items and '+Object.keys(bank).length+' topic models.');
@@ -114,7 +114,7 @@ test('Physics reader starts, lists and opens both year levels, including print c
  const rootEl=new Element('section');rootEl.querySelector=s=>{if(!els.has(s))els.set(s,new Element());return els.get(s)};
  const D={currentScript:{src:'https://example.test/science-vault-wa/'+prefix+'reader.js'},getElementById:id=>id==='physics-2027'?rootEl:null,createElement:tag=>new Element(tag)};
  const opened=[],mounts=[],listed=[],printed=[];
- const W={LessonBrowse2027:{matches:()=>true,topics:()=>{},topic:()=>'',group:()=> 'Physics'},PhysicsQuality2027:{render:async(content,meta,raw)=>{assert.ok(raw.length>100);return true}},PhysicsInteractive2027:{mount(page,content,meta){mounts.push(meta.id)},showTextbook(){printed.push('textbook')}},print(){printed.push('print')}};
+ const W={LessonBrowse2027:{matches:()=>true,topics:()=>{},topic:()=>'',group:()=> 'Physics'},PhysicsQuality2027:{render:async(content,meta,raw)=>{assert.ok(raw.length>100);return true}},PhysicsInteractive2027:{mount(page,content,meta,options){assert.equal(typeof options.photo,'function');mounts.push(meta.id)},showTextbook(){printed.push('textbook')}},print(){printed.push('print')}};
  const fetch=async u=>{const p=new URL(u).pathname.split('/'+prefix)[1];if(p.startsWith('thumbs/'))return{ok:false};const body=read(prefix+p);return{ok:true,json:async()=>JSON.parse(body),text:async()=>body}};
  const ctx=vm.createContext({window:W,document:D,fetch,URL,Response,Blob,DecompressionStream,Uint8Array,atob,console,location:{href:'https://example.test/science-vault-wa/topic-hub.html'},history:{pushState(){}}});
  vm.runInContext(read(prefix+'reader.js'),ctx,{filename:prefix+'reader.js'});
@@ -129,4 +129,71 @@ test('Physics reader starts, lists and opens both year levels, including print c
  assert.deepEqual(mounts,opened);
  assert.equal(opened.length,2);
  els.get('.p27-print').events.click();assert.deepEqual(printed,['textbook','print']);
+});
+
+test('Every Physics lesson has an illustrative image; the topic visual bank is complete',()=>{
+ const prefix='learning-vault-assets/physics-2027/',W={},ctx=vm.createContext({window:W});
+ for(const p of ['mastery-bank.js','interactive-index.js','lesson-visuals.js'])vm.runInContext(read(prefix+p),ctx,{filename:p});
+ const V=W.PhysicsLessonVisuals2027,B=W.PhysicsMasteryBank2027.topics;
+ assert.deepEqual(Object.keys(V.specs).sort(),Object.keys(B).sort());
+ let diagramCount=0;
+ for(const [k,s] of Object.entries(V.specs)){
+  assert.ok(s.title&&s.terms.length>=3&&s.relationship&&s.kind&&s.caption,k);
+  if(s.kind==='flow'){assert.ok(s.caption.split(' → ').length>=3,k);continue}
+  const context=new Proxy({}, {get:(o,p)=>(...args)=>{assert.ok(args.every(v=>typeof v!=='number'||Number.isFinite(v)),k+' invalid drawing coordinate')},set:()=>true});
+  assert.equal(V.draw({getContext:()=>context},s.kind,k),true,'diagram missing '+k);diagramCount++;
+ }
+ assert.equal(diagramCount,91);
+ const photos=new Map();
+ for(const year of [11,12])for(const term of [1,2,3,4]){
+  const entries=json(prefix+'thumbs/y'+year+'-t'+term+'.json');
+  for(const [id,p] of Object.entries(entries)){assert.match(p.src,/^data:image\/(webp|jpeg|png);base64,/);assert.ok(p.alt.trim().length>10,id);photos.set(id,p)}
+ }
+ for(const m of physics)assert.ok(photos.has(m.id),'Missing photo '+m.id);
+ const parts=V.tokens('Horizontal velocity stays constant when ignoring air resistance.', ['projectile','horizontal']);
+ assert.ok(parts.some(p=>p.kind==='term'&&p.text==='Horizontal velocity'));
+ assert.ok(parts.some(p=>p.kind==='condition'&&p.text==='ignoring air resistance'));
+ assert.equal(parts.map(p=>p.text).join(''),'Horizontal velocity stays constant when ignoring air resistance.');
+ assert.match(hub,/lesson-visuals\.js\?v=1/);
+ assert.match(read(prefix+'interactive-player.js'),/safeVisual\(clearColours\)/); 
+});
+
+test('Interactive pictures and model diagrams render and textbook mode restores all original nodes',async()=>{
+class Node{
+ constructor(tag='',txt=''){this.tagName=tag.toUpperCase();this.textContent=txt;this._children=[];this.parentNode=null;this.className='';this.style={};this.attrs={};this.events={};this.hidden=false;this.classList={contains:x=>this.className.split(' ').includes(x),add:x=>{if(!this.classList.contains(x))this.className+=' '+x},remove:x=>this.className=this.className.split(' ').filter(y=>y!==x).join(' ')}}
+ get children(){return this._children.filter(x=>x.tagName!=='#COMMENT'&&x.tagName!=='#TEXT')}
+ detach(){if(this.parentNode){const a=this.parentNode._children;a.splice(a.indexOf(this),1);this.parentNode=null}}
+ append(...nodes){for(let n of nodes){n.detach();n.parentNode=this;this._children.push(n)}}
+ prepend(n){n.detach();n.parentNode=this;this._children.unshift(n)}
+ before(n){this.parentNode.insertBefore(n,this)}
+ insertBefore(n,r){n.detach();const i=this._children.indexOf(r);n.parentNode=this;this._children.splice(i,0,n)}
+ replaceWith(n){this.parentNode.insertBefore(n,this);this.detach()}
+ replaceChildren(...a){for(const n of [...this._children])n.detach();this.append(...a)}
+ remove(){this.detach()}
+ contains(n){return this===n||this._children.some(x=>x.contains(n))}
+ matches(q){return q.split(',').some(s=>{s=s.trim();if(s.startsWith('.'))return this.classList.contains(s.slice(1));if(s.includes('#'))return this.id===s.split('#')[1]&&(!s.split('#')[0]||this.tagName===s.split('#')[0].toUpperCase());return this.tagName===s.toUpperCase()})}
+ querySelector(q){return this.descendants().find(x=>x.matches(q))||null}
+ descendants(){return this.children.flatMap(x=>[x,...x.descendants()])}
+ setAttribute(k,v){this.attrs[k]=v}
+ addEventListener(k,f){this.events[k]=f}
+ click(){this.events.click?.()}
+ focus(){}scrollIntoView(){} getContext(){return new Proxy({}, {get:()=>()=>{},set:()=>true})}
+}
+const map=new Map(),document={createElement:t=>new Node(t),createTextNode:t=>new Node('#text',t),createComment:t=>new Node('#comment',t)};
+const W={},ctx=vm.createContext({window:W,document,localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}});
+for(const f of ['mastery-bank','interactive-index','lesson-visuals','interactive-player'])vm.runInContext(read('learning-vault-assets/physics-2027/'+f+'.js'),ctx);
+async function exercise(id,assessment){
+ const page=new Node('article'),content=new Node('div');page.append(content);const hero=new Node('div');hero.className='qhero';content.append(hero);
+ const sections={};const holder=assessment?new Node('details'):content;if(assessment)content.append(holder);
+ for(const key of ['goals','review','concepts','examples','sim','practice','exam','exit','resources']){let s=new Node('section');s.id=key;s.append(new Node('h2',key));holder.append(s);sections[key]=s}
+ const concept=new Node('h3','Concept A'),para=new Node('p','Explanation'),choice=new Node('div');choice.className='qquiz';sections.concepts.append(concept,para,choice);
+ const example1=new Node('div');example1.className='example';const example2=new Node('div');example2.className='example';sections.examples.append(example1,example2);
+ const original=content.descendants().map(x=>x);assert(W.PhysicsInteractive2027.mount(page,content,{id},{photo:async()=>({src:'data:image/webp;base64,abcd',alt:'Physics experiment illustration'})}));const modes=page.querySelector('.p27-ip-modes').children,nav=content.querySelector('.p27-ip-steps'),textbook=modes[1],interactive=modes[0];
+ assert.equal(modes[assessment?1:0].attrs['aria-pressed'],'true');
+ interactive.click();await new Promise(r=>setImmediate(r));assert(content.querySelector('.p27-ip-photo'));assert(content.querySelector('img').alt==='Physics experiment illustration');assert(content.classList.contains('p27-ip-active'));assert(content.querySelector('#goals')===sections.goals);
+ let model=false;for(const step of [...nav.children]){step.click();await new Promise(r=>setImmediate(r));assert(content.querySelector('.p27-ip-stage').children.length>0);if(content.querySelector('.p27-ip-visual-model'))model=true}assert(model,'topic visual missing');
+ textbook.click();assert(!content.classList.contains('p27-ip-active'));assert(!content.querySelector('.p27-ip-photo'));assert(!content.querySelector('.p27-ip-visual-model'));assert(content.querySelector('#goals')===sections.goals);assert(sections.concepts.children.includes(concept));assert(sections.concepts.children.includes(para));assert(sections.examples.children.includes(example1));assert.deepEqual(content.descendants().filter(x=>original.includes(x)),original);
+}
+
+await exercise('y11-t1-w05-l1',false);await exercise(Object.entries(W.PhysicsInteractiveIndex2027).find(([,r])=>r.mode==='test')[0],true);
 });

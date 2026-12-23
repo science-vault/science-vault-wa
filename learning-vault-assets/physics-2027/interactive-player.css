@@ -49,3 +49,61 @@
 #physics-2027 .p27-ip-lab-result strong{flex:1 1 160px}
 @media(max-width:730px){#physics-2027 .p27-ip-layout{grid-template-columns:1fr;gap:12px}#physics-2027 .p27-ip-sidebar{position:static;max-height:190px}#physics-2027 .p27-ip-steps{grid-template-columns:repeat(2,minmax(0,1fr))}#physics-2027 .p27-ip-main{padding:14px}}
 @media print{#physics-2027 .p27-ip-toolbar,#physics-2027 .p27-ip-layout{display:none!important}}
+
+/* Visual reading experience — original Learning Vault palette.
+   Only the interactive pathway is changed; the textbook is not restyled. */
+#physics-2027 .p27-ip-colour-key{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;font-size:12px;font-weight:650}
+#physics-2027 .p27-ip-colour-key span{border-radius:6px;padding:3px 8px}
+#physics-2027 .p27-ip-key-term,#physics-2027 .p27-ip-word-term{background:#e9f2ff;color:#174a91}
+#physics-2027 .p27-ip-key-equation{background:#e6f5eb;color:#155e47}
+#physics-2027 .p27-ip-key-condition,#physics-2027 .p27-ip-word-condition{background:#fff0d5;color:#7d4310}
+#physics-2027 .p27-ip-word{font-weight:750;border-radius:3px;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#physics-2027 .p27-ip-stage .p27-ip-word-condition{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#physics-2027 .p27-ip-stage .eq,#physics-2027 .p27-ip-stage .equation{background:#e7f5eb;border:1px solid #bfdccc;color:#145b46;border-radius:9px;font-weight:650}
+#physics-2027 .p27-ip-stage .callout.warning{background:#fff6e4;color:#694311;border-color:#da951e}
+#physics-2027 .p27-ip-stage .qworking{background:#f1edfb;border-left:4px solid #8066b2;color:#36275d}
+#physics-2027 .p27-ip-stage .callout:not(.warning){background:#eff8fa;border-color:#3185a1}
+#physics-2027 .p27-ip-stage .example-label{color:#624398;background:#f2edfa;padding:4px 9px;border-radius:6px;display:inline-block}
+#physics-2027 .p27-ip-stage-top{border-bottom:0;background:linear-gradient(120deg,#e7f4f2,#eff4ff);padding:14px 18px;border-radius:12px;margin-bottom:16px}
+#physics-2027 .p27-ip-heading{color:#173954}
+#physics-2027 .p27-ip-stage{line-height:1.72}
+#physics-2027 .p27-ip-stage>.qhero{display:block;margin-block:16px}
+#physics-2027 .p27-ip-stage>.qhero .qhero-photo,#physics-2027 .p27-ip-stage>.qhero .qhero-photo-credit{display:none!important}
+#physics-2027 .p27-ip-photo-slot:empty{display:none}
+#physics-2027 .p27-ip-stage .p27-ip-photo{display:grid;grid-template-columns:minmax(0,400px) minmax(130px,1fr);gap:18px;align-items:center;background:#f3f8fd;border:1px solid #d7e5f1;padding:12px;border-radius:12px;margin:16px 0;overflow:hidden}
+#physics-2027 .p27-ip-stage .p27-ip-photo img{display:block;width:100%;max-width:400px;aspect-ratio:400/224;object-fit:contain;height:auto;border-radius:8px;margin:0;background:#e3edf4}
+#physics-2027 .p27-ip-stage .p27-ip-photo figcaption{display:grid;gap:7px;color:#49647d;font-size:14px;line-height:1.5;margin:0;text-align:left}
+#physics-2027 .p27-ip-stage .p27-ip-photo figcaption strong{color:#1d4f7a;font-size:17px}
+#physics-2027 .p27-ip-stage .p27-ip-photo figcaption small{font-size:11px;color:#5b6f7d}
+#physics-2027 .p27-ip-stage .p27-ip-visual-model{background:#fff;border:1px solid #d2e1e7;border-radius:13px;margin:18px 0;padding:16px;box-shadow:0 3px 12px #204a6210}
+#physics-2027 .p27-ip-stage .p27-ip-visual-model h3{margin:0 0 10px;color:#1f467c;font-size:19px;line-height:1.33}
+#physics-2027 .p27-ip-relationship{border:1px solid #b9ddc8;background:#e7f5eb;border-radius:9px;margin:8px 0 14px;padding:10px 13px}
+#physics-2027 .p27-ip-relationship strong{display:block;color:#155a40;font-size:clamp(15px,2.5vw,19px);font-weight:750;overflow-wrap:anywhere;line-height:1.45}
+#physics-2027 .p27-ip-visual-label{display:block;color:#496975;font-size:12px;font-weight:750;line-height:1.4}
+#physics-2027 .p27-ip-stage .p27-ip-diagram{margin:10px 0 15px;padding:0;background:#f4f9fc;border-color:#dae7ef;overflow:hidden}
+#physics-2027 .p27-ip-diagram canvas{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:2/1}
+#physics-2027 .p27-ip-diagram figcaption{padding:10px 13px;margin:0;line-height:1.55;color:#3b5669;background:#fff;border-top:1px solid #e0e9f0}
+#physics-2027 .p27-ip-term-list{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+#physics-2027 .p27-ip-term-list .p27-ip-visual-label{flex-basis:100%;margin-bottom:2px}
+#physics-2027 .p27-ip-term-chip{font-size:12px;line-height:1.4;padding:5px 8px;background:#eaf2ff;color:#174a91;border:1px solid #d2e2f9;border-radius:6px;font-weight:650}
+#physics-2027 .p27-ip-model-flow{display:flex;align-items:stretch;gap:8px;margin:12px 0;flex-wrap:wrap}
+#physics-2027 .p27-ip-flow-node{display:flex;align-items:center;justify-content:center;text-align:center;flex:1 1 90px;min-width:0;padding:10px 8px;background:#e7f1fb;color:#18496f;border-radius:8px;font-weight:650;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+#physics-2027 .p27-ip-flow-node:last-child{background:#e6f5eb;color:#155b45}
+#physics-2027 .p27-ip-flow-arrow{align-self:center;color:#476778;font-size:20px;font-weight:700}
+#physics-2027 .p27-ip-stage .p27-ip-reason{background:#f3f8ff;border-color:#d4e2f6;border-left:4px solid #4584c7}
+#physics-2027 .p27-ip-stage .p27-ip-reason h3{color:#244c89}
+#physics-2027 .p27-ip-stage .p27-ip-lab{background:#eef8f4;border-color:#d1e6db}
+#physics-2027 .p27-ip-stage .p27-ip-question legend{color:#2b4c78}
+#physics-2027 .p27-ip-stage .p27-ip-feedback.is-correct{background:#e4f5e9}
+#physics-2027 .p27-ip-stage .p27-ip-feedback.is-retry{background:#fff0d5}
+@media(max-width:650px){
+ #physics-2027 .p27-ip-stage .p27-ip-photo{grid-template-columns:1fr;padding:9px;gap:10px}
+ #physics-2027 .p27-ip-stage .p27-ip-photo img{max-width:100%;width:100%}
+ #physics-2027 .p27-ip-stage .p27-ip-photo figcaption{padding:0 3px 5px}
+ #physics-2027 .p27-ip-stage .p27-ip-visual-model{padding:10px}
+ #physics-2027 .p27-ip-stage-top{padding:12px}
+ #physics-2027 .p27-ip-model-flow{flex-direction:column}
+ #physics-2027 .p27-ip-flow-node{flex-basis:auto}
+ #physics-2027 .p27-ip-flow-arrow{transform:rotate(90deg)}
+}
+@media print{#physics-2027 .p27-ip-colour-key{display:none!important}}
