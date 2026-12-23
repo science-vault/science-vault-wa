@@ -76,9 +76,10 @@ function lessonControls(x){
  const l=map.lessons[x.id];if(!l||l.year!==x.year)return null;
  const div=D.createElement('div');div.className='lv-physics-outcome-links';
  for(const id of l.outcomes){
-  const a=D.createElement('a');a.className='lv-mastery-link';a.href='student-results.html?physicsOutcome='+encodeURIComponent(id)+'#physics-outcomes';a.textContent='Topic check: '+get(id).title;div.append(a)
+  const a=D.createElement('a');a.className='lv-mastery-link';a.href='student-results.html?physicsOutcome='+encodeURIComponent(id)+'#physics-outcomes';a.textContent='Topic check: '+get(id).title;div.append(a); const adaptive=D.createElement('a');adaptive.className='lv-mastery-link';adaptive.href='adaptive-assessment.html?outcome='+encodeURIComponent(id);adaptive.textContent='Adaptive assessment: '+get(id).title;div.append(adaptive)
  }
  return div
 }
 W.PhysicsOutcome2027={map,get,allowed,load,stage,questions,correct,evaluate,submit,links,recordLessonEvidence,lessonControls,DAY,blank};
 })(window,document);
+

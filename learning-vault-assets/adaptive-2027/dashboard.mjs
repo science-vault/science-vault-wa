@@ -28,6 +28,10 @@ function list(){
  host.append(grid)
  }catch(e){fail(e)}
 }
+function topicDetail(id){
+ if(!uid||!validTopic(id))return list();
+ try{activeView='topic';const o=E.byId.get(id),s=model(),a=s.active[id],r=s.reports[id]?.[0];host.replaceChildren(button('← All topics',list,true));const p=card();p.append(el('h2',o.title),el('p',o.objective),el('p','Nine questions in three testlets. Difficulty adjusts twice according to your answers. You will see explanations at the end.','lv-ad-note'),el('p','33 questions in pool · 5 levels · diagnostic evidence only','lv-ad-muted'),button(a?'Resume assessment':'Start assessment',()=>start(id)));if(r)p.append(button('Latest report',()=>showReport(r),true));host.append(p)}catch(e){fail(e)}
+}
 function start(id){
  if(!uid||!validTopic(id))return list();
  try{showTest(E.start(window.localStorage,uid,id))}catch(e){fail(e)}
@@ -75,7 +79,8 @@ function showReport(r){
 if(!E){host.replaceChildren(el('p','Could not load the adaptive question bank. Refresh and try again.','lv-ad-error'))}
 else observeAccess(a=>{
  if(!a?.ready)return;
- if(!eligible(a)){uid=null;year=null;activeView='';host.replaceChildren();const p=card();p.append(el('h2','Available to enrolled Physics ATAR students'),el('p','This pilot covers selected Year 11 and Year 12 Physics topics. Sign in with an active student account that includes Physics ATAR. Other subjects will be added after the pilot.'),link('Go to my account','account.html',true));host.append(p);return}
+ if(!eligible(a)){uid=null;year=null;activeView='';host.replaceChildren();const p=card();p.append(el('h2','Available to enrolled Physics ATAR students'),el('p','All 31 Year 11 and Year 12 Physics core outcomes are available. Sign in with an active student account that includes Physics ATAR. Other subjects will be added separately.'),link('Go to my account','account.html',true));host.append(p);return}
  const next=a.user.uid,nextYear=Number(a.member.yearGroup);if(next===uid&&year===nextYear&&activeView)return;uid=next;year=nextYear;
- if(request&&validTopic(request)){const id=request;request=null;try{const s=model();if(s.active[id])showTest(s.active[id]);else if(s.reports[id]?.[0])showReport(s.reports[id][0]);else list()}catch(e){fail(e)}}else list()
+ if(request&&validTopic(request)){const id=request;request=null;try{const s=model();if(s.active[id])showTest(s.active[id]);else if(s.reports[id]?.[0])showReport(s.reports[id][0]);else topicDetail(id)}catch(e){fail(e)}}else list()
 });
+

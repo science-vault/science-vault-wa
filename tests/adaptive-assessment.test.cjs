@@ -14,7 +14,7 @@ function answers(a,count){
 }
 test('bank validity, unique IDs and prompts; 33 per outcome',()=>{
  const ids=new Set(),p=new Set();
- assert.equal(E.source.outcomes.length,12);
+ assert.equal(E.source.outcomes.length,31);
  for(const o of E.source.outcomes){
   assert.ok(o.lessons.length);assert.deepEqual(B[o.id].map(t=>t.length),[3,9,9,9,3]);
   for(const [i,t] of B[o.id].entries())for(const q of t){
@@ -24,7 +24,7 @@ test('bank validity, unique IDs and prompts; 33 per outcome',()=>{
    else {assert.equal(new Set(q.options).size,3);assert.ok(q.answer>=0&&q.answer<3)}
   }
  }
- assert.equal(ids.size,396)
+ assert.equal(ids.size,1023)
 })
 test('all nine possible paths for every topic; no repeats or mastery writes',()=>{
  for(const o of E.source.outcomes)for(const first of [0,2,3])for(const second of [0,2,3]){
@@ -71,3 +71,4 @@ test('numeric scientific notation and invalid values',()=>{
  assert.equal(E.validate(photon,'-1.25e-14'),true)
 });
 test('blocked storage fails instead of pretending to save',()=>{assert.throws(()=>E.start({getItem:()=>null,setItem(){throw Error('blocked')}},'user','11-motion'),/blocked/)});
+
