@@ -1,6 +1,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),zlib=require('node:zlib');
 const root=path.resolve(process.env.LV_SITE_ROOT||path.join(__dirname,'..')),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const hub=read('topic-hub.html');
+assert.ok(!/access-bootstrap\.js/.test(read('curriculum-library.html')),'Public curriculum catalogue must not receive a login gate');
+assert.ok(/access-bootstrap\.js/.test(hub),'Private lesson hub must retain its login gate');
 const scripts=[...hub.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
 const manifest=y=>json('learning-vault-assets/curriculum-planner/year'+y+'.json');
 const physics=json('learning-vault-assets/physics-2027/catalogue.json');
