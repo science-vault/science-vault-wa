@@ -2,7 +2,8 @@
 (function(G){
 'use strict';
 const labels=['','Foundation','Developing','Curriculum level','Advanced','Extension'];
-const source=G.LVAdaptiveBank2027, byId=new Map(source.outcomes.map(o=>[o.id,o]));
+const initial=G.LVAdaptiveBank2027;
+const source={...initial,outcomes:[...initial.outcomes],bank:{...initial.bank}}, byId=new Map(source.outcomes.map(o=>[o.id,o]));
 const all=new Map(Object.values(source.bank).flat(2).map(q=>[q.id,q]));
 const key=uid=>'lv-adaptive-2027:v1:'+encodeURIComponent(uid);
 const empty=()=>({version:1,exposure:{},active:{},reports:{}});
@@ -10,15 +11,16 @@ function read(storage,uid){if(!uid)throw Error('Sign in first.');const raw=stora
 function write(storage,uid,s){storage.setItem(key(uid),JSON.stringify(s))}
 function shuffle(a,rand){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.max(0,Math.min(.999999999,rand()))*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function branch(level,correct){return Math.max(1,Math.min(5,level+(correct===3?1:correct<=1?-1:0)))}
-function validate(q,raw){if(typeof raw!=='string'&&typeof raw!=='number')return false;const t=String(raw).trim();if(q.type==='choice')return /^(0|1|2)$/.test(t)&&Number(t)<q.options.length;return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t)&&Number.isFinite(Number(t))}
+function validate(q,raw){if(typeof raw!=='string'&&typeof raw!=='number')return false;const t=String(raw).trim();if(q.type==='choice')return /^(0|[1-9]\d*)$/.test(t)&&Number(t)<q.options.length;return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t)&&Number.isFinite(Number(t))}
 function mark(q,raw){if(!validate(q,raw))return false;return q.type==='choice'?Number(raw)===q.answer:Math.abs(Number(raw)-q.answer)<=q.tolerance}
 function select(model,id,level,attempt,rand){
- const existing=new Set(attempt.stages.flatMap(s=>s.ids)),pool=shuffle(source.bank[id][level-1],rand).filter(q=>!existing.has(q.id)),picked=[],families=new Set();
+ const existing=new Set(attempt.stages.flatMap(s=>s.ids)),pool=shuffle(source.bank[id][level-1],rand).filter(q=>!existing.has(q.id)),picked=[],families=new Set(),prior=new Set(attempt.stages.flatMap(s=>s.ids.flatMap(q=>all.get(q)?.coverage||[]))),used=new Set();
+ const overlap=(q,set)=>(q.coverage||[]).filter(x=>set.has(x)).length;
  while(picked.length<3){
   if(!pool.length)throw Error('Not enough different questions for this testlet.');
   // Prioritize unexposed items, then diversify problem structures.
-  pool.sort((a,b)=>Number(!!model.exposure[a.id])-Number(!!model.exposure[b.id])+0||Number(families.has(a.family))-Number(families.has(b.family))||Number(model.exposure[a.id]||0)-Number(model.exposure[b.id]||0));
-  const q=pool.shift();picked.push(q);families.add(q.family);
+  pool.sort((a,b)=>Number(!!model.exposure[a.id])-Number(!!model.exposure[b.id])+0||overlap(a,used)-overlap(b,used)||overlap(a,prior)-overlap(b,prior)||Number(families.has(a.family))-Number(families.has(b.family))||Number(model.exposure[a.id]||0)-Number(model.exposure[b.id]||0));
+  const q=pool.shift();picked.push(q);families.add(q.family);for(const base of q.coverage||[])used.add(base);
  }
  const seen=picked.map(q=>!!model.exposure[q.id]);
  for(const q of picked)model.exposure[q.id]=(model.exposure[q.id]||0)+1;
@@ -28,7 +30,7 @@ function select(model,id,level,attempt,rand){
  return {level,ids:picked.map(q=>q.id),seen,order};
 }
 function start(storage,uid,id,rand=Math.random,now=Date.now()){
- if(!byId.has(id))throw Error('This topic is not available in the pilot.');
+ if(!byId.has(id))throw Error('This topic is not available for your course.');
  const model=read(storage,uid);if(model.active[id])return model.active[id];
  const attempt={id,started:now,stages:[]};
  attempt.stages.push(select(model,id,3,attempt,rand));model.active[id]=attempt;write(storage,uid,model);return attempt
@@ -60,5 +62,31 @@ function submit(storage,uid,id,attemptStarted,index,answers,rand=Math.random,now
 function review(result){
  return result.stages.flatMap(s=>s.items.map(i=>{const q=all.get(i.id);return {...i,level:s.level,prompt:q.prompt,skill:q.skill,answerText:q.type==='choice'?q.options[i.answer]:i.answer+' '+q.unit,expected:q.type==='choice'?q.options[q.answer]:q.answer+' '+q.unit,why:q.why}}))
 }
-G.LVAdaptive2027={labels,source,byId,key,read,start,questions,submit,review,branch,validate,mark};
+function registerPractice(bundle,entry){
+ const assert=(ok)=>{if(!ok)throw Error('The practice bank is incomplete or out of date. Refresh and try again.')};
+ assert(bundle?.version===1&&bundle.year===entry.year&&bundle.course===entry.course&&Array.isArray(bundle.scopes)&&bundle.scopes.length===entry.scopes.length);
+ const expected=new Map(entry.scopes.map(m=>[m.id,m])),built=[];
+ const exists=entry.scopes.filter(m=>byId.has(m.id));
+ if(exists.length){assert(exists.length===entry.scopes.length&&exists.every(m=>byId.get(m.id).course===entry.course&&byId.get(m.id).year===entry.year));return;}
+ for(const {meta,items,levels} of bundle.scopes){
+  const m=expected.get(meta.id);assert(m&&meta.year===entry.year&&meta.course===entry.course&&meta.strand===m.strand);expected.delete(meta.id);
+  assert(Array.isArray(items)&&Array.isArray(levels)&&levels.length===5&&levels.every((l,i)=>l.length===[3,9,9,9,3][i]));
+  const readBase=(i)=>{assert(Number.isInteger(i)&&i>=0&&i<items.length);const b=items[i];assert(Array.isArray(b));if(b[0]==='number'){assert(b.length===8&&Number.isFinite(b[3])&&Number.isFinite(b[6])&&b[6]>=0&&[1,2,4,5,7].every(j=>typeof b[j]==='string'&&b[j].trim()));}else{assert(b.length===7&&b.every(x=>typeof x==='string'&&x.trim())&&new Set(b.slice(2,5)).size===3);}return b;};
+  const pool=levels.map((recipes,l)=>recipes.map((r,i)=>{
+   assert(Array.isArray(r)&&(r.length===1||r.length===3));const b=readBase(r[0]),id=meta.id+'-l'+(l+1)+'-q'+(i+1),base={id,level:l+1,coverage:[meta.id+':base'+r[0]]};
+   if(r.length===1){
+    if(b[0]==='number')return {...base,type:'number',skill:b[1],prompt:b[2],answer:b[3],unit:b[4],why:b[5],tolerance:b[6],family:b[7]};
+    return {...base,type:'choice',skill:b[0],prompt:b[1],options:b.slice(2,5),answer:0,why:b[5],family:b[6]};
+   }
+   const c=readBase(r[1]),seed=r[2];assert(r[0]!==r[1]&&b[0]!=='number'&&c[0]!=='number'&&Number.isInteger(seed)&&seed>=0&&seed<8);
+   const a=seed&1,d=(seed>>1)&1,w=3+((seed>>2)&1),optsA=[b[2],b[w]],optsB=[c[2],c[w]];
+   if(a)optsA.reverse();if(d)optsB.reverse();
+   return {...base,coverage:[...base.coverage,meta.id+':base'+r[1]],type:'choice',skill:b[0]+' + '+c[0],family:b[0]+' + '+c[0],prompt:'Case A: '+b[1]+'\nA1. '+optsA[0]+'\nA2. '+optsA[1]+'\n\nCase B: '+c[1]+'\nB1. '+optsB[0]+'\nB2. '+optsB[1]+'\n\nSelect the pair of responses that are both correct.',options:['A1 + B1','A1 + B2','A2 + B1','A2 + B2'],answer:a*2+d,why:'Case A: '+b[2]+' — '+b[5]+'\n\nCase B: '+c[2]+' — '+c[5]};
+  }));
+  built.push([{...m,mode:'practice',objective:m.strand+' · formative strand review'},pool]);
+ }
+ assert(expected.size===0);
+ for(const [m,pool] of built){source.outcomes.push(m);source.bank[m.id]=pool;byId.set(m.id,m);for(const q of pool.flat())all.set(q.id,q);}
+}
+G.LVAdaptive2027={registerPractice,labels,source,byId,key,read,start,questions,submit,review,branch,validate,mark};
 })(globalThis);
