@@ -400,3 +400,35 @@ const selects=host.descendants().filter(n=>n.tagName==='SELECT'),style=selects.a
 find('button','Start revision').click();const input=host.descendants().find(n=>n.tagName==='INPUT'&&n.type==='number');assert.ok(input);input.value='10000';input.events.input();find('button','Check my answer').click();assert.ok(host.textContent.includes('Correct'));find('button','Next · schedule').click();assert.ok(host.textContent.includes('Session complete'));assert.equal(R.reviewedToday(R.load()),3);
 });
 
+
+
+test('Physics 2027 core outcome mapping covers all lessons and dedicated assessment forms',()=>{
+ const window={},ctx=vm.createContext({window});
+ for(const file of ['physics-map.js','assessment-bank.js'])vm.runInContext(read('learning-vault-assets/outcomes-2027/'+file),ctx);
+ const m=window.PhysicsOutcomeMap2027,b=window.PhysicsOutcomeBank2027;assert.equal(m.outcomes.length,31);assert.equal(Object.keys(m.lessons).length,280);
+ assert.equal(Object.values(b).flat().length,217);
+ const prompts=new Set(),items=new Set();
+ for(const l of physics){const r=m.lessons[l.id];assert.ok(r&&r.year===l.year&&r.title===l.title&&r.outcomes.length,l.id);assert.ok(r.keys.every(k=>r.outcomes.some(id=>m.outcomes.find(o=>o.id===id&&o.year===l.year&&o.keys.includes(k)))))}
+ for(const o of m.outcomes){const q=b[o.id];assert.equal(q.map(x=>x.stage+':'+x.level).join(','),'initial:K,initial:K,initial:A,initial:A,initial:T,followup:A,followup:T');for(const x of q){assert.ok(!items.has(x.id)&&!prompts.has(x.prompt),x.id);items.add(x.id);prompts.add(x.prompt);assert.ok(x.why.length>10);assert.ok(x.type==='number'?Number.isFinite(x.answer)&&x.tolerance>0&&x.unit:x.options.length===3&&new Set(x.options).size===3&&x.answer>=0&&x.answer<3)}}
+});
+test('Physics independent check requires transfer, prevents repeats, gates delayed follow-up and isolates student accounts',()=>{
+ const storage=new Map(),window={localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},dispatchEvent(){},CustomEvent:function(){}},ctx=vm.createContext({window,document:{},console});
+ for(const file of ['learning-vault-assets/mastery-2027/mastery.js','learning-vault-assets/outcomes-2027/physics-map.js','learning-vault-assets/outcomes-2027/assessment-bank.js','learning-vault-assets/outcomes-2027/engine.js'])vm.runInContext(read(file),ctx);
+ const M=window.LessonMastery2027,O=window.PhysicsOutcome2027;
+ const set=(uid,y=11,role='student',subjects=['Physics ATAR'])=>M.setAccount({ready:true,user:{uid},member:{role,status:'active',yearGroup:y,subjects}},(m,c,y)=>m.yearGroup===y&&m.subjects.includes(c));
+ const answers=(id,phase)=>Object.fromEntries(O.questions(id,phase).map(q=>[q.id,String(q.answer)])),now=1700000000000;
+ set('one');const id='11-motion',ans=answers(id,'initial');
+ assert.equal(O.stage(id,O.load(),now),'initial');assert.equal(O.submit(id,'followup',answers(id,'followup'),'one',now),null);
+ assert.equal(O.submit(id,'initial',{},'one',now),null);assert.equal(O.submit('12-projectile','initial',answers('12-projectile','initial'),'one',now),null);
+ const weak='11-forces',wa=answers(weak,'initial');const transfer=O.questions(weak,'initial').find(q=>q.level==='T');wa[transfer.id]='0';
+ const failed=O.submit(weak,'initial',wa,'one',now);assert.equal(failed.earned,4);assert.equal(failed.pass,false);assert.equal(O.stage(weak,O.load(),now),'review');assert.equal(O.submit(weak,'initial',answers(weak,'initial'),'one',now+O.DAY),null);
+ const first=O.submit(id,'initial',ans,'one',now);assert.ok(first.saved&&first.pass);assert.equal(O.stage(id,O.load(),now+O.DAY-1),'waiting');assert.equal(O.submit(id,'initial',ans,'one',now+1),null);
+ const fa=answers(id,'followup');assert.equal(O.submit(id,'followup',fa,'one',now+O.DAY-1),null);assert.equal(O.stage(id,O.load(),now+O.DAY),'followup');assert.ok(O.submit(id,'followup',fa,'one',now+O.DAY).pass);assert.equal(O.stage(id,O.load(),now+O.DAY),'secure');
+ const tiny=O.questions('11-nuclear','initial').find(q=>q.type==='number'&&q.answer<1e-10);assert.equal(O.correct(tiny,'0'),false);assert.equal(O.correct(tiny,String(tiny.answer)),true);
+ set('two');assert.equal(Object.keys(O.load().checks).length,0);assert.equal(Object.keys(O.load('one').checks).length,0);assert.equal(O.submit(id,'initial',ans,'one',now),null);
+ set('teacher',11,'teacher');assert.equal(O.stage(id),'unavailable');assert.equal(O.submit(id,'initial',ans,'teacher',now),null);
+});
+test('Physics assessment entry points retain original lesson modes and student access gate',()=>{
+ for(const file of ['student-area.html','student-results.html']){const s=read(file);assert.ok(s.includes('id="physics-outcomes"')&&s.includes('outcomes-2027/dashboard.mjs')&&s.includes('access-bootstrap.js'))}
+ const player=read('learning-vault-assets/physics-2027/interactive-player.js');assert.ok(player.includes('Textbook mode')&&player.includes('PhysicsOutcome2027?.lessonControls'));assert.ok(hub.includes('outcomes-2027/engine.js'));assert.ok(read('learning-vault-assets/mastery-2027/mastery.js').includes('PhysicsOutcome2027?.recordLessonEvidence'))
+});

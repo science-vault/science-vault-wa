@@ -64,6 +64,7 @@ function mount(page,content,meta,options={}){
  modes.setAttribute('role','group');modes.setAttribute('aria-label','Lesson display mode');modes.append(interactive,textbook);
  toolbar.append(modes,modeStatus);
  try{const revision=W.LessonRevision2027?.lessonControls(content,x,pool,uid,false);if(revision)toolbar.append(revision)}catch(error){console.warn('Optional revision tools unavailable.',error)}
+ try{const outcomes=W.PhysicsOutcome2027?.lessonControls(x);if(outcomes)toolbar.append(outcomes)}catch(error){console.warn('Optional topic checks unavailable.',error)}
  const colourKey=el('div','p27-ip-colour-key');colourKey.append(el('span','p27-ip-key-term','Key vocabulary'),el('span','p27-ip-key-equation','Key relationships'),el('span','p27-ip-key-condition','Conditions & misconceptions'));toolbar.append(colourKey);colourKey.hidden=true;
  if(assessment)toolbar.append(el('p','p27-ip-warning','Scheduled assessment: follow your teacher’s instructions. The interactive pathway contains revision and preparation only; it is not the actual assessment and its results are not assessment marks.'));
  const layout=el('div','p27-ip-layout'),side=el('aside','p27-ip-sidebar'),progress=el('div','p27-ip-progress'),nav=el('nav','p27-ip-steps'),main=el('div','p27-ip-main'),top=el('div','p27-ip-stage-top'),heading=el('h2','p27-ip-heading'),counter=el('span','p27-ip-counter'),host=el('div','p27-ip-stage'),foot=el('div','p27-ip-footer'),msg=el('p','p27-ip-message');
