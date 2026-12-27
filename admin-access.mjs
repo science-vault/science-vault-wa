@@ -1,5 +1,6 @@
-import {PAGES} from './page-catalog.mjs?v=2026.10.9-classes';
-import {canOpenPage} from './access-policy.mjs?v=2026.10.26-community1';
+import {PAGES as ALL_PAGES} from './page-catalog.mjs?v=2027-adaptive-admin';
+import {canOpenPage} from './access-policy.mjs?v=2027-adaptive-admin';
+const PAGES=ALL_PAGES.filter(p=>p.adminOnly!==true);
 const $=id=>document.getElementById(id);let api,state,members=[],cursor,more=false,selected=null,permissions={},loading=false,saving=false,dirty=false,epoch=0;
 function status(id,text,kind='info'){const el=$(id);el.textContent=text;el.dataset.kind=kind;el.hidden=!text}
 function controls(){document.querySelectorAll('#permissionForm button,#permissionForm input,#permissionForm select').forEach(el=>el.disabled=saving);$('reloadMembers').disabled=loading||saving;$('loadMore').disabled=loading||saving;$('approveAccess').hidden=selected?.status!=='pending';$('loadMore').hidden=!more}

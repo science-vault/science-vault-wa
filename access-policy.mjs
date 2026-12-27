@@ -1,6 +1,7 @@
 // Permission decisions use Firestore account documents, never a local role choice.
 export function canOpenPage(state,page){
  if(page.id==='index.html')return true;
+ if(page.adminOnly===true||page.id==='admin-adaptive-map.html')return !!(state?.ready&&state?.admin===true&&state?.user?.emailVerified===true&&!state?.error);
  if(['file-directory.html','admin-activity.html','admin-reports.html'].includes(page.id))return !!state?.admin && !state?.error;
  if(!state?.user||state.error)return false;
  if(state.admin)return true;

@@ -478,3 +478,6 @@ require('./progress-analytics.test.cjs');
 
 // Verify personalised pathways against the actual Pages artifact.
 require('./personalised-pathways.test.cjs');
+
+// Verify the admin-only adaptive question inspection and simulator.
+require('./adaptive-admin-map.test.cjs');
