@@ -39,5 +39,5 @@ test('only verified owner links approved accounts; queries reveal only own links
  await assertSucceeds(deleteDoc(report(db(s))));assert.equal((await assertSucceeds(getDoc(report(db(p))))).exists(),false);
  await assertSucceeds(setDoc(report(db(s)),snapshot()));await assertSucceeds(deleteDoc(ref(db(owner))));await assertFails(getDoc(report(db(p))));
  await new Promise(r=>setTimeout(r,30));await assertSucceeds(setDoc(ref(db(owner)),payload()));await assertFails(getDoc(report(db(p))));await assertSucceeds(setDoc(report(db(s)),snapshot()));
- const batch=writeBatch(db(owner));batch.delete(report(db(owner)));batch.delete(ref(db(owner)));await assertSucceeds(batch.commit());await assertFails(getDoc(report(db(p))));
+ const ownerDb=db(owner),batch=writeBatch(ownerDb);batch.delete(report(ownerDb));batch.delete(ref(ownerDb));await assertSucceeds(batch.commit());await assertFails(getDoc(report(db(p))));
 });
