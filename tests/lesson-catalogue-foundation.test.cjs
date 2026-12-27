@@ -481,3 +481,6 @@ require('./personalised-pathways.test.cjs');
 
 // Verify the admin-only adaptive question inspection and simulator.
 require('./adaptive-admin-map.test.cjs');
+
+// Verify teacher intervention grouping, permissions and curriculum mapping.
+require('./intervention-planner.test.cjs');

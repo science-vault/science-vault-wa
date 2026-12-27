@@ -428,5 +428,12 @@ export const PAGES=[
     "adminOnly": true,
     "studentDefault": false,
     "teacherDefault": false
+  },
+  {
+    "id": "teacher-interventions.html",
+    "label": "Teacher intervention planner",
+    "group": "Classes and progress",
+    "studentDefault": false,
+    "teacherDefault": true
   }
 ];

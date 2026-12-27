@@ -2,6 +2,7 @@
 export function canOpenPage(state,page){
  if(page.id==='index.html')return true;
  if(page.adminOnly===true||page.id==='admin-adaptive-map.html')return !!(state?.ready&&state?.admin===true&&state?.user?.emailVerified===true&&!state?.error);
+ if(page.id==='teacher-interventions.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.user.emailVerified===true&&state.member?.role==='teacher'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false&&state.member.permissions?.['teacher-classes.html']!==false);
  if(['file-directory.html','admin-activity.html','admin-reports.html'].includes(page.id))return !!state?.admin && !state?.error;
  if(!state?.user||state.error)return false;
  if(state.admin)return true;
