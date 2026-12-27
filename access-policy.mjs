@@ -2,6 +2,10 @@
 export function canOpenPage(state,page){
  if(page.id==='index.html')return true;
  if(page.adminOnly===true||page.id==='admin-adaptive-map.html')return !!(state?.ready&&state?.admin===true&&state?.user?.emailVerified===true&&!state?.error);
+ if(page.id==='admin-parent-links.html')return !!(state?.ready&&state.admin===true&&state.user?.emailVerified===true&&!state.error);
+ if(page.id==='parent-dashboard.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.user.emailVerified===true&&state.member?.role==='parent'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false);
+ if(page.id==='parent-sharing.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.member?.role==='student'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false);
+ if(state?.member?.role==='parent'&&!state.admin)return false;
  if(page.id==='teacher-interventions.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.user.emailVerified===true&&state.member?.role==='teacher'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false&&state.member.permissions?.['teacher-classes.html']!==false);
  if(['file-directory.html','admin-activity.html','admin-reports.html'].includes(page.id))return !!state?.admin && !state?.error;
  if(!state?.user||state.error)return false;
@@ -18,7 +22,7 @@ export function accessReason(state){
  if(!state.member&&!state.admin)return'Choose your account type on the account page to finish registration.';
  if(state.member?.status==='pending')return'Your account is waiting for approval from the site owner.';
  if(state.member?.status==='suspended')return'Access to this account has been suspended. Contact the site owner.';
- if(state.member?.role==='teacher'&&!state.user.emailVerified)return'Verify your email on the account page before using your approved teacher access.';
+ if(['teacher','parent'].includes(state.member?.role)&&!state.user.emailVerified)return'Verify your email on the account page before using your approved teacher access.';
  return'This page is not included in your account access. Contact the site owner if you need it.';
 }
 

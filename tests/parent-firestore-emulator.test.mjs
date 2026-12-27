@@ -1,0 +1,43 @@
+import {test,before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
+import {doc,collection,getDoc,getDocs,query,where,setDoc,deleteDoc,updateDoc,serverTimestamp,writeBatch} from 'firebase/firestore';
+
+let env;
+const p='parent-a',s='student-a',other='student-b',unlinked='parent-b',owner='owner-a',teacher='teacher-a',id=p+'~'+s;
+const member=(uid,role,extra={})=>({email:uid+'@example.test',displayName:uid,role,status:'active',permissions:{},registrationVersion:2,yearGroup:role==='student'?7:0,subjects:[],classCode:role==='teacher'?'ABCDEFGH':'',createdAt:new Date(1),updatedAt:new Date(1),...extra});
+const db=(uid,verified=true)=>env.authenticatedContext(uid,{email:uid+'@example.test',email_verified:verified}).firestore();
+const ref=(d,link=id)=>doc(d,'parentLinks',link),report=(d,link=id)=>doc(d,'parentLinks',link,'report','current');
+const payload=()=>({parentUid:p,studentUid:s,parentName:p,studentName:s,createdAt:serverTimestamp()});
+const snapshot=()=>({version:1,studentUid:s,parentUid:p,yearGroup:7,rows:[{scopeId:'y7-example',state:'start',correct:-1}],publishedAt:serverTimestamp()});
+before(async()=>{
+ env=await initializeTestEnvironment({projectId:'demo-learning-vault',firestore:{rules:readFileSync('firestore.rules','utf8')}});
+ await env.withSecurityRulesDisabled(async ctx=>{const d=ctx.firestore();await Promise.all([setDoc(doc(d,'admins',owner),{enabled:true}),setDoc(doc(d,'members',owner),member(owner,'teacher')),setDoc(doc(d,'members',p),member(p,'parent')),setDoc(doc(d,'members',unlinked),member(unlinked,'parent')),setDoc(doc(d,'members',s),member(s,'student')),setDoc(doc(d,'members',other),member(other,'student')),setDoc(doc(d,'members',teacher),member(teacher,'teacher')),setDoc(doc(d,'members',s,'adaptiveReports','sample'),{private:true}),setDoc(doc(d,'members',s,'lessonJourneys','sample'),{drafts:{answer:'private'}}),setDoc(doc(d,'websiteLeaderboard',other),{displayName:other,xp:25,level:1})])})
+});
+after(async()=>{await env?.cleanup()});
+test('parent registration only pending; parent cannot see private student account data, private adaptive/lesson records or global standings',async()=>{
+ const d=db('new-parent');
+ const draft={...member('new-parent','parent',{status:'pending'}),createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+ await assertFails(setDoc(doc(d,'members','new-parent'),{...draft,status:'active'}));
+ await assertSucceeds(setDoc(doc(d,'members','new-parent'),draft));
+ await assertFails(updateDoc(doc(d,'members','new-parent'),{status:'active',updatedAt:serverTimestamp()}));
+ await assertFails(getDoc(doc(db(p),'members',s)));await assertFails(getDoc(doc(db(p),'members',s,'adaptiveReports','sample')));await assertFails(getDoc(doc(db(p),'members',s,'lessonJourneys','sample')));await assertFails(getDoc(doc(db(p),'websiteLeaderboard',other)));
+});
+test('only verified owner links approved accounts; queries reveal only own links; student explicitly shares and withdraws; revoked and suspended parents cannot retrieve summaries',async()=>{
+ await assertFails(setDoc(ref(db(p)),payload()));await assertFails(setDoc(ref(db(s)),payload()));await assertFails(setDoc(ref(db(teacher)),payload()));await assertFails(setDoc(ref(db(owner,false)),payload()));
+ await assertSucceeds(setDoc(ref(db(owner)),payload()));
+ const permitted=await assertSucceeds(getDocs(query(collection(db(p),'parentLinks'),where('parentUid','==',p))));assert.equal(permitted.size,1);
+ await assertFails(getDocs(collection(db(p),'parentLinks')));await assertFails(getDoc(ref(db(unlinked))));await assertFails(getDoc(ref(db(p,false))));
+ await assertSucceeds(getDocs(query(collection(db(s),'parentLinks'),where('studentUid','==',s))));
+ assert.equal((await assertSucceeds(getDoc(report(db(p))))).exists(),false);
+ await assertFails(setDoc(report(db(p)),snapshot()));await assertFails(setDoc(report(db(other)),snapshot()));await assertFails(setDoc(report(db(s)),{...snapshot(),parentUid:unlinked}));await assertFails(setDoc(report(db(s)),{...snapshot(),rawAnswers:['private']}));
+ await assertSucceeds(setDoc(report(db(s)),snapshot()));assert.ok((await assertSucceeds(getDoc(report(db(p))))).exists());
+ await assertFails(getDoc(report(db(unlinked))));await assertFails(getDoc(report(db(teacher))));await assertFails(getDoc(report(db(owner))));await assertFails(getDoc(report(db(p,false))));await assertFails(getDocs(collection(db(p),'parentLinks',id,'report')));
+ await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',p),{status:'suspended'}));await assertFails(getDoc(report(db(p))));await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',p),{status:'active'}));
+ await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',s),{status:'suspended'}));await assertFails(getDoc(report(db(p))));await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',s),{status:'active'}));
+ await assertSucceeds(deleteDoc(report(db(s))));assert.equal((await assertSucceeds(getDoc(report(db(p))))).exists(),false);
+ await assertSucceeds(setDoc(report(db(s)),snapshot()));await assertSucceeds(deleteDoc(ref(db(owner))));await assertFails(getDoc(report(db(p))));
+ await new Promise(r=>setTimeout(r,30));await assertSucceeds(setDoc(ref(db(owner)),payload()));await assertFails(getDoc(report(db(p))));await assertSucceeds(setDoc(report(db(s)),snapshot()));
+ const batch=writeBatch(db(owner));batch.delete(report(db(owner)));batch.delete(ref(db(owner)));await assertSucceeds(batch.commit());await assertFails(getDoc(report(db(p))));
+});

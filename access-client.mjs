@@ -20,7 +20,7 @@ export async function registerMember(user,role,options={}){
  const target=doc(db,'members',user.uid);
  await runTransaction(db,async tx=>{const existing=await tx.get(target);if(existing.exists()&&existing.data().registrationVersion===2)return;
  const previous=existing.exists()?existing.data():null;const chosenRole=previous?.role||role;
- const classCode=chosenRole==='teacher'?generated:options.classCode||'';
+ const classCode=chosenRole==='teacher'?generated:chosenRole==='student'?options.classCode||'':'';
  if(chosenRole==='teacher'){const codeDoc=await tx.get(doc(db,'classes',classCode));if(codeDoc.exists())throw Error('Class code collision. Please try registration again.');}
  tx.set(target,{email:user.email||'',displayName:String(user.displayName||'').slice(0,60),role:chosenRole,status:'pending',permissions:{},registrationVersion:2,yearGroup:chosenRole==='student'?options.yearGroup:0,subjects:chosenRole==='student'?options.subjects:[],classCode,createdAt:previous?.createdAt||serverTimestamp(),updatedAt:serverTimestamp()});
  if(chosenRole==='teacher')tx.set(doc(db,'classes',classCode),{ownerUid:user.uid,name:'My class',code:classCode,createdAt:serverTimestamp()});

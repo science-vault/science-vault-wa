@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner account setup | Learning Vault WA</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="site-refresh.css?v=2026.10.9"><link rel="stylesheet" href="admin-access.css?v=2026.10.9"><script src="site-shell.js?v=2026.10.26-global2" defer></script><link rel="stylesheet" href="vault-theme.css?v=2026.10.25-unified"></head><body><header class="topbar"><a class="brand" href="account.html"><span class="brand-mark">LV</span><span><strong>Learning Vault WA</strong><small>Owner setup</small></span></a><nav></nav></header><main class="admin-layout"><section class="admin-hero"><span class="eyebrow">ONE-TIME FIREBASE SETUP</span><h1>Connect your admin account.</h1><p>The website is ready to use your Firebase Authentication and Firestore account permissions.</p></section><section class="admin-gate"><ol><li><strong>Enable email/password login.</strong> In your science-vault-wa Firebase project, open Authentication → Get started → Sign-in method, and enable Email/Password. In Authentication → Settings → Authorized domains, add <code>science-vault.github.io</code>.</li><li><strong>Create the account database.</strong> Open Firestore Database → Create database. Choose production mode and a suitable region. Do not use open test-mode rules.</li><li><strong>Publish the permission rules below.</strong> In Firestore Database → Rules, replace the rules with this complete file, then click Publish.</li><li><strong>Create your owner account.</strong> Open <a href="account.html#signup">Sign up</a>, choose Teacher, and verify your email. On My account, expand Account ID and copy your UID. Existing accounts can finish registration on My account.</li><li><strong>Assign the owner in the console.</strong> In Firestore Database → Data, create collection <code>admins</code>. Set the document ID to your exact Firebase account UID. Add field <code>enabled</code>, type <strong>boolean</strong>, value <strong>true</strong>. Only grant this to your own owner account.</li><li><strong>Open the admin page.</strong> Refresh My account, then open <a href="admin-access.html">Account administration</a>. Select an account, tick its pages, and use Approve &amp; save access. Use Save page access to change permissions later, or Suspend all access to block all content pages.</li></ol><p>Both students and teachers start pending. Approve each account in Account administration. Students receive year/subject learning and practice access; teachers receive lessons, assessment builders and class-management access, with vaults and the standalone question database excluded by default. Teachers receive their class code after registration; approved students can join approved teachers using that code. Granting a page never grants administrator powers. Login, privacy and legal pages remain available.</p><p><strong>Files and source on public GitHub remain public.</strong> These rules protect account information and who can edit permissions. Protecting the resource files and page data requires private storage or protected hosting.</p><h2>Firestore security rules</h2><p><a href="firestore.rules" download>Download firestore.rules</a></p><p><strong>Includes private error reports, whole-website rankings for everyone, subject rankings, class filters and approved-participant roster syncing.</strong> Replace the entire Firestore rules document with the current rules below, then publish in Firebase.</p><button type="button" id="copyCurrentRules">Copy current database rules</button><p id="copyRulesStatus" role="status"></p><textarea id="currentDatabaseRules" aria-label="Firestore security rules" readonly style="width:100%;height:440px;padding:16px;font:13px/1.5 monospace;white-space:pre">rules_version = &#x27;2&#x27;;
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner account setup | Learning Vault WA</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="site-refresh.css?v=2026.10.9"><link rel="stylesheet" href="admin-access.css?v=2026.10.9"><script src="site-shell.js?v=2026.10.26-global2" defer></script><link rel="stylesheet" href="vault-theme.css?v=2026.10.25-unified"></head><body><header class="topbar"><a class="brand" href="account.html"><span class="brand-mark">LV</span><span><strong>Learning Vault WA</strong><small>Owner setup</small></span></a><nav></nav></header><main class="admin-layout"><section class="admin-hero"><span class="eyebrow">ONE-TIME FIREBASE SETUP</span><h1>Connect your admin account.</h1><p>The website is ready to use your Firebase Authentication and Firestore account permissions.</p></section><section class="admin-gate"><ol><li><strong>Enable email/password login.</strong> In your science-vault-wa Firebase project, open Authentication → Get started → Sign-in method, and enable Email/Password. In Authentication → Settings → Authorized domains, add <code>science-vault.github.io</code>.</li><li><strong>Create the account database.</strong> Open Firestore Database → Create database. Choose production mode and a suitable region. Do not use open test-mode rules.</li><li><strong>Publish the permission rules below.</strong> In Firestore Database → Rules, replace the rules with this complete file, then click Publish.</li><li><strong>Create your owner account.</strong> Open <a href="account.html#signup">Sign up</a>, choose Teacher, and verify your email. On My account, expand Account ID and copy your UID. Existing accounts can finish registration on My account.</li><li><strong>Assign the owner in the console.</strong> In Firestore Database → Data, create collection <code>admins</code>. Set the document ID to your exact Firebase account UID. Add field <code>enabled</code>, type <strong>boolean</strong>, value <strong>true</strong>. Only grant this to your own owner account.</li><li><strong>Open the admin page.</strong> Refresh My account, then open <a href="admin-access.html">Account administration</a>. Select an account, tick its pages, and use Approve &amp; save access. Use Save page access to change permissions later, or Suspend all access to block all content pages.</li></ol><p>Students, teachers, and parents/carers start pending. Parent accounts also need verified email and an owner-approved relationship link. Approve each account in Account administration. Students receive year/subject learning and practice access; teachers receive lessons, assessment builders and class-management access, with vaults and the standalone question database excluded by default. Teachers receive their class code after registration; approved students can join approved teachers using that code. Granting a page never grants administrator powers. Login, privacy and legal pages remain available.</p><p><strong>Files and source on public GitHub remain public.</strong> These rules protect account information and who can edit permissions. Protecting the resource files and page data requires private storage or protected hosting.</p><h2>Firestore security rules</h2><p><a href="firestore.rules" download>Download firestore.rules</a></p><p><strong>Includes verified parent accounts, owner-approved links, student-controlled progress snapshots, private error reports and class progress protection. To activate Stage 10, publish these updated rules in the Firebase console before creating parent links.</strong> Replace the entire Firestore rules document with the current rules below, then publish in Firebase.</p><button type="button" id="copyCurrentRules">Copy current database rules</button><p id="copyRulesStatus" role="status"></p><textarea id="currentDatabaseRules" aria-label="Firestore security rules" readonly style="width:100%;height:440px;padding:16px;font:13px/1.5 monospace;white-space:pre">rules_version = &#x27;2&#x27;;
 service cloud.firestore {
  match /databases/{database}/documents {
   function signedIn() { return request.auth != null; }
   function member() { return get(/databases/$(database)/documents/members/$(request.auth.uid)).data; }
-  function active() { return signedIn() &amp;&amp; member().status == &#x27;active&#x27; &amp;&amp; member().registrationVersion == 2; }
+  function active() { return signedIn() &amp;&amp; member().status == &#x27;active&#x27; &amp;&amp; member().registrationVersion == 2 &amp;&amp; member().role in [&#x27;student&#x27;,&#x27;teacher&#x27;]; }
   function student() { return active() &amp;&amp; member().role == &#x27;student&#x27;; }
   function teacher() { return active() &amp;&amp; member().role == &#x27;teacher&#x27; &amp;&amp; request.auth.token.email_verified == true &amp;&amp; member().permissions.get(&#x27;teacher-classes.html&#x27;,true) == true; }
   function isAdmin() { return signedIn() &amp;&amp; request.auth.token.email_verified == true &amp;&amp; exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &amp;&amp; get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true; }
@@ -15,14 +15,37 @@ service cloud.firestore {
    return d.keys().hasOnly([&#x27;email&#x27;,&#x27;displayName&#x27;,&#x27;role&#x27;,&#x27;status&#x27;,&#x27;permissions&#x27;,&#x27;registrationVersion&#x27;,&#x27;yearGroup&#x27;,&#x27;subjects&#x27;,&#x27;classCode&#x27;,&#x27;createdAt&#x27;,&#x27;updatedAt&#x27;])
     &amp;&amp; d.keys().hasAll([&#x27;email&#x27;,&#x27;displayName&#x27;,&#x27;role&#x27;,&#x27;status&#x27;,&#x27;permissions&#x27;,&#x27;registrationVersion&#x27;,&#x27;yearGroup&#x27;,&#x27;subjects&#x27;,&#x27;classCode&#x27;,&#x27;createdAt&#x27;,&#x27;updatedAt&#x27;])
     &amp;&amp; d.email == request.auth.token.email &amp;&amp; d.displayName is string &amp;&amp; d.displayName.size() &lt;= 60
-    &amp;&amp; d.role in [&#x27;student&#x27;,&#x27;teacher&#x27;] &amp;&amp; d.status == &#x27;pending&#x27; &amp;&amp; d.permissions == {} &amp;&amp; d.registrationVersion == 2
+    &amp;&amp; d.role in [&#x27;student&#x27;,&#x27;teacher&#x27;,&#x27;parent&#x27;] &amp;&amp; d.status == &#x27;pending&#x27; &amp;&amp; d.permissions == {} &amp;&amp; d.registrationVersion == 2
     &amp;&amp; d.classCode is string &amp;&amp; (d.classCode == &#x27;&#x27; || d.classCode.matches(&#x27;^[A-HJ-NP-Z2-9]{8}$&#x27;))
     &amp;&amp; d.subjects is list &amp;&amp; d.subjects.toSet().size() == d.subjects.size()
     &amp;&amp; ((d.role == &#x27;teacher&#x27; &amp;&amp; d.yearGroup == 0 &amp;&amp; d.subjects == [] &amp;&amp; d.classCode.size() == 8)
+     || (d.role == &#x27;parent&#x27; &amp;&amp; d.yearGroup == 0 &amp;&amp; d.subjects == [] &amp;&amp; d.classCode == &#x27;&#x27;)
      || (d.role == &#x27;student&#x27; &amp;&amp; d.yearGroup in [7,8,9,10,11,12]
       &amp;&amp; ((d.yearGroup &lt;= 10 &amp;&amp; d.subjects == []) || (d.yearGroup &gt;= 11 &amp;&amp; d.subjects.size() &gt;= 4 &amp;&amp; d.subjects.size() &lt;= 5
        &amp;&amp; d.subjects.hasOnly([&#x27;Geography ATAR&#x27;,&#x27;Business Management and Enterprise ATAR&#x27;,&#x27;Accounting and Finance ATAR&#x27;,&#x27;Physics ATAR&#x27;,&#x27;Chemistry ATAR&#x27;,&#x27;Biology ATAR&#x27;,&#x27;Human Biology ATAR&#x27;,&#x27;Psychology ATAR&#x27;,&#x27;Mathematics Methods ATAR&#x27;,&#x27;Mathematics Specialist ATAR&#x27;,&#x27;Mathematics Applications ATAR&#x27;,&#x27;English ATAR&#x27;,&#x27;Physical Education Studies ATAR&#x27;])))))
     &amp;&amp; d.updatedAt == request.time;
+  }
+  // Private compact adaptive summaries; no questions or answers.
+  function adaptiveNext(level, correct) {
+   return correct == 3 ? (level &lt; 5 ? level + 1 : 5) : (correct &lt;= 1 ? (level &gt; 1 ? level - 1 : 1) : level);
+  }
+  function validAdaptiveSummary(d) {
+   return d.keys().hasOnly([&#x27;version&#x27;,&#x27;outcomeId&#x27;,&#x27;yearGroup&#x27;,&#x27;course&#x27;,&#x27;startedMs&#x27;,&#x27;completedMs&#x27;,&#x27;levels&#x27;,&#x27;stageCorrect&#x27;,&#x27;repeatCount&#x27;,&#x27;correct&#x27;,&#x27;total&#x27;,&#x27;createdAt&#x27;])
+    &amp;&amp; d.keys().hasAll([&#x27;version&#x27;,&#x27;outcomeId&#x27;,&#x27;yearGroup&#x27;,&#x27;course&#x27;,&#x27;startedMs&#x27;,&#x27;completedMs&#x27;,&#x27;levels&#x27;,&#x27;stageCorrect&#x27;,&#x27;repeatCount&#x27;,&#x27;correct&#x27;,&#x27;total&#x27;,&#x27;createdAt&#x27;])
+    &amp;&amp; d.version == 1 &amp;&amp; d.outcomeId is string &amp;&amp; d.outcomeId.matches(&#x27;^[a-z0-9-]{1,80}$&#x27;)
+    &amp;&amp; d.yearGroup == member().yearGroup &amp;&amp; d.course is string &amp;&amp; d.course.size() &lt;= 120
+    &amp;&amp; (member().yearGroup &lt;= 10 || d.course in member().subjects)
+    &amp;&amp; d.startedMs is int &amp;&amp; d.startedMs &gt; 0 &amp;&amp; d.startedMs &lt;= 4102444800000
+    &amp;&amp; d.completedMs is int &amp;&amp; d.completedMs &gt;= d.startedMs &amp;&amp; d.completedMs &lt;= 4102444800000
+    &amp;&amp; d.levels is list &amp;&amp; d.levels.size() == 3 &amp;&amp; d.levels[0] == 3 &amp;&amp; d.levels[1] is int &amp;&amp; d.levels[2] is int
+    &amp;&amp; d.stageCorrect is list &amp;&amp; d.stageCorrect.size() == 3
+    &amp;&amp; d.stageCorrect[0] is int &amp;&amp; d.stageCorrect[0] &gt;= 0 &amp;&amp; d.stageCorrect[0] &lt;= 3
+    &amp;&amp; d.stageCorrect[1] is int &amp;&amp; d.stageCorrect[1] &gt;= 0 &amp;&amp; d.stageCorrect[1] &lt;= 3
+    &amp;&amp; d.stageCorrect[2] is int &amp;&amp; d.stageCorrect[2] &gt;= 0 &amp;&amp; d.stageCorrect[2] &lt;= 3
+    &amp;&amp; d.levels[1] == adaptiveNext(d.levels[0],d.stageCorrect[0]) &amp;&amp; d.levels[2] == adaptiveNext(d.levels[1],d.stageCorrect[1])
+    &amp;&amp; d.repeatCount is int &amp;&amp; d.repeatCount &gt;= 0 &amp;&amp; d.repeatCount &lt;= 9
+    &amp;&amp; d.total == 9 &amp;&amp; d.correct is int &amp;&amp; d.correct == d.stageCorrect[0] + d.stageCorrect[1] + d.stageCorrect[2]
+    &amp;&amp; d.createdAt == request.time;
   }
   match /admins/{uid} { allow get: if signedIn() &amp;&amp; request.auth.uid == uid; allow list, write: if false; }
   match /members/{uid} {
@@ -54,6 +77,15 @@ service cloud.firestore {
      &amp;&amp; request.resource.data.title is string &amp;&amp; request.resource.data.title.size() &lt;= 180
      &amp;&amp; request.resource.data.updatedAt == request.time;
     allow delete: if false;
+   }
+   // Account-private reports are not readable by a class teacher or parent.
+   match /adaptiveReports/{attemptId} {
+    allow read: if student() &amp;&amp; request.auth.uid == uid;
+    allow create: if student() &amp;&amp; request.auth.uid == uid
+     &amp;&amp; member().permissions.get(&#x27;adaptive-assessment.html&#x27;,true) == true
+     &amp;&amp; attemptId.matches(&#x27;^[a-z0-9-]{1,100}$&#x27;)
+     &amp;&amp; validAdaptiveSummary(request.resource.data);
+    allow update, delete: if false;
    }
    match /enrollments/{code} {
     allow read: if signedIn() &amp;&amp; request.auth.uid == uid;
@@ -142,6 +174,66 @@ service cloud.firestore {
     allow update, delete: if false;
    }
   }
+
+  // Verified parent accounts have a separate role; no access to private member reports,
+  // other students&#x27; class records or school/community rankings.
+  function parentAccount() {
+   return signedIn() &amp;&amp; request.auth.token.email_verified == true &amp;&amp; member().role == &#x27;parent&#x27;
+    &amp;&amp; member().status == &#x27;active&#x27; &amp;&amp; member().registrationVersion == 2
+    &amp;&amp; member().permissions.get(&#x27;parent-dashboard.html&#x27;,true) == true;
+  }
+  function sharingStudent() { return student() &amp;&amp; member().permissions.get(&#x27;parent-sharing.html&#x27;,true) == true; }
+  function linkedMember(uid,role) {
+   let m = get(/databases/$(database)/documents/members/$(uid)).data;
+   return m.role == role &amp;&amp; m.status == &#x27;active&#x27; &amp;&amp; m.registrationVersion == 2;
+  }
+  function parentLink(id) { return get(/databases/$(database)/documents/parentLinks/$(id)).data; }
+  function validParentLink(id,d) {
+   return d.keys().hasOnly([&#x27;parentUid&#x27;,&#x27;studentUid&#x27;,&#x27;parentName&#x27;,&#x27;studentName&#x27;,&#x27;createdAt&#x27;])
+    &amp;&amp; d.keys().hasAll([&#x27;parentUid&#x27;,&#x27;studentUid&#x27;,&#x27;parentName&#x27;,&#x27;studentName&#x27;,&#x27;createdAt&#x27;])
+    &amp;&amp; d.parentUid is string &amp;&amp; d.parentUid.matches(&#x27;^[A-Za-z0-9_-]{1,128}$&#x27;)
+    &amp;&amp; d.studentUid is string &amp;&amp; d.studentUid.matches(&#x27;^[A-Za-z0-9_-]{1,128}$&#x27;)
+    &amp;&amp; d.parentUid != d.studentUid &amp;&amp; id == d.parentUid + &#x27;~&#x27; + d.studentUid
+    &amp;&amp; linkedMember(d.parentUid,&#x27;parent&#x27;) &amp;&amp; linkedMember(d.studentUid,&#x27;student&#x27;)
+    &amp;&amp; d.parentName == get(/databases/$(database)/documents/members/$(d.parentUid)).data.displayName
+    &amp;&amp; d.studentName == get(/databases/$(database)/documents/members/$(d.studentUid)).data.displayName
+    &amp;&amp; d.createdAt == request.time;
+  }
+  function validParentSnapshot(id,d) {
+   let l = parentLink(id);
+   return d.keys().hasOnly([&#x27;version&#x27;,&#x27;studentUid&#x27;,&#x27;parentUid&#x27;,&#x27;yearGroup&#x27;,&#x27;rows&#x27;,&#x27;publishedAt&#x27;])
+    &amp;&amp; d.keys().hasAll([&#x27;version&#x27;,&#x27;studentUid&#x27;,&#x27;parentUid&#x27;,&#x27;yearGroup&#x27;,&#x27;rows&#x27;,&#x27;publishedAt&#x27;])
+    &amp;&amp; d.version == 1 &amp;&amp; d.studentUid == request.auth.uid &amp;&amp; d.studentUid == l.studentUid
+    &amp;&amp; d.parentUid == l.parentUid &amp;&amp; d.yearGroup == member().yearGroup
+    &amp;&amp; d.rows is list &amp;&amp; d.rows.size() &lt;= 91
+    &amp;&amp; d.publishedAt == request.time &amp;&amp; d.publishedAt &gt;= l.createdAt;
+  }
+  function parentReportReader(id) {
+   let l = parentLink(id);
+   return (sharingStudent() &amp;&amp; l.studentUid == request.auth.uid)
+    || (parentAccount() &amp;&amp; l.parentUid == request.auth.uid &amp;&amp; linkedMember(l.studentUid,&#x27;student&#x27;));
+  }
+  match /parentLinks/{id} {
+   allow get, list: if isAdmin() || (parentAccount() &amp;&amp; resource.data.parentUid == request.auth.uid)
+    || (student() &amp;&amp; resource.data.studentUid == request.auth.uid);
+   allow create: if isAdmin() &amp;&amp; validParentLink(id,request.resource.data);
+   allow update: if false;
+   allow delete: if isAdmin();
+   match /report/{reportId} {
+    allow get: if reportId == &#x27;current&#x27; &amp;&amp; parentReportReader(id)
+     &amp;&amp; (!exists(/databases/$(database)/documents/parentLinks/$(id)/report/$(reportId))
+      || (resource.data.studentUid == parentLink(id).studentUid
+       &amp;&amp; resource.data.parentUid == parentLink(id).parentUid
+       &amp;&amp; resource.data.publishedAt &gt;= parentLink(id).createdAt));
+    allow list: if false;
+    allow create, update: if reportId == &#x27;current&#x27; &amp;&amp; sharingStudent()
+     &amp;&amp; parentLink(id).studentUid == request.auth.uid &amp;&amp; linkedMember(parentLink(id).parentUid,&#x27;parent&#x27;)
+     &amp;&amp; validParentSnapshot(id,request.resource.data);
+    // Students can withdraw the current share. The administrator can remove it when revoking a link.
+    allow delete: if reportId == &#x27;current&#x27; &amp;&amp; (isAdmin() || (signedIn() &amp;&amp; parentLink(id).studentUid == request.auth.uid));
+   }
+  }
+
   // Quiz Battle: class-bound rooms, immutable server-timed answers, teacher scoring.
   function battle(code) { return get(/databases/$(database)/documents/quizBattles/$(code)).data; }
   function battleFresh(d) { return request.time &lt; d.createdAt + duration.value(12,&#x27;h&#x27;); }

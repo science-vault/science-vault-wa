@@ -484,3 +484,6 @@ require('./adaptive-admin-map.test.cjs');
 
 // Verify teacher intervention grouping, permissions and curriculum mapping.
 require('./intervention-planner.test.cjs');
+
+// Parent role, compact report validation and parent consent / revocation regressions.
+require('./parent-dashboard.test.cjs');

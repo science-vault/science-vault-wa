@@ -435,5 +435,8 @@ export const PAGES=[
     "group": "Classes and progress",
     "studentDefault": false,
     "teacherDefault": true
-  }
+  },
+  {"id":"parent-dashboard.html","label":"Parent / carer dashboard","group":"Classes and progress","studentDefault":false,"teacherDefault":false},
+  {"id":"parent-sharing.html","label":"Share progress with a parent / carer","group":"Classes and progress","studentDefault":true,"teacherDefault":false},
+  {"id":"admin-parent-links.html","label":"Parent / carer links (Admin)","group":"Administration","studentDefault":false,"teacherDefault":false,"adminOnly":true}
 ];

@@ -3,7 +3,7 @@ service cloud.firestore {
  match /databases/{database}/documents {
   function signedIn() { return request.auth != null; }
   function member() { return get(/databases/$(database)/documents/members/$(request.auth.uid)).data; }
-  function active() { return signedIn() && member().status == 'active' && member().registrationVersion == 2; }
+  function active() { return signedIn() && member().status == 'active' && member().registrationVersion == 2 && member().role in ['student','teacher']; }
   function student() { return active() && member().role == 'student'; }
   function teacher() { return active() && member().role == 'teacher' && request.auth.token.email_verified == true && member().permissions.get('teacher-classes.html',true) == true; }
   function isAdmin() { return signedIn() && request.auth.token.email_verified == true && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true; }
@@ -15,10 +15,11 @@ service cloud.firestore {
    return d.keys().hasOnly(['email','displayName','role','status','permissions','registrationVersion','yearGroup','subjects','classCode','createdAt','updatedAt'])
     && d.keys().hasAll(['email','displayName','role','status','permissions','registrationVersion','yearGroup','subjects','classCode','createdAt','updatedAt'])
     && d.email == request.auth.token.email && d.displayName is string && d.displayName.size() <= 60
-    && d.role in ['student','teacher'] && d.status == 'pending' && d.permissions == {} && d.registrationVersion == 2
+    && d.role in ['student','teacher','parent'] && d.status == 'pending' && d.permissions == {} && d.registrationVersion == 2
     && d.classCode is string && (d.classCode == '' || d.classCode.matches('^[A-HJ-NP-Z2-9]{8}$'))
     && d.subjects is list && d.subjects.toSet().size() == d.subjects.size()
     && ((d.role == 'teacher' && d.yearGroup == 0 && d.subjects == [] && d.classCode.size() == 8)
+     || (d.role == 'parent' && d.yearGroup == 0 && d.subjects == [] && d.classCode == '')
      || (d.role == 'student' && d.yearGroup in [7,8,9,10,11,12]
       && ((d.yearGroup <= 10 && d.subjects == []) || (d.yearGroup >= 11 && d.subjects.size() >= 4 && d.subjects.size() <= 5
        && d.subjects.hasOnly(['Geography ATAR','Business Management and Enterprise ATAR','Accounting and Finance ATAR','Physics ATAR','Chemistry ATAR','Biology ATAR','Human Biology ATAR','Psychology ATAR','Mathematics Methods ATAR','Mathematics Specialist ATAR','Mathematics Applications ATAR','English ATAR','Physical Education Studies ATAR'])))))
@@ -173,6 +174,66 @@ service cloud.firestore {
     allow update, delete: if false;
    }
   }
+
+  // Verified parent accounts have a separate role; no access to private member reports,
+  // other students' class records or school/community rankings.
+  function parentAccount() {
+   return signedIn() && request.auth.token.email_verified == true && member().role == 'parent'
+    && member().status == 'active' && member().registrationVersion == 2
+    && member().permissions.get('parent-dashboard.html',true) == true;
+  }
+  function sharingStudent() { return student() && member().permissions.get('parent-sharing.html',true) == true; }
+  function linkedMember(uid,role) {
+   let m = get(/databases/$(database)/documents/members/$(uid)).data;
+   return m.role == role && m.status == 'active' && m.registrationVersion == 2;
+  }
+  function parentLink(id) { return get(/databases/$(database)/documents/parentLinks/$(id)).data; }
+  function validParentLink(id,d) {
+   return d.keys().hasOnly(['parentUid','studentUid','parentName','studentName','createdAt'])
+    && d.keys().hasAll(['parentUid','studentUid','parentName','studentName','createdAt'])
+    && d.parentUid is string && d.parentUid.matches('^[A-Za-z0-9_-]{1,128}$')
+    && d.studentUid is string && d.studentUid.matches('^[A-Za-z0-9_-]{1,128}$')
+    && d.parentUid != d.studentUid && id == d.parentUid + '~' + d.studentUid
+    && linkedMember(d.parentUid,'parent') && linkedMember(d.studentUid,'student')
+    && d.parentName == get(/databases/$(database)/documents/members/$(d.parentUid)).data.displayName
+    && d.studentName == get(/databases/$(database)/documents/members/$(d.studentUid)).data.displayName
+    && d.createdAt == request.time;
+  }
+  function validParentSnapshot(id,d) {
+   let l = parentLink(id);
+   return d.keys().hasOnly(['version','studentUid','parentUid','yearGroup','rows','publishedAt'])
+    && d.keys().hasAll(['version','studentUid','parentUid','yearGroup','rows','publishedAt'])
+    && d.version == 1 && d.studentUid == request.auth.uid && d.studentUid == l.studentUid
+    && d.parentUid == l.parentUid && d.yearGroup == member().yearGroup
+    && d.rows is list && d.rows.size() <= 91
+    && d.publishedAt == request.time && d.publishedAt >= l.createdAt;
+  }
+  function parentReportReader(id) {
+   let l = parentLink(id);
+   return (sharingStudent() && l.studentUid == request.auth.uid)
+    || (parentAccount() && l.parentUid == request.auth.uid && linkedMember(l.studentUid,'student'));
+  }
+  match /parentLinks/{id} {
+   allow get, list: if isAdmin() || (parentAccount() && resource.data.parentUid == request.auth.uid)
+    || (student() && resource.data.studentUid == request.auth.uid);
+   allow create: if isAdmin() && validParentLink(id,request.resource.data);
+   allow update: if false;
+   allow delete: if isAdmin();
+   match /report/{reportId} {
+    allow get: if reportId == 'current' && parentReportReader(id)
+     && (!exists(/databases/$(database)/documents/parentLinks/$(id)/report/$(reportId))
+      || (resource.data.studentUid == parentLink(id).studentUid
+       && resource.data.parentUid == parentLink(id).parentUid
+       && resource.data.publishedAt >= parentLink(id).createdAt));
+    allow list: if false;
+    allow create, update: if reportId == 'current' && sharingStudent()
+     && parentLink(id).studentUid == request.auth.uid && linkedMember(parentLink(id).parentUid,'parent')
+     && validParentSnapshot(id,request.resource.data);
+    // Students can withdraw the current share. The administrator can remove it when revoking a link.
+    allow delete: if reportId == 'current' && (isAdmin() || (signedIn() && parentLink(id).studentUid == request.auth.uid));
+   }
+  }
+
   // Quiz Battle: class-bound rooms, immutable server-timed answers, teacher scoring.
   function battle(code) { return get(/databases/$(database)/documents/quizBattles/$(code)).data; }
   function battleFresh(d) { return request.time < d.createdAt + duration.value(12,'h'); }
