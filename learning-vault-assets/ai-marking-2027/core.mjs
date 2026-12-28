@@ -11,8 +11,9 @@ export function validateRubric(r){
  for(const c of r.criteria){if(!id(c.id)||seen.has(c.id)||!integer(c.marks,1,r.marks)||!string(c.description,1200))return false;seen.add(c.id);total+=c.marks}
  return total===r.marks;
 }
+export function sourceBank(q){if(typeof q?.bankFile==='string'&&q.bankFile)return q.bankFile;if(['Physics','Human Biology'].includes(q?.subject)&&Number.isInteger(q.examYear)&&/^\d{1,4}$/.test(String(q.units).replace(/\D/g,'')))return 'practice-studio-'+(q.subject==='Physics'?'physics':'human-biology')+'-'+q.examYear+'-u'+String(q.units).replace(/\D/g,'')+'.json';return null}
 export function validateSource(r,q){
- return validateRubric(r)&&q&&q.id===r.id&&q.year===r.year&&q.subject===r.subject&&q.bankFile===r.bank&&q.sourceKeyFile===r.sourceKey&&q.marks===r.marks&&sourceRevision(q)===r.sourceRevision&&q.markingMode==='manual'&&!q.options?.length&&!q.figures&&string(q.answerHtml,30000)&&string(q.text,10000)&&!/<(?:img|svg|canvas|math)\b/i.test(q.html||'')&&!/<(?:img|svg|canvas)\b/i.test(q.answerHtml);
+ return validateRubric(r)&&q&&q.id===r.id&&q.year===r.year&&q.subject===r.subject&&sourceBank(q)===r.bank&&q.sourceKeyFile===r.sourceKey&&q.marks===r.marks&&sourceRevision(q)===r.sourceRevision&&q.markingMode==='manual'&&!q.scsa?.optional&&!q.scsa?.foundation&&!q.options?.length&&!q.figures&&string(q.answerHtml,30000)&&string(q.text,10000)&&!/<(?:img|svg|canvas|math)\b/i.test(q.html||'')&&!/<(?:img|svg|canvas)\b/i.test(q.answerHtml);
 }
 export function makeRequest(r,q,response){
  if(!validateSource(r,q))throw Error('Source or rubric does not match. Teacher review required.');
