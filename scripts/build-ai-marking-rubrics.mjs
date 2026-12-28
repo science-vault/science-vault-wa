@@ -2,7 +2,7 @@
 import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {rubrics as curated} from '../learning-vault-assets/ai-marking-2027/pilot-rubrics.mjs';
-import {sourceBank,sourceRevision,validateSource} from '../learning-vault-assets/ai-marking-2027/core.mjs';
+import {sourceBank,sourceRevision,validateSource,sourceText,sourcePrompt} from '../learning-vault-assets/ai-marking-2027/core.mjs';
 const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',times:'×',minus:'−',deg:'°'};
 export function plain(s){return String(s??'').replace(/<\/?(?:br|p|div|li)\b[^>]*>/gi,' ').replace(/<[^>]*>/g,'').replace(/&(#x[\da-f]+|#\d+|[a-z][a-z\d]*);/gi,(all,x)=>{if(x[0]!=='#')return entities[x.toLowerCase()]??all;const n=x[1].toLowerCase()==='x'?parseInt(x.slice(2),16):Number(x.slice(1));return Number.isInteger(n)&&n>=0&&n<=0x10ffff?String.fromCodePoint(n):all}).replace(/\s+/g,' ').trim()}
 const visual=/<(?:img|svg|canvas|math|object|iframe|video|audio|script|style)\b/i;
@@ -33,15 +33,120 @@ export function extract(q,bank){
  const r={id:q.id,sourceRevision:sourceRevision(q),version:1,year:q.year,subject:q.subject,bank,sourceKey:q.sourceKeyFile,marks:q.marks,criteria};
  return validateSource(r,q)?r:null;
 }
+
+// Stage 3: method/extended tables, explicit worked-step allocations, and complete holistic bands.
+const missingVisual=/\b(?:draw|sketch|plot|label|annotate|graph|diagram|photograph|refer to question|previous question|shown above|shown opposite)\b/i;
+const disallowedMarkup=/<(?:img|svg|canvas|object|iframe|video|audio|script|style)\b/i;
+const ambiguous=/\b(?:any\s+\d|any\s+(?:one|two|three|four)|maximum|up to|either|alternative|mark range|no attempt|incorrect attempt|limited description|brief description|detailed description|otherwise)\b/i;
+const markValue=s=>{const m=s.match(/^(\d+)(?:\s+marks?)?$/i);return m?Number(m[1]):null};
+const totalLabel=s=>/^total(?: marks?)?\s*:?\s*$/i.test(s);
+function rawRows(t){
+ if(/<table\b[\s\S]*<table\b/i.test(t))return null;
+ const out=[...t.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(r=>[...r[1].matchAll(/<(td|th)\b([^>]*)>([\s\S]*?)<\/\1>/gi)].map(c=>({attrs:c[2],text:sourceText(c[3])})));
+ return out.length&&out.every(r=>r.length&&r.every(c=>c.text!==null))?out:null;
+}
+function advancedBase(q,bank){
+ if(!q?.sourceKeyFile||q.markingMode!=='manual'||q.options?.length||q.figures||q.scsa?.optional||q.scsa?.foundation||q.typedAnswers?.fullQuestion||!Number.isInteger(q.marks)||q.marks<1||q.marks>20||!q.html||!q.answerHtml||disallowedMarkup.test(q.html)||disallowedMarkup.test(q.answerHtml)||uncertain.test(plain(q.answerHtml)))return null;
+ const prompt=sourcePrompt(q);if(!prompt||missingVisual.test(prompt)||/\b(?:figure|image|chart|table)\s+(?:below|above|provided|shown)\b/i.test(prompt)&&!/<table\b/i.test(q.html))return null;
+ return {id:q.id,sourceRevision:sourceRevision(q),version:1,year:q.year,subject:q.subject,bank,sourceKey:q.sourceKeyFile,marks:q.marks};
+}
+function complete(base,q,criteria,format){
+ if(!criteria?.length||criteria.length>20||criteria.reduce((n,c)=>n+c.marks,0)!==q.marks||new Set(criteria.map(c=>c.description)).size!==criteria.length)return null;
+ const r={...base,format,criteria};return validateSource(r,q)?r:null;
+}
+function pointTables(tables){
+ const criteria=[];
+ for(const [i,t] of tables.entries()){
+  if(/\b(?:rowspan|colspan)\s*=/i.test(t))return null;
+  const rows=rawRows(t);if(!rows||rows.some(r=>r.length!==2))return null;
+  let sum=0,index=0;
+  for(const [j,r] of rows.entries()){
+   const [desc,mark]=r.map(c=>c.text);
+   if(j===0&&/^(?:description|criteria|criterion|marking criteria)$/i.test(desc)&&/^marks?$/i.test(mark))continue;
+   const n=markValue(mark);if(n===null)return null;
+   if(totalLabel(desc)){if(j!==rows.length-1||n!==sum)return null;continue}
+   if(n<1||n>6||!desc||desc.length>1800||ambiguous.test(desc))return null;
+   sum+=n;criteria.push({id:'t'+(i+1)+'c'+(++index),description:(tables.length>1?'Marking table '+(i+1)+': ':'')+desc,marks:n});
+  }
+  if(!sum)return null;
+ }
+ return criteria;
+}
+function methodParts(tables){
+ if(tables.length!==1||/\b(?:rowspan|colspan)\s*=/i.test(tables[0]))return null;
+ const rows=rawRows(tables[0]);if(!rows||rows.length<2||rows.some(r=>r.length!==3))return null;
+ const [a,b,c]=rows[0].map(x=>x.text);if(!/^part$/i.test(a)||!/^worked solution and marking criteria$/i.test(b)||!/^marks?$/i.test(c))return null;
+ const criteria=[],labels=new Set();
+ for(const [j,r] of rows.slice(1).entries()){
+  const [part,desc,mark]=r.map(x=>x.text),n=markValue(mark);
+  if(n===null||n<1||n>20||!desc||desc.length>1850||(!part&&rows.length>2)||labels.has(part))return null;
+  labels.add(part);criteria.push({id:'part'+(j+1),marks:n,description:(part?'Part '+part+': ':'')+desc+'\nSource marks for this whole part: '+n+'. Apply the source’s stated method criteria; do not infer extra split marks.'});
+ }
+ return criteria;
+}
+function holistic(tables,total){
+ if(tables.length!==1)return null;const rows=rawRows(tables[0]);if(!rows||rows.length<3)return null;
+ if(rows[0].length!==2||!/^(?:description|criteria|criterion|marking criteria)$/i.test(rows[0][0].text)||!/^marks?$/i.test(rows[0][1].text))return null;
+ const bands=[],notes=[];let after=false;
+ for(const r of rows.slice(1)){
+  if(r.length===2){
+   if(after||r.some(x=>/\b(?:colspan|rowspan)\s*=/i.test(x.attrs)))return null;
+   const [desc,mark]=r.map(c=>c.text),n=markValue(mark);
+   if(totalLabel(desc)){if(n!==total||!bands.length)return null;after=true;continue}
+   if(n===null||!desc||n!==total-bands.length)return null;
+   bands.push({n,desc});
+  }else if(r.length===1&&/\bcolspan=["']?2(?:["'\s]|$)/i.test(r[0].attrs)&&bands.length>=total){
+   after=true;notes.push(r[0].text);
+  }else return null;
+ }
+ if(total<2||!bands.length||bands[0].n!==total||![0,1].includes(bands.at(-1).n))return null;
+ // Consecutive mutually exclusive levels, not additive points; notes are source examples only.
+ const desc='Select ONE performance band, not the sum of bands:\n'+bands.map(b=>b.n+' marks: '+b.desc).join('\n')+(notes.length?'\nSource examples / notes (not separate marks): '+notes.join('\n'):'');
+ return desc.length<=5000?[{id:'band',marks:total,description:desc}]:null;
+}
+function workedSteps(q){
+ const m=q.answerHtml.match(/<h3\b[^>]*>\s*Worked solution\s*<\/h3>([\s\S]*?)<h3\b[^>]*>\s*Marking guidance\s*<\/h3>([\s\S]*)$/i);if(!m)return null;
+ const body=sourceText(m[1]),guidance=sourceText(m[2]);if(!body||!guidance||!new RegExp('^Maximum\\s+'+q.marks+'\\s+marks?\\b','i').test(guidance))return null;
+ const marks=[...body.matchAll(/\[(\d+)\]/g)];if(!marks.length||marks.length>20)return null;
+ let end=0;const criteria=[];
+ for(const [i,v] of marks.entries()){
+  const desc=body.slice(end,v.index).trim(),n=Number(v[1]);if(!desc||desc.length>1850||n<1||n>20||/\[[^\]]+\]/.test(desc))return null;
+  criteria.push({id:'step'+(i+1),marks:n,description:desc});end=v.index+v[0].length;
+ }
+ // Do not silently discard unallocated worked solution or ambiguous bracket marks.
+ if(body.slice(end).trim()&&!/^(?:Accept\b|Equivalent\b|Outcome depends\b)/i.test(body.slice(end).trim()))return null;
+ if(body.slice(end).trim())criteria.at(-1).description+='\nSource note (no separate marks): '+body.slice(end).trim();
+ return criteria;
+}
+export function extractAdvanced(q,bank){
+ const base=advancedBase(q,bank);if(!base)return null;
+ const tables=q.answerHtml.match(/<table\b[^>]*>[\s\S]*?<\/table>/gi)||[];
+ if(tables.length>0&&tables.length<=10){
+  const bands=complete(base,q,holistic(tables,q.marks),'holistic-bands');if(bands)return bands;
+  const parts=complete(base,q,methodParts(tables),'method-table');if(parts)return parts;
+  const points=complete(base,q,pointTables(tables),/<math\b/i.test(q.answerHtml)||/\b(?:calculate|determine|solve|formula|working|equation)\b/i.test(q.text)?'method-table':'extended-points');if(points)return points;
+ }
+ if(!tables.length)return complete(base,q,workedSteps(q),'worked-steps');
+ return null;
+}
+function reviewReason(q){
+ if(!q.sourceKeyFile||!q.answerHtml)return 'Missing source key or source key filename';
+ if(q.figures||disallowedMarkup.test(q.html)||disallowedMarkup.test(q.answerHtml)||missingVisual.test(q.text))return 'Figure, graph or practical response requires dedicated review';
+ if(!Number.isInteger(q.marks)||q.marks<1||q.marks>20)return 'Mark total outside pilot limits';
+ if(!sourcePrompt(q))return 'Source notation or layout cannot be preserved safely';
+ if(uncertain.test(plain(q.answerHtml)))return 'Source key flagged for teacher review';
+ return 'No complete explicit mark allocation detected';
+}
+
 export function build(root){
  const read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p)),ctx=vm.createContext({});
  vm.runInContext(read('practice-studio-catalog.js'),ctx);
  const ad='learning-vault-assets/adaptive-2027/studio-banks/',ctx2=vm.createContext({});
  vm.runInContext(read(ad+'index.js'),ctx2);
  const scoreIds=new Set(ctx2.LVAdaptiveStudio2027.courses.flatMap(e=>json(ad+e.file).scopes.flatMap(s=>s.questions.map(q=>q.studio?.id).filter(Boolean))));
- const rows=ctx.PracticeStudioCatalog.indices.flatMap(p=>json(p)),seen=new Set(),byId=new Map(),hashes=new Set(),cache=new Map(),records=[],stats={source:0,alreadyScored:0,curated:0,extracted:0,needsReview:0,unsupported:0,subjects:{},years:{}};
+ const rows=ctx.PracticeStudioCatalog.indices.flatMap(p=>json(p)),seen=new Set(),byId=new Map(),hashes=new Set(),cache=new Map(),records=[],reviewQueue=[],stats={source:0,alreadyScored:0,curated:0,extracted:0,needsReview:0,unsupported:0,subjects:{},years:{},formats:{},reviewReasons:{}};
  const load=bank=>{if(!cache.has(bank)){if(!/^practice-studio-[a-z0-9-]+\.json$/.test(bank))throw Error('Invalid source path');cache.set(bank,new Map(json(bank).map(q=>[q.id,q])))}return cache.get(bank)};
- const add=(r,q,kind)=>{records.push({...r,kind,title:q.text,scopeTopics:q.topics||[],approval:'draft-review-required'});stats[kind]++;stats.subjects[r.subject]=(stats.subjects[r.subject]||0)+1;stats.years[r.year]=(stats.years[r.year]||0)+1};
+ const add=(r,q,kind)=>{records.push({...r,kind,title:q.text,scopeTopics:q.topics||[],approval:'draft-review-required'});stats[kind]++;const format=r.format||(kind==='curated'?'curated':'explicit-points');stats.formats[format]=(stats.formats[format]||0)+1;stats.subjects[r.subject]=(stats.subjects[r.subject]||0)+1;stats.years[r.year]=(stats.years[r.year]||0)+1};
  // Preserve curated drafts only when their complete frozen key matches. No mark splitting inferred.
  const curatedByID=new Map(curated.map(r=>[r.id,r]));
  for(const m of rows){
@@ -52,13 +157,13 @@ export function build(root){
   const q=load(bank).get(m.id);if(!q||q.id!==m.id||q.year!==m.year||q.subject!==m.subject||q.marks!==m.marks||q.markingMode!=='manual'||(m.sourceKeyFile&&m.sourceKeyFile!==q.sourceKeyFile)){stats.unsupported++;continue}
   const r=curatedByID.get(m.id);
   if(r){if(!validateSource(r,q))throw Error('Curated rubric source changed: '+r.id);add(r,q,'curated');continue}
-  const draft=extract(q,bank);
-  if(draft)add(draft,q,'extracted');else stats.needsReview++;
+  const draft=extract(q,bank)||extractAdvanced(q,bank);
+  if(draft)add(draft,q,'extracted');else{stats.needsReview++;const reason=reviewReason(q);stats.reviewReasons[reason]=(stats.reviewReasons[reason]||0)+1;reviewQueue.push({id:q.id,year:q.year,subject:q.subject,bank,sourceKey:q.sourceKeyFile||null,marks:q.marks,title:String(q.text||'').slice(0,400),reason});}
  }
  for(const r of curated){if(!seen.has(r.id))throw Error('Curated rubric not found in Practice Studio index: '+r.id)}
  records.sort((a,b)=>a.year-b.year||a.subject.localeCompare(b.subject)||a.id.localeCompare(b.id));
  const out=path.join(root,'learning-vault-assets/ai-marking-2027/rubric-bank.json');
- fs.writeFileSync(out,JSON.stringify({version:1,stats,records}));
+ fs.writeFileSync(out,JSON.stringify({version:1,stats,records,reviewQueue}));
  console.log('AI marking rubric audit:',JSON.stringify(stats));return {stats,records};
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url)build(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'));

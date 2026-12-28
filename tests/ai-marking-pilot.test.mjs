@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {rubrics} from '../learning-vault-assets/ai-marking-2027/pilot-rubrics.mjs';
-import {validateRubric,validateSource,makeRequest,evaluateDraft,teacherReview,estimate} from '../learning-vault-assets/ai-marking-2027/core.mjs';
-import {extract} from '../scripts/build-ai-marking-rubrics.mjs';
+import {validateRubric,validateSource,makeRequest,evaluateDraft,teacherReview,estimate,sourceText,sourcePrompt} from '../learning-vault-assets/ai-marking-2027/core.mjs';
+import {extract,extractAdvanced} from '../scripts/build-ai-marking-rubrics.mjs';
 import {makeMarkingService} from '../scripts/ai-marking-service.mjs';
 const source=r=>JSON.parse(fs.readFileSync(new URL('../'+r.bank,import.meta.url),'utf8')).find(q=>q.id===r.id);
 test('each pilot rubric is bound to the original source key and total marks',()=>{for(const r of rubrics){assert.ok(validateRubric(r),r.id);const q=source(r);assert.ok(validateSource(r,q),r.id);assert.ok(!validateSource(r,{...q,sourceKeyFile:'other'}));assert.ok(!validateSource(r,{...q,marks:r.marks+1}));assert.ok(!validateSource(r,{...q,answerHtml:q.answerHtml+'changed'}));assert.ok(!validateRubric({...r,marks:r.marks+1}));}});
@@ -18,5 +18,17 @@ test('generated bank is source-bound, unique, review-only and excludes scored ad
  const dir=new URL('../learning-vault-assets/ai-marking-2027/rubric-bank.json',import.meta.url);if(!fs.existsSync(dir)){if(process.env.LV_AI_PILOT_PARTIAL==='1')return;throw Error('Build the rubric bank first.')}
  const b=JSON.parse(fs.readFileSync(dir,'utf8'));const counts=new Set();const cache=new Map();const ad=new URL('../learning-vault-assets/adaptive-2027/studio-banks/',import.meta.url);const idx=JSON.parse(fs.readFileSync(new URL('index.js',ad),'utf8').replace(/^globalThis.LVAdaptiveStudio2027=/,'').replace(/;\s*$/,''));const scored=new Set(idx.courses.flatMap(e=>JSON.parse(fs.readFileSync(new URL(e.file,ad),'utf8')).scopes.flatMap(s=>s.questions.map(q=>q.studio.id))));
  for(const r of b.records){assert.ok(!counts.has(r.id)&&!scored.has(r.id),r.id);counts.add(r.id);if(!cache.has(r.bank))cache.set(r.bank,JSON.parse(fs.readFileSync(new URL('../'+r.bank,import.meta.url),'utf8')));const q=cache.get(r.bank).find(x=>x.id===r.id);assert.ok(validateSource(r,q),r.id);assert.equal(r.approval,'draft-review-required');assert.ok(['curated','extracted'].includes(r.kind));}
- assert.equal(b.records.length,b.stats.curated+b.stats.extracted);assert.equal(b.stats.source, b.stats.alreadyScored+b.stats.curated+b.stats.extracted+b.stats.needsReview+b.stats.unsupported);assert.ok(Object.keys(b.stats.subjects).length>=5);assert.ok(b.stats.extracted>0);
+ assert.equal(b.records.length,b.stats.curated+b.stats.extracted);assert.equal(b.stats.source, b.stats.alreadyScored+b.stats.curated+b.stats.extracted+b.stats.needsReview+b.stats.unsupported);assert.ok(Object.keys(b.stats.subjects).length>=5);assert.ok(b.stats.extracted>0);assert.ok(b.records.some(r=>r.format==='method-table'));assert.ok(b.records.some(r=>r.format==='holistic-bands'));assert.equal(b.reviewQueue.length,b.stats.needsReview);assert.equal(Object.values(b.stats.reviewReasons).reduce((a,n)=>a+n,0),b.stats.needsReview);for(const v of b.reviewQueue)assert.ok(!counts.has(v.id)&&!scored.has(v.id));
+});
+test('source math and data tables retain exact annotation and reject unsupported notation',()=>{
+ const q={html:'<p>Use <math><semantics><mfrac><mi>a</mi><mi>b</mi></mfrac><annotation encoding="application/x-tex">\\frac{a}{b}</annotation></semantics></math>.</p><p>x<sup>2</sup> and H<sub>2</sub>O.</p><table><tr><th>Time</th><th>Distance</th></tr><tr><td>1</td><td>4</td></tr></table>'};
+ const prompt=sourcePrompt(q);assert.ok(prompt.includes('\\frac{a}{b}'));assert.ok(prompt.includes('x^(2)'));assert.ok(prompt.includes('H_(2)O'));assert.ok(prompt.includes('Time | Distance'));assert.equal(sourceText('<math><mfrac><mi>a</mi><mi>b</mi></mfrac></math>'),null);assert.equal(sourcePrompt({html:'<p><img src="x"></p>'}),null);assert.equal(sourcePrompt({html:'<table><tr><td colspan="2">x</td></tr></table>'}),null);
+});
+test('advanced rubric extraction accepts grouped source marks, explicit worked steps and full holistic bands',()=>{
+ const base=source(rubrics[1]),q={...base,html:'<p>Calculate the rate.</p>',text:'Calculate the rate.',answerHtml:'<table><tr><th>Part</th><th>Worked solution and marking criteria</th><th>Marks</th></tr><tr><td>(a)</td><td>Use rate = distance/time (1), giving 3 m/s (1).</td><td>2</td></tr></table>'};
+ const method=extractAdvanced(q,q.bankFile);assert.equal(method.format,'method-table');assert.equal(method.criteria.length,1);assert.equal(method.criteria[0].marks,2);
+ const bands={...q,html:'<p>Explain the process.</p>',text:'Explain the process.',answerHtml:'<table><tr><th>Description</th><th>Marks</th></tr><tr><td>Detailed explanation.</td><td>2</td></tr><tr><td>Brief explanation.</td><td>1</td></tr><tr><td>No answer.</td><td>0</td></tr><tr><td>Total</td><td>2</td></tr></table>'};
+ assert.equal(extractAdvanced(bands,q.bankFile).format,'holistic-bands');assert.equal(extractAdvanced({...bands,answerHtml:bands.answerHtml.replace('<td>1</td>','<td>2</td>')},q.bankFile),null);
+ const worked={...q,answerHtml:'<h3>Worked solution</h3><p>Use a valid rate equation. [1] Substitute and calculate 3 m/s. [1]</p><h3>Marking guidance</h3><p>Maximum 2 marks.</p>'};
+ assert.equal(extractAdvanced(worked,q.bankFile).format,'worked-steps');assert.equal(extractAdvanced({...worked,answerHtml:worked.answerHtml.replace('[1]</p>','[2]</p>')},q.bankFile),null);assert.equal(extractAdvanced({...worked,html:'<p>Draw a graph.</p>',text:'Draw a graph.'},q.bankFile),null);
 });

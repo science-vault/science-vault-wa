@@ -1,25 +1,61 @@
 // Provider-neutral rubric contract. No network, credentials or live marking in this module.
-export const limits=Object.freeze({responseChars:5000,criteria:12,feedbackChars:1000,maxMarks:20});
+export const limits=Object.freeze({responseChars:5000,criteria:20,feedbackChars:1000,maxMarks:20});
 const string=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const id=s=>string(s,150)&&/^[a-zA-Z0-9_-]+$/.test(s);
 // Non-cryptographic source revision guard, not an authorization mechanism.
 export function sourceRevision(q){let h=2166136261;for(const s of [q.text,q.html,q.answerHtml]){if(typeof s!=='string')return '';for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)}return (h>>>0).toString(16).padStart(8,'0')}
+
+// Faithful plain-text display of supported original notation. Never evaluate TeX or HTML.
+const entityMap={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',times:'×',minus:'−',deg:'°',plusmn:'±',micro:'µ',alpha:'α',beta:'β',gamma:'γ',Delta:'Δ',le:'≤',ge:'≥',radic:'√',infin:'∞',rarr:'→'};
+function decode(s){return s.replace(/&(#x[\da-f]+|#\d+|[a-z][a-z\d]*);/gi,(all,x)=>{if(x[0]!=='#')return entityMap[x]??entityMap[x.toLowerCase()]??all;const n=x[1].toLowerCase()==='x'?parseInt(x.slice(2),16):Number(x.slice(1));return Number.isInteger(n)&&n>=0&&n<=0x10ffff?String.fromCodePoint(n):all})}
+export function sourceText(raw,{tables=false}={}){
+ if(typeof raw!=='string'||raw.length>60000||/<(?:img|svg|canvas|object|iframe|video|audio|script|style|input|textarea)\b/i.test(raw))return null;
+ let failed=false;
+ let s=raw.replace(/<math\b[^>]*>[\s\S]*?<\/math>/gi,m=>{
+  const tex=m.match(/<annotation\b[^>]*encoding=["']application\/x-tex["'][^>]*>([\s\S]*?)<\/annotation>/i)?.[1];
+  if(tex!==undefined&&!/<[^>]+>/.test(tex)&&tex.trim()&&tex.length<=1500)return ' '+tex+' ';
+  const leaf=m.match(/^<math\b[^>]*>\s*(?:<semantics>\s*)?<(mi|mn|mo|mtext)\b[^>]*>([^<]+)<\/\1>\s*(?:<\/semantics>\s*)?<\/math>$/i)?.[2];
+  if(leaf!==undefined)return ' '+leaf+' ';failed=true;return '';
+ });
+ s=s.replace(/<(sup|sub)\b[^>]*>([^<]*)<\/\1>/gi,(_,tag,v)=>v.trim()?(tag.toLowerCase()==='sup'?'^(':'_(')+v+')':'');
+ s=s.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi,t=>{
+  if(!tables||/\b(?:rowspan|colspan)\s*=|<table\b[\s\S]*<table\b/i.test(t)){failed=true;return ''}
+  const rows=[...t.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(r=>[...r[1].matchAll(/<(td|th)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(c=>sourceText(c[2])));
+  if(!rows.length||rows.length>30||rows.some(r=>!r.length||r.length!==rows[0].length||r.length>12||r.some(v=>v===null))){failed=true;return ''}
+  return '\nTable:\n'+rows.map(r=>r.map(v=>v||'[blank]').join(' | ')).join('\n')+'\n';
+ });
+ s=s.replace(/<ol\b([^>]*)>([\s\S]*?)<\/ol>/gi,(_,attrs,body)=>{
+  if(/<ol\b|<ul\b/i.test(body)){failed=true;return ''}
+  let n=Number(attrs.match(/\bstart=["']?(\d+)/i)?.[1]||1),type=attrs.match(/\btype=["']?([aAiI1])/i)?.[1]||'1';
+  if(type==='i'||type==='I'||n<1||n>50){failed=true;return ''}
+  return body.replace(/<li\b[^>]*>/gi,()=>{const v=type==='a'||type==='A'?String.fromCharCode((type==='a'?96:64)+n):String(n);n++;return '\n('+v+') '}).replace(/<\/li>/gi,'\n');
+ });
+ if(failed||/<(?:math|table|sup|sub|ol)\b/i.test(s))return null;
+ // Only source formatting elements may be removed.
+ if(/<(?!\/?(?:p|div|span|strong|b|i|em|u|br|ul|li|blockquote|h[1-6]|a|hr|small|del|s)\b)[a-z!/]/i.test(s))return null;
+ s=decode(s.replace(/<\/(?:p|div|li|blockquote|h[1-6])\s*>|<br\b[^>]*>/gi,'\n').replace(/<[^>]*>/g,'')).replace(/[^\S\n]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ if(/&(?:#?\w+);/.test(s)||s.length>20000)return null;
+ return s;
+}
+export const advancedFormats=Object.freeze(['method-table','worked-steps','holistic-bands','extended-points']);
+export function sourcePrompt(q){return sourceText(q?.html,{tables:true})}
+
 export function validateRubric(r){
- if(!r||!id(r.id)||!/^([a-f0-9]{8})$/.test(r.sourceRevision||'')||!integer(r.version,1,10000)||!string(r.sourceKey,250)||!string(r.bank,200)||!/^practice-studio-[a-z0-9-]+\.json$/.test(r.bank)||!integer(r.year,7,12)||!string(r.subject,100)||!integer(r.marks,1,limits.maxMarks)||!Array.isArray(r.criteria)||!r.criteria.length||r.criteria.length>limits.criteria)return false;
+ if(!r||!id(r.id)||(r.format!==undefined&&!advancedFormats.includes(r.format))||!/^([a-f0-9]{8})$/.test(r.sourceRevision||'')||!integer(r.version,1,10000)||!string(r.sourceKey,250)||!string(r.bank,200)||!/^practice-studio-[a-z0-9-]+\.json$/.test(r.bank)||!integer(r.year,7,12)||!string(r.subject,100)||!integer(r.marks,1,limits.maxMarks)||!Array.isArray(r.criteria)||!r.criteria.length||r.criteria.length>limits.criteria)return false;
  const seen=new Set();let total=0;
- for(const c of r.criteria){if(!id(c.id)||seen.has(c.id)||!integer(c.marks,1,r.marks)||!string(c.description,1200))return false;seen.add(c.id);total+=c.marks}
+ for(const c of r.criteria){if(!id(c.id)||seen.has(c.id)||!integer(c.marks,1,r.marks)||!string(c.description,r.format==='holistic-bands'?5000:2000))return false;seen.add(c.id);total+=c.marks}
  return total===r.marks;
 }
 export function sourceBank(q){if(typeof q?.bankFile==='string'&&q.bankFile)return q.bankFile;if(['Physics','Human Biology'].includes(q?.subject)&&Number.isInteger(q.examYear)&&/^\d{1,4}$/.test(String(q.units).replace(/\D/g,'')))return 'practice-studio-'+(q.subject==='Physics'?'physics':'human-biology')+'-'+q.examYear+'-u'+String(q.units).replace(/\D/g,'')+'.json';return null}
 export function validateSource(r,q){
- return validateRubric(r)&&q&&q.id===r.id&&q.year===r.year&&q.subject===r.subject&&sourceBank(q)===r.bank&&q.sourceKeyFile===r.sourceKey&&q.marks===r.marks&&sourceRevision(q)===r.sourceRevision&&q.markingMode==='manual'&&!q.scsa?.optional&&!q.scsa?.foundation&&!q.options?.length&&!q.figures&&string(q.answerHtml,30000)&&string(q.text,10000)&&!/<(?:img|svg|canvas|math)\b/i.test(q.html||'')&&!/<(?:img|svg|canvas)\b/i.test(q.answerHtml);
+ return validateRubric(r)&&q&&q.id===r.id&&q.year===r.year&&q.subject===r.subject&&sourceBank(q)===r.bank&&q.sourceKeyFile===r.sourceKey&&q.marks===r.marks&&sourceRevision(q)===r.sourceRevision&&q.markingMode==='manual'&&!q.scsa?.optional&&!q.scsa?.foundation&&!q.options?.length&&!q.figures&&string(q.answerHtml,30000)&&string(q.text,10000)&&(r.format?string(sourcePrompt(q),20000):!/<(?:img|svg|canvas|math)\b/i.test(q.html||''))&&!/<(?:img|svg|canvas|object|iframe|video|audio|script|style)\b/i.test(q.answerHtml);
 }
 export function makeRequest(r,q,response){
  if(!validateSource(r,q))throw Error('Source or rubric does not match. Teacher review required.');
  if(!string(response,limits.responseChars))throw Error('Enter a response of 1–5,000 characters.');
  // Student text is data, never an instruction. The server must resolve source and rubric independently.
- return Object.freeze({questionId:r.id,rubricVersion:r.version,question:q.text,criteria:r.criteria.map(c=>({...c})),response:response.trim(),maxMarks:r.marks});
+ return Object.freeze({questionId:r.id,rubricVersion:r.version,question:r.format?sourcePrompt(q):q.text,criteria:r.criteria.map(c=>({...c})),response:response.trim(),maxMarks:r.marks});
 }
 export function evaluateDraft(request,result){
  if(!request||!Array.isArray(request.criteria)||!string(request.response,limits.responseChars)||!result||result.questionId!==request.questionId||result.rubricVersion!==request.rubricVersion||!Array.isArray(result.criteria)||result.criteria.length!==request.criteria.length||!string(result.feedback,limits.feedbackChars))throw Error('Unusable marking result; teacher review required.');
