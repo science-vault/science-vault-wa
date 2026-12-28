@@ -47,6 +47,18 @@ test('structured keys preserve order/equivalence and reject invalid equations, m
  assert.equal(convert(m,{...m,html,typedAnswers:{...m.typedAnswers,fullQuestion:false}}),null);assert.equal(convert(m,{...m,html:html.replace('<td>4</td>','<td colspan="2">4</td>')}),null);assert.equal(convert(m,{...m,html:html.replace('<msup>','<unknown>').replace('</msup>','</unknown>')}),null);
  assert.ok(E.mark(q,Structured.correctValues(q.fields)));assert.equal(E.mark(q,Structured.wrongValues(q.fields)),false);assert.ok(Structured.publicFields(q.fields).every(f=>f.expected===undefined));
 });
+
+test('reviewed mixed-topic single-choice keys preserve chemical notation without admitting unreviewed or incomplete items',()=>{
+ const m={id:'chemistry-2020-u1-q4',subject:'Chemistry',year:11,markingMode:'automatic',marks:1,mixed:true,figures:0,topics:['Chemical reactions','Solutions and acids'],subtopics:['Formulae nomenclature and equations','Acids bases and indicators']};
+ const q={...m,html:'<p>Which equation contains H<sub>2</sub>O?</p>',options:['H 2 O','Na +'],optionsHtml:['<p>H<sub>2</sub>O</p>','<p>Na<sup>+</sup></p>'],correctAnswer:0};
+ const r=convert(m,q);assert.equal(scope(m),'y11-ch11solution');assert.equal(r.type,'choice');assert.ok(r.prompt.includes('H₂O'));assert.deepEqual(r.options,['H₂O','Na⁺']);assert.equal(r.answer,0);
+ assert.equal(convert({...m,id:'not-reviewed'},{...q,id:'not-reviewed'}),null);
+ assert.equal(convert({...m,marks:2},{...q,marks:2}),null);
+ assert.equal(convert(m,{...q,optionsHtml:['<p>H<sub>3</sub>O</p>',q.optionsHtml[1]]}),null);
+ assert.equal(convert(m,{...q,html:'<p>Refer to question 2 for the answer.</p>'}),null);
+ assert.equal(convert(m,{...q,subject:'Physics'}),null);
+});
+
 const correctRaw=(q,order)=>q.type==='choice'?String(order?order.indexOf(q.answer):q.answer):q.type==='structured'?Structured.correctValues(q.fields):q.type==='multi-number'?q.fields.map(f=>String(f.answer)):String(q.answer);
 const wrongRaw=q=>q.type==='choice'?String((q.answer+1)%q.options.length):q.type==='structured'?Structured.wrongValues(q.fields):q.type==='multi-number'?q.fields.map((f,i)=>String(f.answer+(i===0?Math.max(1,Math.abs(f.answer)*.1,2*f.tolerance):0))):String(q.answer+Math.max(1,Math.abs(q.answer)*.1,2*q.tolerance));
 test('published Studio banks register without changing original tiers or question IDs; selected source keys, review, restart and targeted practice work',()=>{
@@ -81,5 +93,5 @@ test('published Studio banks register without changing original tiers or questio
    if(seen)exercised++;
   }
  }
- assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(imported,S.stats.scored);assert.ok(S.stats.numeric>0);assert.ok(S.stats.multiNumeric>0);assert.ok(S.stats.diagram>0);assert.ok(S.stats.structured>0);assert.ok(S.stats.table>0);assert.ok(S.stats.reviewedMappings>0);assert.ok(imported>=1403);}
+ assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(imported,S.stats.scored);assert.ok(S.stats.numeric>0);assert.ok(S.stats.multiNumeric>0);assert.ok(S.stats.diagram>0);assert.ok(S.stats.structured>0);assert.ok(S.stats.table>0);assert.ok(S.stats.reviewedMappings>0);assert.ok(imported>=1613);}
 });
