@@ -40,7 +40,7 @@ function textBlocks(parent,value){for(const p of String(value||'').split(/\n{2,}
 function questionBlock(q,i,worked){const item=el('article','','sg-q'),top=el('h3',(worked?'Worked example ':'Revision question ')+(i+1)+(q.marks?' · '+q.marks+' suggested marks':''));item.append(top);textBlocks(item,q.prompt);const details=el('details','','sg-answer');details.open=false;details.append(el('summary',worked?'Worked solution / model reasoning':'Reveal answer and explanation'));textBlocks(details,q.answer);item.append(details);return item}
 // Keep the revision sheet concise without discarding original teaching explanations.
 function shortPoints(text,max=2){
- const lines=String(text||'').replace(/\s*\n\s*/g,'\n').split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map(x=>x.trim()).filter(Boolean);
+ const lines=String(text||'').replace(/\r/g,'').split(/\n\s*\n+/).flatMap(paragraph=>paragraph.replace(/\n(?!\s*(?:[-•]|\d+[.)])\s)/g,' ').split(/\n+|(?<=[.!?])\s+(?=[A-Z])/)).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);
  const complete=lines.filter(x=>x.length>=20&&x.length<=240);
  const pool=complete.length?complete:lines;
  return pool.slice(0,max).map(x=>x.length<=240?x:x.slice(0,237).replace(/\s+\S*$/,'')+'…')
