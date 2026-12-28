@@ -487,3 +487,6 @@ require('./intervention-planner.test.cjs');
 
 // Parent role, compact report validation and parent consent / revocation regressions.
 require('./parent-dashboard.test.cjs');
+
+// Student exam-preparation scheduling and access regressions.
+require('./exam-planner.test.cjs');

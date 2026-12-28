@@ -4,6 +4,7 @@ export function canOpenPage(state,page){
  if(page.adminOnly===true||page.id==='admin-adaptive-map.html')return !!(state?.ready&&state?.admin===true&&state?.user?.emailVerified===true&&!state?.error);
  if(page.id==='admin-parent-links.html')return !!(state?.ready&&state.admin===true&&state.user?.emailVerified===true&&!state.error);
  if(page.id==='parent-dashboard.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.user.emailVerified===true&&state.member?.role==='parent'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false);
+ if(page.id==='exam-planner.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.member?.role==='student'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false);
  if(page.id==='parent-sharing.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.member?.role==='student'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false);
  if(state?.member?.role==='parent'&&!state.admin)return false;
  if(page.id==='teacher-interventions.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.user.emailVerified===true&&state.member?.role==='teacher'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false&&state.member.permissions?.['teacher-classes.html']!==false);
