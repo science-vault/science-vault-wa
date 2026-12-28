@@ -502,3 +502,6 @@ require('./learning-studio.test.cjs');
 
 // Remediation, weekly evidence, teacher gradebook, goals and licensing planning.
 require('./progress-suite.test.cjs');
+
+// Notification, achievement, onboarding, launch-readiness and accessibility regressions.
+require('./launch-suite.test.cjs');

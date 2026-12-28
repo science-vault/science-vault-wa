@@ -1,0 +1,40 @@
+name: Test launch accessibility smoke
+on:
+  push:
+    paths:
+      - 'site-shell.js'
+      - 'platform-design.css'
+      - 'learning-vault-assets/progress-2027/ui.mjs'
+      - 'learning-vault-assets/launch-suite-2027/**'
+      - 'tests/launch-accessibility.browser.mjs'
+      - '.github/workflows/test-launch-accessibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-keyboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            styles.css
+            site-refresh.css
+            vault-theme.css
+            platform-design.css
+            site-shell.js
+            learning-vault-assets/progress-2027/progress.css
+            learning-vault-assets/progress-2027/ui.mjs
+            learning-vault-assets/launch-suite-2027/suite.css
+            tests/launch-accessibility.browser.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser test tools
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run representative mobile and keyboard smoke tests
+        run: node tests/launch-accessibility.browser.mjs

@@ -26,7 +26,7 @@
    const practiceLink=nav.querySelector('a[href="student-quiz.html"]');practiceLink?.after(local);
    document.querySelector('body>aside')?.remove();
   }
-  Promise.all([import('./access-client.mjs?v=2026.10.9-classes'),import('./access-policy.mjs?v=2027-study-guides'),import('./page-catalog.mjs?v=2027-study-guides')]).then(([client,policy,catalog])=>client.observeAccess(state=>{
+  Promise.all([import('./access-client.mjs?v=2026.10.9-classes'),import('./access-policy.mjs?v=2027-launch-suite'),import('./page-catalog.mjs?v=2027-launch-suite')]).then(([client,policy,catalog])=>client.observeAccess(state=>{
    const accountLink=nav.querySelector('[data-account-link]');if(accountLink)accountLink.textContent=state.user?'My account':'Log in / Sign up';
    if(!state.ready)return;
    // Include every permitted destination from the generated catalogue, including new pages.
@@ -60,17 +60,17 @@
   })).catch(()=>{});
   const reveal=document.createElement('button');reveal.type='button';reveal.className='site-menu-reveal';reveal.textContent='☰';reveal.setAttribute('aria-controls',nav.id);document.body.append(reveal);
   const toggle=document.createElement('button');toggle.type='button';toggle.className='site-nav-toggle';toggle.textContent='Menu';toggle.setAttribute('aria-controls',nav.id);bar.insertBefore(toggle,nav);
-  let pinned=window.innerWidth>1000;
+  let desktopMode=window.innerWidth>1000,pinned=desktopMode;
   function setMenu(open){
    const desktop=window.innerWidth>1000;
    document.body.classList.toggle('lv-menu-open',desktop&&open);bar.classList.toggle('site-nav-open',!desktop&&open);
-   bar.inert=desktop&&!open;document.body.classList.toggle('lv-nav-collapsed',desktop&&!open);
+   bar.inert=desktop&&!open;nav.inert=!open;document.body.classList.toggle('lv-nav-collapsed',desktop&&!open);
    reveal.setAttribute('aria-expanded',String(desktop&&open));reveal.setAttribute('aria-label',open?'Hide site menu':'Show site menu');
    toggle.setAttribute('aria-expanded',String(!desktop&&open));
   }
   function close(){pinned=false;setMenu(false);nav.querySelectorAll('details').forEach(el=>el.open=false)}
   function fitNavigation(){if(!document.body.classList.contains('lv-menu-open')&&!bar.classList.contains('site-nav-open'))setMenu(false)}
-  window.addEventListener('resize',()=>{pinned=window.innerWidth>1000;setMenu(pinned)},{passive:true});
+  window.addEventListener('resize',()=>{const next=window.innerWidth>1000;if(next!==desktopMode){desktopMode=next;pinned=next;setMenu(pinned)}},{passive:true});
   reveal.addEventListener('click',()=>{pinned=!pinned;setMenu(pinned)});
 
   reveal.addEventListener('pointerleave',e=>{if(!pinned&&!bar.contains(e.relatedTarget)&&!bar.contains(document.activeElement))setMenu(false)});
@@ -83,7 +83,7 @@
   nav.addEventListener('click',e=>{if(window.innerWidth<=1000&&e.target.closest('a,[data-view]'))close()});
   setMenu(pinned);
   import('./content-reports.mjs?v=2026.10.26-community1').catch(()=>{});import('./leaderboard-progress.mjs?v=2026.10.26-global2').catch(()=>{});
-  const main=document.querySelector('main')||document.querySelector('.section.content');if(main){if(!main.id)main.id='main-content';const skip=document.createElement('a');skip.className='site-skip';skip.href='#'+main.id;skip.textContent='Skip to content';document.body.prepend(skip)}
+  const main=document.querySelector('main')||document.querySelector('.section.content');if(main){if(!main.id)main.id='main-content';if(!main.hasAttribute('tabindex'))main.tabIndex=-1;const skip=document.createElement('a');skip.className='site-skip';skip.href='#'+main.id;skip.textContent='Skip to content';skip.addEventListener('click',()=>{main.focus({preventScroll:true});main.scrollIntoView({block:'start'})});document.body.prepend(skip)}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
 })();

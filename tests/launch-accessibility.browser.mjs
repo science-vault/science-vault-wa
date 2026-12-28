@@ -1,0 +1,23 @@
+// Representative dashboard fixture uses the production shell, CSS and table component.
+// It intentionally does not sign into Firebase or claim whole-site WCAG compliance.
+import {createServer} from 'node:http';
+import {readFileSync} from 'node:fs';
+import {resolve,extname} from 'node:path';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const root=process.cwd(),files=['styles.css','site-refresh.css','vault-theme.css','platform-design.css','site-shell.js','learning-vault-assets/progress-2027/progress.css','learning-vault-assets/progress-2027/ui.mjs','learning-vault-assets/launch-suite-2027/suite.css'];
+const fixture='<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learning Vault accessibility fixture</title>'+files.filter(p=>p.endsWith('.css')).map(p=>'<link rel="stylesheet" href="/'+p+'">').join('')+'<script defer src="/site-shell.js"></script></head><body><header class="topbar"><a class="brand" href="/">Learning Vault</a><nav></nav></header><main class="lu-page"><section class="lu-hero"><h1>Notifications and achievements</h1><p>Representative learning dashboard</p></section><section class="lu-panel"><h2>Current reminders</h2><div class="lv-pa-filters"><label class="lv-pa-field">Subject<select><option>Science</option></select></label><button class="lv-pa-button" type="button">Refresh reminders</button></div><div class="lu-grid"><article class="lu-card"><h3>Sample milestone</h3><p>Complete a learning activity.</p><progress aria-label="Milestone progress" value="1" max="5"></progress></article><article class="lu-card"><h3>Another milestone</h3><p>Review a topic.</p></article></div><div id="table"></div></section></main><script type="module">import {table} from "/learning-vault-assets/progress-2027/ui.mjs";document.getElementById("table").append(table(["Learner","Scope","Evidence","Next action","Status"],[["Example learner","Curriculum topic","Formative sample","Review the worked example","In progress"]]));</script></body></html>';
+const server=createServer((req,res)=>{const name=new URL(req.url,'http://localhost').pathname.slice(1);if(!name){res.writeHead(200,{'Content-Type':'text/html'});res.end(fixture);return}if(!files.includes(name)){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':extname(name)==='.css'?'text/css':'text/javascript'});res.end(readFileSync(resolve(root,name)))});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+let browser;
+try{browser=await chromium.launch({headless:true});const url='http://127.0.0.1:'+server.address().port+'/';
+ for(const width of [360,390,768,1280]){
+ const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});await page.goto(url);await page.locator('.site-skip').waitFor({state:'attached'});await page.locator('.lv-pa-scroll').waitFor();
+ await page.keyboard.press('Tab');assert.ok(await page.locator('.site-skip').evaluate(el=>document.activeElement===el),'skip link receives keyboard focus');await page.keyboard.press('Enter');assert.ok(await page.locator('main').evaluate(el=>document.activeElement===el),'skip link focuses main');
+ const dimensions=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:innerWidth,table:document.querySelector('.lv-pa-scroll').scrollWidth,container:document.querySelector('.lv-pa-scroll').clientWidth,button:document.querySelector('.lu-panel button').getBoundingClientRect().height}));
+ assert.ok(dimensions.page<=dimensions.viewport+2,'no viewport overflow at '+width+': '+JSON.stringify(dimensions));assert.ok(dimensions.button>=44,'touch target at '+width);
+ const table=page.locator('.lv-pa-scroll');assert.equal(await table.getAttribute('role'),'region');assert.equal(await table.getAttribute('tabindex'),'0');assert.match(await table.getAttribute('aria-label'),/Scrollable table/);if(width<600)assert.ok(dimensions.table>dimensions.container,'table can scroll independently at '+width);
+ if(width<=1000){const menu=page.locator('.site-nav-toggle');await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');assert.equal(await page.locator('#siteNavigation').evaluate(el=>el.inert),false);await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');assert.ok(await menu.evaluate(el=>document.activeElement===el));assert.equal(await page.locator('#siteNavigation').evaluate(el=>el.inert),true)}
+ await page.close();console.log('Passed keyboard, touch and responsive smoke check at '+width+'px');
+ }
+}finally{await browser?.close();await new Promise(r=>server.close(r))}

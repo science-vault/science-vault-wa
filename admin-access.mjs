@@ -1,5 +1,5 @@
-import {PAGES as ALL_PAGES} from './page-catalog.mjs?v=2027-study-guides';
-import {canOpenPage} from './access-policy.mjs?v=2027-study-guides';
+import {PAGES as ALL_PAGES} from './page-catalog.mjs?v=2027-launch-suite';
+import {canOpenPage} from './access-policy.mjs?v=2027-launch-suite';
 const PAGES=ALL_PAGES.filter(p=>p.adminOnly!==true);
 const $=id=>document.getElementById(id);let api,state,members=[],cursor,more=false,selected=null,permissions={},loading=false,saving=false,dirty=false,epoch=0;
 function status(id,text,kind='info'){const el=$(id);el.textContent=text;el.dataset.kind=kind;el.hidden=!text}

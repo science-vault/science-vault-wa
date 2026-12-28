@@ -82,3 +82,14 @@ test('teacher gradebook records are private, task-bound and reviewed; licensing 
  const lic=d=>doc(d,'licensingDrafts','draft1'),draft=(extra={})=>({version:1,name:'Proposed school',plan:'School',status:'Draft',seats:20,seatUids:[s],priceCents:1000,period:'year',starts:'2027-01-01',ends:'2027-12-31',updatedBy:owner,updatedAt:serverTimestamp(),...extra});
  await assertSucceeds(setDoc(lic(db(owner)),draft()));await assertSucceeds(getDocs(collection(db(owner),'licensingDrafts')));await assertFails(getDoc(lic(db(teacher))));await assertFails(getDoc(lic(db(s))));await assertFails(setDoc(lic(db(teacher)),draft({updatedBy:teacher})));await assertFails(setDoc(lic(db(owner)),draft({seats:0})));await assertFails(setDoc(lic(db(owner)),draft({status:'Paid'})));await assertFails(setDoc(lic(db(owner)),draft({paymentToken:'test'})));await assertSucceeds(setDoc(lic(db(owner)),draft({status:'Quote prepared'})));await assertSucceeds(deleteDoc(lic(db(owner))));
 });
+
+test('onboarding approval updates only existing pending account status through verified owner permissions',async()=>{
+ const uid='cohort-pending',memberRef=d=>doc(d,'members',uid);
+ await env.withSecurityRulesDisabled(ctx=>setDoc(memberRef(ctx.firestore()),member(uid,'student',{status:'pending',permissions:{'student-quiz.html':false}})));
+ await assertFails(updateDoc(memberRef(db(uid)),{status:'active',updatedAt:serverTimestamp()}));
+ await assertFails(updateDoc(memberRef(db(teacher)),{status:'active',updatedAt:serverTimestamp()}));
+ await assertFails(updateDoc(memberRef(db(owner,false)),{status:'active',updatedAt:serverTimestamp()}));
+ await assertFails(updateDoc(memberRef(db(owner)),{status:'active',role:'teacher',updatedAt:serverTimestamp()}));
+ await assertSucceeds(updateDoc(memberRef(db(owner)),{status:'active',updatedAt:serverTimestamp()}));
+ const v=(await assertSucceeds(getDoc(memberRef(db(owner))))).data();assert.equal(v.status,'active');assert.equal(v.role,'student');assert.equal(v.yearGroup,7);assert.equal(v.permissions['student-quiz.html'],false);
+});
