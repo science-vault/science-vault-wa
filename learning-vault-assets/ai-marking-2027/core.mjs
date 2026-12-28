@@ -1,0 +1,45 @@
+// Provider-neutral rubric contract. No network, credentials or live marking in this module.
+export const limits=Object.freeze({responseChars:5000,criteria:12,feedbackChars:1000,maxMarks:20});
+const string=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
+const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+const id=s=>string(s,150)&&/^[a-zA-Z0-9_-]+$/.test(s);
+// Non-cryptographic source revision guard, not an authorization mechanism.
+export function sourceRevision(q){let h=2166136261;for(const s of [q.text,q.html,q.answerHtml]){if(typeof s!=='string')return '';for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)}return (h>>>0).toString(16).padStart(8,'0')}
+export function validateRubric(r){
+ if(!r||!id(r.id)||!/^([a-f0-9]{8})$/.test(r.sourceRevision||'')||!integer(r.version,1,10000)||!string(r.sourceKey,250)||!string(r.bank,200)||!/^practice-studio-[a-z0-9-]+\.json$/.test(r.bank)||!integer(r.year,7,12)||!string(r.subject,100)||!integer(r.marks,1,limits.maxMarks)||!Array.isArray(r.criteria)||!r.criteria.length||r.criteria.length>limits.criteria)return false;
+ const seen=new Set();let total=0;
+ for(const c of r.criteria){if(!id(c.id)||seen.has(c.id)||!integer(c.marks,1,r.marks)||!string(c.description,1200))return false;seen.add(c.id);total+=c.marks}
+ return total===r.marks;
+}
+export function validateSource(r,q){
+ return validateRubric(r)&&q&&q.id===r.id&&q.year===r.year&&q.subject===r.subject&&q.bankFile===r.bank&&q.sourceKeyFile===r.sourceKey&&q.marks===r.marks&&sourceRevision(q)===r.sourceRevision&&q.markingMode==='manual'&&!q.options?.length&&!q.figures&&string(q.answerHtml,30000)&&string(q.text,10000)&&!/<(?:img|svg|canvas|math)\b/i.test(q.html||'')&&!/<(?:img|svg|canvas)\b/i.test(q.answerHtml);
+}
+export function makeRequest(r,q,response){
+ if(!validateSource(r,q))throw Error('Source or rubric does not match. Teacher review required.');
+ if(!string(response,limits.responseChars))throw Error('Enter a response of 1–5,000 characters.');
+ // Student text is data, never an instruction. The server must resolve source and rubric independently.
+ return Object.freeze({questionId:r.id,rubricVersion:r.version,question:q.text,criteria:r.criteria.map(c=>({...c})),response:response.trim(),maxMarks:r.marks});
+}
+export function evaluateDraft(request,result){
+ if(!request||!Array.isArray(request.criteria)||!string(request.response,limits.responseChars)||!result||result.questionId!==request.questionId||result.rubricVersion!==request.rubricVersion||!Array.isArray(result.criteria)||result.criteria.length!==request.criteria.length||!string(result.feedback,limits.feedbackChars))throw Error('Unusable marking result; teacher review required.');
+ const rows=[],seen=new Set();
+ for(const c of request.criteria){
+  const v=result.criteria.find(x=>x?.id===c.id);
+  if(!v||seen.has(v.id)||!integer(v.awarded,0,c.marks)||typeof v.uncertain!=='boolean'||!string(v.reason,500)||typeof v.evidence!=='string'||v.evidence.length>500||(v.awarded>0&&(!v.evidence.trim()||!request.response.includes(v.evidence))))throw Error('Invalid criterion result; teacher review required.');
+  seen.add(v.id);rows.push({id:c.id,description:c.description,max:c.marks,awarded:v.awarded,evidence:v.evidence,reason:v.reason,uncertain:v.uncertain});
+ }
+ const awarded=rows.reduce((n,x)=>n+x.awarded,0);
+ if(awarded>request.maxMarks)throw Error('Marks exceed original maximum.');
+ return {questionId:request.questionId,rubricVersion:request.rubricVersion,awarded,maxMarks:request.maxMarks,criteria:rows,feedback:result.feedback,status:'review-required',adaptiveEligible:false};
+}
+export function teacherReview(draft,awards,note){
+ if(!draft||draft.status!=='review-required'||!Array.isArray(draft.criteria)||!Array.isArray(awards)||awards.length!==draft.criteria.length||!string(note,1000))throw Error('Complete a review and note.');
+ const rows=draft.criteria.map((c,i)=>{if(!integer(awards[i],0,c.max))throw Error('Marks must be within each criterion.');return {...c,awarded:awards[i]}});
+ return {...draft,criteria:rows,awarded:rows.reduce((n,c)=>n+c.awarded,0),reviewNote:note,status:'teacher-reviewed-preview',adaptiveEligible:false};
+}
+export const planCaps=Object.freeze({free:10,standard:200,premium:1000});
+export function estimate({responses,inputTokens=1000,outputTokens=250,inputUSD=.375,outputUSD=2.25,usdToAUD=1.5}){
+ const vals=[responses,inputTokens,outputTokens,inputUSD,outputUSD,usdToAUD];if(vals.some(x=>!Number.isFinite(x)||x<0)||!Number.isInteger(responses)||responses>1000000||inputTokens>100000||outputTokens>100000)throw Error('Invalid estimate.');
+ const usd=responses*(inputTokens*inputUSD+outputTokens*outputUSD)/1000000;
+ return {usd,aud:usd*usdToAUD};
+}
