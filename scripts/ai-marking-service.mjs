@@ -23,7 +23,7 @@ export function makeMarkingService({enabled=false,authenticate,resolveEntitlemen
   // quoteRequest must conservatively price the entire provider call, including images,
   // reasoning and configured maximum output. Provider adapter must enforce the same bound.
   const quote=await quoteRequest(request,{images});if(!validQuote(quote))throw Error('Provider cost ceiling unavailable.');
-  const reservation=await reserve({uid:user.uid,plan:entitlement.plan,entitlementVersion:entitlement.version,monthlyLimit:planCaps[entitlement.plan],requestId,questionId,quote,visionImageCount:images.length,visionImageBytes:images.reduce((n,x)=>n+x.bytes.length,0)});
+  const reservation=await reserve({uid:user.uid,plan:entitlement.plan,entitlementVersion:entitlement.version,monthlyLimit:planCaps[entitlement.plan],requestId,questionId,rubricVersion:source.rubric.version,sourceRevision:source.rubric.sourceRevision,quote,visionImageCount:images.length,visionImageBytes:images.reduce((n,x)=>n+x.bytes.length,0)});
   if(!reservation?.id||reservation.allowed!==true||reservation.maxCostMicros!==quote.maxCostMicros)throw Error('Marking quota or spending limit reached.');
   let draft,actualCostMicros=null,status='provider-error',providerFailed=false;
   try{
