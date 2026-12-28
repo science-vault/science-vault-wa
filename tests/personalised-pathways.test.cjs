@@ -47,7 +47,7 @@ test('targeted practice across all available scope banks matches missed labels, 
 test('discarded practice keeps questions exposed and unlocks assessment; links are integrated',()=>{
  const s=storage(),o=E.source.outcomes[0],p=E.startTargeted(s,'s',o.id,()=>.2,100);assert.equal(p.targetedCount,0);assert.ok(E.discardTargeted(s,'s',o.id,100));assert.ok(p.ids.every(id=>E.read(s,'s').exposure[id]===1));assert.ok(E.start(s,'s',o.id,()=>.2,200));assert.equal(E.read(s,'s').targeted.reports[o.id],undefined);
  for(const p of ['student-area.html','student-results.html']){const h=read(p);assert.ok(h.includes('id="personalised-pathway"')&&h.includes('pathways-2027/dashboard.mjs')&&h.includes('access-bootstrap.js')&&h.includes('id="course-outcomes"')&&h.includes('id="physics-outcomes"'))}
- assert.ok(read(ad+'dashboard.mjs').includes('showReport(r.report,true)'));assert.ok(read(ad+'dashboard.mjs').includes('E.submitTargeted'));assert.ok(read('adaptive-assessment.html').includes('engine.js?v=4-targeted-practice'))
+ assert.ok(read(ad+'dashboard.mjs').includes('showReport(r.report,true)'));assert.ok(read(ad+'dashboard.mjs').includes('E.submitTargeted'));assert.match(read('adaptive-assessment.html'), /adaptive-2027\/engine\.js\?v=[^"\s]+/);assert.ok(read(ad+'engine.js').includes('startTargeted'))
 });
 
 class NodeMock{
