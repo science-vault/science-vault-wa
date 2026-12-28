@@ -64,9 +64,10 @@ test('student pathway view renders actual next actions and clears on account cha
  localStorage.setItem('lv-adaptive-2027:v1:s',JSON.stringify({version:1,reports:{[scope.id]:[raw]},active:{},exposure:{}}));
  const UI=moduleRun(pr+'ui.mjs',{document},'return {el,button,link,field,metric,dateTime};');let observe;
  globalThis.PhysicsOutcomeMap2027=physics;
- moduleRun(pw+'dashboard.mjs',{...UI,document,window,localStorage,A,observeAccess:fn=>observe=fn,isStudent:s=>s?.member?.role==='student',canStudy:(m,c,y)=>m.yearGroup===y,loadPrivate:async()=>{throw Error('not enabled')},listStudentClasses:async()=>[],loadStudentClass:async()=>({records:[]}),fetch:async()=>({ok:true,json:async()=>manifest(7)})});
+ const spaced=moduleRun('learning-vault-assets/revision-plan-2027/spaced-core.mjs',{},'return {buildSchedule,reviewRoute}'),exam=moduleRun('learning-vault-assets/exam-planner-2027/core.mjs',{},'return {dayKey,daysBetween,load}'),auto=moduleRun(pw+'automation.mjs',{...UI,...spaced,...exam,loadExams:exam.load},'return {automatedPanel}');
+ moduleRun(pw+'dashboard.mjs',{...UI,...auto,document,window,localStorage,A,observeAccess:fn=>observe=fn,isStudent:s=>s?.member?.role==='student',canStudy:(m,c,y)=>m.yearGroup===y,loadPrivate:async()=>{throw Error('not enabled')},listStudentClasses:async()=>[],loadStudentClass:async()=>({records:[]}),fetch:async()=>({ok:true,json:async()=>manifest(7)})});
  observe({ready:true,user:{uid:'s'},member:{role:'student',yearGroup:7,status:'active'}});await tick();await tick();
- assert.ok(host.textContent.includes('Your personalised learning pathway'));assert.ok(host.textContent.includes(scope.title)&&host.textContent.includes('Review recommended'));assert.ok(host.descendants().some(n=>n.tagName==='A'&&n.href===P.adaptiveHref(scope,'targeted')));assert.ok(host.textContent.includes('browser evidence'));
+ assert.ok(host.textContent.includes('Your personalised learning pathway'));assert.ok(host.textContent.includes('Today’s suggested plan'));assert.ok(host.textContent.includes(scope.title)&&host.textContent.includes('Review recommended'));assert.ok(host.descendants().some(n=>n.tagName==='A'&&n.href===P.adaptiveHref(scope,'targeted')));assert.ok(host.textContent.includes('browser evidence'));
  observe({ready:true,user:null,member:null});assert.ok(!host.textContent.includes(scope.title));assert.ok(host.textContent.includes('Sign in'))
 });
 test('targeted deep link opens a real five-question form, marks it, links to pathway, and keeps adaptive history separate',async()=>{

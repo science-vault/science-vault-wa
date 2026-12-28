@@ -46,12 +46,12 @@ class NodeMock{
 const tick=()=>new Promise(r=>setImmediate(r));
 test('student page creates exam, marks study and isolates accounts with optional cloud unavailable',async()=>{
  const host=new NodeMock('section'),document={getElementById:()=>host,createElement:t=>new NodeMock(t)},localStorage=storage(),window={addEventListener(){},confirm:()=>true,print(){}};
- const UI=moduleRun(pr+'ui.mjs',{document},'return {el,button,link,field,metric};');let observe;const {access:canAccess,...core}=E;
- moduleRun(ep+'planner.mjs',{...UI,...core,canAccess,downloadCsv(){},document,window,localStorage,A,observeAccess:fn=>observe=fn,canStudy:(m,c,y)=>m.yearGroup===y,loadPrivate:async()=>{throw Error('not enabled')},fetch:async()=>({ok:true,json:async()=>manifest(7)})});
+ const UI=moduleRun(pr+'ui.mjs',{document},'return {el,button,link,field,metric,table};');let observe;const {access:canAccess,...core}=E;
+ moduleRun(ep+'planner.mjs',{...UI,...core,...moduleRun(ep+'readiness.mjs',UI,'return {readinessPanel}'),canAccess,downloadCsv(){},document,window,localStorage,A,observeAccess:fn=>observe=fn,canStudy:(m,c,y)=>m.yearGroup===y,loadPrivate:async()=>{throw Error('not enabled')},fetch:async()=>({ok:true,json:async()=>manifest(7)})});
  observe({ready:true,user:null,member:null});assert.ok(host.textContent.includes('Sign in'));
  observe(student('s'));await tick();await tick();assert.ok(host.textContent.includes('cloud summaries are unavailable'));
  const find=name=>host.descendants().find(n=>n.tagName==='BUTTON'&&n.textContent===name);
- find('Add exam to my planner').click();assert.ok(host.textContent.includes('Upcoming exams'));assert.ok(host.textContent.includes('14-day study calendar'));assert.ok(find('Mark studied'));find('Mark studied').click();assert.ok(host.textContent.includes('not a mastery result'));assert.ok(find('Undo'));find('Undo').click();assert.ok(find('Mark studied'));
+ find('Add exam to my planner').click();assert.ok(host.textContent.includes('Upcoming exams'));assert.ok(host.textContent.includes('Exam readiness evidence'));assert.ok(host.textContent.includes('14-day study calendar'));assert.ok(find('Mark studied'));find('Mark studied').click();assert.ok(host.textContent.includes('not a mastery result'));assert.ok(find('Undo'));find('Undo').click();assert.ok(find('Mark studied'));
  assert.equal(E.load(localStorage,'s',scopes).state.exams.length,1);observe(student('other'));await tick();await tick();assert.ok(host.textContent.includes('Add your first exam'));assert.equal(E.load(localStorage,'other',scopes).state.exams.length,0);
  observe({ready:true,user:null,member:null});assert.ok(!host.textContent.includes('Upcoming exams'));assert.ok(host.textContent.includes('Sign in'))
 });

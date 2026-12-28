@@ -3,6 +3,7 @@ import {canStudy} from '../../registration-options.mjs?v=2026.10.11-geography';
 import {A,isStudent,loadPrivate,listStudentClasses,loadStudentClass} from '../progress-2027/data.mjs?v=1';
 import './core.js?v=1';
 import {el,button,link,field,metric,dateTime} from '../progress-2027/ui.mjs?v=1';
+import {automatedPanel} from './automation.mjs?v=1';
 const P=globalThis.LVPersonalPathway2027,host=document.getElementById('personalised-pathway');
 if(host&&P){
 const compact=host.dataset.compact==='true',manifests=new Map();
@@ -35,11 +36,9 @@ function render(){
  const evidence=P.readLocal(localStorage,uid),permitted=scopes(),rows=P.build(permitted,manifest,globalThis.PhysicsOutcomeMap2027,evidence,cloud);
  const courses=[...new Set(permitted.map(o=>o.course))].sort();if(course&&!courses.includes(course))course='';const chosen=rows.filter(r=>!course||r.o.course===course);
  const metrics=el('div',null,'lv-pw-metrics');metrics.append(metric(chosen.filter(r=>r.adaptive).length+'/'+chosen.length,'Scopes sampled'),metric(chosen.filter(r=>['review','practice','teacher'].includes(r.state)).length,'Review priorities'),metric(chosen.filter(r=>r.check.state==='due').length,'Retention checks due'),metric(chosen.filter(r=>r.check.state==='secure').length,'Secure at follow-up'));host.append(metrics);
- const filters=el('div',null,'lv-pw-filters');filters.append(field('Subject',[['','All enrolled subjects'],...courses.map(c=>[c,c])],course,v=>{course=v;expanded=false;render()}).wrap,field('Time available',[[15,'15 minutes'],[25,'25 minutes'],[40,'40 minutes']],budget,v=>{budget=Number(v);render()}).wrap);host.append(filters);
+ const filters=el('div',null,'lv-pw-filters');filters.append(field('Subject',[['','All enrolled subjects'],...courses.map(c=>[c,c])],course,v=>{course=v;expanded=false;render()}).wrap,field('Time available',[[15,'15 minutes'],[25,'25 minutes'],[40,'40 minutes'],[60,'60 minutes']],budget,v=>{budget=Number(v);render()}).wrap);host.append(filters);
  const note=el('p',[catalogNote,cloudNote].filter(Boolean).join(' '),'lv-pw-muted');note.setAttribute('role','status');host.append(note);
- const plan=P.today(chosen,budget);host.append(el('h3','Today’s suggested plan'),el('p',plan.length?'Start with the most important recommendation. Estimates are flexible; do not rush independent checks.':'No urgent action is suggested. Browse your available topics or revisit daily revision.','lv-pw-muted'));
- if(plan.length){const list=el('div',null,'lv-pw-list');for(const r of plan)list.append(topicCard(r,true));host.append(list)}
- else host.append(link('Open daily revision →','student-results.html#daily-revision'),link('Browse lessons →','topic-hub.html'));
+ host.append(automatedPanel(A,chosen,[...evidence.adaptive,...cloud],{storage:localStorage,uid,budget,available:h=>access.member.permissions?.[h.split(/[?#]/)[0]]!==false}));
  if(compact){host.append(link('View the full learning pathway →','student-results.html#personalised-pathway'));return}
  const details=el('section',null,'lv-pw-all');details.append(el('h3','All mapped learning scopes'),el('p','Select a subject or stage to see the next action for each scope. Unassessed topics are not marked as weak.','lv-pw-muted'));
  const moreFilters=el('div',null,'lv-pw-filters');moreFilters.append(field('Stage',[['','All stages'],['review','Review or targeted practice'],['retention','Retention due'],['check','Ready for independent check'],['reassess','Ready to reassess'],['teacher','Fresh teacher evidence needed'],['start','Not yet sampled'],['secure','Secure at follow-up']],filter,v=>{filter=v;expanded=false;render()}).wrap);

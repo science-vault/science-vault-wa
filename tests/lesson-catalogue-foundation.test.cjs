@@ -493,3 +493,6 @@ require('./exam-planner.test.cjs');
 
 // Topic-level study guide material and curriculum coverage.
 require('./study-guides.test.cjs');
+
+// Advanced analytics, readiness and automated recommendation regressions.
+require('./advanced-learning.test.cjs');

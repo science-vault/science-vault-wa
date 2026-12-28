@@ -4,6 +4,7 @@ import {A,loadPrivate} from '../progress-2027/data.mjs?v=1';
 import '../pathways-2027/core.js?v=1';
 import {el,button,field,metric,link,downloadCsv} from '../progress-2027/ui.mjs?v=1';
 import {access as canAccess,dayKey,addDays,formatDay,newState,sanitize,load,save,validateExam,plan,mark,undo,calendarCsv} from './core.mjs?v=1';
+import {readinessPanel} from './readiness.mjs?v=1';
 const host=document.getElementById('exam-planner-root'),P=globalThis.LVPersonalPathway2027,manifests=new Map();
 const storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};
 let uid=null,access=null,seq=0,scopes=[],state=newState(),rows=[],cloud=[],manifest=null,physics=null,busy=false,notice='',dataNote='',storeWarning=false,draft=null;
@@ -48,6 +49,7 @@ function examSummary(e){
  const metrics=el('div',null,'lv-ep-exam-metrics');for(const [n,t] of [[e.scopes,'Selected scopes'],[e.sampled,'Sampled'],[e.secure,'Secure at follow-up'],[e.review,'Review recommended']]){const item=el('div');item.append(el('strong',String(n)),el('small',t));metrics.append(item)}card.append(metrics);
  const n=e.scopes?Math.min(e.scopes,e.done+e.scheduled):0,bar=el('div',null,'lv-ep-progress'),fill=el('div');fill.style.width=(e.scopes?n/e.scopes*100:0)+'%';bar.append(fill);bar.setAttribute('aria-label',n+' of '+e.scopes+' scopes studied or scheduled');card.append(bar,el('p',e.done+' primary sessions marked studied · '+e.scheduled+' scheduled · '+e.unplanned+' not scheduled in this window.','lv-pa-muted'));
  if(e.unplanned)card.append(el('p',e.daysAway===0?'Exam today: no more pre-exam sessions are scheduled.':e.later?'Exam is beyond the displayed window. Some work may be scheduled later.':'Not all selected topics fit before this exam; add time, include weekends, review the scope selection or ask your teacher to prioritise.','lv-ep-warning'));
+ card.append(readinessPanel(A,e,rows,{available}));
  const actions=el('div',null,'lv-ep-controls lv-ep-no-print');actions.append(button('Edit exam',()=>edit(e),true),button('Remove',()=>remove(e),true));card.append(actions);return card
 }
 function taskCard(t,today){
