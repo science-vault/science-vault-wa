@@ -9,6 +9,8 @@ const partial=process.env.LV_GUIDES_PARTIAL==='1';
 const hub=read('topic-hub.html'),scripts=[...hub.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
 const included=scripts.filter(p=>/-atar-course\.js$|^year[789]|^year10-student-lessons|^human-biology-(fresh|textbook|year11)|^business-year1[12]-catalog|learning-vault-assets\/(?:browse-2027|lower-science-2027|lower-hass-maths-2027|senior-hass-maths-2027|science-2027|english-2027|health-2027|quality-2027\/health-pe-models)/.test(p)&&!/player|visuals|\.css$/.test(p)&&!p.includes('physics-2027'));
 const W={},D={readyState:'loading',getElementById:()=>null,addEventListener(){},querySelector:()=>null,querySelectorAll:()=>[]},sandbox=vm.createContext({window:W,document:D});
+// Load the original instructional diagram libraries already used by the lesson readers.
+for(const p of scripts.filter(p=>/^(?:year[78]-student|middle-science|chemistry|human-biology|biology|psychology|applications|methods|specialist|geography|accounting|business|english|pe)-visuals\.js$|^learning-vault-assets\/physics-2027\/lesson-visuals\.js$/.test(p)))vm.runInContext(read(p),sandbox,{filename:p,timeout:10000});
 for(const p of included)vm.runInContext(read(p),sandbox,{filename:p,timeout:10000});
 const physics=json('learning-vault-assets/physics-2027/catalogue.json'),physById=new Map(physics.map(m=>[m.id,m])),physicsFiles=new Map();
 const physicsIndex='learning-vault-assets/physics-2027/interactive-index.js';
@@ -117,6 +119,41 @@ function itemsFor(c,y){if(c==='Science')return [...W.LowerScience2027Reader.data
  if(c.includes('English'))return W.English2027Reader.catalogue(c,y);
  return W.Health2027Reader.catalogue(c,y)
 }
+// Reuse only teaching diagrams already mapped to the exact lesson; no quiz illustrations.
+const visualDict={'Chemistry ATAR':'ChemistryVisuals','Human Biology ATAR':'HumanBiologyVisuals','Biology ATAR':'BiologyVisuals','Psychology ATAR':'PsychologyVisuals','English ATAR':'EnglishVisuals','Physical Education Studies ATAR':'PEVisuals'};
+function collectVisuals(g,items){
+ const figures=[],seen=new Set();
+ function add(v){
+  if(figures.length>=4||!v||!v.title||!v.caption)return;
+  const key=v.svg||v.key;if(!key||seen.has(key))return;
+  if(v.svg&&(!/^<svg\b/i.test(v.svg)||v.svg.length>90000||/<(?:script|foreignObject|iframe|image)\b/i.test(v.svg)||/\bon\w+\s*=/i.test(v.svg)))return;
+  seen.add(key);figures.push(v)
+ }
+ function svg(src,title,caption){
+  try{const markup=src?.startsWith('data:image/svg+xml')?decodeURIComponent(src.slice(src.indexOf(',')+1)):src;
+  if(typeof markup==='string')add({kind:'svg',title:tidy(title),caption:tidy(caption||title),svg:markup.trim()})}catch(_){}
+ }
+ if(g.course==='Physics ATAR'){
+  for(const l of g.lessons){const info=W.PhysicsInteractiveIndex2027?.[l.id];if(!['teach','review'].includes(info?.mode))continue;
+   for(const key of info.keys||[]){const spec=W.PhysicsLessonVisuals2027?.specs[key];if(spec)add({kind:'physics',key,title:spec.title,caption:spec.caption,relationship:spec.relationship,model:spec.kind})}
+  }
+ }else for(const p of items||[]){
+  if(g.course==='Science'&&!p.ctx){for(const d of W.LowerScience2027Reader.pictures(p).diagrams)svg(d.src,p.title,d.caption)}
+  else if(g.course==='Mathematics'){const d=W.LowerHassMathReader.media(p);svg(d.src,g.topic,'Illustrative mathematical model. Use the topic examples for the specific values.')}
+  else if(g.course==='English'&&Array.isArray(p.m)){const ids=['analysis','revision','analysis','visual','revision','analysis','structure','structure','context','analysis','argument','analysis','argument','context','structure','digital','revision','structure','visual','analysis','structure','comparison','analysis','oral','digital','revision','genre','analysis','structure','film','argument','context','context','oral','revision','analysis','structure','revision','genre','comparison'];const d=W.EnglishVisuals?.[ids[p.idx]];if(d?.svg)svg(d.svg,d.title,[d.explain,d.limit].filter(Boolean).join(' — ')||d.title)}
+  else if(W.SeniorHassMathReader.courses.includes(g.course)&&!Array.isArray(p.m)){
+   for(const d of W.SeniorHassMathReader.visuals(p).a)if(!/relate the content to the evidence/i.test(d.caption))svg(d.src,d.title,[d.caption,d.limit].filter(Boolean).join(' — '));
+  }else if(visualDict[g.course]&&!Array.isArray(p.m)){
+   const dict=W[visualDict[g.course]]||{},sections=p.sections?.length?p.sections:p.m.screens||[];
+   const explicit=[...new Set([...sections.map(s=>s.diagram),p.m.diagram].filter(k=>k&&dict[k]))];
+   // Fresh Human Biology modules do not carry diagram IDs on their screens;
+   // use the lesson reader's existing topic/section affinity mapping instead.
+   const keys=explicit.length?explicit:g.course==='Human Biology ATAR'?W.Science2027Reader.visualKeys({...p,sections}).slice(0,2):[];
+   for(const k of keys){const d=dict[k];if(d?.svg)svg(d.svg,d.title,[d.explain,d.limit].filter(Boolean).join(' — ')||d.title)}
+  }
+ }
+ g.figures=figures;
+}
 function finalise(g){
  // Prioritise concise, distinct teaching explanations. Preserve all lesson routes, not duplicate guides.
  g.notes=g.notes.filter(n=>!/^(learning intentions|success criteria|pre-reading|references|resources)$/i.test(n.title)).slice(0,18);
@@ -128,7 +165,7 @@ function finalise(g){
  assert.ok(g.notes.length&&g.notes.some(n=>n.text.length>=35)&&g.practice.length&&g.examples.length,'Insufficient instructional content: '+g.year+' '+g.course+' '+g.topic);
  return g
 }
-fs.mkdirSync(OUT,{recursive:true});const index={version:1,years:{},total:0,lessons:0};
+fs.mkdirSync(OUT,{recursive:true});const index={version:1,years:{},total:0,lessons:0,illustrated:0,figures:0};
 for(let year=7;year<=12;year++){const manifest=json('learning-vault-assets/curriculum-planner/year'+year+'.json'),courses=[];
  for(const [course,rows] of Object.entries(manifest)){
   const key=course.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),file='y'+year+'-'+key+'.json',map=new Map(),models=course==='Physics ATAR'?null:new Map(itemsFor(course,year).map(x=>[x.id,x]));
@@ -136,20 +173,21 @@ for(let year=7;year<=12;year++){const manifest=json('learning-vault-assets/curri
   const guides=[];
   for(const rr of map.values()){const [id,,strand,topic]=rr[0],g={id,year,course,strand,topic,lessons:rr.map(r=>({id:r[0],title:r[1]})),goals:[],notes:[],examples:[],practice:[],pitfalls:[]};
    try{
-    if(course==='Physics ATAR'){if(!physicsGuide(g,rr,rows))continue}
+    if(course==='Physics ATAR'){if(!physicsGuide(g,rr,rows))continue;collectVisuals(g,null)}
     else {const items=rr.map(r=>{const p=models.get(r[0]);assert.ok(p,'missing reader lesson '+r[0]);return p});
       if(course==='Science')lowerScience(g,items);
       else if(Array.isArray(items[0].m))lowerOther(g,items);
-      else moduleGuide(g,items)
+      else moduleGuide(g,items);
+      collectVisuals(g,items)
     }
     guides.push(finalise(g));
    }catch(e){throw Error('Year '+year+' '+course+' / '+topic+' ('+id+'): '+e.message,{cause:e})}
   }
   fs.writeFileSync(path.join(OUT,file),JSON.stringify({version:1,year,course,guides}));
-  index.total+=guides.length;index.lessons+=guides.reduce((n,g)=>n+g.lessons.length,0);
+  index.illustrated+=guides.filter(g=>g.figures.length).length;index.figures+=guides.reduce((n,g)=>n+g.figures.length,0);index.total+=guides.length;index.lessons+=guides.reduce((n,g)=>n+g.lessons.length,0);
   courses.push({course,file,count:guides.length});
  }
  index.years[year]=courses;console.log('Year '+year+': '+courses.reduce((n,c)=>n+c.count,0)+' topic study guides')
 }
-fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(index));console.log('Study guide total: '+index.total+' guides; '+index.lessons+' linked lessons.');
+fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(index));console.log('Study guide total: '+index.total+' guides; '+index.lessons+' linked lessons; '+index.illustrated+' topics with '+index.figures+' original teaching diagrams/models.');
 if(!partial)assert.ok(index.total>=2124&&index.lessons>=8880,'Incomplete guide build');
