@@ -499,3 +499,6 @@ require('./advanced-learning.test.cjs');
 
 // Private assignments, diagnostic pathways, differentiation and aggregate leadership reporting.
 require('./learning-studio.test.cjs');
+
+// Remediation, weekly evidence, teacher gradebook, goals and licensing planning.
+require('./progress-suite.test.cjs');

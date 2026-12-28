@@ -70,3 +70,15 @@ test('private learning assignments isolate enrolled recipients and enforce owner
  await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',s),{permissions:{}}));
  await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',teacher),{permissions:{'teacher-learning-studio.html':false}}));await assertFails(getDoc(recipient(db(teacher))));await assertFails(setDoc(recipient(db(teacher),s,'disabled-owner'),task()));
 });
+
+test('teacher gradebook records are private, task-bound and reviewed; licensing register is admin-only planning data',async()=>{
+ const code='ABCDEFGH',taskId='reviewed-task',mark=(d,uid=s,id=taskId)=>doc(d,'classes',code,'teacherGradebook',uid+'~'+id),taskRef=doc(db(teacher),'classes',code,'tasks',taskId);
+ await env.withSecurityRulesDisabled(async ctx=>{const d=ctx.firestore();await setDoc(doc(d,'classes',code,'tasks',taskId),{kind:'assessment',ownerUid:teacher,yearGroup:7,course:'Science',title:'Review task',createdAt:new Date(1)})});
+ const reviewed=(extra={})=>({studentUid:s,taskId,ownerUid:teacher,earned:7,max:10,note:'Reviewed',updatedAt:serverTimestamp(),...extra});
+ await assertSucceeds(setDoc(mark(db(teacher)),reviewed()));await assertSucceeds(getDoc(mark(db(teacher))));await assertSucceeds(getDocs(collection(db(teacher),'classes',code,'teacherGradebook')));
+ await assertFails(getDoc(mark(db(s))));await assertFails(getDoc(mark(db(other))));await assertFails(getDoc(mark(db(p))));await assertFails(getDoc(mark(db(owner))));await assertFails(setDoc(mark(db(s)),reviewed()));await assertFails(setDoc(mark(db(teacher)),reviewed({earned:11})));
+ await assertFails(setDoc(mark(db(teacher),s,'unknown'),reviewed({taskId:'unknown'})));await assertFails(setDoc(mark(db(teacher),'unlisted'),reviewed({studentUid:'unlisted'})));
+ await assertSucceeds(setDoc(mark(db(teacher)),reviewed({earned:8})));await assertSucceeds(deleteDoc(mark(db(teacher))));
+ const lic=d=>doc(d,'licensingDrafts','draft1'),draft=(extra={})=>({version:1,name:'Proposed school',plan:'School',status:'Draft',seats:20,seatUids:[s],priceCents:1000,period:'year',starts:'2027-01-01',ends:'2027-12-31',updatedBy:owner,updatedAt:serverTimestamp(),...extra});
+ await assertSucceeds(setDoc(lic(db(owner)),draft()));await assertSucceeds(getDocs(collection(db(owner),'licensingDrafts')));await assertFails(getDoc(lic(db(teacher))));await assertFails(getDoc(lic(db(s))));await assertFails(setDoc(lic(db(teacher)),draft({updatedBy:teacher})));await assertFails(setDoc(lic(db(owner)),draft({seats:0})));await assertFails(setDoc(lic(db(owner)),draft({status:'Paid'})));await assertFails(setDoc(lic(db(owner)),draft({paymentToken:'test'})));await assertSucceeds(setDoc(lic(db(owner)),draft({status:'Quote prepared'})));await assertSucceeds(deleteDoc(lic(db(owner))));
+});
