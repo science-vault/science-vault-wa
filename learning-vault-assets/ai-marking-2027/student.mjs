@@ -16,7 +16,7 @@ async function mount(state,ticket){
  if(state.admin)hero.append(el('p','Administrator preview · All eligible year groups','lv-am-muted'));host.replaceChildren(hero);
  const shell=panel();shell.append(el('p','Loading your written questions…'));host.append(shell);
  try{
- const res=await fetch(new URL('./rubric-bank.json',import.meta.url),{cache:'no-cache'});if(!res.ok)throw Error('Question catalogue unavailable.');const rows=available(await res.json(),state);if(ticket!==epoch)return;
+ const res=await fetch(new URL('./rubric-bank.json',import.meta.url),{cache:'no-cache'});if(!res.ok)throw Error('Question catalogue unavailable.');const catalogue=await res.json(),outcome=new URLSearchParams(location.search).get('outcome');const ids=new Set((catalogue.masteryMappings||[]).filter(m=>m.outcomeId===outcome).map(m=>m.questionId));const all=available(catalogue,state),rows=outcome?all.filter(r=>ids.has(r.id)):all;if(outcome){hero.append(el('p',rows.length?'Showing available written questions mapped to the selected adaptive scope.':'No eligible written questions are mapped to this scope yet. Use the adaptive check or browse other written practice.'));const a=el('a','Browse all written practice →');a.href='written-practice.html';hero.append(a)}if(ticket!==epoch)return;
  const year=el('select'),subject=el('select'),search=el('input'),pick=el('select'),count=el('p'),body=panel();search.type='search';search.placeholder='Search topics or questions';
  opts(year,[['','All available years'],...[...new Set(rows.map(r=>r.year))].sort().map(y=>[y,'Year '+y])]);if(!state.admin){year.value=String(state.member.yearGroup);year.disabled=true}
  opts(subject,[['','All available subjects'],...[...new Set(rows.map(r=>r.subject))].sort().map(x=>[x,x])]);

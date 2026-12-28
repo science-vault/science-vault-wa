@@ -1,0 +1,21 @@
+import {classify,DAY} from '../interventions-2027/core.mjs';
+export const groups=[
+ {id:'reteach',label:'Priority review',style:'priority',minutes:25,steps:['Read the key ideas and revisit a worked example (8 min).','Explain the model or method aloud, then practise independently (10 min).','Complete a new adaptive check without hints (7 min).']},
+ {id:'fresh',label:'Collect fresh evidence',style:'fresh',minutes:15,steps:['Recall the key ideas without notes (5 min).','Try unfamiliar questions independently (5 min).','Complete a fresh formative check (5 min).']},
+ {id:'consolidate',label:'Consolidate & apply',style:'continue',minutes:15,steps:['Retrieve the key ideas from memory (4 min).','Apply the idea in a new context and explain your answer (6 min).','Complete another independent check (5 min).']},
+ {id:'extend',label:'Extend & transfer',style:'continue',minutes:20,steps:['Recall the principle and its conditions (5 min).','Solve a harder multi-step problem or unfamiliar application (10 min).','Compare your reasoning with a worked solution (5 min).']},
+ {id:'unseen',label:'Not assessed yet',style:'missing',minutes:10,steps:['Complete an entry-level adaptive check to gather evidence (10 min).']}
+];
+const ordered=new Map(groups.map((g,i)=>[g.id,i]));
+export function buildRevision(A,records,scopes,{now=Date.now(),freshDays=30}={}){
+ if(![14,30,60,90].includes(freshDays)||!Number.isSafeInteger(now)||now<1)throw Error('Invalid revision window.');
+ const eligible=new Map(scopes.filter(o=>A.byId.has(o?.id)&&A.byId.get(o.id).year===o.year&&A.byId.get(o.id).course===o.course).map(o=>[o.id,A.byId.get(o.id)])),history=new Map();
+ for(const x of records){const r=A.normalized(x);if(!r||!eligible.has(r.outcomeId)||r.completedMs>now)continue;const h=history.get(r.outcomeId)||new Map();if(!h.has(r.key)||h.get(r.key).completedMs<r.completedMs)h.set(r.key,r);history.set(r.outcomeId,h)}
+ const rows=[...eligible.values()].map(o=>{const h=[...(history.get(o.id)?.values()||[])].sort((a,b)=>b.completedMs-a.completedMs||b.startedMs-a.startedMs),latest=h[0]||null,previous=h[1]||null,kind=classify(A,latest,now,freshDays),group=groups.find(g=>g.id===kind);
+  const reason=!latest?'No recorded attempt for this scope; absence of evidence is not a learning gap.':now-latest.completedMs>freshDays*DAY?'Your most recent evidence is older than the selected window.':A.priority(latest)?'Recent formative results suggest reviewing this scope.':latest.repeatCount?'Some questions were previously seen; collect an independent check.':kind==='extend'?'Recent higher-level formative evidence suggests trying a transfer task.':'Recent formative evidence suggests independent consolidation.';
+  return {scope:o,latest,previous,attempts:h.length,kind,group,reason}
+ }).sort((a,b)=>ordered.get(a.kind)-ordered.get(b.kind)||(a.kind==='reteach'&&b.kind==='reteach'?a.latest.highest-b.latest.highest||a.latest.correct-b.latest.correct:0)||(a.latest?.completedMs||0)-(b.latest?.completedMs||0)||a.scope.title.localeCompare(b.scope.title));
+ return {rows,observed:rows.filter(r=>r.latest).length,priority:rows.filter(r=>r.kind==='reteach').length,fresh:rows.filter(r=>r.kind==='fresh').length,unseen:rows.filter(r=>r.kind==='unseen').length,masteryAwarded:false}
+}
+export function session(rows,budget){if(![15,30,45,60].includes(budget))throw Error('Choose a supported time budget.');let used=0,chosen=[];const observed=rows.filter(r=>r.latest);const candidates=observed.length?observed:rows;if(candidates.length&&candidates[0].group.minutes>budget)return {chosen:[candidates[0]],minutes:budget,partial:true};for(const r of candidates){if(used+r.group.minutes<=budget){chosen.push(r);used+=r.group.minutes}if(chosen.length>=3)break}if(!chosen.length&&candidates.length){chosen=[candidates[0]];used=Math.min(budget,chosen[0].group.minutes)}return {chosen,minutes:used,partial:chosen.length===1&&used<chosen[0].group.minutes}}
+export function routes(scope){return {adaptive:'adaptive-assessment.html?outcome='+encodeURIComponent(scope.id),guides:'study-guides.html?'+new URLSearchParams({year:scope.year,course:scope.course}),written:'written-practice.html?outcome='+encodeURIComponent(scope.id),lessons:'topic-hub.html?'+new URLSearchParams({year:scope.year,course:scope.course,unit:scope.strand})}}

@@ -1,7 +1,7 @@
 import {observeAccess} from '../../access-client.mjs?v=2026.10.9-classes';
 import {A,listTeacherClasses,loadTeacherClass} from '../progress-2027/data.mjs?v=1';
 import {el,button,link,field,metric,table,downloadCsv} from '../progress-2027/ui.mjs?v=1';
-import {access,buildPlan,mappedLessons,lessonHref,evidenceDate,csvPlan} from './core.mjs?v=1';
+import {access,buildPlan,mappedLessons,lessonHref,evidenceDate,csvPlan,priorityScopes} from './core.mjs?v=12';
 
 const host=document.getElementById('teacher-intervention-root');
 let uid=null,rooms=[],room=null,data=null,year=7,course='',scopeId='',freshDays=30,seq=0,loading=false,error='',lessonRows=null,lessonStatus='',lessonSeq=0;
@@ -72,6 +72,7 @@ function render(){
  if(!rooms.length||!room||!data){host.append(el('p','No owned class is available. Create or activate a teacher class first.','lv-pa-notice'),link('Manage my classes','teacher-classes.html'));return}
  if(!years().length){host.append(el('p','No Year 7–12 learners are enrolled in this class yet.','lv-pa-notice'));return}
  const filters=el('div',null,'lv-pa-filters lv-ip-controls');filters.append(field('Year group',years().map(y=>[y,'Year '+y]),year,changeYear).wrap,field('Subject',courses().map(c=>[c,c]),course,changeCourse).wrap,field('Curriculum scope',scopes().map(s=>[s.id,s.title]),scopeId,changeScope).wrap,field('Fresh evidence window',[14,30,60,90].map(n=>[n,'Within '+n+' days']),freshDays,v=>{freshDays=Number(v);render()}).wrap);host.append(filters);
+ const priority=priorityScopes(A,data.students,data.records,scopes(),{freshDays});const overview=el('section',null,'lv-pa-section');overview.append(el('h3','Class intervention priorities'),el('p','Ranked by number of learners with a review recommendation, using only visible shared evidence. Missing evidence is shown separately.','lv-pa-muted'));if(priority.length)overview.append(table(['Topic','Review suggested','Fresh check','Shared evidence','Open'],priority.slice(0,8).map(x=>[x.scope.title,x.review,x.fresh,x.observed+'/'+x.roster,button('Plan intervention',()=>changeScope(x.scope.id),true)])));else overview.append(el('p','No shared evidence for this subject yet.'));host.append(overview);
  const scope=chosen();if(!scope){host.append(el('p','No mapped scopes are available for this selection.'));return}
  const plan=buildPlan(A,data.students,data.records,scope,{freshDays}),print=el('section',null,'lv-ip-print');print.append(el('div',(room.name||'Class')+' · Year '+year+' · '+course,'lv-ip-context'),el('h2',scope.title),el('p','Temporary teaching groups based only on visible, student-shared adaptive practice summaries. Review the evidence alongside classroom observations. Grouping is not a grade, ranking or mastery determination.','lv-pa-muted'));
  if(data.capped)print.append(el('p','Class results have reached the 1,000-record limit. Some records may be missing, so “no visible evidence” may mean an attempt was not returned.','lv-pa-notice'));

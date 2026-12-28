@@ -49,3 +49,6 @@ export function csvPlan(A,plan,roomName,capped){
  const rows=plan.groups.flatMap(g=>g.rows.map(r=>[roomName,plan.scope.year,plan.scope.course,plan.scope.title,g.title,r.name,r.latest?evidenceDate(r.latest.completedMs):'',r.latest?.correct??'',r.latest?.levels.map(l=>A.labels[l]).join(' > ')||'',r.latest?.stageCorrect[2]??'',r.latest?.repeatCount??'',r.stale?'Yes':'No',r.previous?evidenceDate(r.previous.completedMs):'',r.previous?.correct??'',g.action,g.check,capped?'Class data capped; visible records only':'Student-shared formative evidence only']));
  return A.csv([heading,...rows])
 }
+
+// Class intervention overview: count learners, not attempts; missing evidence is separate.
+export function priorityScopes(A,students,records,scopes,options={}){return scopes.map(scope=>{const plan=buildPlan(A,students,records,scope,options);return {scope,roster:plan.roster,observed:plan.observed,review:plan.groups.find(g=>g.id==='reteach').rows.length,fresh:plan.groups.find(g=>g.id==='fresh').rows.length,unseen:plan.roster-plan.observed}}).filter(x=>x.observed>0).sort((a,b)=>b.review-a.review||b.fresh-a.fresh||b.observed-a.observed||a.scope.title.localeCompare(b.scope.title))}

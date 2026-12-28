@@ -5,6 +5,7 @@ import {getAuth} from 'firebase-admin/auth';
 import {getFirestore} from 'firebase-admin/firestore';
 import {onRequest} from 'firebase-functions/v2/https';
 import {createFirestoreBackend} from './store.mjs';
+import {makeManualReview} from './manual-review.mjs';
 import {makeReviewStore} from './review-store.mjs';
 import {makeBackendHandler} from './http.mjs';
 if(!getApps().length)initializeApp();
@@ -14,6 +15,7 @@ const db=getFirestore(),backend=createFirestoreBackend({db,auth:getAuth(),catalo
 // Strictly disabled initial deployment. Never enable from a query parameter or browser.
 const live=false,writes=false;
 const reviews=makeReviewStore({db,backend,catalogue,enabled:writes});
-const handler=makeBackendHandler({backend,reviews,live,writes,provider:null});
+const manual=makeManualReview({db,backend,catalogue,enabled:writes});
+const handler=makeBackendHandler({backend,reviews,manual,live,writes,provider:null});
 // No provider secret binding is present in this initial package. No warm instances.
 export const lvAiMarking=onRequest({region:'australia-southeast1',maxInstances:1,minInstances:0,concurrency:1,timeoutSeconds:45,memory:'256MiB'},handler);

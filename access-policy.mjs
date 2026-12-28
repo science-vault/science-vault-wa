@@ -10,6 +10,8 @@ export function canOpenPage(state,page){
  if(page.id==='exam-planner.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.member?.role==='student'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false);
  if(page.id==='parent-sharing.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.member?.role==='student'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false);
  if(state?.member?.role==='parent'&&!state.admin)return false;
+ if(page.id==='teacher-marking.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.user.emailVerified===true&&(state.admin===true||state.member?.role==='teacher'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false&&state.member.permissions?.['teacher-classes.html']!==false));
+ if(page.id==='personal-revision.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.member?.role==='student'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false&&state.member.permissions?.['student-quiz.html']!==false);
  if(page.id==='teacher-interventions.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.user.emailVerified===true&&state.member?.role==='teacher'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false&&state.member.permissions?.['teacher-classes.html']!==false);
  if(['file-directory.html','admin-activity.html','admin-reports.html'].includes(page.id))return !!state?.admin && !state?.error;
  if(!state?.user||state.error)return false;

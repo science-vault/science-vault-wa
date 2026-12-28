@@ -59,7 +59,7 @@ jobs:
           node scripts/build-study-guides.cjs
           node scripts/build-adaptive-studio.cjs
           node scripts/build-ai-marking-rubrics.mjs
-          node --test tests/adaptive-studio.test.cjs tests/ai-marking-pilot.test.mjs tests/ai-backend.test.mjs
+          node --test tests/adaptive-studio.test.cjs tests/ai-marking-pilot.test.mjs tests/ai-backend.test.mjs tests/marking-revision.test.mjs
           node scripts/prepare-ai-backend.mjs --check
           mkdir -p _site
           find . -maxdepth 1 -type f \
