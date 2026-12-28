@@ -490,3 +490,6 @@ require('./parent-dashboard.test.cjs');
 
 // Student exam-preparation scheduling and access regressions.
 require('./exam-planner.test.cjs');
+
+// Topic-level study guide material and curriculum coverage.
+require('./study-guides.test.cjs');

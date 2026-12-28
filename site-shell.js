@@ -16,7 +16,7 @@
   const link=(href,label)=>`<a href="${href}"${page===href?' aria-current="page" class="active"':''}>${label}</a>`;
   const group=(name,links)=>`<details class="site-nav-menu"><summary>${name}</summary><div class="site-nav-dropdown">${links.map(([href,label])=>link(href,label)).join('')}</div></details>`;
   nav.id='siteNavigation';nav.setAttribute('aria-label','Main navigation');
-  nav.innerHTML=link('index.html','Home')+link('curriculum-library.html','Curriculum')+link('topic-hub.html','Lessons')+link('student-quiz.html','Practice Studio')+link('labelling.html','Labelling Studio')+link('interactive-lab.html','Interactive Lab')+group('Progress', [['leaderboard.html','Leaderboard'],['avatar.html','Champion Hall'],['learning-quest.html','Learning Quest'],['student-results.html','My results'],['exam-planner.html','Exam preparation'],['parent-dashboard.html','Parent dashboard'],['parent-sharing.html','Parent sharing']])+link('quiz-battle.html','Quiz Battle')+group('Teacher tools',[
+  nav.innerHTML=link('index.html','Home')+link('curriculum-library.html','Curriculum')+link('topic-hub.html','Lessons')+link('study-guides.html','Study guides')+link('student-quiz.html','Practice Studio')+link('labelling.html','Labelling Studio')+link('interactive-lab.html','Interactive Lab')+group('Progress', [['leaderboard.html','Leaderboard'],['avatar.html','Champion Hall'],['learning-quest.html','Learning Quest'],['student-results.html','My results'],['exam-planner.html','Exam preparation'],['parent-dashboard.html','Parent dashboard'],['parent-sharing.html','Parent sharing']])+link('quiz-battle.html','Quiz Battle')+group('Teacher tools',[
    ['update-history.html','Update history'],['practice-studio-sources.html','Upload register'],['teacher-classes.html','Classes and progress']
   ])+link(role==='teacher'?'teacher-area.html':'student-area.html',role==='teacher'?'Teacher area':'Student area')+link('student-classes.html','My tasks')+'<a href="account.html" data-account-link>Log in / Sign up</a>';
   if(studio){
@@ -26,7 +26,7 @@
    const practiceLink=nav.querySelector('a[href="student-quiz.html"]');practiceLink?.after(local);
    document.querySelector('body>aside')?.remove();
   }
-  Promise.all([import('./access-client.mjs?v=2026.10.9-classes'),import('./access-policy.mjs?v=2027-exam-planner'),import('./page-catalog.mjs?v=2027-exam-planner')]).then(([client,policy,catalog])=>client.observeAccess(state=>{
+  Promise.all([import('./access-client.mjs?v=2026.10.9-classes'),import('./access-policy.mjs?v=2027-study-guides'),import('./page-catalog.mjs?v=2027-study-guides')]).then(([client,policy,catalog])=>client.observeAccess(state=>{
    const accountLink=nav.querySelector('[data-account-link]');if(accountLink)accountLink.textContent=state.user?'My account':'Log in / Sign up';
    if(!state.ready)return;
    // Include every permitted destination from the generated catalogue, including new pages.
