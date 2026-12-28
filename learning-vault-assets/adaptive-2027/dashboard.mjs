@@ -6,6 +6,28 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefine
 const button=(text,fn,secondary=false)=>{const n=el('button',text,'lv-ad-btn'+(secondary?' secondary':''));n.type='button';n.addEventListener('click',fn);return n};
 const link=(text,url,secondary=false)=>{const n=el('a',text,secondary?'lv-ad-btn secondary':undefined);n.href=url;return n};
 const C=window.LVAdaptiveCatalog2027,params=new URLSearchParams(location.search);
+// Images are local raster assets validated during bank generation and registration.
+function renderDiagrams(node,q,form=null){
+ for(const [i,src] of (q.images||[]).entries()){
+  const img=el('img');img.alt='Question diagram '+(i+1);img.style.maxWidth='100%';img.style.height='auto';img.style.display='block';img.style.margin='12px auto';
+  if(form){
+   form.diagramPending=(form.diagramPending||0)+1;let finished=false;
+   const done=failed=>{if(finished)return;finished=true;form.diagramPending--;if(failed){form.diagramError=true;node.append(el('p','This diagram could not load. Refresh before answering this testlet.','lv-ad-error'))}};
+   img.addEventListener('load',()=>done(false));img.addEventListener('error',()=>done(true));
+  }
+  img.src=new URL('../../'+src,import.meta.url).href;node.append(img);
+ }
+}
+function renderNumeric(field,q,answers){
+ const multi=q.type==='multi-number',fields=multi?q.fields:[{label:'Answer ('+q.unit+')'}];
+ if(multi)answers[q.id]=Array(fields.length).fill('');
+ for(const [i,f] of fields.entries()){
+  const label=el('label',f.label,'lv-ad-number'),input=el('input');input.type='text';input.autocomplete='off';input.required=true;input.placeholder='e.g. 1.2e-6';
+  input.setAttribute('aria-label',f.label);input.addEventListener('input',()=>{if(multi)answers[q.id][i]=input.value;else answers[q.id]=input.value});label.append(input);field.append(label);
+ }
+ field.append(el('p',multi?'Enter each numerical result. All fields must be correct for the item to count as correct.':'Enter a number only. Scientific notation accepted; numerical tolerance depends on the question.','lv-ad-muted'));
+}
+function diagramReady(form,note){if(form.diagramError||form.diagramPending){note.textContent=form.diagramError?'A question diagram failed to load. Refresh and reopen this testlet.':'Wait for the question diagrams to load.';return false}return true}
 function eligible(a){return a?.ready&&!a.error&&a.member?.role==='student'&&a.member.status==='active'&&a.user?.uid&&[7,8,9,10,11,12].includes(Number(a.member.yearGroup))}
 let uid=null,year=null,member=null,course='',manifest=null,activeView='',ticket=0,routeUsed=false,accessSignature='';
 const banks=new Map(),dossiers=new Map();
@@ -27,7 +49,7 @@ async function openCourse(c,requested=null,mode=''){
   if(e&&!banks.has(e.file))banks.set(e.file,getJson(new URL(e.file+'?v=3-all-subjects',import.meta.url)).then(b=>E.registerPractice(b,e)).catch(err=>{banks.delete(e.file);throw err}));
   if(e)await banks.get(e.file);
   const studio=E.studioEntry?.(y,c);
-  if(studio){const file='studio-banks/'+studio.file;if(!banks.has(file))banks.set(file,getJson(new URL(file+'?v=1',import.meta.url)).then(b=>E.registerStudio(b,studio)).catch(err=>{banks.delete(file);throw err}));await banks.get(file)}
+  if(studio){const file='studio-banks/'+studio.file;if(!banks.has(file))banks.set(file,getJson(new URL(file+'?v=2',import.meta.url)).then(b=>E.registerStudio(b,studio)).catch(err=>{banks.delete(file);throw err}));await banks.get(file)}
   if(t!==ticket||owner!==uid)return;
   if(requested&&validTopic(requested)){const s=model();if(s.active[requested])showTest(s.active[requested]);else if(s.targeted.active[requested])showTargeted(s.targeted.active[requested]);else if(mode==='targeted')targetIntro(requested);else if(mode==='reassess')topicDetail(requested);else if(s.reports[requested]?.[0])showReport(s.reports[requested][0]);else topicDetail(requested)}
   else list()
@@ -48,8 +70,8 @@ function validTopic(id){const o=E.byId.get(id);return !!o&&o.year===year&&course
 function date(t){return new Date(t).toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'})}
 function studioLink(o,node){
  const info=E.studioCount?.(o.id);if(!info||(!info.scored&&!info.companion))return;
- if(info.scored)node.append(el('p',info.scored+' Practice Studio questions included in this adaptive pool.','lv-ad-muted'));
- if(info.companion)node.append(el('p',info.companion+' additional mapped Practice Studio questions remain in normal practice (including written or diagram-based tasks).','lv-ad-muted'),link('Open Practice Studio','student-quiz.html?'+new URLSearchParams({year:String(o.year),subject:o.course.replace(/ ATAR$/,''),...(info.topic?{topic:info.topic}:{}),...(info.subtopic?{subtopic:info.subtopic}:{})}),true));
+ if(info.scored)node.append(el('p',info.scored+' Practice Studio questions included in this adaptive pool ('+(info.numeric||0)+' numeric, '+(info.diagram||0)+' with diagrams).','lv-ad-muted'));
+ if(info.companion)node.append(el('p',info.companion+' additional mapped Practice Studio questions remain in normal practice (including extended or unsupported response tasks).','lv-ad-muted'),link('Open Practice Studio','student-quiz.html?'+new URLSearchParams({year:String(o.year),subject:o.course.replace(/ ATAR$/,''),...(info.topic?{topic:info.topic}:{}),...(info.subtopic?{subtopic:info.subtopic}:{})}),true));
 }
 function list(){
  try{
@@ -96,19 +118,19 @@ function showTargeted(a){
  if(a.focus.length)p.append(el('p','Focus: '+a.focus.join(' · ')));
  p.append(button('Discard this practice',()=>{if(owner===uid&&validTopic(a.id)&&window.confirm('Discard this set? Questions already displayed will still count as exposed.')){try{E.discardTargeted(window.localStorage,uid,a.id,a.started);targetIntro(a.id)}catch(e){fail(e)}}},true));host.append(p);
  const form=el('form');
- for(const [i,q] of qs.entries()){const field=el('fieldset',null,'lv-ad-question');field.append(el('legend',(i+1)+'. '+q.prompt),el('p',E.labels[q.level]+' · '+q.skill,'lv-ad-muted'));
+ for(const [i,q] of qs.entries()){const field=el('fieldset',null,'lv-ad-question');field.append(el('legend',(i+1)+'. '+q.prompt),el('p',E.labels[q.level]+' · '+q.skill,'lv-ad-muted'));renderDiagrams(field,q,form);
   if(q.type==='choice'){for(const [j,opt] of q.options.entries()){const label=el('label',null,'lv-ad-choice'),input=el('input');input.type='radio';input.required=true;input.name=q.id;input.value=String(j);input.addEventListener('change',()=>answers[q.id]=input.value);label.append(input,el('span',opt));field.append(label)}}
-  else{const label=el('label','Answer ('+q.unit+')','lv-ad-number'),input=el('input');input.type='text';input.autocomplete='off';input.required=true;input.placeholder='e.g. 1.2e-6';input.addEventListener('input',()=>answers[q.id]=input.value);label.append(input);field.append(label)}form.append(field)
+  else renderNumeric(field,q,answers);form.append(field)
  }
  const note=el('p',null,'lv-ad-error');note.setAttribute('role','alert');const submit=el('button','Submit targeted practice','lv-ad-btn');submit.type='submit';form.append(note,submit);
- form.addEventListener('submit',e=>{e.preventDefault();if(owner!==uid||!validTopic(a.id)){note.textContent='Your account changed. Reopen practice.';return}submit.disabled=true;try{showTargetReport(E.submitTargeted(window.localStorage,uid,a.id,a.started,answers));host.scrollIntoView({block:'start'})}catch(err){note.textContent=err.message;submit.disabled=false}});host.append(form)
+ form.addEventListener('submit',e=>{e.preventDefault();if(owner!==uid||!validTopic(a.id)){note.textContent='Your account changed. Reopen practice.';return}if(!diagramReady(form,note))return;submit.disabled=true;try{showTargetReport(E.submitTargeted(window.localStorage,uid,a.id,a.started,answers));host.scrollIntoView({block:'start'})}catch(err){note.textContent=err.message;submit.disabled=false}});host.append(form)
 }
 function showTargetReport(r){
  if(!uid||!validTopic(r.id))return list();activeView='target-report';const o=E.byId.get(r.id);host.replaceChildren(button('← All topics',list,true));const p=card();
  p.append(el('h2',o.title+' · Practice feedback'),el('div',r.correct+' / '+r.total+' correct','lv-ad-stat'),el('p',r.targetedCount+' of '+r.total+' questions matched or related to the missed labels; '+r.repeatCount+' question IDs previously seen.','lv-ad-muted'),el('p',r.correct>=4?'Good practice result. Try a new adaptive assessment to check understanding across this scope.':'Revisit the linked lesson explanations, then try targeted practice again.','lv-ad-note'),el('p','Practice evidence only. A high practice score does not award mastery or a school grade.','lv-ad-muted'),button('Start adaptive reassessment',()=>start(r.id)),button('Try targeted practice again',()=>targetIntro(r.id),true),link('Return to personalised pathway','student-results.html#personalised-pathway',true));host.append(p);
  const skills=card();skills.append(el('h3','Skill feedback'));for(const [name,v] of Object.entries(r.skills))skills.append(el('p',name+' · '+v.correct+'/'+v.total+' correct'+(v.correct<v.total?' · review recommended':'')));host.append(skills);
  const details=el('details',null,'lv-ad-card');details.open=true;details.append(el('summary','Review answers and explanations'));
- for(const [i,q] of E.targetedReview(r).entries()){const item=el('article',null,'lv-ad-question');item.append(el('h3',(i+1)+'. '+q.prompt),el('p',q.correct?'Correct':'Needs review',q.correct?'lv-ad-correct':'lv-ad-error'),el('p','Your answer: '+q.answerText),el('p','Expected answer: '+q.expected),el('p',q.why));details.append(item)}host.append(details)
+ for(const [i,q] of E.targetedReview(r).entries()){const item=el('article',null,'lv-ad-question');item.append(el('h3',(i+1)+'. '+q.prompt));renderDiagrams(item,q);item.append(el('p',q.correct?'Correct':'Needs review',q.correct?'lv-ad-correct':'lv-ad-error'),el('p','Your answer: '+q.answerText),el('p','Expected answer: '+q.expected),el('p',q.why));details.append(item)}host.append(details)
 }
 function showTest(a){
  if(!uid||!validTopic(a.id))return list();
@@ -118,17 +140,15 @@ function showTest(a){
  const prog=el('progress');prog.max=3;prog.value=index;prog.setAttribute('aria-label','Testlets submitted');p.append(prog,el('p','Answer all three questions. Once submitted, you cannot return to this testlet. Complete the full assessment to see feedback. You may use a calculator; write working separately.','lv-ad-note'));host.append(p);
  const form=el('form'),answers=Object.create(null);
  for(const [i,q] of questions.entries()){
-  const field=el('fieldset',null,'lv-ad-question');field.append(el('legend',(index*3+i+1)+'. '+q.prompt));
+  const field=el('fieldset',null,'lv-ad-question');field.append(el('legend',(index*3+i+1)+'. '+q.prompt));renderDiagrams(field,q,form);
   if(q.type==='choice'){
    for(const [j,opt] of q.options.entries()){const label=el('label',null,'lv-ad-choice'),input=el('input');input.type='radio';input.required=true;input.name=q.id;input.value=String(j);input.addEventListener('change',()=>answers[q.id]=input.value);label.append(input,el('span',opt));field.append(label)}
-  }else{
-   const label=el('label','Answer ('+q.unit+')','lv-ad-number'),input=el('input');input.type='text';input.autocomplete='off';input.required=true;input.placeholder='e.g. 1.2e-6';input.setAttribute('aria-label','Numerical answer in '+q.unit);input.addEventListener('input',()=>answers[q.id]=input.value);label.append(input);field.append(label,el('p','Enter a number only. Scientific notation accepted; numerical tolerance depends on the question.','lv-ad-muted'))
-  }form.append(field)
+  }else renderNumeric(field,q,answers);form.append(field)
  }
  const notice=el('p',null,'lv-ad-error');notice.setAttribute('role','alert');const submit=el('button',index===2?'Finish and view report':'Submit & continue','lv-ad-btn');submit.type='submit';form.append(notice,submit);
  form.addEventListener('submit',e=>{
   e.preventDefault();if(owner!==uid||!validTopic(a.id)){notice.textContent='Your account changed. Please reopen your assessment.';return}
-  submit.disabled=true;
+  if(!diagramReady(form,notice))return;submit.disabled=true;
   try{const r=E.submit(window.localStorage,uid,a.id,a.started,index,answers);if(r.done)showReport(r.report,true);else showTest(r.attempt);host.scrollIntoView({block:'start'})}catch(err){notice.textContent=err.message;submit.disabled=false}
  });host.append(form)
 }
@@ -151,7 +171,7 @@ function showReport(r,newlyCompleted=false){
  for(const [skill,v] of entries){const p=el('p',skill+': '+v.correct+'/'+v.total+' correct'+(v.correct<v.total?' · Review recommended':' · Correct on sampled questions'));skills.append(p)}
  skills.append(el('p','Practice the skills marked for review and then try a fresh assessment. Individual items are limited samples, not proof of a specific misconception.','lv-ad-muted'));host.append(skills);
  const detail=el('details',null,'lv-ad-card');detail.open=true;detail.append(el('summary','Review all nine answers and explanations'));
- for(const [i,q] of E.review(r).entries()){const item=el('article',null,'lv-ad-question');item.append(el('h3',(i+1)+'. '+q.prompt),el('p',q.correct?'Correct':'Needs review',q.correct?'lv-ad-correct':'lv-ad-error'),el('p','Your answer: '+q.answerText),el('p','Expected answer: '+q.expected),el('p',q.why));detail.append(item)}host.append(detail);
+ for(const [i,q] of E.review(r).entries()){const item=el('article',null,'lv-ad-question');item.append(el('h3',(i+1)+'. '+q.prompt));renderDiagrams(item,q);item.append(el('p',q.correct?'Correct':'Needs review',q.correct?'lv-ad-correct':'lv-ad-error'),el('p','Your answer: '+q.answerText),el('p','Expected answer: '+q.expected),el('p',q.why));detail.append(item)}host.append(detail);
  const lessons=card();lessons.append(el('h2','Continue learning'),el('p','Review the linked lessons, then complete the independent mastery check when ready.'));
  const rows=o.mode==='practice'?(manifest?.[o.course]||[]).filter(r=>r[2]===o.strand).map(r=>({id:r[0],title:r[1]})):o.lessons;
  const d=el('details',null,'lv-ad-lessons');d.append(el('summary','Related lessons ('+rows.length+')'));

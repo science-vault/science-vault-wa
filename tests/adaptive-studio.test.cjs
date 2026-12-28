@@ -19,6 +19,20 @@ test('auto-marked single-choice source keys preserved; diagram, ambiguous rich, 
  for(const other of [{markingMode:'manual'},{html:'<p>See the diagram above.</p>'},{html:'<img src="x">caption'},{optionsHtml:['<img src="x">','4','8','16']},{correctAnswer:4},{options:['2','4','4','16']},{figures:1},{mixed:true}])assert.equal(convert(m,{...q,...other}),null,JSON.stringify(other));
  assert.equal(convert({...m,marks:3},{...q,marks:3}),null);
 });
+test('only verified full numeric fields and complete local visual questions are added',()=>{
+ const base={id:'numeric',markingMode:'manual',marks:2,figures:0,solutionOrigin:'supplied-key-checked-with-worked-explanation',typedAnswers:{version:1,fullQuestion:true,fields:[{label:'First value',kind:'number',expected:'12',tolerance:0.01},{label:'Second value',kind:'number',expected:'-3',tolerance:0}]}};
+ const q={...base,html:'<p>Calculate both values.</p>',answerHtml:'<p>12 and -3.</p>'},x=convert(base,q);
+ assert.equal(x.type,'multi-number');assert.deepEqual(x.fields.map(f=>f.answer),[12,-3]);assert.ok(E.mark(x,['12.005','-3']));assert.equal(E.mark(x,['12','-4']),false);assert.equal(E.validate(x,['12']),false);assert.equal(E.validate(x,['12','']),false);
+ assert.equal(convert(base,{...q,typedAnswers:{...base.typedAnswers,fullQuestion:false}}),null);assert.equal(convert(base,{...q,html:'<p>Calculate and explain your answer.</p>'}),null);
+ const one={...base,typedAnswers:{...base.typedAnswers,fields:[base.typedAnswers.fields[0]]}};assert.equal(convert(one,{...q,typedAnswers:one.typedAnswers}).type,'number');
+ const m={id:'diagram',markingMode:'automatic',marks:1,figures:1},visual={...m,html:'<p>Identify the part in the diagram above.</p><figure><img src="assets/human-biology/example.png"></figure>',options:['Nucleus','Cytoplasm','Membrane'],correctAnswer:0};
+ assert.equal(convert(m,visual),null);
+ const pic=convert(m,visual,()=>true);assert.deepEqual(pic.images,['assets/human-biology/example.png']);assert.equal(pic.answer,0);
+ assert.equal(convert(m,{...visual,html:visual.html.replace('assets/human-biology/example.png','https://example.com/x.png')},()=>true),null);
+ assert.equal(convert(m,{...visual,html:visual.html.replace('assets/human-biology/example.png','assets/human-biology/../example.png')},()=>true),null);
+});
+const correctRaw=(q,order)=>q.type==='choice'?String(order?order.indexOf(q.answer):q.answer):q.type==='multi-number'?q.fields.map(f=>String(f.answer)):String(q.answer);
+const wrongRaw=q=>q.type==='choice'?String((q.answer+1)%q.options.length):q.type==='multi-number'?q.fields.map((f,i)=>String(f.answer+(i===0?Math.max(1,Math.abs(f.answer)*.1,2*f.tolerance):0))):String(q.answer+Math.max(1,Math.abs(q.answer)*.1,2*q.tolerance));
 test('published Studio banks register without changing original tiers or question IDs; selected source keys, review, restart and targeted practice work',()=>{
  let imported=0,exercised=0;const allIDs=new Set;
  for(const e of S.courses){
@@ -31,7 +45,7 @@ test('published Studio banks register without changing original tiers or questio
    const pool=E.source.bank[s.id],byID=new Map(pool.flat().map(q=>[q.id,q]));
    assert.equal(pool.flat().length,before.get(s.id).length+s.questions.length);assert.equal(pool.length,5);assert.equal(S.counts[s.id].scored,s.questions.length);assert.equal(S.counts[s.id].companion,s.companion);
    for(const id of before.get(s.id))assert.ok(byID.has(id));
-   for(const q of s.questions){assert.ok(!allIDs.has(q.id));allIDs.add(q.id);assert.ok(E.mark(q,String(q.answer)));assert.equal(E.mark(q,String((q.answer+1)%q.options.length)),false)}
+   for(const q of s.questions){assert.ok(!allIDs.has(q.id));allIDs.add(q.id);assert.ok(E.mark(q,correctRaw(q)));assert.equal(E.mark(q,wrongRaw(q)),false);for(const src of q.images||[])assert.ok(fs.existsSync(path.join(root,src)),src)}
    imported+=s.questions.length;
    if(!s.questions.length)continue;
    // Simulate enough attempts to encounter imported items, using all three paths.
@@ -40,16 +54,16 @@ test('published Studio banks register without changing original tiers or questio
     let a=E.start(mem,uid,s.id,()=>.31,100+k);
     for(let stage=0;stage<3;stage++){
      const qs=E.questions(a),current=a.stages.at(-1);
-     const answers=Object.fromEntries(qs.map(x=>{const q=byID.get(x.id);if(q.studio){seen++;assert.deepEqual(x.options,q.options);assert.equal(x.answer,undefined)}return [q.id,q.type==='choice'?String(current.order[q.id].indexOf(q.answer)):String(q.answer)]}));
+     const answers=Object.fromEntries(qs.map(x=>{const q=byID.get(x.id);if(q.studio){seen++;assert.deepEqual(x.options,q.options);assert.equal(x.answer,undefined);assert.deepEqual(x.images,q.images);if(q.type==='multi-number')assert.deepEqual(x.fields,q.fields.map(f=>({label:f.label})))}return [q.id,correctRaw(q,current.order[q.id])]}));
      const r=E.submit(mem,uid,s.id,a.started,stage,answers,()=>.31,200+k);
      if(r.done){assert.equal(r.report.correct,9);assert.equal(E.review(r.report).length,9)}else a=r.attempt;
     }
    }
    const a=E.startTargeted(mem,uid,s.id,()=>.2,999),qs=E.targetedQuestions(a);
-   assert.equal(qs.length,5);const answers=Object.fromEntries(qs.map(x=>{const q=byID.get(x.id);return [q.id,q.type==='choice'?String(a.order[q.id].indexOf(q.answer)):String(q.answer)]}));
+   assert.equal(qs.length,5);const answers=Object.fromEntries(qs.map(x=>{const q=byID.get(x.id);return [q.id,correctRaw(q,a.order[q.id])]}));
    const r=E.submitTargeted(mem,uid,s.id,a.started,answers);assert.equal(r.correct,5);assert.equal(E.targetedReview(r).length,5);
    if(seen)exercised++;
   }
  }
- assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1')assert.equal(imported,S.stats.scored);
+ assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(imported,S.stats.scored);assert.ok(S.stats.numeric>0);assert.ok(S.stats.multiNumeric>0);assert.ok(S.stats.diagram>0);}
 });

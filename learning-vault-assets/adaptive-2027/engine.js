@@ -11,8 +11,17 @@ function read(storage,uid){if(!uid)throw Error('Sign in first.');const raw=stora
 function write(storage,uid,s){storage.setItem(key(uid),JSON.stringify(s))}
 function shuffle(a,rand){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.max(0,Math.min(.999999999,rand()))*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function branch(level,correct){return Math.max(1,Math.min(5,level+(correct===3?1:correct<=1?-1:0)))}
-function validate(q,raw){if(typeof raw!=='string'&&typeof raw!=='number')return false;const t=String(raw).trim();if(q.type==='choice')return /^(0|[1-9]\d*)$/.test(t)&&Number(t)<q.options.length;return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t)&&Number.isFinite(Number(t))}
-function mark(q,raw){if(!validate(q,raw))return false;return q.type==='choice'?Number(raw)===q.answer:Math.abs(Number(raw)-q.answer)<=q.tolerance}
+const isNumber=raw=>(typeof raw==='string'||typeof raw==='number')&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(String(raw).trim())&&Number.isFinite(Number(raw));
+function validate(q,raw){
+ if(q.type==='multi-number')return Array.isArray(raw)&&raw.length===q.fields.length&&raw.every(isNumber);
+ if(typeof raw!=='string'&&typeof raw!=='number')return false;
+ const t=String(raw).trim();return q.type==='choice'?/^(0|[1-9]\d*)$/.test(t)&&Number(t)<q.options.length:isNumber(raw)
+}
+function mark(q,raw){if(!validate(q,raw))return false;if(q.type==='multi-number')return q.fields.every((f,i)=>Math.abs(Number(raw[i])-f.answer)<=f.tolerance);return q.type==='choice'?Number(raw)===q.answer:Math.abs(Number(raw)-q.answer)<=q.tolerance}
+function valueFor(q,raw,order){return q.type==='choice'?order[Number(raw)]:q.type==='multi-number'?raw.map(Number):Number(raw)}
+function answerText(q,value){if(q.type==='choice')return q.options[value];if(q.type==='multi-number')return q.fields.map((f,i)=>f.label+': '+value[i]).join('; ');return q.studio?q.unit+': '+value:value+' '+q.unit}
+function display(q,order){return {id:q.id,prompt:q.prompt,type:q.type,unit:q.unit,level:q.level,skill:q.skill,images:q.images,fields:q.type==='multi-number'?q.fields.map(f=>({label:f.label})):undefined,options:q.type==='choice'?order.map(i=>q.options[i]):undefined}}
+function feedback(q,i,level){return {...i,level,prompt:q.prompt,skill:q.skill,images:q.images,answerText:answerText(q,i.answer),expected:answerText(q,q.type==='multi-number'?q.fields.map(f=>f.answer):q.answer),why:q.why}}
 function select(model,id,level,attempt,rand){
  const existing=new Set(attempt.stages.flatMap(s=>s.ids)),pool=shuffle(source.bank[id][level-1],rand).filter(q=>!existing.has(q.id)),picked=[],families=new Set(),prior=new Set(attempt.stages.flatMap(s=>s.ids.flatMap(q=>all.get(q)?.coverage||[]))),used=new Set();
  const overlap=(q,set)=>(q.coverage||[]).filter(x=>set.has(x)).length;
@@ -37,7 +46,7 @@ function start(storage,uid,id,rand=Math.random,now=Date.now()){
 }
 function questions(attempt){
  const s=attempt.stages.at(-1);if(!s||s.items)return [];
- return s.ids.map(id=>{const q=all.get(id);return {id:q.id,prompt:q.prompt,type:q.type,unit:q.unit,options:q.type==='choice'?s.order[id].map(i=>q.options[i]):undefined}})
+ return s.ids.map(id=>{const q=all.get(id);return display(q,s.order[id])})
 }
 function report(attempt,now){
  const stages=attempt.stages.map(s=>({level:s.level,correct:s.items.filter(i=>i.correct).length,items:s.items}));
@@ -53,14 +62,14 @@ function submit(storage,uid,id,attemptStarted,index,answers,rand=Math.random,now
  const stage=attempt.stages[index];if(stage.items)throw Error('This testlet was already submitted.');
  stage.items=stage.ids.map((qid,i)=>{
   const q=all.get(qid),raw=answers[qid];if(!validate(q,raw))throw Error('Please enter a valid answer for every question.');
-  const value=q.type==='choice'?stage.order[qid][Number(raw)]:Number(raw);
+  const value=valueFor(q,raw,stage.order[qid]);
   return {id:qid,answer:value,correct:mark(q,value),seen:stage.seen[i]};
  });
  if(attempt.stages.length<3){attempt.stages.push(select(model,id,branch(stage.level,stage.items.filter(i=>i.correct).length),attempt,rand));write(storage,uid,model);return {done:false,attempt}}
  const result=report(attempt,now);delete model.active[id];model.reports[id]=[result,...(model.reports[id]||[])].slice(0,5);write(storage,uid,model);return {done:true,report:result};
 }
 function review(result){
- return result.stages.flatMap(s=>s.items.map(i=>{const q=all.get(i.id);return {...i,level:s.level,prompt:q.prompt,skill:q.skill,answerText:q.type==='choice'?q.options[i.answer]:i.answer+' '+q.unit,expected:q.type==='choice'?q.options[q.answer]:q.answer+' '+q.unit,why:q.why}}))
+ return result.stages.flatMap(s=>s.items.map(i=>{const q=all.get(i.id);return feedback(q,i,s.level)}))
 }
 function registerPractice(bundle,entry){
  const assert=(ok)=>{if(!ok)throw Error('The practice bank is incomplete or out of date. Refresh and try again.')};
@@ -100,8 +109,14 @@ function registerStudio(bundle,entry){
  for(const s of bundle.scopes){
   const meta=byId.get(s.id);assert(meta&&meta.year===entry.year&&meta.course===entry.course&&!scopes.has(s.id)&&Array.isArray(s.questions)&&Number.isInteger(s.companion)&&s.companion>=0);scopes.add(s.id);
   for(const q of s.questions){
-   assert(q&&/^studio-[a-f0-9]{24}$/.test(q.id)&&!all.has(q.id)&&!ids.has(q.id)&&[2,3,4].includes(q.level)&&q.type==='choice'&&q.fixedOrder===true);
-   assert([q.prompt,q.why,q.skill,q.family,q.studio?.id,q.studio?.difficulty].every(nonempty)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=8&&q.options.every(nonempty)&&new Set(q.options).size===q.options.length&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length&&Array.isArray(q.coverage)&&q.coverage.length===1&&nonempty(q.coverage[0]));
+   assert(q&&/^studio-[a-f0-9]{24}$/.test(q.id)&&!all.has(q.id)&&!ids.has(q.id)&&[2,3,4].includes(q.level)&&['choice','number','multi-number'].includes(q.type));
+   assert([q.prompt,q.why,q.skill,q.family,q.studio?.id,q.studio?.difficulty].every(nonempty)&&Array.isArray(q.coverage)&&q.coverage.length>=1&&q.coverage.length<=5&&q.coverage.every(nonempty));
+   const raster=/^assets\/(?:human-biology|physics|chemistry|practice-mathematics|labelling)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|gif)$/i;
+   assert(q.images===undefined||Array.isArray(q.images)&&q.images.length>=1&&q.images.length<=4&&q.images.every(x=>typeof x==='string'&&raster.test(x)&&!x.includes('..')));
+   const numberField=f=>nonempty(f?.label)&&Number.isFinite(f.answer)&&Number.isFinite(f.tolerance)&&f.tolerance>=0;
+   if(q.type==='choice')assert(q.fixedOrder===true&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=8&&q.options.every(nonempty)&&new Set(q.options).size===q.options.length&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);
+   else if(q.type==='number')assert(numberField({label:q.unit,answer:q.answer,tolerance:q.tolerance}));
+   else assert(Array.isArray(q.fields)&&q.fields.length>=2&&q.fields.length<=6&&q.fields.every(numberField)&&new Set(q.fields.map(f=>f.label)).size===q.fields.length);
    ids.add(q.id);pending.push([s.id,q]);count++;
   }
  }
@@ -133,15 +148,15 @@ function startTargeted(storage,uid,id,rand=Math.random,now=Date.now()){
  const seen=picked.map(q=>!!m.exposure[q.id]),order={};for(const q of picked){m.exposure[q.id]=(m.exposure[q.id]||0)+1;if(q.type==='choice')order[q.id]=q.fixedOrder?q.options.map((_,i)=>i):shuffle(q.options.map((_,i)=>i),rand)}
  const attempt={id,started:now,ids:picked.map(q=>q.id),seen,order,focus,targetedCount:picked.filter(q=>targetMatch(q,focus)>0).length};m.targeted.active[id]=attempt;write(storage,uid,m);return attempt
 }
-function targetedQuestions(a){return a.ids.map(id=>{const q=all.get(id);if(!q)throw Error('Practice question unavailable.');return{id:q.id,prompt:q.prompt,type:q.type,unit:q.unit,level:q.level,skill:q.skill,options:q.type==='choice'?a.order[id].map(i=>q.options[i]):undefined}})}
+function targetedQuestions(a){return a.ids.map(id=>{const q=all.get(id);if(!q)throw Error('Practice question unavailable.');return display(q,a.order[id])})}
 function submitTargeted(storage,uid,id,started,answers,now=Date.now()){
  const m=read(storage,uid),a=m.targeted.active[id];if(!a||a.started!==started||m.active[id])throw Error('Practice has changed. Reopen it.');
- const items=a.ids.map((qid,i)=>{const q=all.get(qid),raw=answers[qid];if(!validate(q,raw))throw Error('Enter a valid answer for every question.');const value=q.type==='choice'?a.order[qid][Number(raw)]:Number(raw);return {id:qid,answer:value,correct:mark(q,value),seen:a.seen[i]}});
+ const items=a.ids.map((qid,i)=>{const q=all.get(qid),raw=answers[qid];if(!validate(q,raw))throw Error('Enter a valid answer for every question.');const value=valueFor(q,raw,a.order[qid]);return {id:qid,answer:value,correct:mark(q,value),seen:a.seen[i]}});
  const skills={};for(const item of items){const k=skills[all.get(item.id).skill]??={correct:0,total:0};k.total++;if(item.correct)k.correct++}
  const result={id,started,completed:now,items,correct:items.filter(i=>i.correct).length,total:items.length,repeatCount:items.filter(i=>i.seen).length,focus:[...a.focus],targetedCount:a.targetedCount,skills};
  delete m.targeted.active[id];m.targeted.reports[id]=[result,...(m.targeted.reports[id]||[])].slice(0,5);write(storage,uid,m);return result
 }
 function discardTargeted(storage,uid,id,started){const m=read(storage,uid),a=m.targeted.active[id];if(!a||a.started!==started)return false;delete m.targeted.active[id];write(storage,uid,m);return true}
-function targetedReview(r){return r.items.map(i=>{const q=all.get(i.id);return {...i,level:q.level,prompt:q.prompt,skill:q.skill,answerText:q.type==='choice'?q.options[i.answer]:i.answer+' '+q.unit,expected:q.type==='choice'?q.options[q.answer]:q.answer+' '+q.unit,why:q.why}})}
+function targetedReview(r){return r.items.map(i=>{const q=all.get(i.id);return feedback(q,i,q.level)})}
 G.LVAdaptive2027={startTargeted,targetedQuestions,submitTargeted,discardTargeted,targetedReview,registerPractice,registerStudio,studioCount,studioEntry,labels,source,byId,key,read,start,questions,submit,review,branch,validate,mark};
 })(globalThis);

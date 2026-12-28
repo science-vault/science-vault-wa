@@ -18,14 +18,15 @@ export function getLessons(o,manifest,physicsMap){
 export function filterBank(E,id,level=0,type='',term=''){
  const pool=E.source.bank[id];if(!pool)return[];
  const needle=String(term||'').trim().toLowerCase();
- return pool.flat().filter(q=>(!level||q.level===Number(level))&&(!type||(type==='studio'?!!q.studio:type==='paired'?q.type==='choice'&&!q.studio&&q.options.length===4:q.type===type))&&(!needle||[q.id,q.studio?.id,q.studio?.difficulty,q.skill,q.family,q.prompt,q.why,...(q.options||[])].join(' ').toLowerCase().includes(needle)))
+ return pool.flat().filter(q=>(!level||q.level===Number(level))&&(!type||(type==='studio'?!!q.studio:type==='diagram'?!!q.images?.length:type==='paired'?q.type==='choice'&&!q.studio&&q.options.length===4:q.type===type))&&(!needle||[q.id,q.studio?.id,q.studio?.difficulty,q.skill,q.family,q.prompt,q.why,...(q.options||[])].join(' ').toLowerCase().includes(needle)))
 }
-export function expected(q){return q.type==='choice'?q.options[q.answer]:String(q.answer)+(q.unit?' '+q.unit:'')}
+export function expected(q){return q.type==='choice'?q.options[q.answer]:q.type==='multi-number'?q.fields.map(f=>f.label+': '+f.answer).join('; '):String(q.answer)+(q.unit?' '+q.unit:'')}
 export function routeMatrix(E){
  const out=[];for(const a of [0,2,3])for(const b of [0,2,3]){const l2=E.branch(3,a),l3=E.branch(l2,b);out.push({first:a,second:b,levels:[3,l2,l3]})}return out
 }
 export function answerFor(E,q,order,correct){
  if(q.type==='choice'){const j=order.indexOf(q.answer);return String(correct?j:(j+1)%order.length)}
+ if(q.type==='multi-number')return q.fields.map((f,i)=>answerFor(E,{type:'number',answer:f.answer,tolerance:f.tolerance},null,correct||i>0));
  if(correct)return String(q.answer);
  const delta=Math.max(1,q.tolerance*2,Math.abs(q.answer)*.1);const candidates=[q.answer+delta,q.answer-delta,0,1,-1,1e9,-1e9];
  const value=candidates.find(x=>Number.isFinite(x)&&!E.mark(q,String(x)));if(value===undefined)throw Error('Could not simulate an incorrect value.');return String(value)
@@ -42,4 +43,4 @@ export function makePreview(E,id,random=Math.random){
  }}
 }
 export function csv(rows){return rows.map(row=>row.map(v=>{let z=String(v??'');if(/^[\s\u0000-\u001f]*[=+\-@]/.test(z))z="'"+z;return '"'+z.replace(/"/g,'""')+'"'}).join(',')).join('\r\n')}
-export function exportBank(o,items,E){return csv([['Year','Subject','Scope ID','Scope','Level','Difficulty','Question ID','Type','Skill','Question','Options','Correct answer','Tolerance','Explanation','Family','Origin','Practice Studio ID','Tier basis'],...items.map(q=>[o.year,o.course,o.id,o.title,q.level,E.labels[q.level],q.id,q.type,q.skill,q.prompt,(q.options||[]).join(' | '),expected(q),q.type==='number'?q.tolerance:'',q.why,q.family,q.studio?'Practice Studio':'Adaptive original',q.studio?.id||'',q.studio?.difficulty||'Authored tier'])])}
+export function exportBank(o,items,E){return csv([['Year','Subject','Scope ID','Scope','Level','Difficulty','Question ID','Type','Skill','Question','Options','Correct answer','Tolerance','Explanation','Family','Origin','Practice Studio ID','Tier basis','Diagram asset paths'],...items.map(q=>[o.year,o.course,o.id,o.title,q.level,E.labels[q.level],q.id,q.type,q.skill,q.prompt,(q.options||[]).join(' | '),expected(q),q.type==='number'?q.tolerance:q.type==='multi-number'?q.fields.map(f=>f.label+': '+f.tolerance).join('; '):'',q.why,q.family,q.studio?'Practice Studio':'Adaptive original',q.studio?.id||'',q.studio?.difficulty||'Authored tier',(q.images||[]).join(' | ')])])}
