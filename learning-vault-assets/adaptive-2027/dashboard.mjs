@@ -51,7 +51,7 @@ async function openCourse(c,requested=null,mode=''){
   if(e&&!banks.has(e.file))banks.set(e.file,getJson(new URL(e.file+'?v=3-all-subjects',import.meta.url)).then(b=>E.registerPractice(b,e)).catch(err=>{banks.delete(e.file);throw err}));
   if(e)await banks.get(e.file);
   const studio=E.studioEntry?.(y,c);
-  if(studio){const file='studio-banks/'+studio.file;if(!banks.has(file))banks.set(file,getJson(new URL(file+'?v=3',import.meta.url)).then(b=>E.registerStudio(b,studio)).catch(err=>{banks.delete(file);throw err}));await banks.get(file)}
+  if(studio){const file='studio-banks/'+studio.file;if(!banks.has(file))banks.set(file,getJson(new URL(file+'?v=5',import.meta.url)).then(b=>E.registerStudio(b,studio)).catch(err=>{banks.delete(file);throw err}));await banks.get(file)}
   if(t!==ticket||owner!==uid)return;
   if(requested&&validTopic(requested)){const s=model();if(s.active[requested])showTest(s.active[requested]);else if(s.targeted.active[requested])showTargeted(s.targeted.active[requested]);else if(mode==='targeted')targetIntro(requested);else if(mode==='reassess')topicDetail(requested);else if(s.reports[requested]?.[0])showReport(s.reports[requested][0]);else topicDetail(requested)}
   else list()
@@ -92,7 +92,9 @@ function list(){
   block.append(button(a?'Resume assessment':t?'Resume targeted practice':r?'Start another assessment':'Start assessment',()=>start(o.id)));if(!a&&!t)block.append(button('Targeted practice',()=>targetIntro(o.id),true));
   if(r)block.append(button('Latest report',()=>showReport(r),true));grid.append(block)
  }
- host.append(grid)
+ host.append(grid);
+ const reviews=(globalThis.LVAdaptiveStudio2027?.reviewGroups||[]).filter(g=>g.year===year&&g.course===course);
+ if(reviews.length){const section=card();section.append(el('h2','Additional curriculum practice'),el('p','These source questions cover topics without a dedicated adaptive bank or combine several skills. Practise them in Practice Studio; their results do not change adaptive difficulty.','lv-ad-muted'));for(const g of reviews){const row=el('div',null,'lv-ad-card');row.append(el('h3',g.title),el('p',g.companion+' source questions · companion practice','lv-ad-muted'),link('Practise collection','student-quiz.html?'+new URLSearchParams({year:String(g.year),subject:g.course.replace(/ ATAR$/,''),studioIds:g.questionIds.join(',')}),true));section.append(row)}host.append(section)}
  }catch(e){fail(e)}
 }
 function topicDetail(id){

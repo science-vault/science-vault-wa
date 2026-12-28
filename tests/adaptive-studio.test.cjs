@@ -59,6 +59,17 @@ test('reviewed mixed-topic single-choice keys preserve chemical notation without
  assert.equal(convert(m,{...q,subject:'Physics'}),null);
 });
 
+test('remaining curriculum gaps are mapped without inventing diagnostic tiers',()=>{
+ assert.equal(scope({id:"physics-2021-u34-q19",subject:'Physics',year:12,topics:['Unknown']}),'review-y12-physics-particles');
+ assert.equal(scope({id:"ancient-history11-2023-u1-q1",subject:'Ancient History',year:11,topics:['Unknown']}),'review-y11-ancient-history-aegean');
+ assert.equal(scope({id:"ancient-history11-2023-u2-q1",subject:'Ancient History',year:11,topics:['Unknown']}),'review-y11-ancient-history-caesar');
+ assert.equal(scope({id:"physics-2021-u34-q19",subject:'Physics',year:11,topics:['Unknown']}),null);
+});
+test('published review collections have exact unique source IDs and cannot enter adaptive branching',()=>{
+ const ids=new Set;let count=0;
+ for(const g of S.reviewGroups||[]){assert.match(g.id,/^review-/);assert.ok(!E.byId.has(g.id));assert.equal(g.companion,g.questionIds.length);assert.ok(g.companion>0);for(const id of g.questionIds){assert.ok(!ids.has(id));ids.add(id)}count+=g.companion;}
+ if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(count,S.stats.reviewCompanion);assert.equal(count,105);assert.equal(S.reviewGroups.length,12);if(S.stats.source===5336)assert.equal(S.stats.unmapped,0);assert.equal(S.stats.scored+S.stats.companion+S.stats.unmapped+S.stats.duplicates,S.stats.source);}
+});
 const correctRaw=(q,order)=>q.type==='choice'?String(order?order.indexOf(q.answer):q.answer):q.type==='structured'?Structured.correctValues(q.fields):q.type==='multi-number'?q.fields.map(f=>String(f.answer)):String(q.answer);
 const wrongRaw=q=>q.type==='choice'?String((q.answer+1)%q.options.length):q.type==='structured'?Structured.wrongValues(q.fields):q.type==='multi-number'?q.fields.map((f,i)=>String(f.answer+(i===0?Math.max(1,Math.abs(f.answer)*.1,2*f.tolerance):0))):String(q.answer+Math.max(1,Math.abs(q.answer)*.1,2*q.tolerance));
 test('published Studio banks register without changing original tiers or question IDs; selected source keys, review, restart and targeted practice work',()=>{
@@ -93,5 +104,5 @@ test('published Studio banks register without changing original tiers or questio
    if(seen)exercised++;
   }
  }
- assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(imported,S.stats.scored);assert.ok(S.stats.numeric>0);assert.ok(S.stats.multiNumeric>0);assert.ok(S.stats.diagram>0);assert.ok(S.stats.structured>0);assert.ok(S.stats.table>0);assert.ok(S.stats.reviewedMappings>0);assert.ok(imported>=1613);}
+ assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(imported,S.stats.scored);assert.ok(S.stats.numeric>0);assert.ok(S.stats.multiNumeric>0);assert.ok(S.stats.diagram>0);assert.ok(S.stats.structured>0);assert.ok(S.stats.table>0);assert.ok(S.stats.reviewedMappings>0);assert.ok(imported>=1759);}
 });
