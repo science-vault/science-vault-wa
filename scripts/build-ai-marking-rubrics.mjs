@@ -107,11 +107,11 @@ function holistic(tables,total){
 function workedSteps(q){
  const m=q.answerHtml.match(/<h3\b[^>]*>\s*Worked solution\s*<\/h3>([\s\S]*?)<h3\b[^>]*>\s*Marking guidance\s*<\/h3>([\s\S]*)$/i);if(!m)return null;
  const body=sourceText(m[1]),guidance=sourceText(m[2]);if(!body||!guidance||!new RegExp('^Maximum\\s+'+q.marks+'\\s+marks?\\b','i').test(guidance))return null;
- const marks=[...body.matchAll(/\[(\d+)\]/g)];if(!marks.length||marks.length>20)return null;
+ const marks=[...body.matchAll(/\[(\d+)(?:\s+for\s+([^\[\];]+))?\]/gi)];if(!marks.length||marks.length>20)return null;
  let end=0;const criteria=[];
  for(const [i,v] of marks.entries()){
-  const desc=body.slice(end,v.index).trim(),n=Number(v[1]);if(!desc||desc.length>1850||n<1||n>20||/\[[^\]]+\]/.test(desc))return null;
-  criteria.push({id:'step'+(i+1),marks:n,description:desc});end=v.index+v[0].length;
+  const desc=body.slice(end,v.index).trim(),n=Number(v[1]);if(!desc||desc.length>1850||n<1||n>20||/\[[^\]]+\]/.test(desc)||v[2]&&/\b(?:each|per|up to|or|another)\b|\d+\s*(?:marks?|for)/i.test(v[2]))return null;
+  criteria.push({id:'step'+(i+1),marks:n,description:desc+(v[2]?'\nSource allocation: '+v[2].trim():'')});end=v.index+v[0].length;
  }
  // Do not silently discard unallocated worked solution or ambiguous bracket marks.
  if(body.slice(end).trim()&&!/^(?:Accept\b|Equivalent\b|Outcome depends\b)/i.test(body.slice(end).trim()))return null;
@@ -175,13 +175,22 @@ function reviewReason(q){
  return 'No complete explicit mark allocation detected';
 }
 
+// Stage 5: preserve answer guides without inventing any per-point marks.
+export function allocationDraft(q,bank){
+ const base=advancedBase(q,bank);if(!base||requiresDrawing.test(sourcePrompt(q))||requiresDrawing.test(plain(q.answerHtml)))return null;
+ const prompt=sourcePrompt(q),guide=sourceText(q.answerHtml,{tables:true});
+ if(!guide||guide.length<25||guide.length>12000||guide===prompt||guide===q.text||uncertain.test(guide))return null;
+ const text=guide.startsWith(prompt)?guide.slice(prompt.length).trim():guide;
+ if(text.length<25||text===q.text||/^(?:answer unavailable|no answer|not provided|see (?:the )?(?:marking key|source|diagram))\b/i.test(text))return null;
+ return {...base,title:q.text,scopeTopics:q.topics||[],guide:text,approval:'allocation-required',kind:'unallocated-source-guide'};
+}
 export function build(root){
  const read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p)),ctx=vm.createContext({});
  vm.runInContext(read('practice-studio-catalog.js'),ctx);
  const ad='learning-vault-assets/adaptive-2027/studio-banks/',ctx2=vm.createContext({});
  vm.runInContext(read(ad+'index.js'),ctx2);
  const scoreIds=new Set(ctx2.LVAdaptiveStudio2027.courses.flatMap(e=>json(ad+e.file).scopes.flatMap(s=>s.questions.map(q=>q.studio?.id).filter(Boolean))));
- const rows=ctx.PracticeStudioCatalog.indices.flatMap(p=>json(p)),seen=new Set(),byId=new Map(),hashes=new Set(),cache=new Map(),records=[],reviewQueue=[],stats={source:0,alreadyScored:0,curated:0,extracted:0,needsReview:0,unsupported:0,subjects:{},years:{},formats:{},reviewReasons:{},visual:0,visualKey:0,visualAssets:0};
+ const rows=ctx.PracticeStudioCatalog.indices.flatMap(p=>json(p)),seen=new Set(),byId=new Map(),hashes=new Set(),cache=new Map(),records=[],reviewQueue=[],allocationDrafts=[],stats={source:0,alreadyScored:0,curated:0,extracted:0,needsReview:0,unsupported:0,subjects:{},years:{},formats:{},reviewReasons:{},visual:0,visualKey:0,visualAssets:0,allocationDrafts:0};
  const load=bank=>{if(!cache.has(bank)){if(!/^practice-studio-[a-z0-9-]+\.json$/.test(bank))throw Error('Invalid source path');cache.set(bank,new Map(json(bank).map(q=>[q.id,q])))}return cache.get(bank)};
  const imageSet=new Set();const readAsset=src=>fs.readFileSync(path.join(root,src));const saveAsset=(src,bytes)=>{const f=path.join(root,src);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,bytes);imageSet.add(src)};
  const add=(r,q,kind)=>{if(r.visuals)stats.visual++;if(r.keyVisuals?.length)stats.visualKey++;records.push({...r,kind,title:q.text,scopeTopics:q.topics||[],approval:'draft-review-required'});stats[kind]++;const format=r.format||(kind==='curated'?'curated':'explicit-points');stats.formats[format]=(stats.formats[format]||0)+1;stats.subjects[r.subject]=(stats.subjects[r.subject]||0)+1;stats.years[r.year]=(stats.years[r.year]||0)+1};
@@ -196,12 +205,12 @@ export function build(root){
   const r=curatedByID.get(m.id);
   if(r){if(!validateSource(r,q))throw Error('Curated rubric source changed: '+r.id);add(r,q,'curated');continue}
   const draft=extract(q,bank)||extractAdvanced(q,bank)||extractVisual(q,bank,readAsset,saveAsset);
-  if(draft)add(draft,q,'extracted');else{stats.needsReview++;const reason=reviewReason(q);stats.reviewReasons[reason]=(stats.reviewReasons[reason]||0)+1;reviewQueue.push({id:q.id,year:q.year,subject:q.subject,bank,sourceKey:q.sourceKeyFile||null,marks:q.marks,title:String(q.text||'').slice(0,400),reason});}
+  if(draft)add(draft,q,'extracted');else{stats.needsReview++;const reason=reviewReason(q);stats.reviewReasons[reason]=(stats.reviewReasons[reason]||0)+1;reviewQueue.push({id:q.id,year:q.year,subject:q.subject,bank,sourceKey:q.sourceKeyFile||null,marks:q.marks,title:String(q.text||'').slice(0,400),reason});if(reason==='No complete explicit mark allocation detected'){const candidate=allocationDraft(q,bank);if(candidate)allocationDrafts.push(candidate);}}
  }
  for(const r of curated){if(!seen.has(r.id))throw Error('Curated rubric not found in Practice Studio index: '+r.id)}
- stats.visualAssets=imageSet.size;records.sort((a,b)=>a.year-b.year||a.subject.localeCompare(b.subject)||a.id.localeCompare(b.id));
+ stats.allocationDrafts=allocationDrafts.length;stats.visualAssets=imageSet.size;records.sort((a,b)=>a.year-b.year||a.subject.localeCompare(b.subject)||a.id.localeCompare(b.id));
  const out=path.join(root,'learning-vault-assets/ai-marking-2027/rubric-bank.json');
- fs.writeFileSync(out,JSON.stringify({version:1,stats,records,reviewQueue}));
+ fs.writeFileSync(out,JSON.stringify({version:1,stats,records,reviewQueue,allocationDrafts}));
  console.log('AI marking rubric audit:',JSON.stringify(stats));return {stats,records};
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url)build(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'));
