@@ -46,7 +46,7 @@ const visual=/<(?:img|svg|table|math|sup|sub|canvas|object|iframe|video|audio|fi
 const dependent=/\b(?:diagram|figure|graph|table|image|illustration|photograph|picture|chart|map|passage|extract|stimulus|source|previous question)\s+(?:shown|above|below|opposite|provided|following|given|on the (?:next|previous) page)\b|\b(?:shown|illustrated|displayed|labelled)\s+(?:in|by)\s+(?:the|this)\s+(?:diagram|figure|graph|table|image|chart)\b|\brefer to (?:the|question|figure|table|diagram)\b|\b(?:use|study|examine|consider) (?:the following|the) (?:diagram|figure|graph|table|image|chart|extract|passage)\b/i;
 // Import only explicitly full-question numeric keys and complete local raster diagrams.
 // Never infer expected values from worked solutions or score method/partial-credit checks.
-const assetPattern=/^assets\/(?:human-biology|physics|chemistry|practice-mathematics|labelling)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|gif)$/i;
+const assetPattern=/^(?:learning-vault-assets\/adaptive-2027\/studio-banks\/images\/[a-f0-9]{64}\.(?:png|jpeg|webp|gif)$|assets\/(?:human-biology|physics|chemistry|practice-mathematics|labelling)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|gif)$)/i;
 const numeric=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
 function figuresFrom(html,count,hasAsset){
  const images=[],tags=html.match(/<img\b[^>]*>/gi)||[];
@@ -196,12 +196,61 @@ function convert(m,q,hasAsset=()=>false){
  return structured?{...base,type:'structured',fields}:{...base,type:'choice',options,answer:q.correctAnswer,fixedOrder:true}
 }
 
+
+// Additional complete source questions with embedded raster diagrams or explicit shared stimuli.
+// A generated raster path is only produced from original embedded image bytes, never a replacement.
+function convertRich(m,q,hasAsset,saveImage){
+ if(!saveImage||m.id!==q.id||m.subject!==q.subject||m.year!==q.year||m.marks!==q.marks||!scope(m)||scope(m)!==scope(q)||m.scsa?.optional||q.scsa?.optional||m.scsa?.foundation||q.scsa?.foundation)return null;
+ const automatic=m.markingMode==='automatic'&&q.markingMode==='automatic';
+ const full=fullStructured(q),idx=fullStructured(m),structured=full&&JSON.stringify(full)===JSON.stringify(idx)&&!q.options?.length;
+ if(!automatic&&!structured)return null;
+ const two=m.marks===2;
+ if(!structured&&m.marks!==1&&!two)return null;
+ if(!structured&&(!m.sourceKeyFile||m.sourceKeyFile!==q.sourceKeyFile||m.number!==q.number))return null;
+ if(two&&!structured&&!([m,q].every(x=>x.section==='Multiple choice')))return null;
+ let html=String(q.html||''),failed=false;const files=new Map();
+ html=html.replace(/(<img\b[^>]*?\bsrc\s*=\s*["'])data:image\/(png|jpeg|webp|gif);base64,([A-Za-z0-9+/=]+)(["'][^>]*>)/gi,(_,a,kind,encoded,b)=>{
+  kind=kind.toLowerCase();const bytes=Buffer.from(encoded,'base64');
+  if(bytes.length<12||bytes.length>2*1024*1024||bytes.toString('base64')!==encoded){failed=true;return _}
+  const ok=kind==='png'?bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):kind==='jpeg'?bytes[0]===255&&bytes[1]===216&&bytes[2]===255:kind==='gif'?/^GIF8[79]a$/.test(bytes.subarray(0,6).toString()):bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP';
+  if(!ok){failed=true;return _}
+  const src='learning-vault-assets/adaptive-2027/studio-banks/images/'+crypto.createHash('sha256').update(bytes).digest('hex')+'.'+kind;
+  files.set(src,bytes);return a+src+b
+ });
+ if(failed||/data:image\//i.test(html))return null;
+ const range=/\b(?:use (?:this|the following|the above) (?:information|data|diagram|graph|table|stimulus) to answer |(?:answer|for) )?questions?\s+(\d+)\s*(?:to|and|–|—|-)\s*(\d+)\b[\s.:]*/ig;
+ const groups=[...html.matchAll(range)];
+ if(groups.length>1)return null;
+ let shared=false,stimulus='';
+ if(groups.length){
+  const g=groups[0],n=Number(q.number),lo=Number(g[1]),hi=Number(g[2]);
+  if(!Number.isInteger(n)||n<lo||n>hi||hi<=lo||hi-lo>10)return null;
+  stimulus=html.slice(0,g.index);
+  const after=html.slice(g.index+g[0].length);
+  if(!/<(?:img|table)\b/i.test(html)&&plain(stimulus).length<55)return null;
+  if(plain(after).length<8)return null;
+  html=html.slice(0,g.index)+after;shared=true;
+ }
+ if(/\b(?:previous question|refer to question|your answer (?:to|from|in)|answer (?:to|from) question|question \d+ (?:above|below))\b/i.test(plain(html)))return null;
+ // Strip non-content column sizing, preserving all table cell text.
+ html=html.replace(/<colgroup\b[^>]*>[\s\S]*?<\/colgroup>/gi,'');
+ if(!files.size&&!shared&&!two&&!structured&&!/<(?:table|math|sub|sup)\b/i.test(html))return null;
+ const eligible={...m,mixed:false,marks:1},source={...q,html,mixed:false,marks:1};
+ // Existing converters continue to enforce full question, distinct options, supported markup and original answer.
+ const a=convert(eligible,source,src=>files.has(src)||hasAsset(src));
+ if(!a)return null;
+ for(const [src,bytes] of files){if(a.images?.includes(src))saveImage(src,bytes)}
+ if(shared){const key='studio-stimulus:'+hash(norm(plain(stimulus))+'\0'+(a.images||[]).join('\0')).slice(0,24);a.coverage=[...a.coverage.slice(0,4),key]}
+ return {...a,studio:{...a.studio,rich:true,...(shared?{shared:true}:{}),...(two&&!structured?{sourceMarks:2}:{})}};
+}
+
 function build(root,{partial=false}={}){
  const read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p)),ctx=vm.createContext({});
  for(const p of ['practice-studio-catalog.js','learning-vault-assets/adaptive-2027/physics-bank.js','learning-vault-assets/adaptive-2027/catalog.js'])vm.runInContext(read(p),ctx);
  const all=[...ctx.LVAdaptiveBank2027.outcomes,...ctx.LVAdaptiveCatalog2027.entries.flatMap(e=>e.scopes)],byId=new Map(all.map(o=>[o.id,o]));
- const rows=ctx.PracticeStudioCatalog.indices.flatMap(p=>json(p)),ids=new Set(),hashes=new Set(),fingerprints=new Set(),cache=new Map(),missing=new Set(),courses=new Map(),stats={source:0,scored:0,companion:0,unmapped:0,duplicates:0,unavailable:0,numeric:0,multiNumeric:0,diagram:0,structured:0,table:0,reviewedMappings:0,reviewCompanion:0};
- const reviewGroups=new Map();
+ const rows=ctx.PracticeStudioCatalog.indices.flatMap(p=>json(p)),ids=new Set(),hashes=new Set(),fingerprints=new Set(),cache=new Map(),missing=new Set(),courses=new Map(),stats={source:0,scored:0,companion:0,unmapped:0,duplicates:0,unavailable:0,numeric:0,multiNumeric:0,diagram:0,structured:0,table:0,reviewedMappings:0,reviewCompanion:0,rich:0,shared:0,sourceTwoMark:0,embeddedAssets:0};
+ const reviewGroups=new Map(),embedded=new Set();
+ const saveImage=(src,bytes)=>{const file=path.join(root,src);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes);if(!embedded.has(src)){embedded.add(src);stats.embeddedAssets++}};
  function courseFor(o){const k=o.year+'|'+o.course;if(!courses.has(k))courses.set(k,{version:1,year:o.year,course:o.course,scopes:new Map()});return courses.get(k)}
  for(const o of all)courseFor(o).scopes.set(o.id,{id:o.id,questions:[],companion:0,topics:[],subtopics:[]});
  for(const m of rows){
@@ -211,13 +260,13 @@ function build(root,{partial=false}={}){
   const o=byId.get(sid);
   if(!o||o.year!==m.year||o.course!==expected){stats.unmapped++;continue}
   const dest=courseFor(o).scopes.get(o.id);if(reviewedScopes[m.id]&&!scopeOriginal(m))stats.reviewedMappings++;
-  let a=null;if((m.markingMode==='automatic'||fullNumeric(m)||fullStructured(m))&&(!m.mixed||reviewedMC(m))){
+  let a=null;if((m.markingMode==='automatic'||fullNumeric(m)||fullStructured(m))){
    const f=m.bankFile||'practice-studio-'+(m.subject==='Human Biology'?'human-biology':'physics')+'-'+m.examYear+'-u'+String(m.units).replace(/\D/g,'')+'.json';
    if(!/^[\w-]+\.json$/.test(f))throw Error('Unexpected Practice Studio bank path: '+f);
    if(!cache.has(f)){try{cache.set(f,new Map(json(f).map(x=>[x.id,x])))}catch(e){if(!partial)throw Error('Practice Studio bank '+f+' unavailable: '+e.message);missing.add(f);cache.set(f,new Map())}}
-   const q=cache.get(f).get(m.id);if(q)a=convert(m,q,src=>fs.existsSync(path.join(root,src)));else{stats.unavailable++;if(!partial&&!missing.has(f))console.warn('Missing indexed question:',m.id)}
+   const q=cache.get(f).get(m.id);if(q){const exists=src=>fs.existsSync(path.join(root,src));a=convert(m,q,exists)||convertRich(m,q,exists,saveImage);}else{stats.unavailable++;if(!partial&&!missing.has(f))console.warn('Missing indexed question:',m.id)}
   }
-  if(a){const fp=o.id+'|'+a.coverage[0];if(fingerprints.has(fp)){stats.duplicates++;continue}fingerprints.add(fp);dest.questions.push(a);stats.scored++;if(a.type==='number')stats.numeric++;if(a.type==='multi-number')stats.multiNumeric++;if(a.images?.length)stats.diagram++;if(a.type==='structured')stats.structured++;if(a.tables?.length)stats.table++}else{dest.companion++;stats.companion++;if(m.topics?.length===1&&!dest.topics.includes(m.topics[0]))dest.topics.push(m.topics[0]);else if(m.topics?.length!==1&&!dest.topics.includes(''))dest.topics.push('');if(m.subtopics?.length===1&&!dest.subtopics.includes(m.subtopics[0]))dest.subtopics.push(m.subtopics[0]);else if(m.subtopics?.length!==1&&!dest.subtopics.includes(''))dest.subtopics.push('')}
+  if(a){const fp=o.id+'|'+a.coverage[0];if(fingerprints.has(fp)){stats.duplicates++;continue}fingerprints.add(fp);dest.questions.push(a);stats.scored++;if(a.type==='number')stats.numeric++;if(a.type==='multi-number')stats.multiNumeric++;if(a.images?.length)stats.diagram++;if(a.type==='structured')stats.structured++;if(a.tables?.length)stats.table++;if(a.studio.rich)stats.rich++;if(a.studio.shared)stats.shared++;if(a.studio.sourceMarks===2)stats.sourceTwoMark++}else{dest.companion++;stats.companion++;if(m.topics?.length===1&&!dest.topics.includes(m.topics[0]))dest.topics.push(m.topics[0]);else if(m.topics?.length!==1&&!dest.topics.includes(''))dest.topics.push('');if(m.subtopics?.length===1&&!dest.subtopics.includes(m.subtopics[0]))dest.subtopics.push(m.subtopics[0]);else if(m.subtopics?.length!==1&&!dest.subtopics.includes(''))dest.subtopics.push('')}
  }
  const out=path.join(root,'learning-vault-assets/adaptive-2027/studio-banks');fs.mkdirSync(out,{recursive:true});const index={version:1,stats,courses:[],counts:{},reviewGroups:[...reviewGroups.values()]};
  for(const b of courses.values()){
@@ -230,5 +279,5 @@ function build(root,{partial=false}={}){
  fs.writeFileSync(path.join(out,'index.js'),'globalThis.LVAdaptiveStudio2027='+JSON.stringify(index)+';\n');
  console.log('Adaptive Practice Studio import:',JSON.stringify(stats));return index;
 }
-module.exports={scope,convert,build};
+module.exports={scope,convert,convertRich,build};
 if(require.main===module)build(path.resolve(__dirname,'..'),{partial:process.env.LV_STUDIO_PARTIAL==='1'});

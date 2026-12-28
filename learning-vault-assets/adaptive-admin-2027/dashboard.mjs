@@ -13,7 +13,7 @@ const bankRoot='../adaptive-2027/';
 let owner=null,epoch=0,E=null,C=null,index=[],year=11,course='Physics ATAR',scope='',tab='bank',level=0,type='',term='',manifest=null,manifestError=false,busy=false,error='',preview=null,bootPromise=null;
 const bankCache=new Map(),manifestCache=new Map();
 async function boot(){
- if(!bootPromise)bootPromise=(async()=>{await Promise.all([import(bankRoot+'physics-bank.js?v=2-all-physics'),import(bankRoot+'catalog.js?v=3-all-subjects'),import('../outcomes-2027/physics-map.js')]);await import(bankRoot+'engine.js?v=7-studio-structured');const e=globalThis.LVAdaptive2027,c=globalThis.LVAdaptiveCatalog2027;if(!e||!c)throw Error('Adaptive engine is missing.');return {e,c}})().catch(e=>{bootPromise=null;throw e});
+ if(!bootPromise)bootPromise=(async()=>{await Promise.all([import(bankRoot+'physics-bank.js?v=2-all-physics'),import(bankRoot+'catalog.js?v=3-all-subjects'),import('../outcomes-2027/physics-map.js')]);await import(bankRoot+'engine.js?v=8-studio-rich');const e=globalThis.LVAdaptive2027,c=globalThis.LVAdaptiveCatalog2027;if(!e||!c)throw Error('Adaptive engine is missing.');return {e,c}})().catch(e=>{bootPromise=null;throw e});
  return bootPromise
 }
 async function json(url){const r=await fetch(url);if(!r.ok)throw Error('Could not load '+url.pathname);return r.json()}

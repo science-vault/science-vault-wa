@@ -114,7 +114,7 @@ function registerStudio(bundle,entry){
   for(const q of s.questions){
    assert(q&&/^studio-[a-f0-9]{24}$/.test(q.id)&&!all.has(q.id)&&!ids.has(q.id)&&[2,3,4].includes(q.level)&&['choice','number','multi-number','structured'].includes(q.type));
    assert([q.prompt,q.why,q.skill,q.family,q.studio?.id,q.studio?.difficulty].every(nonempty)&&Array.isArray(q.coverage)&&q.coverage.length>=1&&q.coverage.length<=5&&q.coverage.every(nonempty));
-   const raster=/^assets\/(?:human-biology|physics|chemistry|practice-mathematics|labelling)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|gif)$/i;
+   const raster=/^(?:learning-vault-assets\/adaptive-2027\/studio-banks\/images\/[a-f0-9]{64}\.(?:png|jpeg|webp|gif)$|assets\/(?:human-biology|physics|chemistry|practice-mathematics|labelling)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|gif)$)/i;
    assert(q.images===undefined||Array.isArray(q.images)&&q.images.length>=1&&q.images.length<=4&&q.images.every(x=>typeof x==='string'&&raster.test(x)&&!x.includes('..')));
    assert(q.tables===undefined||Array.isArray(q.tables)&&q.tables.length>=1&&q.tables.length<=2&&q.tables.every(t=>typeof t.header==='boolean'&&Array.isArray(t.rows)&&t.rows.length>=2&&t.rows.length<=30&&Array.isArray(t.rows[0])&&t.rows[0].length>=1&&t.rows[0].length<=12&&t.rows.every(r=>Array.isArray(r)&&r.length===t.rows[0].length&&r.every(v=>typeof v==='string'&&v.length<=350))));
    const numberField=f=>nonempty(f?.label)&&Number.isFinite(f.answer)&&Number.isFinite(f.tolerance)&&f.tolerance>=0;

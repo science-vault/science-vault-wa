@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),ad=path.join(root,'learning-vault-assets/adaptive-2027');
-const {scope,convert}=require('../scripts/build-adaptive-studio.cjs');
+const {scope,convert,convertRich}=require('../scripts/build-adaptive-studio.cjs');
 require(path.join(ad,'physics-bank.js'));require(path.join(ad,'catalog.js'));require(path.join(ad,'engine.js'));require(path.join(ad,'studio-banks/index.js'));
 const E=globalThis.LVAdaptive2027,C=globalThis.LVAdaptiveCatalog2027,S=globalThis.LVAdaptiveStudio2027;
 const storage=()=>{const m=new Map;return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
@@ -105,4 +105,17 @@ test('published Studio banks register without changing original tiers or questio
   }
  }
  assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(imported,S.stats.scored);assert.ok(S.stats.numeric>0);assert.ok(S.stats.multiNumeric>0);assert.ok(S.stats.diagram>0);assert.ok(S.stats.structured>0);assert.ok(S.stats.table>0);assert.ok(S.stats.reviewedMappings>0);assert.ok(imported>=1759);}
+});
+
+test('embedded source raster, complete shared stimulus and verified two-mark choices preserve source key',()=>{
+ const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jfZkAAAAASUVORK5CYII=','base64');
+ const m={id:'rich-fixture',subject:'Science',year:7,topics:['Biological sciences'],markingMode:'automatic',marks:1,figures:1,section:'Multiple choice',sourceKeyFile:'original-key.docx',number:2};
+ const q={...m,html:'<p>Use this graph to answer questions 2 and 3.</p><figure><img src="data:image/png;base64,'+bytes.toString('base64')+'"></figure><p>Select the organism shown in the graph.</p>',options:['Plant','Animal','Fungus'],correctAnswer:1};
+ const saved=new Map(),save=(p,b)=>saved.set(p,b),x=convertRich(m,q,()=>false,save);
+ assert.ok(x);assert.equal(x.answer,1);assert.equal(x.studio.shared,true);assert.equal(x.images.length,1);assert.deepEqual(saved.get(x.images[0]),bytes);
+ assert.equal(convertRich(m,{...q,html:q.html.replace('questions 2 and 3','questions 4 and 5')},()=>false,save),null);
+ assert.equal(convertRich(m,{...q,html:q.html.replace('data:image/png','data:image/svg+xml')},()=>false,save),null);
+ const mm={...m,marks:2,figures:0},qq={...mm,html:'<p>Select the correct description of a cell.</p>',options:q.options,correctAnswer:0};
+ assert.equal(convertRich(mm,qq,()=>false,save).studio.sourceMarks,2);
+ assert.equal(convertRich(mm,{...qq,sourceKeyFile:'other.docx'},()=>false,save),null);
 });
