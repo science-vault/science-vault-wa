@@ -1,6 +1,7 @@
 // Build review-only rubric candidates. No student data, API, or paid calls.
 import fs from 'node:fs';import crypto from 'node:crypto';import path from 'node:path';import vm from 'node:vm';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import studioBuilder from './build-adaptive-studio.cjs';
 import {rubrics as curated} from '../learning-vault-assets/ai-marking-2027/pilot-rubrics.mjs';
 import {sourceBank,sourceRevision,validateSource,sourceText,sourcePrompt,visualSource,visualAnswer,visualKeySource,requiresDrawing} from '../learning-vault-assets/ai-marking-2027/core.mjs';
 const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',ndash:'–',mdash:'—',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',times:'×',minus:'−',deg:'°'};
@@ -184,15 +185,23 @@ export function allocationDraft(q,bank){
  if(text.length<25||text===q.text||/^(?:answer unavailable|no answer|not provided|see (?:the )?(?:marking key|source|diagram))\b/i.test(text))return null;
  return {...base,title:q.text,scopeTopics:q.topics||[],guide:text,approval:'allocation-required',kind:'unallocated-source-guide'};
 }
+// Reuse the same reviewed source-to-outcome mapping as adaptive Practice Studio.
+export function masteryMapping(record,indexRow,q,scopes,resolve=studioBuilder.scope){
+ const id=resolve(indexRow),sourceId=resolve(q),o=scopes.get(id),course=record.year>=11?record.subject+' ATAR':record.subject;
+ if(!id||sourceId!==id||!o||o.year!==record.year||o.course!==course||indexRow.id!==record.id||q.id!==record.id||q.year!==record.year||q.subject!==record.subject||q.marks!==record.marks||sourceRevision(q)!==record.sourceRevision)return null;
+ return {questionId:record.id,sourceRevision:record.sourceRevision,bank:record.bank,outcomeId:id,course,year:record.year,marks:record.marks};
+}
 export function build(root){
  const read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p)),ctx=vm.createContext({});
  vm.runInContext(read('practice-studio-catalog.js'),ctx);
+ vm.runInContext(read('learning-vault-assets/progress-2027/scopes.js'),ctx);const masteryScopes=new Map(ctx.LVProgressScopes2027.map(o=>[o.id,o]));const coreCtx=vm.createContext({});for(const p of ['learning-vault-assets/adaptive-2027/physics-bank.js','learning-vault-assets/adaptive-2027/catalog.js'])vm.runInContext(read(p),coreCtx);const coreIDs=new Set([...coreCtx.LVAdaptiveBank2027.outcomes,...coreCtx.LVAdaptiveCatalog2027.entries.flatMap(e=>e.scopes)].map(o=>o.id));for(const id of masteryScopes.keys())if(!coreIDs.has(id))masteryScopes.delete(id);
  const ad='learning-vault-assets/adaptive-2027/studio-banks/',ctx2=vm.createContext({});
  vm.runInContext(read(ad+'index.js'),ctx2);
  const scoreIds=new Set(ctx2.LVAdaptiveStudio2027.courses.flatMap(e=>json(ad+e.file).scopes.flatMap(s=>s.questions.map(q=>q.studio?.id).filter(Boolean))));
- const rows=ctx.PracticeStudioCatalog.indices.flatMap(p=>json(p)),seen=new Set(),byId=new Map(),hashes=new Set(),cache=new Map(),records=[],reviewQueue=[],allocationDrafts=[],stats={source:0,alreadyScored:0,curated:0,extracted:0,needsReview:0,unsupported:0,subjects:{},years:{},formats:{},reviewReasons:{},visual:0,visualKey:0,visualAssets:0,allocationDrafts:0};
+ const rows=ctx.PracticeStudioCatalog.indices.flatMap(p=>json(p)),seen=new Set(),byId=new Map(),hashes=new Set(),cache=new Map(),records=[],reviewQueue=[],allocationDrafts=[],masteryMappings=[],stats={source:0,alreadyScored:0,curated:0,extracted:0,needsReview:0,unsupported:0,subjects:{},years:{},formats:{},reviewReasons:{},visual:0,visualKey:0,visualAssets:0,allocationDrafts:0,masteryMapped:0,masteryUnmapped:0};
  const load=bank=>{if(!cache.has(bank)){if(!/^practice-studio-[a-z0-9-]+\.json$/.test(bank))throw Error('Invalid source path');cache.set(bank,new Map(json(bank).map(q=>[q.id,q])))}return cache.get(bank)};
  const imageSet=new Set();const readAsset=src=>fs.readFileSync(path.join(root,src));const saveAsset=(src,bytes)=>{const f=path.join(root,src);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,bytes);imageSet.add(src)};
+ const map=(r,m,q)=>{const mapped=masteryMapping(r,m,q,masteryScopes);if(mapped)masteryMappings.push(mapped)};
  const add=(r,q,kind)=>{if(r.visuals)stats.visual++;if(r.keyVisuals?.length)stats.visualKey++;records.push({...r,kind,title:q.text,scopeTopics:q.topics||[],approval:'draft-review-required'});stats[kind]++;const format=r.format||(kind==='curated'?'curated':'explicit-points');stats.formats[format]=(stats.formats[format]||0)+1;stats.subjects[r.subject]=(stats.subjects[r.subject]||0)+1;stats.years[r.year]=(stats.years[r.year]||0)+1};
  // Preserve curated drafts only when their complete frozen key matches. No mark splitting inferred.
  const curatedByID=new Map(curated.map(r=>[r.id,r]));
@@ -203,14 +212,14 @@ export function build(root){
   const bank=sourceBank(m);if(!bank){stats.unsupported++;continue}
   const q=load(bank).get(m.id);if(!q||q.id!==m.id||q.year!==m.year||q.subject!==m.subject||q.marks!==m.marks||q.markingMode!=='manual'||(m.sourceKeyFile&&m.sourceKeyFile!==q.sourceKeyFile)){stats.unsupported++;continue}
   const r=curatedByID.get(m.id);
-  if(r){if(!validateSource(r,q))throw Error('Curated rubric source changed: '+r.id);add(r,q,'curated');continue}
+  if(r){if(!validateSource(r,q))throw Error('Curated rubric source changed: '+r.id);add(r,q,'curated');map(r,m,q);continue}
   const draft=extract(q,bank)||extractAdvanced(q,bank)||extractVisual(q,bank,readAsset,saveAsset);
-  if(draft)add(draft,q,'extracted');else{stats.needsReview++;const reason=reviewReason(q);stats.reviewReasons[reason]=(stats.reviewReasons[reason]||0)+1;reviewQueue.push({id:q.id,year:q.year,subject:q.subject,bank,sourceKey:q.sourceKeyFile||null,marks:q.marks,title:String(q.text||'').slice(0,400),reason});if(reason==='No complete explicit mark allocation detected'){const candidate=allocationDraft(q,bank);if(candidate)allocationDrafts.push(candidate);}}
+  if(draft){add(draft,q,'extracted');map(draft,m,q)}else{stats.needsReview++;const reason=reviewReason(q);stats.reviewReasons[reason]=(stats.reviewReasons[reason]||0)+1;reviewQueue.push({id:q.id,year:q.year,subject:q.subject,bank,sourceKey:q.sourceKeyFile||null,marks:q.marks,title:String(q.text||'').slice(0,400),reason});if(reason==='No complete explicit mark allocation detected'){const candidate=allocationDraft(q,bank);if(candidate){allocationDrafts.push(candidate);map(candidate,m,q)}}}
  }
  for(const r of curated){if(!seen.has(r.id))throw Error('Curated rubric not found in Practice Studio index: '+r.id)}
- stats.allocationDrafts=allocationDrafts.length;stats.visualAssets=imageSet.size;records.sort((a,b)=>a.year-b.year||a.subject.localeCompare(b.subject)||a.id.localeCompare(b.id));
+ stats.masteryMapped=masteryMappings.length;stats.masteryUnmapped=records.length+allocationDrafts.length-masteryMappings.length;stats.allocationDrafts=allocationDrafts.length;stats.visualAssets=imageSet.size;records.sort((a,b)=>a.year-b.year||a.subject.localeCompare(b.subject)||a.id.localeCompare(b.id));
  const out=path.join(root,'learning-vault-assets/ai-marking-2027/rubric-bank.json');
- fs.writeFileSync(out,JSON.stringify({version:1,stats,records,reviewQueue,allocationDrafts}));
+ fs.writeFileSync(out,JSON.stringify({version:1,stats,records,reviewQueue,allocationDrafts,masteryMappings}));
  console.log('AI marking rubric audit:',JSON.stringify(stats));return {stats,records};
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url)build(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'));

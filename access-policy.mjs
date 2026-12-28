@@ -1,7 +1,7 @@
 // Permission decisions use Firestore account documents, never a local role choice.
 export function canOpenPage(state,page){
  if(page.id==='index.html')return true;
- if(page.adminOnly===true||page.id==='admin-adaptive-map.html')return !!(state?.ready&&state?.admin===true&&state?.user?.emailVerified===true&&!state?.error);
+ if(page.adminOnly===true||page.id==='admin-adaptive-map.html'||page.id==='admin-written-mastery.html')return !!(state?.ready&&state?.admin===true&&state?.user?.emailVerified===true&&!state?.error);
  if(page.id==='admin-parent-links.html')return !!(state?.ready&&state.admin===true&&state.user?.emailVerified===true&&!state.error);
  if(page.id==='parent-dashboard.html')return !!(state?.ready&&!state.error&&state.user?.uid&&state.user.emailVerified===true&&state.member?.role==='parent'&&state.member.status==='active'&&state.member.registrationVersion===2&&state.member.permissions?.[page.id]!==false);
  if(page.id==='study-guides.html')return !!(state?.ready&&!state.error&&state.user?.uid&&(state.admin===true&&state.user.emailVerified===true||state.member?.status==='active'&&state.member.registrationVersion===2&&['student','teacher'].includes(state.member.role)&&(state.member.role!=='teacher'||state.user.emailVerified===true)&&state.member.permissions?.[page.id]!==false&&state.member.permissions?.['topic-hub.html']!==false));

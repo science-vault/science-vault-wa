@@ -1,10 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';
 import {rubrics} from '../learning-vault-assets/ai-marking-2027/pilot-rubrics.mjs';
 import {validateRubric,validateSource,makeRequest,evaluateDraft,teacherReview,estimate,sourceText,sourcePrompt,visualSource,visualAnswer} from '../learning-vault-assets/ai-marking-2027/core.mjs';
-import {extract,extractAdvanced,extractVisual,rasterBytes,allocationDraft} from '../scripts/build-ai-marking-rubrics.mjs';
+import {extract,extractAdvanced,extractVisual,rasterBytes,allocationDraft,masteryMapping} from '../scripts/build-ai-marking-rubrics.mjs';
 import {allowed,available,selfReview} from '../learning-vault-assets/ai-marking-2027/student-core.mjs';
 import {moderationRole,moderationRows,moderationChecks,makeDecision,exportPacket,parsePacket,importCriteria} from '../learning-vault-assets/ai-marking-2027/moderation-core.mjs';
 import {sourceRevision} from '../learning-vault-assets/ai-marking-2027/core.mjs';
+import {validMapping,mappedCandidates,evidenceRow,adaptiveSample,projectEvidence} from '../learning-vault-assets/ai-marking-2027/mastery-core.mjs';
+import {makeWrittenEvidenceService} from '../scripts/written-evidence-service.mjs';
 import {makeMarkingService} from '../scripts/ai-marking-service.mjs';
 const source=r=>JSON.parse(fs.readFileSync(new URL('../'+r.bank,import.meta.url),'utf8')).find(q=>q.id===r.id);
 test('each pilot rubric is bound to the original source key and total marks',()=>{for(const r of rubrics){assert.ok(validateRubric(r),r.id);const q=source(r);assert.ok(validateSource(r,q),r.id);assert.ok(!validateSource(r,{...q,sourceKeyFile:'other'}));assert.ok(!validateSource(r,{...q,marks:r.marks+1}));assert.ok(!validateSource(r,{...q,answerHtml:q.answerHtml+'changed'}));assert.ok(!validateRubric({...r,marks:r.marks+1}));}});
@@ -21,7 +23,7 @@ test('generated bank is source-bound, unique, review-only and excludes scored ad
  const dir=new URL('../learning-vault-assets/ai-marking-2027/rubric-bank.json',import.meta.url);if(!fs.existsSync(dir)){if(process.env.LV_AI_PILOT_PARTIAL==='1')return;throw Error('Build the rubric bank first.')}
  const b=JSON.parse(fs.readFileSync(dir,'utf8'));const counts=new Set();const cache=new Map();const ad=new URL('../learning-vault-assets/adaptive-2027/studio-banks/',import.meta.url);const idx=JSON.parse(fs.readFileSync(new URL('index.js',ad),'utf8').replace(/^globalThis.LVAdaptiveStudio2027=/,'').replace(/;\s*$/,''));const scored=new Set(idx.courses.flatMap(e=>JSON.parse(fs.readFileSync(new URL(e.file,ad),'utf8')).scopes.flatMap(s=>s.questions.map(q=>q.studio.id))));
  for(const r of b.records){assert.ok(!counts.has(r.id)&&!scored.has(r.id),r.id);counts.add(r.id);if(!cache.has(r.bank))cache.set(r.bank,JSON.parse(fs.readFileSync(new URL('../'+r.bank,import.meta.url),'utf8')));const q=cache.get(r.bank).find(x=>x.id===r.id);assert.ok(validateSource(r,q),r.id);assert.equal(r.approval,'draft-review-required');assert.ok(['curated','extracted'].includes(r.kind));}
- assert.equal(b.records.length,b.stats.curated+b.stats.extracted);assert.equal(b.stats.source, b.stats.alreadyScored+b.stats.curated+b.stats.extracted+b.stats.needsReview+b.stats.unsupported);assert.ok(Object.keys(b.stats.subjects).length>=5);assert.ok(b.stats.extracted>0);assert.ok(b.records.some(r=>r.format==='method-table'));assert.ok(b.records.some(r=>r.format==='holistic-bands'));assert.ok(b.stats.visual>0);assert.equal(b.stats.visual,b.records.filter(r=>r.visuals).length);const files=new Set();for(const r of b.records.filter(r=>r.visuals))for(const im of [...r.visuals,...(r.keyVisuals||[])]){const bytes=fs.readFileSync(new URL('../'+im.path,import.meta.url));assert.equal(bytes.length,im.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),im.path.match(/\/([a-f0-9]{64})\./)[1]);files.add(im.path)}assert.equal(files.size,b.stats.visualAssets);assert.equal(b.reviewQueue.length,b.stats.needsReview);assert.equal(Object.values(b.stats.reviewReasons).reduce((a,n)=>a+n,0),b.stats.needsReview);for(const v of b.reviewQueue)assert.ok(!counts.has(v.id)&&!scored.has(v.id));const queueIds=new Set(b.reviewQueue.map(v=>v.id)),allocIds=new Set();assert.equal(b.allocationDrafts.length,b.stats.allocationDrafts);for(const r of b.allocationDrafts){assert.ok(queueIds.has(r.id)&&!counts.has(r.id)&&!allocIds.has(r.id));allocIds.add(r.id);assert.equal(r.approval,'allocation-required');assert.equal(r.criteria,undefined);if(!cache.has(r.bank))cache.set(r.bank,JSON.parse(fs.readFileSync(new URL('../'+r.bank,import.meta.url),'utf8')));assert.equal(r.sourceRevision,sourceRevision(cache.get(r.bank).find(x=>x.id===r.id)));}
+ assert.equal(b.records.length,b.stats.curated+b.stats.extracted);assert.equal(b.stats.source, b.stats.alreadyScored+b.stats.curated+b.stats.extracted+b.stats.needsReview+b.stats.unsupported);assert.ok(Object.keys(b.stats.subjects).length>=5);assert.ok(b.stats.extracted>0);assert.ok(b.records.some(r=>r.format==='method-table'));assert.ok(b.records.some(r=>r.format==='holistic-bands'));assert.ok(b.stats.visual>0);assert.equal(b.stats.visual,b.records.filter(r=>r.visuals).length);const files=new Set();for(const r of b.records.filter(r=>r.visuals))for(const im of [...r.visuals,...(r.keyVisuals||[])]){const bytes=fs.readFileSync(new URL('../'+im.path,import.meta.url));assert.equal(bytes.length,im.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),im.path.match(/\/([a-f0-9]{64})\./)[1]);files.add(im.path)}assert.equal(files.size,b.stats.visualAssets);assert.equal(b.reviewQueue.length,b.stats.needsReview);assert.equal(Object.values(b.stats.reviewReasons).reduce((a,n)=>a+n,0),b.stats.needsReview);for(const v of b.reviewQueue)assert.ok(!counts.has(v.id)&&!scored.has(v.id));const queueIds=new Set(b.reviewQueue.map(v=>v.id)),allocIds=new Set();assert.equal(b.allocationDrafts.length,b.stats.allocationDrafts);assert.equal(b.masteryMappings.length,b.stats.masteryMapped);assert.equal(b.stats.masteryMapped+b.stats.masteryUnmapped,b.records.length+b.allocationDrafts.length);assert.equal(mappedCandidates(b).length,b.masteryMappings.length);assert.ok(b.masteryMappings.length>0);for(const m of b.masteryMappings){assert.ok(validMapping(m));assert.ok(!scored.has(m.questionId));}for(const r of b.allocationDrafts){assert.ok(queueIds.has(r.id)&&!counts.has(r.id)&&!allocIds.has(r.id));allocIds.add(r.id);assert.equal(r.approval,'allocation-required');assert.equal(r.criteria,undefined);if(!cache.has(r.bank))cache.set(r.bank,JSON.parse(fs.readFileSync(new URL('../'+r.bank,import.meta.url),'utf8')));assert.equal(r.sourceRevision,sourceRevision(cache.get(r.bank).find(x=>x.id===r.id)));}
 });
 test('source math and data tables retain exact annotation and reject unsupported notation',()=>{
  const q={html:'<p>Use <math><semantics><mfrac><mi>a</mi><mi>b</mi></mfrac><annotation encoding="application/x-tex">\\frac{a}{b}</annotation></semantics></math>.</p><p>x<sup>2</sup> and H<sub>2</sub>O.</p><table><tr><th>Time</th><th>Distance</th></tr><tr><td>1</td><td>4</td></tr></table>'};
@@ -96,4 +98,36 @@ test('moderation permits manual allocation of previously unallocated source guid
  assert.throws(()=>makeDecision(args),/criterion/);
  const d=makeDecision({...args,criteria:[{description:'Solvent',marks:1},{description:'Transport',marks:1}]});assert.equal(d.rubric.marks,2);assert.equal(d.rubric.approval,'draft-review-required');assert.equal(d.liveMarking,false);
  const returned=makeDecision({...args,status:'changes-requested',checks:{},figuresReady:false});assert.equal(returned.rubric,null);assert.equal(returned.status,'changes-requested');
+});
+
+test('mastery mapping binds exact source, reviewed core outcome and curriculum identity',()=>{
+ const o=globalThis.LVProgress2027.scopes.find(o=>o.year===r.year&&o.course===r.subject+' ATAR');assert.ok(o);
+ const scopes=new Map([[o.id,o]]),m=masteryMapping(r,q,q,scopes,()=>o.id);assert.ok(validMapping(m));assert.equal(m.questionId,r.id);
+ assert.equal(masteryMapping(r,q,{...q,answerHtml:q.answerHtml+'changed'},scopes,()=>o.id),null);
+ assert.equal(masteryMapping(r,q,q,new Map(),()=>o.id),null);
+ assert.equal(masteryMapping(r,q,q,scopes,x=>x===q?null:o.id),null);
+});
+test('written evidence uses distinct recent mapped questions without changing adaptive branches or mastery',()=>{
+ const o=globalThis.LVProgress2027.scopes.find(o=>o.year===r.year&&o.course===r.subject+' ATAR'),now=Date.now();
+ const m={questionId:r.id,sourceRevision:r.sourceRevision,bank:r.bank,outcomeId:o.id,course:o.course,year:o.year,marks:2};
+ const maps=[m,{...m,questionId:'two'},{...m,questionId:'three'}],a=adaptiveSample(o.id,[3,2,3],now);
+ const rows=maps.map((mapping,i)=>evidenceRow({mapping,attemptId:'try'+i,awarded:2,completedMs:now-i,rubricVersion:1}));
+ const v=projectEvidence({outcomeId:o.id,adaptive:a,rows,now,trustedMappings:maps});assert.equal(v.written.status,'secure written evidence');assert.equal(v.written.questions,3);assert.equal(v.adaptive.highest,a.highest);assert.equal(v.masteryAwarded,false);assert.equal(v.adaptiveLevelChanged,false);assert.equal(v.liveWrite,false);
+ const duplicates=[rows[0],{...rows[0],attemptId:'repeat',completedMs:now-1},{...rows[1],completedMs:now-91*86400000},{...rows[2],sourceRevision:'00000000'}];
+ const invalid=projectEvidence({outcomeId:o.id,adaptive:a,rows:duplicates,now,trustedMappings:maps});assert.equal(invalid.written.questions,1);assert.equal(invalid.written.status,'insufficient');
+ assert.equal(projectEvidence({outcomeId:o.id,rows,now,mode:'verified-server-review',trustedMappings:maps}).written.questions,0);
+ assert.throws(()=>evidenceRow({mapping:m,attemptId:'bad',awarded:3,completedMs:now,rubricVersion:1}),/Invalid/);
+});
+test('future written evidence service defaults off and only commits authorized, current, fully reviewed marks',async()=>{
+ const o=globalThis.LVProgress2027.scopes.find(o=>o.year===r.year&&o.course===r.subject+' ATAR'),now=Date.now(),mapping={questionId:r.id,sourceRevision:r.sourceRevision,bank:r.bank,outcomeId:o.id,course:o.course,year:o.year,marks:r.marks};
+ const approval={id:'approved-1',status:'server-approved',rubricVersion:r.version,questionId:r.id,sourceRevision:r.sourceRevision,revoked:false};
+ const attempt={id:'attempt-1',studentUid:'student-1',reviewerUid:'teacher-1',status:'teacher-reviewed-final',questionId:r.id,sourceRevision:r.sourceRevision,rubricVersion:r.version,approvalId:approval.id,yearGroup:r.year,course:o.course,criteria:r.criteria.map(c=>({id:c.id,awarded:c.marks,uncertain:false})),awarded:r.marks,maxMarks:r.marks,completedMs:now-1};
+ const data={rubric:r,question:q,approval,attempt,mapping};let commits=0;
+ const deps={enabled:true,authenticate:async()=>({uid:'teacher-1',role:'teacher',active:true,emailVerified:true}),resolveFinalReview:async()=>data,authorize:async()=>true,commitEvidence:async input=>{commits++;assert.equal(input.row.mode,'verified-server-review');assert.equal(input.row.awarded,r.marks);return {status:'saved'}},now:()=>now};
+ const params={token:'test',attemptId:attempt.id,awarded:999};
+ await assert.rejects(makeWrittenEvidenceService()(params),/disabled/);
+ await assert.rejects(makeWrittenEvidenceService({...deps,authorize:async()=>false})(params),/authorized/);
+ await assert.rejects(makeWrittenEvidenceService({...deps,resolveFinalReview:async()=>({...data,approval:{...approval,status:'approved-for-pilot'}})})(params),/approval/);
+ await assert.rejects(makeWrittenEvidenceService({...deps,resolveFinalReview:async()=>({...data,attempt:{...attempt,criteria:attempt.criteria.map(c=>({...c,uncertain:true}))}})})(params),/Unresolved/);
+ assert.equal(commits,0);const result=await makeWrittenEvidenceService(deps)(params);assert.equal(commits,1);assert.equal(result.masteryAwarded,false);assert.equal(result.adaptiveLevelChanged,false);
 });
