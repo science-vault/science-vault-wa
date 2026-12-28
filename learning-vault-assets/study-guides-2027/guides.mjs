@@ -11,7 +11,7 @@ const allowed=(c,y)=>permitted(account)&&canStudy(account.member,c,y,account.adm
 const years=()=>Object.entries(index?.years||{}).filter(([y,items])=>items.some(c=>allowed(c.course,Number(y)))).map(([y])=>Number(y));
 const courses=y=>(index?.years?.[y]||[]).filter(x=>allowed(x.course,y));
 async function get(file){if(file!=='index.json'&&!safeFile(file))throw Error('Invalid guide file');if(!cache.has(file)){cache.set(file,fetch(new URL(file,base),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Study guides could not load');return r.json()}).catch(e=>{cache.delete(file);throw e}))}return cache.get(file)}
-function intro(){const head=el('div','','sg-intro'),title=el('h1','Study guides');head.append(title,el('p','Consolidated topic notes, worked examples and revision questions.'));return head}
+function intro(){const head=el('div','','sg-intro'),title=el('h1','Study guides');head.append(title,el('p','Visual topic revision, key ideas, worked examples and quick checks.'));return head}
 function status(msg){const p=el('p',msg,'sg-notice');p.setAttribute('role','status');return p}
 function setUrl(prog,replace=false){const href=route(prog);if(replace)history.replaceState(null,'',href);else history.pushState(null,'',href)}
 async function loadCourse(req={},changeUrl=false){
@@ -37,20 +37,46 @@ function renderList(){
 }
 function section(title,cls=''){const sec=el('section','',cls?'sg-section '+cls:'sg-section');sec.append(el('h2',title));return sec}
 function textBlocks(parent,value){for(const p of String(value||'').split(/\n{2,}/)){if(p.trim())parent.append(el('p',p.trim(),'sg-text'))}}
-function questionBlock(q,i,worked){const item=el('article','','sg-q'),top=el('h3',(worked?'Worked example ':'Revision question ')+(i+1)+(q.marks?' · '+q.marks+' suggested marks':''));item.append(top);textBlocks(item,q.prompt);const details=el('details','','sg-answer');details.open=worked;details.append(el('summary',worked?'Worked solution / model reasoning':'Reveal answer and explanation'));textBlocks(details,q.answer);item.append(details);return item}
-function guideView(g){
- const wrap=el('article','','sg-guide'),tools=el('div','','sg-actions sg-no-print');tools.append(button('← All topic guides',back,true),button('Print / save as PDF',()=>printGuide(wrap)));wrap.append(tools);
- const head=el('header','','sg-hero');head.append(el('p','Year '+g.year+' · '+g.course+' · '+g.strand,'sg-kicker'),el('h2',g.topic),el('p',g.lessons.length+' linked lesson'+(g.lessons.length!==1?'s':'')+' · '+g.notes.length+' key concept'+(g.notes.length!==1?'s':'')+' · '+g.practice.length+' revision questions'));wrap.append(head);
- const layout=el('div','','sg-guide-layout'),body=el('div','','sg-content'),aside=el('aside','','sg-sidebar');
- const nav=el('nav','','sg-no-print');nav.setAttribute('aria-label','Guide sections');for(const [id,label] of [['sg-goals','What to know'],['sg-notes','Key concepts'],['sg-worked','Worked examples'],['sg-practice','Revision questions'],['sg-lessons','Full lessons']]){const a=link(label,'#'+id);a.addEventListener('click',e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView({block:'start',behavior:'smooth'})});nav.append(a)}aside.append(nav);
- const goals=section('What you should know');goals.id='sg-goals';const ul=el('ul','','sg-goals');for(const x of g.goals)ul.append(el('li',x));goals.append(ul);body.append(goals);
- const notes=section('Key concepts and explanations');notes.id='sg-notes';for(const n of g.notes){const card=el('article','','sg-concept');card.append(el('h3',n.title));textBlocks(card,n.text);notes.append(card)}body.append(notes);
- if(g.pitfalls.length){const pit=section('Common mistakes and misconceptions','sg-pitfalls');for(const n of g.pitfalls)textBlocks(pit,n);body.append(pit)}
- const work=section('Worked examples and model reasoning');work.id='sg-worked';g.examples.forEach((q,i)=>work.append(questionBlock(q,i,true)));body.append(work);
- const practice=section('Test yourself');practice.id='sg-practice';practice.append(el('p','Attempt each question before revealing the suggested answer. These are revision questions, not a mastery assessment.','sg-muted'));g.practice.forEach((q,i)=>practice.append(questionBlock(q,i,false)));body.append(practice);
- const ls=section('Full lessons in this topic');ls.id='sg-lessons';const list=el('ul','','sg-lessons');for(const l of g.lessons){const li=el('li');if(account.member?.permissions?.['topic-hub.html']===false)li.textContent=l.title;else li.append(link(l.title,lessonRoute(g,l)));list.append(li)}ls.append(list);body.append(ls,el('p','Consolidated from Learning Vault’s existing teaching material. Use the linked lesson for diagrams, extended explanations and additional practice.','sg-muted'));layout.append(body,aside);wrap.append(layout);return wrap
+function questionBlock(q,i,worked){const item=el('article','','sg-q'),top=el('h3',(worked?'Worked example ':'Revision question ')+(i+1)+(q.marks?' · '+q.marks+' suggested marks':''));item.append(top);textBlocks(item,q.prompt);const details=el('details','','sg-answer');details.open=false;details.append(el('summary',worked?'Worked solution / model reasoning':'Reveal answer and explanation'));textBlocks(details,q.answer);item.append(details);return item}
+// Keep the revision sheet concise without discarding original teaching explanations.
+function shortPoints(text,max=2){
+ const lines=String(text||'').replace(/\s*\n\s*/g,'\n').split(/\n+|(?<=[.!?])\s+(?=[A-Z])/).map(x=>x.trim()).filter(Boolean);
+ const complete=lines.filter(x=>x.length>=20&&x.length<=240);
+ const pool=complete.length?complete:lines;
+ return pool.slice(0,max).map(x=>x.length<=240?x:x.slice(0,237).replace(/\s+\S*$/,'')+'…')
 }
-function printGuide(wrap){const details=[...wrap.querySelectorAll('details')],before=details.map(d=>d.open);details.forEach(d=>d.open=true);const restore=()=>{details.forEach((d,i)=>d.open=before[i]);window.removeEventListener('afterprint',restore)};window.addEventListener('afterprint',restore);try{window.print()}finally{restore()}}
+function reveal(label){const d=el('details','','sg-expand');d.open=false;d.append(el('summary',label));return d}
+function concept(n){const a=el('article','','sg-concept'),points=shortPoints(n.text),list=el('ul','','sg-key-points');a.append(el('h3',n.title));for(const p of points)list.append(el('li',p));a.append(list);
+ if(points.join(' ').replace(/\s+/g,' ')!==String(n.text).replace(/\s+/g,' ').trim()){const more=reveal('Read full explanation');textBlocks(more,n.text);a.append(more)}return a
+}
+function figure(v){
+ const f=el('figure','','sg-figure');f.append(el('h3',v.title));let rendered=false;
+ if(v.kind==='svg'&&typeof v.svg==='string'&&/^<svg\b/i.test(v.svg)){const img=el('img');img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v.svg);img.alt=v.caption;img.loading='eager';img.decoding='async';f.append(img);rendered=true}
+ else if(v.kind==='physics'){
+  if(v.relationship)f.append(el('p',v.relationship,'sg-formula'));
+  if(v.model==='flow'){const flow=el('div','','sg-flow');for(const word of v.caption.split(' → '))flow.append(el('span',word));f.append(flow);rendered=true}
+  else {const canvas=el('canvas');canvas.setAttribute('role','img');canvas.setAttribute('aria-label',v.caption);try{if(typeof window.PhysicsLessonVisuals2027?.draw==='function'&&window.PhysicsLessonVisuals2027.draw(canvas,v.model,v.key)){f.append(canvas);rendered=true}}catch(_){}}
+ }
+ if(!rendered)return null;f.append(el('figcaption',v.caption));return f
+}
+function topicMap(g){
+ const f=el('figure','','sg-map'),main=el('div',g.topic,'sg-map-center'),branches=el('div','','sg-map-branches');f.append(main);
+ // Branches represent actual topic concepts, not invented causal relationships.
+ const notes=g.notes.slice(0,4);for(const n of notes){const b=el('div','','sg-map-node');b.append(el('strong',n.title));const t=shortPoints(n.text,1)[0];if(t)b.append(el('p',t));branches.append(b)}f.append(branches,el('figcaption','Topic concept map · each branch links to a key idea in this guide.'));return f
+}
+function guideView(g){
+ const wrap=el('article','','sg-guide'),tools=el('div','','sg-actions sg-no-print');tools.append(button('← All topic guides',back,true),button('Print / save revision sheet',()=>printGuide(wrap,false)),button('Print full notes & answers',()=>printGuide(wrap,true),true));wrap.append(tools);
+ const head=el('header','','sg-hero');head.append(el('p','Year '+g.year+' · '+g.course+' · '+g.strand,'sg-kicker'),el('h2',g.topic),el('p',g.lessons.length+' linked lesson'+(g.lessons.length!==1?'s':'')+' · '+g.practice.length+' revision questions'));wrap.append(head);
+ const layout=el('div','','sg-guide-layout'),body=el('div','','sg-content'),aside=el('aside','','sg-sidebar');
+ const nav=el('nav','','sg-no-print');nav.setAttribute('aria-label','Guide sections');for(const [id,label] of [['sg-visuals','Visual overview'],['sg-notes','Key ideas'],['sg-worked','Worked examples'],['sg-practice','Revision questions'],['sg-lessons','Full lessons']]){const a=link(label,'#'+id);a.addEventListener('click',e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView({block:'start',behavior:'smooth'})});nav.append(a)}aside.append(nav);
+ const visuals=section('Visual overview','sg-visual-section');visuals.id='sg-visuals';const grid=el('div','','sg-figure-grid');const figs=(g.figures||[]).map(figure).filter(Boolean);if(figs.length){grid.append(figs[0]);visuals.append(grid);if(figs.length>1){const d=reveal('More teaching diagrams ('+(figs.length-1)+')'),extra=el('div','','sg-figure-grid');extra.append(...figs.slice(1));d.append(extra);visuals.append(d)}}else visuals.append(topicMap(g));body.append(visuals);
+ const notes=section('Key ideas');notes.id='sg-notes';const cards=el('div','','sg-concept-grid');cards.append(...g.notes.slice(0,6).map(concept));notes.append(cards);if(g.notes.length>6){const d=reveal('More key ideas ('+(g.notes.length-6)+')'),grid=el('div','','sg-concept-grid');grid.append(...g.notes.slice(6).map(concept));d.append(grid);notes.append(d)}body.append(notes);
+ if(g.pitfalls.length){const pit=section('Watch out','sg-pitfalls');const list=el('ul','','sg-key-points');for(const n of g.pitfalls){const d=reveal(shortPoints(n,1)[0]||'Common mistake');textBlocks(d,n);const li=el('li');li.append(d);list.append(li)}pit.append(list);body.append(pit)}
+ const work=section('Worked examples');work.id='sg-worked';g.examples.slice(0,2).forEach((q,i)=>work.append(questionBlock(q,i,true)));if(g.examples.length>2){const d=reveal('More worked examples ('+(g.examples.length-2)+')');g.examples.slice(2).forEach((q,i)=>d.append(questionBlock(q,i+2,true)));work.append(d)}body.append(work);
+ const practice=section('Test yourself');practice.id='sg-practice';g.practice.slice(0,3).forEach((q,i)=>practice.append(questionBlock(q,i,false)));if(g.practice.length>3){const d=reveal('More revision questions ('+(g.practice.length-3)+')');g.practice.slice(3).forEach((q,i)=>d.append(questionBlock(q,i+3,false)));practice.append(d)}body.append(practice);
+ const ls=section('Full lessons in this topic');ls.id='sg-lessons';const objectives=reveal('Learning goals'),ul=el('ul','','sg-goals');for(const x of g.goals)ul.append(el('li',x));objectives.append(ul);const list=el('ul','','sg-lessons');for(const l of g.lessons){const li=el('li');if(account.member?.permissions?.['topic-hub.html']===false)li.textContent=l.title;else li.append(link(l.title,lessonRoute(g,l)));list.append(li)}ls.append(objectives,list);body.append(ls);layout.append(body,aside);wrap.append(layout);return wrap
+}
+function printGuide(wrap,full){const details=[...wrap.querySelectorAll('details')],before=details.map(d=>d.open);if(full)details.forEach(d=>d.open=true);const restore=()=>{details.forEach((d,i)=>d.open=before[i]);window.removeEventListener('afterprint',restore)};window.addEventListener('afterprint',restore);try{window.print()}finally{restore()}}
 function render(){
  host.replaceChildren(intro());if(!permitted(account)){host.append(status(account?.ready?'Sign in with an approved student or teacher account to access study guides.':'Checking your account…'),link('My account','account.html'));return}
  if(!index){host.append(status(message||'Loading study guide catalogue…'));return}
