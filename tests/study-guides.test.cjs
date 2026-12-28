@@ -5,7 +5,7 @@ const run=(p,deps={},finish='')=>new Function(...Object.keys(deps),read(p).repla
 const core=run(dir+'core.mjs',{},'return {permitted,safeFile,norm,selectGuides,resolveGuide,route,lessonRoute,getRequest}');
 const student={ready:true,user:{uid:'student'},member:{role:'student',status:'active',registrationVersion:2,yearGroup:7}};
 test('one substantial study guide per exact year, course, strand and curriculum topic, with all lesson IDs preserved',()=>{
- let count=0,lessonCount=0;for(let y=7;y<=12;y++){
+ let count=0,lessonCount=0,illustrated=0,figures=0;for(let y=7;y<=12;y++){
   const manifest=json('learning-vault-assets/curriculum-planner/year'+y+'.json');
   assert.deepEqual(index.years[y].map(x=>x.course).sort(),Object.keys(manifest).sort());
   for(const c of index.years[y]){
@@ -18,15 +18,18 @@ test('one substantial study guide per exact year, course, strand and curriculum 
     for(const q of [...g.examples,...g.practice])assert.ok(q.prompt.length>=10&&q.answer.length>=3,g.topic);
     assert.ok(!JSON.stringify(g).includes('data:image/'),'Large embedded image in guide');
     for(const l of g.lessons)assert.equal(core.resolveGuide(doc.guides,'',l.id).id,g.id);
+    assert.ok(Array.isArray(g.figures),g.topic);
+    if(g.figures.length)illustrated++;figures+=g.figures.length;assert.ok(g.figures.length<=4);
+    for(const v of g.figures){assert.ok(v.title&&v.caption);assert.ok(v.kind==='svg'&&v.svg.startsWith('<svg')||v.kind==='physics'&&v.key&&v.model)}
     count++;lessonCount+=g.lessons.length
    }
   }
  }
- assert.equal(count,index.total);assert.equal(lessonCount,index.lessons);assert.ok(count>=2124);assert.ok(lessonCount>=8880)
+ assert.equal(illustrated,index.illustrated);assert.equal(figures,index.figures);assert.ok(illustrated>250,'Too few original teaching figures');assert.equal(count,index.total);assert.equal(lessonCount,index.lessons);assert.ok(count>=2124);assert.ok(lessonCount>=8880)
 });
 test('subject-specific explanations, sample worked calculations, and real topic resolutions',()=>{
  const p=json(dir+'data/y12-physics-atar.json').guides.find(g=>g.topic==='Projectile motion');
- assert.ok(p.lessons.length>1);assert.ok(p.notes.some(n=>/horizontal projectile/i.test(n.title)&&/a_x=0/.test(n.text)));assert.ok(p.notes.some(n=>/range/i.test(n.title)&&/sin/.test(n.text)));assert.ok(p.examples.some(q=>q.answer.includes('√')&&q.answer.includes('0.495 s')));
+ assert.ok(p.figures.some(v=>v.kind==='physics'&&/projectile/i.test(v.title)));assert.ok(p.lessons.length>1);assert.ok(p.notes.some(n=>/horizontal projectile/i.test(n.title)&&/a_x=0/.test(n.text)));assert.ok(p.notes.some(n=>/range/i.test(n.title)&&/sin/.test(n.text)));assert.ok(p.examples.some(q=>q.answer.includes('√')&&q.answer.includes('0.495 s')));
  const m=json(dir+'data/y12-mathematics-methods-atar.json').guides.find(g=>g.topic==='Why e is special and exponential derivatives');assert.ok(m.notes.some(n=>/derivative/i.test(n.title)));assert.ok(m.examples.length>=2);assert.ok(m.examples.some(e=>/\^/.test(e.prompt+e.answer)));
  const s=json(dir+'data/y7-science.json').guides.find(g=>g.topic==='Characteristics of Living Things');assert.ok(s.notes.some(n=>n.text.includes('MR N GREWW')));assert.ok(s.examples.some(q=>q.prompt.includes('bushfire')));
  assert.equal(core.selectGuides([p,s],'projectile').length,1);assert.equal(core.resolveGuide([p,s],'',p.lessons.at(-1).id),p);assert.equal(core.getRequest('?year=12&course=Physics+ATAR').course,'Physics ATAR');assert.ok(core.lessonRoute(p,p.lessons[0]).includes('topic-hub.html?'));
@@ -52,7 +55,7 @@ test('library opens one guide from any linked lesson, displays answers on demand
  const h=new NodeMock('main'),document={getElementById:id=>id==='study-guides-root'?h:h.descendants().find(n=>n.id===id)||null,createElement:t=>new NodeMock(t)},location={search:'?year=7&course=Science&lesson=ls-y7-bio-w01-l2'},history={pushState(){},replaceState(){}},window={addEventListener(){},removeEventListener(){},print(){}};
  let observe;run(dir+'guides.mjs',{...core,document,location,history,window,observeAccess:fn=>observe=fn,canStudy:(m,c,y)=>m.yearGroup===y,fetch:async u=>({ok:true,json:async()=>json(dir+'data/'+new URL(u).pathname.split('/').at(-1))})});
  observe({ready:true,user:null,member:null});assert.ok(h.textContent.includes('Sign in'));
- observe(student);await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));assert.ok(h.textContent.includes('Characteristics of Living Things'));assert.ok(h.textContent.includes('Test yourself'));assert.ok(h.querySelectorAll('details').some(x=>x.open===false));
+ observe(student);await new Promise(r=>setImmediate(r));await new Promise(r=>setImmediate(r));assert.ok(h.textContent.includes('Characteristics of Living Things'));assert.ok(h.textContent.includes('Test yourself'));assert.ok(h.textContent.includes('Visual overview'));assert.ok(h.textContent.includes('Key ideas'));assert.ok(h.querySelectorAll('IMG').length||h.querySelectorAll('FIGURE').length);assert.ok(h.querySelectorAll('details').some(x=>x.open===false));
  const b=h.descendants().find(x=>x.tagName==='BUTTON'&&x.textContent==='← All topic guides');assert.ok(b);b.click();assert.ok(h.textContent.includes('42 of 42 topic guides'));assert.ok(h.descendants().find(x=>x.tagName==='A'&&x.textContent==='Characteristics of Living Things'));
  observe({ready:true,user:null,member:null});assert.ok(!h.textContent.includes('Characteristics of Living Things'))
 });
