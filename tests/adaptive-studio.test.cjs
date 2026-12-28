@@ -31,8 +31,24 @@ test('only verified full numeric fields and complete local visual questions are 
  assert.equal(convert(m,{...visual,html:visual.html.replace('assets/human-biology/example.png','https://example.com/x.png')},()=>true),null);
  assert.equal(convert(m,{...visual,html:visual.html.replace('assets/human-biology/example.png','assets/human-biology/../example.png')},()=>true),null);
 });
-const correctRaw=(q,order)=>q.type==='choice'?String(order?order.indexOf(q.answer):q.answer):q.type==='multi-number'?q.fields.map(f=>String(f.answer)):String(q.answer);
-const wrongRaw=q=>q.type==='choice'?String((q.answer+1)%q.options.length):q.type==='multi-number'?q.fields.map((f,i)=>String(f.answer+(i===0?Math.max(1,Math.abs(f.answer)*.1,2*f.tolerance):0))):String(q.answer+Math.max(1,Math.abs(q.answer)*.1,2*q.tolerance));
+test('manual curriculum fallback uses reviewed source IDs only and preserves subject/year',()=>{
+ assert.equal(scope({id:'chemistry-2020-u1-q3',subject:'Chemistry',year:11,topics:['Science inquiry'],subtopics:['Mixtures separation and analysis']}),'y11-ch11bond');
+ assert.equal(scope({id:'physics-2021-u3-q7',subject:'Physics',year:12,topics:['Gravity and motion'],subtopics:['Circular motion']}),'12-vertical');
+ assert.equal(scope({id:'physics-2021-u3-q7',subject:'Physics',year:11,topics:['Unknown']}),null);
+ assert.equal(scope({id:'unreviewed',subject:'Physics',year:12,topics:['Gravity and motion'],subtopics:['Circular motion']}),null);
+});
+const Structured=globalThis.LVAdaptiveStructured2027;
+test('structured keys preserve order/equivalence and reject invalid equations, missing data and partial keys',()=>{
+ const fields=[{label:'Coordinates',kind:'tuple',expected:['2','-3'],tolerance:0},{label:'Roots',kind:'set',expected:['3/2','-8'],tolerance:1e-9},{label:'Equation (enter y = …)',kind:'expression',expected:'2*x+1',variable:'x'},{label:'Classification',kind:'text',expected:['odd']}];
+ const m={id:'structured-fixture',marks:4,figures:0,markingMode:'manual',solutionOrigin:'supplied-worked-key-with-checked-results',typedAnswers:{version:1,fullQuestion:true,fields}};
+ const html='<p>Complete the values in the table and enter all results.</p><table><thead><tr><th>x</th><th>f</th></tr></thead><tbody><tr><td>2</td><td>4</td></tr></tbody></table><p>Use <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math> where appropriate.</p>';
+ const q=convert(m,{...m,html});assert.equal(q.type,'structured');assert.equal(q.tables[0].rows[1][1],'4');assert.ok(q.prompt.includes('(x)^(2)+1'));
+ const yes=['(2,-3)','-8,1.5','y=1+x+x','ODD'];assert.ok(E.mark(q,yes));assert.equal(E.mark(q,['-3,2',...yes.slice(1)]),false);assert.equal(E.mark(q,[yes[0],'1.5,1.5',...yes.slice(2)]),false);assert.equal(E.mark(q,[...yes.slice(0,2),'z=2*x+1','odd']),false);assert.equal(E.mark(q,[...yes.slice(0,2),'y=(2*x^2+x)/x','odd']),false);assert.equal(E.mark(q,[...yes.slice(0,3),'not odd']),false);
+ assert.equal(convert(m,{...m,html,typedAnswers:{...m.typedAnswers,fullQuestion:false}}),null);assert.equal(convert(m,{...m,html:html.replace('<td>4</td>','<td colspan="2">4</td>')}),null);assert.equal(convert(m,{...m,html:html.replace('<msup>','<unknown>').replace('</msup>','</unknown>')}),null);
+ assert.ok(E.mark(q,Structured.correctValues(q.fields)));assert.equal(E.mark(q,Structured.wrongValues(q.fields)),false);assert.ok(Structured.publicFields(q.fields).every(f=>f.expected===undefined));
+});
+const correctRaw=(q,order)=>q.type==='choice'?String(order?order.indexOf(q.answer):q.answer):q.type==='structured'?Structured.correctValues(q.fields):q.type==='multi-number'?q.fields.map(f=>String(f.answer)):String(q.answer);
+const wrongRaw=q=>q.type==='choice'?String((q.answer+1)%q.options.length):q.type==='structured'?Structured.wrongValues(q.fields):q.type==='multi-number'?q.fields.map((f,i)=>String(f.answer+(i===0?Math.max(1,Math.abs(f.answer)*.1,2*f.tolerance):0))):String(q.answer+Math.max(1,Math.abs(q.answer)*.1,2*q.tolerance));
 test('published Studio banks register without changing original tiers or question IDs; selected source keys, review, restart and targeted practice work',()=>{
  let imported=0,exercised=0;const allIDs=new Set;
  for(const e of S.courses){
@@ -54,7 +70,7 @@ test('published Studio banks register without changing original tiers or questio
     let a=E.start(mem,uid,s.id,()=>.31,100+k);
     for(let stage=0;stage<3;stage++){
      const qs=E.questions(a),current=a.stages.at(-1);
-     const answers=Object.fromEntries(qs.map(x=>{const q=byID.get(x.id);if(q.studio){seen++;assert.deepEqual(x.options,q.options);assert.equal(x.answer,undefined);assert.deepEqual(x.images,q.images);if(q.type==='multi-number')assert.deepEqual(x.fields,q.fields.map(f=>({label:f.label})))}return [q.id,correctRaw(q,current.order[q.id])]}));
+     const answers=Object.fromEntries(qs.map(x=>{const q=byID.get(x.id);if(q.studio){seen++;assert.deepEqual(x.options,q.options);assert.equal(x.answer,undefined);assert.deepEqual(x.images,q.images);assert.deepEqual(x.tables,q.tables);if(q.type==='structured')assert.deepEqual(x.fields,Structured.publicFields(q.fields));if(q.type==='multi-number')assert.deepEqual(x.fields,q.fields.map(f=>({label:f.label})))}return [q.id,correctRaw(q,current.order[q.id])]}));
      const r=E.submit(mem,uid,s.id,a.started,stage,answers,()=>.31,200+k);
      if(r.done){assert.equal(r.report.correct,9);assert.equal(E.review(r.report).length,9)}else a=r.attempt;
     }
@@ -65,5 +81,5 @@ test('published Studio banks register without changing original tiers or questio
    if(seen)exercised++;
   }
  }
- assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(imported,S.stats.scored);assert.ok(S.stats.numeric>0);assert.ok(S.stats.multiNumeric>0);assert.ok(S.stats.diagram>0);}
+ assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1'){assert.equal(imported,S.stats.scored);assert.ok(S.stats.numeric>0);assert.ok(S.stats.multiNumeric>0);assert.ok(S.stats.diagram>0);assert.ok(S.stats.structured>0);assert.ok(S.stats.table>0);assert.ok(S.stats.reviewedMappings>0);assert.ok(imported>=1403);}
 });

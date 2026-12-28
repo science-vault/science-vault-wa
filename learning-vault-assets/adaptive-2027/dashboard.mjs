@@ -7,7 +7,9 @@ const button=(text,fn,secondary=false)=>{const n=el('button',text,'lv-ad-btn'+(s
 const link=(text,url,secondary=false)=>{const n=el('a',text,secondary?'lv-ad-btn secondary':undefined);n.href=url;return n};
 const C=window.LVAdaptiveCatalog2027,params=new URLSearchParams(location.search);
 // Images are local raster assets validated during bank generation and registration.
+function renderTables(node,q){for(const t of q.tables||[]){const wrap=el('div');wrap.style.overflowX='auto';wrap.style.margin='12px 0';const tb=el('table');tb.style.borderCollapse='collapse';tb.style.width='100%';for(const [i,r] of t.rows.entries()){const tr=el('tr');for(const v of r){const cell=el(i===0&&t.header?'th':'td',v);cell.style.padding='8px';cell.style.border='1px solid #9cafba';if(i===0&&t.header)cell.setAttribute('scope','col');tr.append(cell)}tb.append(tr)}wrap.append(tb);node.append(wrap)}}
 function renderDiagrams(node,q,form=null){
+ renderTables(node,q);
  for(const [i,src] of (q.images||[]).entries()){
   const img=el('img');img.alt='Question diagram '+(i+1);img.style.maxWidth='100%';img.style.height='auto';img.style.display='block';img.style.margin='12px auto';
   if(form){
@@ -19,13 +21,13 @@ function renderDiagrams(node,q,form=null){
  }
 }
 function renderNumeric(field,q,answers){
- const multi=q.type==='multi-number',fields=multi?q.fields:[{label:'Answer ('+q.unit+')'}];
+ const structured=q.type==='structured',multi=structured||q.type==='multi-number',fields=multi?q.fields:[{label:'Answer ('+q.unit+')'}];
  if(multi)answers[q.id]=Array(fields.length).fill('');
  for(const [i,f] of fields.entries()){
-  const label=el('label',f.label,'lv-ad-number'),input=el('input');input.type='text';input.autocomplete='off';input.required=true;input.placeholder='e.g. 1.2e-6';
+  const label=el('label',f.label,'lv-ad-number'),input=el('input');input.type='text';input.autocomplete='off';input.required=true;input.placeholder=f.kind==='tuple'||f.kind==='set'?'Separate values with commas':f.kind==='expression'?'Enter an algebraic expression':f.kind==='text'?'Enter a short answer':'e.g. 1.2e-6';
   input.setAttribute('aria-label',f.label);input.addEventListener('input',()=>{if(multi)answers[q.id][i]=input.value;else answers[q.id]=input.value});label.append(input);field.append(label);
  }
- field.append(el('p',multi?'Enter each numerical result. All fields must be correct for the item to count as correct.':'Enter a number only. Scientific notation accepted; numerical tolerance depends on the question.','lv-ad-muted'));
+ field.append(el('p',multi?(structured?'Complete every field. Order matters for coordinates and ordered lists, but not solution sets.':'Enter each numerical result. All fields must be correct for the item to count as correct.'):'Enter a number only. Scientific notation accepted; numerical tolerance depends on the question.','lv-ad-muted'));
 }
 function diagramReady(form,note){if(form.diagramError||form.diagramPending){note.textContent=form.diagramError?'A question diagram failed to load. Refresh and reopen this testlet.':'Wait for the question diagrams to load.';return false}return true}
 function eligible(a){return a?.ready&&!a.error&&a.member?.role==='student'&&a.member.status==='active'&&a.user?.uid&&[7,8,9,10,11,12].includes(Number(a.member.yearGroup))}
@@ -49,7 +51,7 @@ async function openCourse(c,requested=null,mode=''){
   if(e&&!banks.has(e.file))banks.set(e.file,getJson(new URL(e.file+'?v=3-all-subjects',import.meta.url)).then(b=>E.registerPractice(b,e)).catch(err=>{banks.delete(e.file);throw err}));
   if(e)await banks.get(e.file);
   const studio=E.studioEntry?.(y,c);
-  if(studio){const file='studio-banks/'+studio.file;if(!banks.has(file))banks.set(file,getJson(new URL(file+'?v=2',import.meta.url)).then(b=>E.registerStudio(b,studio)).catch(err=>{banks.delete(file);throw err}));await banks.get(file)}
+  if(studio){const file='studio-banks/'+studio.file;if(!banks.has(file))banks.set(file,getJson(new URL(file+'?v=3',import.meta.url)).then(b=>E.registerStudio(b,studio)).catch(err=>{banks.delete(file);throw err}));await banks.get(file)}
   if(t!==ticket||owner!==uid)return;
   if(requested&&validTopic(requested)){const s=model();if(s.active[requested])showTest(s.active[requested]);else if(s.targeted.active[requested])showTargeted(s.targeted.active[requested]);else if(mode==='targeted')targetIntro(requested);else if(mode==='reassess')topicDetail(requested);else if(s.reports[requested]?.[0])showReport(s.reports[requested][0]);else topicDetail(requested)}
   else list()
@@ -70,7 +72,7 @@ function validTopic(id){const o=E.byId.get(id);return !!o&&o.year===year&&course
 function date(t){return new Date(t).toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'})}
 function studioLink(o,node){
  const info=E.studioCount?.(o.id);if(!info||(!info.scored&&!info.companion))return;
- if(info.scored)node.append(el('p',info.scored+' Practice Studio questions included in this adaptive pool ('+(info.numeric||0)+' numeric, '+(info.diagram||0)+' with diagrams).','lv-ad-muted'));
+ if(info.scored)node.append(el('p',info.scored+' Practice Studio questions included in this adaptive pool ('+(info.numeric||0)+' numeric, '+(info.diagram||0)+' with diagrams, '+(info.structured||0)+' structured, '+(info.table||0)+' with tables).','lv-ad-muted'));
  if(info.companion)node.append(el('p',info.companion+' additional mapped Practice Studio questions remain in normal practice (including extended or unsupported response tasks).','lv-ad-muted'),link('Open Practice Studio','student-quiz.html?'+new URLSearchParams({year:String(o.year),subject:o.course.replace(/ ATAR$/,''),...(info.topic?{topic:info.topic}:{}),...(info.subtopic?{subtopic:info.subtopic}:{})}),true));
 }
 function list(){

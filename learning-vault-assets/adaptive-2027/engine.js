@@ -1,6 +1,8 @@
 /* Separate, local-only adaptive diagnostic evidence. Never writes mastery data. */
 (function(G){
 'use strict';
+if(typeof module==='object'&&module.exports&&typeof require==='function')require('./structured-checker.js');
+const Structured=()=>G.LVAdaptiveStructured2027;
 const labels=['','Foundation','Developing','Curriculum level','Advanced','Extension'];
 const initial=G.LVAdaptiveBank2027;
 const source={...initial,outcomes:[...initial.outcomes],bank:{...initial.bank}}, byId=new Map(source.outcomes.map(o=>[o.id,o]));
@@ -13,15 +15,16 @@ function shuffle(a,rand){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.flo
 function branch(level,correct){return Math.max(1,Math.min(5,level+(correct===3?1:correct<=1?-1:0)))}
 const isNumber=raw=>(typeof raw==='string'||typeof raw==='number')&&/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(String(raw).trim())&&Number.isFinite(Number(raw));
 function validate(q,raw){
+ if(q.type==='structured')return !!Structured()?.validResponse(q.fields,raw);
  if(q.type==='multi-number')return Array.isArray(raw)&&raw.length===q.fields.length&&raw.every(isNumber);
  if(typeof raw!=='string'&&typeof raw!=='number')return false;
  const t=String(raw).trim();return q.type==='choice'?/^(0|[1-9]\d*)$/.test(t)&&Number(t)<q.options.length:isNumber(raw)
 }
-function mark(q,raw){if(!validate(q,raw))return false;if(q.type==='multi-number')return q.fields.every((f,i)=>Math.abs(Number(raw[i])-f.answer)<=f.tolerance);return q.type==='choice'?Number(raw)===q.answer:Math.abs(Number(raw)-q.answer)<=q.tolerance}
-function valueFor(q,raw,order){return q.type==='choice'?order[Number(raw)]:q.type==='multi-number'?raw.map(Number):Number(raw)}
-function answerText(q,value){if(q.type==='choice')return q.options[value];if(q.type==='multi-number')return q.fields.map((f,i)=>f.label+': '+value[i]).join('; ');return q.studio?q.unit+': '+value:value+' '+q.unit}
-function display(q,order){return {id:q.id,prompt:q.prompt,type:q.type,unit:q.unit,level:q.level,skill:q.skill,images:q.images,fields:q.type==='multi-number'?q.fields.map(f=>({label:f.label})):undefined,options:q.type==='choice'?order.map(i=>q.options[i]):undefined}}
-function feedback(q,i,level){return {...i,level,prompt:q.prompt,skill:q.skill,images:q.images,answerText:answerText(q,i.answer),expected:answerText(q,q.type==='multi-number'?q.fields.map(f=>f.answer):q.answer),why:q.why}}
+function mark(q,raw){if(!validate(q,raw))return false;if(q.type==='structured')return Structured().mark(q.fields,raw);if(q.type==='multi-number')return q.fields.every((f,i)=>Math.abs(Number(raw[i])-f.answer)<=f.tolerance);return q.type==='choice'?Number(raw)===q.answer:Math.abs(Number(raw)-q.answer)<=q.tolerance}
+function valueFor(q,raw,order){return q.type==='choice'?order[Number(raw)]:q.type==='structured'?raw.map(x=>x.trim()):q.type==='multi-number'?raw.map(Number):Number(raw)}
+function answerText(q,value){if(q.type==='choice')return q.options[value];if(q.type==='multi-number'||q.type==='structured')return q.fields.map((f,i)=>f.label+': '+value[i]).join('; ');return q.studio?q.unit+': '+value:value+' '+q.unit}
+function display(q,order){return {id:q.id,prompt:q.prompt,type:q.type,unit:q.unit,level:q.level,skill:q.skill,images:q.images,tables:q.tables,fields:q.type==='structured'?Structured().publicFields(q.fields):q.type==='multi-number'?q.fields.map(f=>({label:f.label})):undefined,options:q.type==='choice'?order.map(i=>q.options[i]):undefined}}
+function feedback(q,i,level){return {...i,level,prompt:q.prompt,skill:q.skill,images:q.images,tables:q.tables,answerText:answerText(q,i.answer),expected:answerText(q,q.type==='structured'?Structured().correctValues(q.fields):q.type==='multi-number'?q.fields.map(f=>f.answer):q.answer),why:q.why}}
 function select(model,id,level,attempt,rand){
  const existing=new Set(attempt.stages.flatMap(s=>s.ids)),pool=shuffle(source.bank[id][level-1],rand).filter(q=>!existing.has(q.id)),picked=[],families=new Set(),prior=new Set(attempt.stages.flatMap(s=>s.ids.flatMap(q=>all.get(q)?.coverage||[]))),used=new Set();
  const overlap=(q,set)=>(q.coverage||[]).filter(x=>set.has(x)).length;
@@ -109,13 +112,15 @@ function registerStudio(bundle,entry){
  for(const s of bundle.scopes){
   const meta=byId.get(s.id);assert(meta&&meta.year===entry.year&&meta.course===entry.course&&!scopes.has(s.id)&&Array.isArray(s.questions)&&Number.isInteger(s.companion)&&s.companion>=0);scopes.add(s.id);
   for(const q of s.questions){
-   assert(q&&/^studio-[a-f0-9]{24}$/.test(q.id)&&!all.has(q.id)&&!ids.has(q.id)&&[2,3,4].includes(q.level)&&['choice','number','multi-number'].includes(q.type));
+   assert(q&&/^studio-[a-f0-9]{24}$/.test(q.id)&&!all.has(q.id)&&!ids.has(q.id)&&[2,3,4].includes(q.level)&&['choice','number','multi-number','structured'].includes(q.type));
    assert([q.prompt,q.why,q.skill,q.family,q.studio?.id,q.studio?.difficulty].every(nonempty)&&Array.isArray(q.coverage)&&q.coverage.length>=1&&q.coverage.length<=5&&q.coverage.every(nonempty));
    const raster=/^assets\/(?:human-biology|physics|chemistry|practice-mathematics|labelling)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:png|jpe?g|webp|gif)$/i;
    assert(q.images===undefined||Array.isArray(q.images)&&q.images.length>=1&&q.images.length<=4&&q.images.every(x=>typeof x==='string'&&raster.test(x)&&!x.includes('..')));
+   assert(q.tables===undefined||Array.isArray(q.tables)&&q.tables.length>=1&&q.tables.length<=2&&q.tables.every(t=>typeof t.header==='boolean'&&Array.isArray(t.rows)&&t.rows.length>=2&&t.rows.length<=30&&Array.isArray(t.rows[0])&&t.rows[0].length>=1&&t.rows[0].length<=12&&t.rows.every(r=>Array.isArray(r)&&r.length===t.rows[0].length&&r.every(v=>typeof v==='string'&&v.length<=350))));
    const numberField=f=>nonempty(f?.label)&&Number.isFinite(f.answer)&&Number.isFinite(f.tolerance)&&f.tolerance>=0;
    if(q.type==='choice')assert(q.fixedOrder===true&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=8&&q.options.every(nonempty)&&new Set(q.options).size===q.options.length&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);
    else if(q.type==='number')assert(numberField({label:q.unit,answer:q.answer,tolerance:q.tolerance}));
+   else if(q.type==='structured')assert(Structured()?.validFields(q.fields));
    else assert(Array.isArray(q.fields)&&q.fields.length>=2&&q.fields.length<=6&&q.fields.every(numberField)&&new Set(q.fields.map(f=>f.label)).size===q.fields.length);
    ids.add(q.id);pending.push([s.id,q]);count++;
   }
