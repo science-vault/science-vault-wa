@@ -496,3 +496,6 @@ require('./study-guides.test.cjs');
 
 // Advanced analytics, readiness and automated recommendation regressions.
 require('./advanced-learning.test.cjs');
+
+// Private assignments, diagnostic pathways, differentiation and aggregate leadership reporting.
+require('./learning-studio.test.cjs');
