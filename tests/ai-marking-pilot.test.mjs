@@ -3,6 +3,7 @@ import {rubrics} from '../learning-vault-assets/ai-marking-2027/pilot-rubrics.mj
 import {validateRubric,validateSource,makeRequest,evaluateDraft,teacherReview,estimate,sourceText,sourcePrompt,visualSource,visualAnswer} from '../learning-vault-assets/ai-marking-2027/core.mjs';
 import {extract,extractAdvanced,extractVisual,rasterBytes,allocationDraft} from '../scripts/build-ai-marking-rubrics.mjs';
 import {allowed,available,selfReview} from '../learning-vault-assets/ai-marking-2027/student-core.mjs';
+import {moderationRole,moderationRows,moderationChecks,makeDecision,exportPacket,parsePacket,importCriteria} from '../learning-vault-assets/ai-marking-2027/moderation-core.mjs';
 import {sourceRevision} from '../learning-vault-assets/ai-marking-2027/core.mjs';
 import {makeMarkingService} from '../scripts/ai-marking-service.mjs';
 const source=r=>JSON.parse(fs.readFileSync(new URL('../'+r.bank,import.meta.url),'utf8')).find(q=>q.id===r.id);
@@ -71,4 +72,28 @@ test('student written practice respects account access, year and senior subject 
  const record={...r,kind:'curated',approval:'draft-review-required'};const bank={records:[record,{...record,year:12},{...record,subject:'Chemistry'},{...record,approval:'allocation-required'}]};
  assert.ok(allowed(state));assert.deepEqual(available(bank,state),[record]);assert.equal(allowed({...state,member:{...state.member,permissions:{'student-quiz.html':false}}}),false);assert.equal(allowed({...state,member:{...state.member,role:'parent'}}),false);assert.equal(allowed({...state,member:{...state.member,status:'pending'}}),false);
  assert.throws(()=>selfReview(record,q,' ',true),/Enter a response/);assert.throws(()=>selfReview(record,q,'Valid attempt.',false),/figures/);const result=selfReview(record,q,'Valid attempt.',true);assert.equal(result.score,null);assert.equal(result.adaptiveEligible,false);assert.equal(result.status,'self-review-only');assert.throws(()=>selfReview({...record,approval:'allocation-required'},q,'Valid attempt.',true),/changed/);
+});
+
+test('moderation requires verified owner or specifically enabled teacher; teacher cannot approve',()=>{
+ const base={...r,kind:'curated',approval:'draft-review-required'},teacher={ready:true,user:{uid:'teacher',emailVerified:true},member:{role:'teacher',status:'active',registrationVersion:2,permissions:{'rubric-moderation.html':true}}},owner={ready:true,admin:true,user:{uid:'owner',emailVerified:true}},checks=Object.fromEntries(moderationChecks.map(k=>[k,true]));
+ assert.equal(moderationRole(teacher),'teacher');assert.equal(moderationRole(owner),'owner');assert.equal(moderationRole({...teacher,member:{...teacher.member,permissions:{}}}),null);assert.equal(moderationRole({...owner,user:{...owner.user,emailVerified:false}}),null);
+ const args={state:teacher,base,q,criteria:r.criteria,revision:1,status:'recommended',note:'Source checked.',checks,figuresReady:true};
+ const recommendation=makeDecision(args);assert.equal(recommendation.status,'recommended');assert.equal(recommendation.rubric.version,r.version+1);assert.equal(recommendation.liveMarking,false);assert.equal(recommendation.adaptiveEligible,false);assert.equal(recommendation.rubric.approval,'draft-review-required');
+ assert.throws(()=>makeDecision({...args,status:'approved-for-pilot'}),/role/);
+ assert.throws(()=>makeDecision({...args,checks:{}}),/checklist/);
+ assert.throws(()=>makeDecision({...args,figuresReady:false}),/figures/);
+ assert.throws(()=>makeDecision({...args,q:{...q,answerHtml:q.answerHtml+'changed'}}),/changed/);
+ assert.throws(()=>makeDecision({...args,criteria:[{description:'Wrong allocation',marks:r.marks+1}]}),/Total/);
+ const decision=makeDecision({...args,state:owner,status:'approved-for-pilot'});assert.equal(decision.status,'approved-for-pilot');assert.equal(decision.adaptiveEligible,false);
+ const packet=exportPacket([decision]),imported=parsePacket(JSON.stringify(packet))[0];assert.equal(imported.verification,'unverified-import');assert.equal(imported.reportedStatus,'approved-for-pilot');assert.equal(imported.status,undefined);assert.equal(imported.rubric,undefined);assert.equal(imported.liveMarking,false);assert.equal(importCriteria(imported,base,q).length,r.criteria.length);
+ assert.throws(()=>importCriteria({...imported,sourceRevision:'00000000'},base,q),/does not match/);assert.throws(()=>parsePacket(JSON.stringify(exportPacket([decision,decision]))),/duplicate/);
+});
+test('moderation permits manual allocation of previously unallocated source guides but never auto-approves',()=>{
+ const u={...q,html:'<p>Explain why organisms need water.</p>',text:'Explain why organisms need water.',answerHtml:'<p>Water is a solvent and helps move dissolved substances.</p>'},base=allocationDraft(u,r.bank);assert.ok(base);
+ assert.equal(moderationRows({records:[{...r,approval:'draft-review-required'}],allocationDrafts:[base]}).length,1);
+ const owner={ready:true,admin:true,user:{uid:'owner',emailVerified:true}},checks=Object.fromEntries(moderationChecks.map(k=>[k,true]));
+ const args={state:owner,base,q:u,criteria:[],revision:1,status:'approved-for-pilot',note:'Source checked.',checks,figuresReady:true};
+ assert.throws(()=>makeDecision(args),/criterion/);
+ const d=makeDecision({...args,criteria:[{description:'Solvent',marks:1},{description:'Transport',marks:1}]});assert.equal(d.rubric.marks,2);assert.equal(d.rubric.approval,'draft-review-required');assert.equal(d.liveMarking,false);
+ const returned=makeDecision({...args,status:'changes-requested',checks:{},figuresReady:false});assert.equal(returned.rubric,null);assert.equal(returned.status,'changes-requested');
 });
