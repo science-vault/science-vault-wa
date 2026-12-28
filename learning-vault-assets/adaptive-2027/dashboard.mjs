@@ -20,11 +20,14 @@ function routeScope(){
 }
 async function openCourse(c,requested=null,mode=''){
  if(!uid||!courses().includes(c))return;
- const t=++ticket,owner=uid;course=c;activeView='loading';host.replaceChildren(el('p','Loading '+c+' adaptive practice…','lv-ad-muted'));
+ const t=++ticket,owner=uid,y=year;course=c;activeView='loading';host.replaceChildren(el('p','Loading '+c+' adaptive practice…','lv-ad-muted'));
  try{
+  if(globalThis.LVAdaptiveStudioUnavailable)throw Error('Practice Studio catalogue could not be loaded. Refresh the page to try again.');
   const e=entries().find(x=>x.course===c);
   if(e&&!banks.has(e.file))banks.set(e.file,getJson(new URL(e.file+'?v=3-all-subjects',import.meta.url)).then(b=>E.registerPractice(b,e)).catch(err=>{banks.delete(e.file);throw err}));
   if(e)await banks.get(e.file);
+  const studio=E.studioEntry?.(y,c);
+  if(studio){const file='studio-banks/'+studio.file;if(!banks.has(file))banks.set(file,getJson(new URL(file+'?v=1',import.meta.url)).then(b=>E.registerStudio(b,studio)).catch(err=>{banks.delete(file);throw err}));await banks.get(file)}
   if(t!==ticket||owner!==uid)return;
   if(requested&&validTopic(requested)){const s=model();if(s.active[requested])showTest(s.active[requested]);else if(s.targeted.active[requested])showTargeted(s.targeted.active[requested]);else if(mode==='targeted')targetIntro(requested);else if(mode==='reassess')topicDetail(requested);else if(s.reports[requested]?.[0])showReport(s.reports[requested][0]);else topicDetail(requested)}
   else list()
@@ -43,16 +46,22 @@ function fail(e){host.replaceChildren(el('p','Adaptive assessment could not open
 function model(){return E.read(window.localStorage,uid)}
 function validTopic(id){const o=E.byId.get(id);return !!o&&o.year===year&&courses().includes(o.course)}
 function date(t){return new Date(t).toLocaleString('en-AU',{dateStyle:'medium',timeStyle:'short'})}
+function studioLink(o,node){
+ const info=E.studioCount?.(o.id);if(!info||(!info.scored&&!info.companion))return;
+ if(info.scored)node.append(el('p',info.scored+' Practice Studio questions included in this adaptive pool.','lv-ad-muted'));
+ if(info.companion)node.append(el('p',info.companion+' additional mapped Practice Studio questions remain in normal practice (including written or diagram-based tasks).','lv-ad-muted'),link('Open Practice Studio','student-quiz.html?'+new URLSearchParams({year:String(o.year),subject:o.course.replace(/ ATAR$/,''),...(info.topic?{topic:info.topic}:{}),...(info.subtopic?{subtopic:info.subtopic}:{})}),true));
+}
 function list(){
  try{
  const s=model();activeView='list';host.replaceChildren();
  const label=el('label','Subject','lv-ad-select'),sel=el('select');sel.setAttribute('aria-label','Select adaptive subject');for(const c of courses()){const opt=el('option',c);opt.value=c;sel.append(opt)}sel.value=course;sel.addEventListener('change',()=>openCourse(sel.value));label.append(sel);host.append(label);
- const intro=card();intro.append(el('h2','Choose a topic'),el('p','Year '+year+' '+course+' · nine questions in three testlets'),el('p','Everyone starts at curriculum level. Each testlet adjusts the next set: 0–1 correct moves down a level; 2 stays at the same level; 3 moves up. Answers and explanations appear only after the last testlet.','lv-ad-note'),el('p',course==='Physics ATAR'?'This is a Learning Vault diagnostic, not an official or calibrated NAPLAN result. It does not award mastery. Results and question exposure are saved in this browser. You can opt in to private summary sync or share a result with a class from My results.':'Adaptive practice uses lesson examples and worked cases; difficulty levels are editorial, not calibrated. It does not award mastery. Results are saved in this browser. Private summary sync and explicit class sharing are available from My results.','lv-ad-muted'));
+ const intro=card();intro.append(el('h2','Choose a topic'),el('p','Year '+year+' '+course+' · nine questions in three testlets'),el('p','Everyone starts at curriculum level. Each testlet adjusts the next set: 0–1 correct moves down a level; 2 stays at the same level; 3 moves up. Answers and explanations appear only after the last testlet.','lv-ad-note'),el('p',course==='Physics ATAR'?'This is a Learning Vault diagnostic, not an official or calibrated NAPLAN result. It does not award mastery. Results and question exposure are saved in this browser. You can opt in to private summary sync or share a result with a class from My results.':'Adaptive practice uses lesson examples, worked cases and compatible Practice Studio questions; difficulty levels are editorial, not calibrated. It does not award mastery. Results are saved in this browser. Private summary sync and explicit class sharing are available from My results.','lv-ad-muted'));
  host.append(intro);
  const grid=el('div',null,'lv-ad-grid');
  for(const o of E.source.outcomes.filter(o=>o.year===year&&o.course===course)){
   const block=card(),r=s.reports[o.id]?.[0],a=s.active[o.id],t=s.targeted.active[o.id];
   block.append(el('h3',o.title),el('p',o.objective),el('p',E.source.bank[o.id].flat().length+' questions in pool · 5 difficulty levels','lv-ad-muted'));
+  studioLink(o,block);
   if(a)block.append(el('p','In progress · Testlet '+a.stages.length+' of 3','lv-ad-muted'));
   else if(t)block.append(el('p','Targeted practice in progress','lv-ad-muted'));
   else if(r)block.append(el('p','Latest: '+r.correct+'/'+r.total+' correct · '+date(r.completed),'lv-ad-muted'));
@@ -64,7 +73,7 @@ function list(){
 }
 function topicDetail(id){
  if(!uid||!validTopic(id))return list();
- try{activeView='topic';const o=E.byId.get(id),s=model(),a=s.active[id],r=s.reports[id]?.[0];host.replaceChildren(button('← All topics',list,true));const p=card();p.append(el('h2',o.title),el('p',o.objective),el('p','Nine questions in three testlets. Difficulty adjusts twice according to your answers. You will see explanations at the end.','lv-ad-note'),el('p','33 questions in pool · 5 levels · '+(o.mode==='practice'?'formative practice only':'diagnostic evidence only'),'lv-ad-muted'),button(a?'Resume assessment':'Start assessment',()=>start(id)));if(r)p.append(button('Latest report',()=>showReport(r),true));if(!a)p.append(button('Targeted practice',()=>targetIntro(id),true));host.append(p)}catch(e){fail(e)}
+ try{activeView='topic';const o=E.byId.get(id),s=model(),a=s.active[id],r=s.reports[id]?.[0];host.replaceChildren(button('← All topics',list,true));const p=card();p.append(el('h2',o.title),el('p',o.objective),el('p','Nine questions in three testlets. Difficulty adjusts twice according to your answers. You will see explanations at the end.','lv-ad-note'),el('p',E.source.bank[id].flat().length+' questions in pool · 5 levels · '+(o.mode==='practice'?'formative practice only':'diagnostic evidence only'),'lv-ad-muted'),button(a?'Resume assessment':'Start assessment',()=>start(id)));studioLink(o,p);if(r)p.append(button('Latest report',()=>showReport(r),true));if(!a)p.append(button('Targeted practice',()=>targetIntro(id),true));host.append(p)}catch(e){fail(e)}
 }
 function start(id){
  if(!uid||!validTopic(id))return list();

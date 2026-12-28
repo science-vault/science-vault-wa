@@ -26,7 +26,7 @@ function select(model,id,level,attempt,rand){
  for(const q of picked)model.exposure[q.id]=(model.exposure[q.id]||0)+1;
  // Store shuffled display order, so reload does not change an answer's meaning.
  const order={};
- for(const q of picked)if(q.type==='choice')order[q.id]=shuffle(q.options.map((_,i)=>i),rand);
+ for(const q of picked)if(q.type==='choice')order[q.id]=q.fixedOrder?q.options.map((_,i)=>i):shuffle(q.options.map((_,i)=>i),rand);
  return {level,ids:picked.map(q=>q.id),seen,order};
 }
 function start(storage,uid,id,rand=Math.random,now=Date.now()){
@@ -88,6 +88,29 @@ function registerPractice(bundle,entry){
  assert(expected.size===0);
  for(const [m,pool] of built){source.outcomes.push(m);source.bank[m.id]=pool;byId.set(m.id,m);for(const q of pool.flat())all.set(q.id,q);}
 }
+// Practice Studio imports add questions to existing tiers, never change legacy IDs.
+const studioRegistered=new Set();
+function registerStudio(bundle,entry){
+ const assert=ok=>{if(!ok)throw Error('Practice Studio questions are incomplete or out of date. Refresh and try again.')};
+ const tag=entry.year+'|'+entry.course;
+ assert(bundle?.version===1&&bundle.year===entry.year&&bundle.course===entry.course&&Array.isArray(bundle.scopes));
+ if(studioRegistered.has(tag))return;
+ const pending=[],ids=new Set(),scopes=new Set();let count=0;
+ const nonempty=x=>typeof x==='string'&&x.trim().length>0;
+ for(const s of bundle.scopes){
+  const meta=byId.get(s.id);assert(meta&&meta.year===entry.year&&meta.course===entry.course&&!scopes.has(s.id)&&Array.isArray(s.questions)&&Number.isInteger(s.companion)&&s.companion>=0);scopes.add(s.id);
+  for(const q of s.questions){
+   assert(q&&/^studio-[a-f0-9]{24}$/.test(q.id)&&!all.has(q.id)&&!ids.has(q.id)&&[2,3,4].includes(q.level)&&q.type==='choice'&&q.fixedOrder===true);
+   assert([q.prompt,q.why,q.skill,q.family,q.studio?.id,q.studio?.difficulty].every(nonempty)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=8&&q.options.every(nonempty)&&new Set(q.options).size===q.options.length&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length&&Array.isArray(q.coverage)&&q.coverage.length===1&&nonempty(q.coverage[0]));
+   ids.add(q.id);pending.push([s.id,q]);count++;
+  }
+ }
+ assert(count===entry.count);
+ for(const [id,q] of pending){source.bank[id][q.level-1].push(q);all.set(q.id,q)}
+ studioRegistered.add(tag);
+}
+function studioCount(id){return G.LVAdaptiveStudio2027?.counts?.[id]||{scored:0,companion:0}}
+function studioEntry(year,course){return G.LVAdaptiveStudio2027?.courses?.find(e=>e.year===year&&e.course===course)}
 // Five-question formative practice. Shares exposure with adaptive tests, never their scores or independent mastery records.
 function focusSkills(model,id){
  const a=model.reports[id]?.[0],t=model.targeted.reports[id]?.[0],r=t&&(!a||t.completed>a.completed)?t:a;
@@ -107,7 +130,7 @@ function startTargeted(storage,uid,id,rand=Math.random,now=Date.now()){
   pool.sort((x,y)=>Number(targetMatch(y,focus)>0)-Number(targetMatch(x,focus)>0)||Number(!!m.exposure[x.id])-Number(!!m.exposure[y.id])||overlap(x)-overlap(y)||Math.abs(x.level-wanted)-Math.abs(y.level-wanted)||targetMatch(y,focus)-targetMatch(x,focus)||Number(prior.has(x.id))-Number(prior.has(y.id))||Number(families.has(x.family))-Number(families.has(y.family))||Number(m.exposure[x.id]||0)-Number(m.exposure[y.id]||0));
   const q=pool.shift();picked.push(q);families.add(q.family);for(const c of q.coverage||[])used.add(c)
  }
- const seen=picked.map(q=>!!m.exposure[q.id]),order={};for(const q of picked){m.exposure[q.id]=(m.exposure[q.id]||0)+1;if(q.type==='choice')order[q.id]=shuffle(q.options.map((_,i)=>i),rand)}
+ const seen=picked.map(q=>!!m.exposure[q.id]),order={};for(const q of picked){m.exposure[q.id]=(m.exposure[q.id]||0)+1;if(q.type==='choice')order[q.id]=q.fixedOrder?q.options.map((_,i)=>i):shuffle(q.options.map((_,i)=>i),rand)}
  const attempt={id,started:now,ids:picked.map(q=>q.id),seen,order,focus,targetedCount:picked.filter(q=>targetMatch(q,focus)>0).length};m.targeted.active[id]=attempt;write(storage,uid,m);return attempt
 }
 function targetedQuestions(a){return a.ids.map(id=>{const q=all.get(id);if(!q)throw Error('Practice question unavailable.');return{id:q.id,prompt:q.prompt,type:q.type,unit:q.unit,level:q.level,skill:q.skill,options:q.type==='choice'?a.order[id].map(i=>q.options[i]):undefined}})}
@@ -120,5 +143,5 @@ function submitTargeted(storage,uid,id,started,answers,now=Date.now()){
 }
 function discardTargeted(storage,uid,id,started){const m=read(storage,uid),a=m.targeted.active[id];if(!a||a.started!==started)return false;delete m.targeted.active[id];write(storage,uid,m);return true}
 function targetedReview(r){return r.items.map(i=>{const q=all.get(i.id);return {...i,level:q.level,prompt:q.prompt,skill:q.skill,answerText:q.type==='choice'?q.options[i.answer]:i.answer+' '+q.unit,expected:q.type==='choice'?q.options[q.answer]:q.answer+' '+q.unit,why:q.why}})}
-G.LVAdaptive2027={startTargeted,targetedQuestions,submitTargeted,discardTargeted,targetedReview,registerPractice,labels,source,byId,key,read,start,questions,submit,review,branch,validate,mark};
+G.LVAdaptive2027={startTargeted,targetedQuestions,submitTargeted,discardTargeted,targetedReview,registerPractice,registerStudio,studioCount,studioEntry,labels,source,byId,key,read,start,questions,submit,review,branch,validate,mark};
 })(globalThis);

@@ -18,7 +18,7 @@ export function getLessons(o,manifest,physicsMap){
 export function filterBank(E,id,level=0,type='',term=''){
  const pool=E.source.bank[id];if(!pool)return[];
  const needle=String(term||'').trim().toLowerCase();
- return pool.flat().filter(q=>(!level||q.level===Number(level))&&(!type||(type==='paired'?q.type==='choice'&&q.options.length===4:q.type===type))&&(!needle||[q.id,q.skill,q.family,q.prompt,q.why,...(q.options||[])].join(' ').toLowerCase().includes(needle)))
+ return pool.flat().filter(q=>(!level||q.level===Number(level))&&(!type||(type==='studio'?!!q.studio:type==='paired'?q.type==='choice'&&!q.studio&&q.options.length===4:q.type===type))&&(!needle||[q.id,q.studio?.id,q.studio?.difficulty,q.skill,q.family,q.prompt,q.why,...(q.options||[])].join(' ').toLowerCase().includes(needle)))
 }
 export function expected(q){return q.type==='choice'?q.options[q.answer]:String(q.answer)+(q.unit?' '+q.unit:'')}
 export function routeMatrix(E){
@@ -42,4 +42,4 @@ export function makePreview(E,id,random=Math.random){
  }}
 }
 export function csv(rows){return rows.map(row=>row.map(v=>{let z=String(v??'');if(/^[\s\u0000-\u001f]*[=+\-@]/.test(z))z="'"+z;return '"'+z.replace(/"/g,'""')+'"'}).join(',')).join('\r\n')}
-export function exportBank(o,items,E){return csv([['Year','Subject','Scope ID','Scope','Level','Difficulty','Question ID','Type','Skill','Question','Options','Correct answer','Tolerance','Explanation','Family'],...items.map(q=>[o.year,o.course,o.id,o.title,q.level,E.labels[q.level],q.id,q.type,q.skill,q.prompt,(q.options||[]).join(' | '),expected(q),q.type==='number'?q.tolerance:'',q.why,q.family])])}
+export function exportBank(o,items,E){return csv([['Year','Subject','Scope ID','Scope','Level','Difficulty','Question ID','Type','Skill','Question','Options','Correct answer','Tolerance','Explanation','Family','Origin','Practice Studio ID','Tier basis'],...items.map(q=>[o.year,o.course,o.id,o.title,q.level,E.labels[q.level],q.id,q.type,q.skill,q.prompt,(q.options||[]).join(' | '),expected(q),q.type==='number'?q.tolerance:'',q.why,q.family,q.studio?'Practice Studio':'Adaptive original',q.studio?.id||'',q.studio?.difficulty||'Authored tier'])])}

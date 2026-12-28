@@ -1,0 +1,55 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),ad=path.join(root,'learning-vault-assets/adaptive-2027');
+const {scope,convert}=require('../scripts/build-adaptive-studio.cjs');
+require(path.join(ad,'physics-bank.js'));require(path.join(ad,'catalog.js'));require(path.join(ad,'engine.js'));require(path.join(ad,'studio-banks/index.js'));
+const E=globalThis.LVAdaptive2027,C=globalThis.LVAdaptiveCatalog2027,S=globalThis.LVAdaptiveStudio2027;
+const storage=()=>{const m=new Map;return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)}};
+test('exact course and year mapping; ambiguous and unknown curriculum tags stay outside the adaptive pool',()=>{
+ assert.equal(scope({subject:'Science',year:7,topics:['Biological sciences']}),'y7-s7bio');
+ assert.equal(scope({subject:'Science',year:8,topics:['Physical sciences','Chemical sciences']}),null);
+ assert.equal(scope({subject:'Science',year:10,topics:['Unknown']}),null);
+ assert.equal(scope({subject:'Chemistry',year:11,topics:['Chemical calculations'],subtopics:['Moles mass and composition']}),'y11-ch11stoich');
+ assert.equal(scope({subject:'Chemistry',year:11,topics:['Organic chemistry'],subtopics:['Moles mass and composition']}),null);
+ assert.equal(scope({subject:'Physics',year:12,topics:['Gravity and motion'],subtopics:['Projectile motion']}),'12-projectile');
+});
+test('auto-marked single-choice source keys preserved; diagram, ambiguous rich, manual and multi-mark items rejected',()=>{
+ const m={id:'test',markingMode:'automatic',marks:1,topics:['Physics'],figures:0},q={...m,html:'<p>Choose the correct value.</p>',options:['2','4','8','16'],correctAnswer:2,answerHtml:'<p>Answer is 8.</p>'};
+ const x=convert(m,q);assert.equal(x.answer,2);assert.equal(x.options[2],'8');assert.equal(x.fixedOrder,true);assert.equal(x.level,3);
+ assert.equal(convert({...m,difficulty:'Hard'},q).level,4);
+ for(const other of [{markingMode:'manual'},{html:'<p>See the diagram above.</p>'},{html:'<img src="x">caption'},{optionsHtml:['<img src="x">','4','8','16']},{correctAnswer:4},{options:['2','4','4','16']},{figures:1},{mixed:true}])assert.equal(convert(m,{...q,...other}),null,JSON.stringify(other));
+ assert.equal(convert({...m,marks:3},{...q,marks:3}),null);
+});
+test('published Studio banks register without changing original tiers or question IDs; selected source keys, review, restart and targeted practice work',()=>{
+ let imported=0,exercised=0;const allIDs=new Set;
+ for(const e of S.courses){
+  const entry=C.entries.find(x=>x.course===e.course&&x.year===e.year),b=JSON.parse(fs.readFileSync(path.join(ad,'studio-banks',e.file),'utf8'));
+  if(entry){const file=path.join(ad,entry.file);if(!fs.existsSync(file)&&process.env.LV_STUDIO_PARTIAL==='1')continue;E.registerPractice(JSON.parse(fs.readFileSync(file,'utf8')),entry)}
+  const before=new Map(b.scopes.map(s=>[s.id,E.source.bank[s.id].flat().map(q=>q.id)]));
+  assert.throws(()=>E.registerStudio({...b,course:'Different course'},e),/incomplete/);
+  E.registerStudio(b,e);E.registerStudio(b,e);
+  for(const s of b.scopes){
+   const pool=E.source.bank[s.id],byID=new Map(pool.flat().map(q=>[q.id,q]));
+   assert.equal(pool.flat().length,before.get(s.id).length+s.questions.length);assert.equal(pool.length,5);assert.equal(S.counts[s.id].scored,s.questions.length);assert.equal(S.counts[s.id].companion,s.companion);
+   for(const id of before.get(s.id))assert.ok(byID.has(id));
+   for(const q of s.questions){assert.ok(!allIDs.has(q.id));allIDs.add(q.id);assert.ok(E.mark(q,String(q.answer)));assert.equal(E.mark(q,String((q.answer+1)%q.options.length)),false)}
+   imported+=s.questions.length;
+   if(!s.questions.length)continue;
+   // Simulate enough attempts to encounter imported items, using all three paths.
+   const mem=storage(),uid='studio-test';let seen=0;
+   for(let k=0;k<5;k++){
+    let a=E.start(mem,uid,s.id,()=>.31,100+k);
+    for(let stage=0;stage<3;stage++){
+     const qs=E.questions(a),current=a.stages.at(-1);
+     const answers=Object.fromEntries(qs.map(x=>{const q=byID.get(x.id);if(q.studio){seen++;assert.deepEqual(x.options,q.options);assert.equal(x.answer,undefined)}return [q.id,q.type==='choice'?String(current.order[q.id].indexOf(q.answer)):String(q.answer)]}));
+     const r=E.submit(mem,uid,s.id,a.started,stage,answers,()=>.31,200+k);
+     if(r.done){assert.equal(r.report.correct,9);assert.equal(E.review(r.report).length,9)}else a=r.attempt;
+    }
+   }
+   const a=E.startTargeted(mem,uid,s.id,()=>.2,999),qs=E.targetedQuestions(a);
+   assert.equal(qs.length,5);const answers=Object.fromEntries(qs.map(x=>{const q=byID.get(x.id);return [q.id,q.type==='choice'?String(a.order[q.id].indexOf(q.answer)):String(q.answer)]}));
+   const r=E.submitTargeted(mem,uid,s.id,a.started,answers);assert.equal(r.correct,5);assert.equal(E.targetedReview(r).length,5);
+   if(seen)exercised++;
+  }
+ }
+ assert.ok(imported>0);assert.ok(exercised>0);if(process.env.LV_STUDIO_PARTIAL!=='1')assert.equal(imported,S.stats.scored);
+});
