@@ -1,5 +1,6 @@
 import {observeAccess} from '../../access-client.mjs?v=2026.10.9-classes';
 import {allowed,available,questionContent,selfReview} from './student-core.mjs';
+import {plans} from './quota-core.mjs';
 import {visualAssetPattern} from './core.mjs';
 const host=document.getElementById('written-practice-root');
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
@@ -11,6 +12,7 @@ const opts=(n,rows)=>{n.replaceChildren(...rows.map(([v,t])=>new Option(t,v)))};
 let epoch=0,accessSignature='';
 async function mount(state,ticket){
  const hero=el('section',undefined,'lv-am-hero');hero.append(el('h1','Written response practice'),el('p','Write an exam-style response, then compare it with the original answer guide.'),el('p','Self-review only · No AI grading, scores or mastery changes. Your response stays on this page and is not saved or sent.','lv-am-muted'));
+ hero.append(el('p','AI marking is not available yet. Proposed monthly allowances: Free '+plans.free+', Standard '+plans.standard+', Premium '+plans.premium+' requests. No subscription has been assigned or charged here; self-review remains available.','lv-am-muted'));
  if(state.admin)hero.append(el('p','Administrator preview · All eligible year groups','lv-am-muted'));host.replaceChildren(hero);
  const shell=panel();shell.append(el('p','Loading your written questions…'));host.append(shell);
  try{
