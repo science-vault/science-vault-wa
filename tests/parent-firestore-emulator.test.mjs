@@ -41,3 +41,32 @@ test('only verified owner links approved accounts; queries reveal only own links
  await new Promise(r=>setTimeout(r,30));await assertSucceeds(setDoc(ref(db(owner)),payload()));await assertFails(getDoc(report(db(p))));await assertSucceeds(setDoc(report(db(s)),snapshot()));
  const ownerDb=db(owner),batch=writeBatch(ownerDb);batch.delete(report(ownerDb));batch.delete(ref(ownerDb));await assertSucceeds(batch.commit());await assertFails(getDoc(report(db(p))));
 });
+
+test('private learning assignments isolate enrolled recipients and enforce owner, year, subject, permissions and study-log-only updates',async()=>{
+ const code='ABCDEFGH',senior='senior-a',teacher2='teacher-b',guest=env.unauthenticatedContext().firestore(),recipient=(d,uid=s,a='private')=>doc(d,'classes',code,'learningRecipients',uid,'assignments',a),list=(d,uid=s)=>collection(d,'classes',code,'learningRecipients',uid,'assignments');
+ await env.withSecurityRulesDisabled(async ctx=>{const d=ctx.firestore();await Promise.all([
+  setDoc(doc(d,'classes',code),{ownerUid:teacher,name:'Recipient test',code,createdAt:new Date(1)}),
+  setDoc(doc(d,'members',teacher2),member(teacher2,'teacher',{classCode:'BCDEFGHJ'})),
+  setDoc(doc(d,'members',senior),member(senior,'student',{yearGroup:11,subjects:['Physics ATAR','Chemistry ATAR','Biology ATAR','English ATAR']})),
+  ...[s,other,senior].map(uid=>setDoc(doc(d,'classes',code,'students',uid),{studentUid:uid,displayName:uid,yearGroup:uid===senior?11:7,joinedAt:new Date(1)}))
+ ])});
+ const task=(extra={})=>({version:1,scopeId:'y7-cells',course:'Science',yearGroup:7,mode:'diagnostic',title:'Private diagnostic',instructions:'Complete the sample',dueDate:'2027-03-01',ownerUid:teacher,createdAt:serverTimestamp(),doneAt:null,...extra});
+ await assertSucceeds(getDocs(collection(db(owner),'classes')));await assertFails(getDocs(collection(db(s),'classes')));
+ await assertSucceeds(setDoc(recipient(db(teacher)),task()));
+ await assertSucceeds(getDoc(recipient(db(s))));await assertSucceeds(getDocs(list(db(s))));
+ await assertSucceeds(getDoc(recipient(db(teacher))));await assertSucceeds(getDocs(list(db(teacher))));
+ for(const d of [db(other),db(p),db(teacher2),db(owner),guest]){await assertFails(getDoc(recipient(d)));await assertFails(getDocs(list(d)))}
+ await assertFails(setDoc(recipient(db(s),s,'forged'),task()));
+ await assertFails(setDoc(recipient(db(teacher2),s,'forged'),task({ownerUid:teacher2})));
+ await assertFails(setDoc(recipient(db(teacher),s,'bad-year'),task({yearGroup:8})));
+ await assertFails(setDoc(recipient(db(teacher),senior,'bad-subject'),task({yearGroup:11,course:'Psychology ATAR'})));
+ await assertSucceeds(setDoc(recipient(db(teacher),senior,'approved-subject'),task({yearGroup:11,course:'Physics ATAR',scopeId:'y11-physics-motion'})));
+ await assertFails(setDoc(recipient(db(teacher),s,'bad-mode'),task({mode:'unknown'})));
+ await assertFails(setDoc(recipient(db(teacher),s,'bad-log'),task({doneAt:serverTimestamp()})));
+ await assertSucceeds(updateDoc(recipient(db(s)),{doneAt:serverTimestamp()}));await assertSucceeds(updateDoc(recipient(db(s)),{doneAt:null}));
+ await assertFails(updateDoc(recipient(db(s)),{title:'Spoofed'}));await assertFails(updateDoc(recipient(db(teacher)),{doneAt:serverTimestamp()}));
+ await assertFails(deleteDoc(recipient(db(s))));await assertSucceeds(deleteDoc(recipient(db(teacher))));await assertSucceeds(setDoc(recipient(db(teacher)),task()));
+ await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',s),{permissions:{'student-learning-studio.html':false}}));await assertFails(getDoc(recipient(db(s))));await assertFails(setDoc(recipient(db(teacher),s,'disabled'),task()));
+ await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',s),{permissions:{}}));
+ await env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),'members',teacher),{permissions:{'teacher-learning-studio.html':false}}));await assertFails(getDoc(recipient(db(teacher))));await assertFails(setDoc(recipient(db(teacher),s,'disabled-owner'),task()));
+});
