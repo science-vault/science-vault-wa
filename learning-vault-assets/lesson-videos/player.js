@@ -10,6 +10,10 @@ const catalogues=[
  {name:'chemistry-y12',year:12,course:'Chemistry ATAR',panel:chemPanel,pattern:/^chem-y12-t[1-4]-w\d{2}-l[1-4]$/}
 ];
 const videos={
+ 'y12-t1-w03-l1':{title:"Ladders and Frictionless Walls — visual explainer",file:'y12-t1-w03-l1-studio.mp4',captions:'y12-t1-w03-l1-studio.vtt',duration:'1 min',mode:'teach',quality:'studio',panel},
+ 'y12-t1-w03-l2':{title:"Pendulum Data Analysis Preparation — visual explainer",file:'y12-t1-w03-l2-studio.mp4',captions:'y12-t1-w03-l2-studio.vtt',duration:'58 sec',mode:'teach',quality:'studio',panel},
+ 'y12-t1-w03-l3':{title:"Portfolio Task 1.1 – Pendulum Data Analysis — preparation and reflection",file:'y12-t1-w03-l3-studio.mp4',captions:'y12-t1-w03-l3-studio.vtt',duration:'58 sec',mode:'prep',quality:'studio',panel},
+ 'y12-t1-w03-l4':{title:"Static Equilibrium Problem Solving — visual explainer",file:'y12-t1-w03-l4-studio.mp4',captions:'y12-t1-w03-l4-studio.vtt',duration:'56 sec',mode:'teach',quality:'studio',panel},
  'y12-t1-w02-l1':{title:'Conditions for Static Equilibrium — visual explainer',file:'y12-t1-w02-l1-studio.mp4',captions:'y12-t1-w02-l1-studio.vtt',duration:'56 sec',mode:'teach',quality:'studio',panel},
  'y12-t1-w02-l2':{title:'Seesaws and Pivot Problems — visual explainer',file:'y12-t1-w02-l2-studio.mp4',captions:'y12-t1-w02-l2-studio.vtt',duration:'56 sec',mode:'teach',quality:'studio',panel},
  'y12-t1-w02-l3':{title:'Bridges and Cantilevers — visual explainer',file:'y12-t1-w02-l3-studio.mp4',captions:'y12-t1-w02-l3-studio.vtt',duration:'56 sec',mode:'teach',quality:'studio',panel},
@@ -44,7 +48,7 @@ function refresh(){
  if(!meta){loadManifest(id);return;}
  const page=document.querySelector(meta.panel);if(!page)return;
  const section=make('section','','lv-lesson-video');section.dataset.lvLessonVideo=id;
- const heading=make('h3','Watch: '+meta.title);section.append(heading,make('p',meta.duration+(meta.mode==='teach'?(meta.quality==='studio'?' · Studio narration, visual explanations and a worked example.':' · Visual explanations, voice narration and retrieval practice.'):meta.mode==='review'?' · Review key ideas with narrated models and a retrieval check.':' · Narrated preparation or reflection; no confidential assessment questions or answers.'),'lv-lesson-video-meta'));
+ const heading=make('h3','Watch: '+meta.title);section.append(heading,make('p',meta.duration+(meta.mode==='teach'?(meta.quality==='studio'?' · Studio narration, visual explanations and a worked example.':' · Visual explanations, voice narration and retrieval practice.'):meta.mode==='review'?' · Review key ideas with narrated models and a retrieval check.':(meta.quality==='studio'?' · Studio narration for preparation or reflection; no confidential assessment questions or answers.':' · Narrated preparation or reflection; no confidential assessment questions or answers.')),'lv-lesson-video-meta'));
  const video=make('video');video.controls=true;video.preload='none';video.playsInline=true;video.setAttribute('aria-label',meta.title);
  const source=make('source');source.src=VIDEO_ROOT+meta.file;source.type='video/mp4';video.append(source);
  const track=make('track');track.kind='captions';track.label='English';track.srclang='en';track.src=VIDEO_ROOT+meta.captions;video.append(track);
