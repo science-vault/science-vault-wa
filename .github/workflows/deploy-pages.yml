@@ -193,6 +193,8 @@ jobs:
               assert payload[4:8] == b'ftyp', 'Invalid MP4 file: ' + prefix
               if prefix == 'projectile-motion.mp4':
                   assert hashlib.sha256(payload).hexdigest() == '9b5ba603f597cdd3a04d0887fa041bb52d7948d89666793e1c037a3f08d7abb6', 'Video integrity mismatch'
+              if prefix == 'torque-premium.mp4':
+                  assert hashlib.sha256(payload).hexdigest() == '7c76520c1017111a0789fbffca398e0aa9709fed240053f0069943b48b2a7817', 'Premium torque video integrity mismatch'
               (directory / prefix).write_bytes(payload)
               for part in parts:
                   part.unlink()
