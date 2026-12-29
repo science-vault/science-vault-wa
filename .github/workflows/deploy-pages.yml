@@ -51,6 +51,42 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/build-update-history.py
+      - name: Restore Year 12 Physics video cache
+        uses: actions/cache@v4
+        with:
+          path: .lesson-video-cache
+          key: lv-physics-video-v1-${{ runner.os }}-${{ hashFiles('scripts/render-physics-videos.cjs','learning-vault-assets/physics-2027/catalogue.json','learning-vault-assets/physics-2027/interactive-index.js','learning-vault-assets/physics-2027/lesson-visuals.js','learning-vault-assets/physics-2027/g*/y12-*.txt','learning-vault-assets/curriculum-planner/year12.json') }}
+      - name: Produce narrated Year 12 Physics lesson videos
+        run: |
+          if [ ! -s .lesson-video-cache/physics-y12.json ]; then
+            npm install --prefix "$RUNNER_TEMP/lv-video-tools" --no-audit --no-fund @napi-rs/canvas@0.1.100
+            export NODE_PATH="$RUNNER_TEMP/lv-video-tools/node_modules"
+            if ! ffmpeg -hide_banner -filters 2>/dev/null | grep ' flite ' >/dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y ffmpeg fonts-dejavu-core
+            fi
+            node scripts/render-physics-videos.cjs . .lesson-video-cache --validate
+            pids=()
+            for i in 0 1 2; do
+              node scripts/render-physics-videos.cjs . .lesson-video-cache --shard="$i/3" &
+              pids+=("$!")
+            done
+            failed=0
+            for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+            test "$failed" -eq 0
+            node scripts/render-physics-videos.cjs . .lesson-video-cache --merge
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          cache = Path('.lesson-video-cache')
+          m = json.loads((cache / 'physics-y12.json').read_text())
+          assert len(m['videos']) == 135
+          for lesson, video in m['videos'].items():
+              assert video['file'] == lesson + '.mp4' and video['captions'] == lesson + '.vtt'
+              assert (cache / video['file']).stat().st_size > 10000
+              assert (cache / video['captions']).stat().st_size > 30
+          PY
       - name: Build lightweight site artifact
         run: |
           python scripts/build-vault-catalog.py
@@ -95,6 +131,7 @@ jobs:
               for part in parts:
                   part.unlink()
           PY
+          cp .lesson-video-cache/*.mp4 .lesson-video-cache/*.vtt .lesson-video-cache/physics-y12.json _site/learning-vault-assets/lesson-videos/
           test ! -e _site/scripts && test ! -e _site/.ai-backend-build
           python - <<'PY'
           import re
