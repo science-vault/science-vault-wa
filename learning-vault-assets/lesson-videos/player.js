@@ -10,7 +10,8 @@ const catalogues=[
  {name:'chemistry-y12',year:12,course:'Chemistry ATAR',panel:chemPanel,pattern:/^chem-y12-t[1-4]-w\d{2}-l[1-4]$/}
 ];
 const videos={
- 'y12-t1-w09-l1':{title:'Projectile Motion — visual explainer',file:'projectile-motion.mp4',captions:'projectile-motion.vtt',duration:'1 min 8 sec',mode:'teach',panel}
+ 'y12-t1-w01-l3':{title:'Torque Calculations — visual explainer',file:'torque-premium.mp4',captions:'torque-premium.vtt',duration:'1 min 13 sec',mode:'teach',quality:'studio',panel},
+ 'y12-t1-w09-l1':{title:'Projectile Motion — visual explainer',file:'projectile-motion.mp4',captions:'projectile-motion.vtt',duration:'1 min 8 sec',mode:'teach',quality:'studio',panel}
 };
 const attempted=new Set();
 function loadManifest(id){
@@ -36,7 +37,7 @@ function refresh(){
  if(!meta){loadManifest(id);return;}
  const page=document.querySelector(meta.panel);if(!page)return;
  const section=make('section','','lv-lesson-video');section.dataset.lvLessonVideo=id;
- const heading=make('h3','Watch: '+meta.title);section.append(heading,make('p',meta.duration+(meta.mode==='teach'?' · Visual explanations, voice narration and retrieval practice.':meta.mode==='review'?' · Review key ideas with narrated models and a retrieval check.':' · Narrated preparation or reflection; no confidential assessment questions or answers.'),'lv-lesson-video-meta'));
+ const heading=make('h3','Watch: '+meta.title);section.append(heading,make('p',meta.duration+(meta.mode==='teach'?(meta.quality==='studio'?' · Studio narration, visual explanations and a worked example.':' · Visual explanations, voice narration and retrieval practice.'):meta.mode==='review'?' · Review key ideas with narrated models and a retrieval check.':' · Narrated preparation or reflection; no confidential assessment questions or answers.'),'lv-lesson-video-meta'));
  const video=make('video');video.controls=true;video.preload='none';video.playsInline=true;video.setAttribute('aria-label',meta.title);
  const source=make('source');source.src=VIDEO_ROOT+meta.file;source.type='video/mp4';video.append(source);
  const track=make('track');track.kind='captions';track.label='English';track.srclang='en';track.src=VIDEO_ROOT+meta.captions;video.append(track);
