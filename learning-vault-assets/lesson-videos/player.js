@@ -10,6 +10,9 @@ const catalogues=[
  {name:'chemistry-y12',year:12,course:'Chemistry ATAR',panel:chemPanel,pattern:/^chem-y12-t[1-4]-w\d{2}-l[1-4]$/}
 ];
 const videos={
+ 'y12-t1-w01-l1':{title:'Forces and Free-Body Diagrams — visual explainer',file:'y12-t1-w01-l1-studio.mp4',captions:'y12-t1-w01-l1-studio.vtt',duration:'54 sec',mode:'teach',quality:'studio',panel},
+ 'y12-t1-w01-l2':{title:'Torque and Turning Effects — visual explainer',file:'y12-t1-w01-l2-studio.mp4',captions:'y12-t1-w01-l2-studio.vtt',duration:'54 sec',mode:'teach',quality:'studio',panel},
+ 'y12-t1-w01-l4':{title:'Centre of Mass and Stability — visual explainer',file:'y12-t1-w01-l4-studio.mp4',captions:'y12-t1-w01-l4-studio.vtt',duration:'58 sec',mode:'teach',quality:'studio',panel},
  'y12-t1-w01-l3':{title:'Torque Calculations — visual explainer',file:'torque-premium.mp4',captions:'torque-premium.vtt',duration:'1 min 13 sec',mode:'teach',quality:'studio',panel},
  'y12-t1-w09-l1':{title:'Projectile Motion — visual explainer',file:'projectile-motion.mp4',captions:'projectile-motion.vtt',duration:'1 min 8 sec',mode:'teach',quality:'studio',panel}
 };
