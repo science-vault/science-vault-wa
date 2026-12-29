@@ -79,6 +79,22 @@ jobs:
           fi
 
           cp -R learning-vault-assets _site/
+          # Decode repository-safe video sources into standard browser-playable MP4s.
+          python - <<'PY'
+          import base64, hashlib
+          from pathlib import Path
+          directory = Path('_site/learning-vault-assets/lesson-videos')
+          for prefix in sorted({p.name.rsplit('.b64-', 1)[0] for p in directory.glob('*.mp4.b64-*')}):
+              parts = sorted(directory.glob(prefix + '.b64-*'))
+              assert [p.name.rsplit('-', 1)[-1] for p in parts] == [f'{i:02d}' for i in range(len(parts))], 'Missing video part: ' + prefix
+              payload = base64.b64decode(''.join(p.read_text().strip() for p in parts), validate=True)
+              assert payload[4:8] == b'ftyp', 'Invalid MP4 file: ' + prefix
+              if prefix == 'projectile-motion.mp4':
+                  assert hashlib.sha256(payload).hexdigest() == '9b5ba603f597cdd3a04d0887fa041bb52d7948d89666793e1c037a3f08d7abb6', 'Video integrity mismatch'
+              (directory / prefix).write_bytes(payload)
+              for part in parts:
+                  part.unlink()
+          PY
           test ! -e _site/scripts && test ! -e _site/.ai-backend-build
           python - <<'PY'
           import re
