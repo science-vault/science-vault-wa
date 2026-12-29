@@ -2,10 +2,23 @@
 (function(){
 'use strict';
 const VIDEO_ROOT='learning-vault-assets/lesson-videos/';
+const panel='#physics-2027 .p27-page:not([hidden])';
 const videos={
- 'y12-t1-w09-l1':{title:'Projectile Motion — visual explainer',file:'projectile-motion.mp4',captions:'projectile-motion.vtt',duration:'1 min 8 sec',panel:'#physics-2027 .p27-page:not([hidden])'},
- 'y12-t1-w09-l2':{title:'Projectile Motion — visual explainer',file:'projectile-motion.mp4',captions:'projectile-motion.vtt',duration:'1 min 8 sec',panel:'#physics-2027 .p27-page:not([hidden])'}
+ 'y12-t1-w09-l1':{title:'Projectile Motion — visual explainer',file:'projectile-motion.mp4',captions:'projectile-motion.vtt',duration:'1 min 8 sec',mode:'teach',panel}
 };
+let attempted=false;
+function loadManifest(){
+ if(attempted)return;attempted=true;
+ fetch(VIDEO_ROOT+'physics-y12.json?v=1').then(r=>{if(!r.ok)throw Error('Video catalogue unavailable');return r.json()}).then(m=>{
+ if(m.version!==1||m.year!==12||m.course!=='Physics ATAR'||!m.videos)throw Error('Invalid video catalogue');
+ for(const [id,v] of Object.entries(m.videos)){
+  if(!/^y12-t[1-4]-w\d{2}-l[1-4]$/.test(id)||videos[id]||v.file!==id+'.mp4'||v.captions!==id+'.vtt'||typeof v.title!=='string'||!Number.isFinite(v.duration)||v.duration<10)continue;
+  const duration=Math.floor(v.duration/60)+' min '+String(v.duration%60).padStart(2,'0')+' sec';
+  videos[id]={...v,panel,duration,title:v.title+(v.mode==='teach'?' — visual explainer':' — preparation and reflection')};
+ }
+ refresh();
+ }).catch(e=>console.warn('Learning Vault video catalogue:',e.message));
+}
 function make(tag,txt,cls){const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n}
 function cleanup(){for(const el of document.querySelectorAll('[data-lv-lesson-video]')){el.querySelector('video')?.pause();el.remove()}}
 function refresh(){
@@ -13,10 +26,10 @@ function refresh(){
  const current=document.querySelector('[data-lv-lesson-video]');
  if(current&&current.dataset.lvLessonVideo===id && current.isConnected && !current.closest('[hidden]'))return;
  cleanup();
- if(!meta)return;
+ if(!meta){if(/^y12-t[1-4]-w\d{2}-l[1-4]$/.test(id||''))loadManifest();return;}
  const page=document.querySelector(meta.panel);if(!page)return;
  const section=make('section','','lv-lesson-video');section.dataset.lvLessonVideo=id;
- const heading=make('h3','Watch: '+meta.title);section.append(heading,make('p',meta.duration+' · Animated diagrams, voice narration, a worked example and quick check.','lv-lesson-video-meta'));
+ const heading=make('h3','Watch: '+meta.title);section.append(heading,make('p',meta.duration+(meta.mode==='teach'?' · Visual explanations, voice narration and retrieval practice.':' · Narrated preparation or reflection; no confidential assessment questions or answers.'),'lv-lesson-video-meta'));
  const video=make('video');video.controls=true;video.preload='none';video.playsInline=true;video.setAttribute('aria-label',meta.title);
  const source=make('source');source.src=VIDEO_ROOT+meta.file;source.type='video/mp4';video.append(source);
  const track=make('track');track.kind='captions';track.label='English';track.srclang='en';track.src=VIDEO_ROOT+meta.captions;video.append(track);
