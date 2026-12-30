@@ -3,6 +3,7 @@
 const W=window;
 const existing=W.PhysicsLessonVisuals2027;
 const index=W.PhysicsInteractiveIndex2027||{};
+const artwork=W.PhysicsComicArtwork2027||{};
 if(!existing)return;
 // Each Year 12 row is in the exact curriculum order (four lessons per week).
 // An explicit model list supersedes a less relevant concept-library illustration.
@@ -358,6 +359,15 @@ function modelCard(key,n){
  if(!(old?.kind==='flow'&&!s))card.append(element('p','lv-comic-caption',caption));
  return card;
 }
+function illustratedComic(meta){
+ const a=artwork[meta.id];if(!a||a.file!==meta.id+'.webp')return null;
+ const fig=element('figure','lv-comic-artwork'),img=element('img','lv-comic-artwork-img');
+ const src='learning-vault-assets/physics-2027/comics/'+a.file;
+ img.setAttribute('alt',a.alt);img.setAttribute('width',String(a.width));img.setAttribute('height',String(a.height));img.setAttribute('loading','lazy');img.setAttribute('decoding','async');
+ img.src=src;fig.append(img);
+ const link=element('a','lv-comic-fullsize','Open full-size comic');link.setAttribute('href',src);link.setAttribute('target','_blank');link.setAttribute('rel','noopener');fig.append(link);
+ return {figure:fig,img};
+}
 function mount(page,meta){
  const plan=plansFor(meta);if(!plan||!plan.keys.length)return false;
  const existingSection=page.querySelector('.lv-comic-summary');if(existingSection)existingSection.remove();
@@ -365,17 +375,22 @@ function mount(page,meta){
  section.open=true;
  section.dataset.lessonId=meta.id;
  const summary=element('summary','lv-comic-heading','Visual lesson summary');section.append(summary);
+ const illustrated=illustratedComic(meta);
+ if(illustrated)section.append(illustrated.figure);
  const intro=element('div','lv-comic-intro'),avatar=element('canvas','lv-comic-mascot');
  avatar.setAttribute('aria-hidden','true');mascot(avatar);
  const bubble=element('div','lv-comic-bubble');bubble.append(element('strong','lv-comic-cue-title',plan.restricted?'Study prep':'Remember this!'));
  bubble.append(element('p','',plan.cue||'Connect the picture, the physical relationship and the explanation.'));
- intro.append(avatar,bubble);section.append(intro);
+ intro.append(avatar,bubble);
  const panels=element('div','lv-comic-panels');
  for(const [i,k] of plan.keys.entries()){const card=modelCard(k,i);if(card)panels.append(card)}
  if(!panels.children.length)return false;
- section.append(panels);
+ if(illustrated){
+  const detail=element('details','lv-comic-detailed-models');detail.open=false;detail.append(element('summary','','Detailed diagrams and relationships'),intro,panels);section.append(detail);
+  illustrated.img.addEventListener?.('error',()=>{illustrated.figure.remove();detail.open=true;},{once:true});
+ }else section.append(intro,panels);
  const sub=page.querySelector('.p27-lesson-meta');if(sub)sub.after(section);else page.prepend(section);
  return true;
 }
-W.PhysicsVisualOverview2027={mount,plansFor,special,authored,drawSpecial};
+W.PhysicsVisualOverview2027={mount,plansFor,special,authored,artwork,drawSpecial};
 })();

@@ -103,9 +103,55 @@ function colour(stage,meta){
 }
 const typeLabel={start:'Learning goals',review:'Recall',learn:'Learn',worked:'Worked example',practice:'Your turn',reference:'Resources',quiz:'Quick check'};
 const prompt={start:'Read the learning intentions and look at the lesson visual.',review:'Try to recall the ideas before checking the notes.',learn:'Read the explanation. Pay attention to highlighted subject vocabulary and the diagrams.',worked:'Follow each step of the model before trying the method on your own.',practice:'Attempt the questions in your notebook or response box before revealing the original solutions.',reference:'Use these source links and references to extend your learning.',quiz:'Choose an answer and check the explanation.'};
+// The third learning mode uses reviewed artwork where available. Until then,
+// it presents the authored lesson's visual teaching material and brief key points.
+function visualModePanel(p,meta,course,year,id,assessment){
+ const section=el('section','lv-ip-ui lv-ip-comic-panel'),heading=el('h2','','Visual / Comic summary');section.append(heading);section.hidden=true;
+ const key=course+'|'+year+'|'+id,art=W.LessonComicArtwork2027?.[key];
+ if(art&&/^learning-vault-assets\/[^"<>]+\.webp$/.test(art.src||'')){
+  const img=el('img','lv-ip-comic-art'),link=el('a','lv-ip-comic-full','Open full-size comic');img.src=art.src;img.alt=art.alt||meta.title||'Illustrated lesson summary';img.width=art.width||1122;img.height=art.height||1402;img.loading='lazy';link.href=art.src;link.target='_blank';link.rel='noopener';section.append(img,link);return section;
+ }
+ if(assessment){section.append(el('p','lv-ip-comic-note','Assessment preparation only. Recall relevant concepts, sketch the models, check units and follow your teacher’s instructions.'));return section}
+ section.append(el('p','lv-ip-comic-note','The illustrated comic is being prepared. These key ideas and existing lesson visuals are available now.'));
+ const grid=el('div','lv-ip-comic-grid'),seen=new Set();
+ const source=p.stages.filter(x=>['start','learn'].includes(x.kind));let count=0;
+ for(const stage of source){
+  if(count>=6)break;
+  const card=el('article','lv-ip-comic-card');let taught=0;
+  const title=clean(stage.title);
+  if(!title||seen.has(title)||/practice|assessment|test|exam|quiz|worksheet|answers/i.test(title))continue;
+  for(const root of stage.nodes){
+   if(root.matches(QUESTION+',details,script,style,nav'))continue;
+   const images=root.matches('img')?[root]:all(root,'img');
+   for(const image of images){
+    if(taught>=2)break;
+    if(image.closest?.(QUESTION+',details,button'))continue;
+    const src=image.currentSrc||image.src||image.getAttribute?.('src');
+    if(!src||!(/^(?:https?:|data:image\/(?:webp|png|jpeg);base64,)/i.test(src)||/^(?:\.\/|assets\/|learning-vault-assets\/)/.test(src)))continue;
+    if(seen.has(src))continue;const pic=el('img','lv-ip-comic-model');pic.src=src;pic.alt=image.alt||title;pic.loading='lazy';card.append(pic);seen.add(src);taught++;
+   }
+   if(taught>=2)break;
+  }
+  let note='';
+  for(const root of stage.nodes){
+   if(note||root.matches(QUESTION+',details,figure,table,nav'))continue;
+   const paragraphs=root.matches('p,li')?[root]:all(root,'p,li');
+   for(const node of paragraphs){
+    if(node.closest?.(QUESTION+',details,figure,button'))continue;const value=clean(node.textContent);
+    if(value.length<18||/^(?:question|answer|task|practice|try|calculate|complete|submit)/i.test(value))continue;
+    const first=value.match(/^.{18,240}?[.!?](?:\s|$)/u)?.[0]?.trim()||(value.length<=240?value:'');
+    if(first&&!seen.has(first)){note=first;seen.add(first);break}
+   }
+  }
+  if(!taught&&!note)continue;
+  card.prepend(el('h3','',title));if(note)card.append(el('p','',note));grid.append(card);seen.add(title);count++;
+ }
+ if(count)section.append(grid);else section.append(el('p','lv-ip-comic-note','Use Textbook or Interactive mode to explore the full lesson while its visual summary is prepared.'));
+ return section;
+}
 function createInstance(page,meta,options){
  for(const old of Array.from(live))if(!old.page.isConnected||old.page===page){old.dispose();live.delete(old)}
- page.classList.remove('lv-ip-active');
+ page.classList.remove('lv-ip-active','lv-ip-comic-active');
  all(page,'.lv-ip-off,.lv-ip-section-active').forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));
  all(page,'.lv-ip-ui').forEach(n=>n.remove());clearColours(page);
  const p=plan(page);if(!p.stages.length)return null;
@@ -116,9 +162,10 @@ function createInstance(page,meta,options){
  let saved=M&&!uid?{}:safeGet(sid,{});if(!saved||typeof saved!=='object')saved={};
  let stage=Math.max(0,Math.min(p.stages.length-1,Number.isInteger(saved.stage)?saved.stage:0));
  let done=new Set((Array.isArray(saved.done)?saved.done:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<p.stages.length)),notes=saved.notes&&typeof saved.notes==='object'?saved.notes:{},rv=saved.quiz&&typeof saved.quiz==='object'?saved.quiz:{};
- let active=false,printing=false,quizSubmitted=!!saved.quizSubmitted,quizView=null,diagView=null;
+ const assessment=/^(test|exam|portfolio|assessment)$/i.test(String(meta.mode||meta.m?.mode||''))||/^(?:scheduled )?(assessment|exam|test|portfolio task)\b/i.test(String(meta.title||''));
+ let active=false,selectedMode='interactive',printing=null,quizSubmitted=!!saved.quizSubmitted,quizView=null,diagView=null;
  const tool=el('div','lv-ip-ui lv-ip-toolbar'), modes=el('div','lv-ip-mode'), summary=el('div','lv-ip-summary'), progress=el('progress','lv-ip-progress');progress.max=p.stages.length;progress.setAttribute('aria-label','Lesson steps completed');
- const interactive=btn('Interactive lesson',()=>mode(true),'lv-ip-mode-btn'), textbook=btn('Textbook mode',()=>mode(false),'lv-ip-mode-btn');modes.append(interactive,textbook);
+ const interactive=btn('Interactive lesson',()=>mode(true),'lv-ip-mode-btn'), textbook=btn('Textbook mode',()=>mode(false),'lv-ip-mode-btn'), comic=btn('Visual / Comic',()=>mode('comic'),'lv-ip-mode-btn');modes.setAttribute('role','group');modes.setAttribute('aria-label','Lesson display mode');modes.append(interactive,textbook,comic);
  const status=el('span','lv-ip-status');status.setAttribute('aria-live','polite');summary.append(status,progress);tool.append(modes,summary);
  try{if(uid&&x&&x.course!=='Physics ATAR'){const a=el('a','lv-co-lesson-link','Subject mastery check →');a.href='student-results.html?'+new URLSearchParams({courseOutcomeCourse:x.course,courseOutcomeLesson:x.id})+'#course-outcomes';tool.append(a);const ad=el('a','lv-co-lesson-link','Adaptive practice →');ad.href='adaptive-assessment.html?'+new URLSearchParams({course:x.course,lesson:x.id});tool.append(ad)}}catch(error){console.warn('Optional subject checks unavailable.',error)}
  const bar=el('div','lv-ip-ui lv-ip-stage'), top=el('div','lv-ip-stage-top'), kicker=el('span','lv-ip-kicker'), select=el('select','lv-ip-select');select.setAttribute('aria-label','Jump to lesson step');
@@ -131,7 +178,7 @@ function createInstance(page,meta,options){
  const self=el('input');self.type='checkbox';self.addEventListener('change',()=>{if(self.checked){done.add(stage)}else done.delete(stage);save();record();update()});
  const selfLabel=el('label','lv-ip-self');selfLabel.append(self,D.createTextNode(' I attempted this activity and checked my reasoning against the lesson guidance.'));
  const written=el('div','lv-ip-written');written.append(note,selfLabel);activity.append(written,feedback);controls.append(prev,next);bottom.append(activity,controls);
- const header=page.querySelector(HEAD);if(header&&header.parentNode===page)header.after(tool,bar);else page.prepend(tool,bar);page.append(bottom);
+ const comicPanel=visualModePanel(p,meta,course,year,id,assessment);const header=page.querySelector(HEAD);if(header&&header.parentNode===page)header.after(tool,comicPanel,bar);else page.prepend(tool,comicPanel,bar);page.append(bottom);
  function save(){if(!M||uid&&uid===M.account())safeSet(sid,{stage,done:Array.from(done),notes,quiz:rv,quizSubmitted})}
  function update(){progress.value=done.size;status.textContent=done.size+' of '+p.stages.length+' steps completed';prev.disabled=stage===0;next.textContent=stage===p.stages.length-1?'Finish lesson':'Continue →';if(active&&p.stages[stage].kind==='quiz')next.disabled=x?(bank.length>0&&!quizSubmitted&&!done.has(stage)):!bank.every((q,i)=>Number.isInteger(rv[i]));else if(active&&p.stages[stage].kind==='practice')next.disabled=!self.checked;else next.disabled=false}
  function clear(){clearColours(page);p.units.forEach(n=>n.classList.remove('lv-ip-off'));p.wrappers.forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));p.nav.forEach(n=>n.classList.remove('lv-ip-off'))}
@@ -163,14 +210,20 @@ function createInstance(page,meta,options){
  }
  function go(i){stage=Math.max(0,Math.min(p.stages.length-1,i));save();render(true)}
  function advance(){if(next.disabled)return;done.add(stage);save();record();if(stage<p.stages.length-1)go(stage+1);else {update();feedback.append(el('p','lv-ip-result',done.size===p.stages.length?'Lesson steps complete. Revisit any step or switch to textbook mode.':'Progress saved. You have '+(p.stages.length-done.size)+' unfinished step(s); revisit them using the step selector.'))}}
- function mode(on,persist=true){active=on;if(persist)safeSet('mode',on?'interactive':'textbook');page.classList.toggle('lv-ip-active',on);bar.hidden=bottom.hidden=!on;summary.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on));if(on)render(false);else clear()}
- const assessment=/^(test|exam|portfolio|assessment)$/i.test(String(meta.mode||meta.m?.mode||''))||/^scheduled (assessment|exam|test)/i.test(String(meta.title||''));
+ function mode(request,persist=true){
+  const on=request===true,isComic=request==='comic';active=on;selectedMode=on?'interactive':isComic?'comic':'textbook';
+  if(persist&&!assessment)safeSet('mode',selectedMode);
+  page.classList.toggle('lv-ip-active',on);page.classList.toggle('lv-ip-comic-active',isComic);
+  bar.hidden=bottom.hidden=!on;summary.hidden=!on;comicPanel.hidden=!isComic;
+  interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on&&!isComic));comic.setAttribute('aria-pressed',String(isComic));
+  if(on)render(false);else clear();
+ }
  try{const revision=W.LessonRevision2027?.lessonControls(page,x,bank,uid,!assessment);if(revision)tool.append(revision)}catch(error){console.warn('Optional revision tools unavailable.',error)}
- mode(!assessment&&safeGet('mode','interactive')!=='textbook',false);
- const inst={page,mode,dispose(){clear();page.classList.remove('lv-ip-active')},beforePrint(){printing=active;if(active)mode(false,false)},afterPrint(){if(printing)mode(true,false);printing=false}};
+ const preferred=safeGet('mode','interactive');mode(assessment?false:preferred==='comic'?'comic':preferred!=='textbook',false);
+ const inst={page,mode,dispose(){clear();page.classList.remove('lv-ip-active','lv-ip-comic-active')},beforePrint(){printing=selectedMode;if(selectedMode!=='textbook')mode(false,false)},afterPrint(){if(printing&&printing!=='textbook')mode(printing==='comic'?'comic':true,false);printing=null}};
  live.add(inst);return inst;
 }
-function mount(page,meta={},options={}){if(!page)return null;try{const x=createInstance(page,meta,options);if(x)instances.set(page,x);return x}catch(err){console.warn('Interactive lesson unavailable; textbook retained.',err);page.classList.remove('lv-ip-active');all(page,'.lv-ip-off,.lv-ip-section-active').forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));all(page,'.lv-ip-ui').forEach(n=>n.remove());clearColours(page);return null}}
+function mount(page,meta={},options={}){if(!page)return null;try{const x=createInstance(page,meta,options);if(x)instances.set(page,x);return x}catch(err){console.warn('Interactive lesson unavailable; textbook retained.',err);page.classList.remove('lv-ip-active','lv-ip-comic-active');all(page,'.lv-ip-off,.lv-ip-section-active').forEach(n=>n.classList.remove('lv-ip-off','lv-ip-section-active'));all(page,'.lv-ip-ui').forEach(n=>n.remove());clearColours(page);return null}}
 W.addEventListener('beforeprint',()=>live.forEach(x=>{if(x.page.isConnected&&!x.page.hidden)x.beforePrint()}));
 W.addEventListener('afterprint',()=>live.forEach(x=>{if(x.page.isConnected&&!x.page.hidden)x.afterPrint()}));
 W.LessonInteractive2027={mount,plan,getBank};

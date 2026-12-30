@@ -107,3 +107,5 @@
  #physics-2027 .p27-ip-flow-arrow{transform:rotate(90deg)}
 }
 @media print{#physics-2027 .p27-ip-colour-key{display:none!important}}
+
+#physics-2027 .lv-comic-summary[hidden],#physics-2027 .lv-comic-mode-content-hidden{display:none!important}

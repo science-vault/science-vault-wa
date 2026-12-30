@@ -61,7 +61,8 @@ function mount(page,content,meta,options={}){
  function safeVisual(fn){try{return fn()}catch(e){console.warn('Optional Physics lesson visual unavailable.',e);return false}}
  const toolbar=el('div','p27-ip-toolbar'),modes=el('div','p27-ip-modes'),modeStatus=el('p','p27-ip-mode-desc');
  const interactive=button(assessment?'Revision pathway':'Interactive lesson',()=>setMode(true),'p27-ip-mode'),textbook=button('Textbook mode',()=>setMode(false),'p27-ip-mode');
- modes.setAttribute('role','group');modes.setAttribute('aria-label','Lesson display mode');modes.append(interactive,textbook);
+ const comicPanel=page.querySelector('.lv-comic-summary'),comic=comicPanel?button('Visual / Comic',()=>setMode('comic'),'p27-ip-mode'):null;
+ modes.setAttribute('role','group');modes.setAttribute('aria-label','Lesson display mode');modes.append(interactive,textbook);if(comic)modes.append(comic);
  toolbar.append(modes,modeStatus);
  try{const revision=W.LessonRevision2027?.lessonControls(content,x,pool,uid,false);if(revision)toolbar.append(revision)}catch(error){console.warn('Optional revision tools unavailable.',error)}
  try{const outcomes=W.PhysicsOutcome2027?.lessonControls(x);if(outcomes)toolbar.append(outcomes)}catch(error){console.warn('Optional topic checks unavailable.',error)}
@@ -71,7 +72,7 @@ function mount(page,content,meta,options={}){
  nav.setAttribute('aria-label','Lesson steps');msg.setAttribute('aria-live','polite');heading.tabIndex=-1;
  const back=button('Previous step',()=>go(cur-1),'p27-ip-secondary'),next=button('Continue',advance,'p27-ip-primary');
  foot.append(back,next);top.append(counter,heading);side.append(progress,nav);main.append(top,host,msg,foot);layout.append(side,main);
- content.append(layout);page.insertBefore(toolbar,content);layout.hidden=true;
+ content.append(layout);page.insertBefore(toolbar,comicPanel||content);layout.hidden=true;
  function persist(){state.stage=cur;if(!M||uid&&uid===M.account())save(key,state)}
  function record(){M?.recordProgress(x,stages.filter(s=>state.done[s.id]).length,stages.length,uid)}
  function restore(){safeVisual(clearColours);clearColours=()=>{};for(const {node,anchor} of moves)if(anchor.parentNode)anchor.replaceWith(node);moves=[];host.replaceChildren()}
@@ -136,9 +137,17 @@ function mount(page,content,meta,options={}){
  }
  function go(i){if(i<0||i>=stages.length)return;cur=i;render();heading.focus({preventScroll:true});layout.scrollIntoView({block:'start',behavior:'smooth'})}
  function advance(){const s=stages[cur];if(['attempt','example','reason'].includes(s.kind)&&!state.self[s.id]){msg.textContent='Complete the attempt and confirm your self-check before continuing.';return}if(s.kind==='mastery'&&(!state.submitted||state.score<Math.ceil((state.masterMax||items.length)*.8))){msg.textContent='Complete the mastery check and reach the target score before finishing.';return}state.done[s.id]=true;persist();record();updateProgress();if(cur<stages.length-1){go(cur+1);return}let outstanding=stages.findIndex(t=>!state.done[t.id]);if(outstanding>=0){go(outstanding);msg.textContent='Mastery achieved. Complete the remaining steps to finish the lesson.';return}msg.textContent='Lesson complete! You can return to any step or review the full textbook.';next.textContent='Completed';}
- function setMode(on,remember=true){active=on;colourKey.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on));if(on){layout.hidden=false;content.classList.add('p27-ip-active');render();modeStatus.textContent='Learn in short steps, apply the physics, and check your mastery. Progress is saved on this device.'}else{restore();layout.hidden=true;content.classList.remove('p27-ip-active');modeStatus.textContent='Read the original complete lesson, including explanations, diagrams, practice questions and worked solutions.'}if(remember&&!assessment)save('lv-physics-view-mode',on?'interactive':'textbook')}
+ function setMode(request,remember=true){
+  const isComic=request==='comic'&&!!comicPanel,on=request===true;active=on;
+  colourKey.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on&&!isComic));comic?.setAttribute('aria-pressed',String(isComic));
+  if(comicPanel)comicPanel.hidden=!isComic;
+  content.hidden=isComic;if(isComic)content.classList.add('lv-comic-mode-content-hidden');else content.classList.remove('lv-comic-mode-content-hidden');
+  if(on){layout.hidden=false;content.classList.add('p27-ip-active');render();modeStatus.textContent='Learn in short steps, apply the physics, and check your mastery. Progress is saved on this device.'}
+  else{restore();layout.hidden=true;content.classList.remove('p27-ip-active');modeStatus.textContent=isComic?'Study the illustrated summary and visual models. Switch back any time to continue your saved lesson.':'Read the original complete lesson, including explanations, diagrams, practice questions and worked solutions.'}
+  if(remember&&!assessment)save('lv-physics-view-mode',isComic?'comic':on?'interactive':'textbook');
+ }
  api.showTextbook=()=>{if(page.contains(toolbar))setMode(false,false)};
- try{setMode(!assessment&&stored('lv-physics-view-mode','interactive')!=='textbook',false)}catch(e){restore();content.classList.remove('p27-ip-active');layout.remove();toolbar.remove();return false}
+ try{const preference=stored('lv-physics-view-mode','interactive');setMode(assessment?false:preference==='comic'&&comic?'comic':preference!=='textbook',false)}catch(e){restore();content.hidden=false;content.classList.remove('p27-ip-active','lv-comic-mode-content-hidden');if(comicPanel)comicPanel.hidden=false;layout.remove();toolbar.remove();return false}
  return true;
 }
 })();

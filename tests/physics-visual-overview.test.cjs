@@ -21,8 +21,10 @@ class Node {
  querySelectorAll(selector){let out=[];for(const n of this.children){if(selector.startsWith('.')?(n.className||'').split(' ').includes(selector.slice(1)):n.tagName===selector)out.push(n);out.push(...n.querySelectorAll(selector))}return out}
 }
 const ctx=vm.createContext({window:{},document:{createElement:t=>new Node(t)},console:{warn:(...a)=>warnings.push(a.map(String).join(' '))}});
-for(const f of ['interactive-index.js','lesson-visuals.js','visual-overview.js'])vm.runInContext(read(f),ctx,{filename:f});
+for(const f of ['interactive-index.js','lesson-visuals.js','comic-artwork.js','visual-overview.js'])vm.runInContext(read(f),ctx,{filename:f});
 const A=ctx.window.PhysicsVisualOverview2027,V=ctx.window.PhysicsLessonVisuals2027,cat=JSON.parse(read('catalogue.json'));
+const crypto=require('node:crypto');
+for(const [id,a] of Object.entries(A.artwork)){assert.ok(cat.some(m=>m.id===id),'Unknown comic lesson '+id);assert.equal(a.file,id+'.webp');assert.ok(a.alt.length>30);const bytes=fs.readFileSync(path.join(prefix,'comics',a.file));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),a.sha256);}
 const y12=cat.filter(m=>m.year===12);assert.equal(y12.length,136);assert.equal(Object.keys(A.authored).length,y12.length);
 const page=new Node('div'),sub=new Node('p');sub.className='p27-lesson-meta';page.append(sub);
 for(const m of cat){
@@ -33,6 +35,7 @@ for(const m of cat){
  assert.equal(A.mount(page,m),true,m.id);count++;
  const sections=page.querySelectorAll('.lv-comic-summary');assert.equal(sections.length,1,m.id);
  const section=sections[0];assert.equal(section.dataset.lessonId,m.id);assert.equal(section.open,true);
+ const art=section.querySelector('.lv-comic-artwork');if(A.artwork[m.id]){assert.ok(art,m.id+' missing comic');assert.ok(art.querySelector('img').src.endsWith('/comics/'+m.id+'.webp'));assert.ok(section.querySelector('.lv-comic-detailed-models'));}else assert.ok(!art,m.id+' unexpected comic');
  const cards=section.querySelectorAll('.lv-comic-panel');assert.equal(cards.length,plan.keys.length,m.id);
  for(const [i,card] of cards.entries()){
   const diagram=card.querySelector('canvas');
@@ -46,4 +49,4 @@ for(const m of cat){
  }
  if(['test','exam'].includes(ctx.window.PhysicsInteractiveIndex2027[m.id].mode))assert.deepEqual(Array.from(plan.keys),['prep'],m.id);
 }
-assert.equal(count,cat.length);assert.deepEqual(warnings,[]);console.log('Visual summaries verified:',count,'Physics lesson slots;',y12.length,'Year 12 authored cues;',drawCount,'diagrams;',flowCount,'process panels.');
+assert.equal(count,cat.length);assert.deepEqual(warnings,[]);console.log('Visual summaries verified:',count,'Physics lesson slots;',y12.length,'Year 12 authored cues;',drawCount,'diagrams;',flowCount,'process panels;',Object.keys(A.artwork).length,'illustrated comics.');
