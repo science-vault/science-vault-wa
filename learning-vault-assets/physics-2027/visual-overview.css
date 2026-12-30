@@ -1,0 +1,29 @@
+/* Original comic-style study panels: readable on desktop, mobile and printed notes. */
+#physics-2027 .lv-comic-summary {
+  margin: 20px 0; padding: 14px 15px 17px; border: 2px solid #263849; border-radius: 14px;
+  background: #fffaf0; box-shadow: 3px 4px 0 #263849; color: #263849;
+}
+#physics-2027 .lv-comic-heading {
+  font: 800 clamp(20px,2.8vw,27px)/1.35 system-ui,sans-serif; cursor:pointer;
+  padding:4px 6px 11px; color:#174d62; list-style-position:inside;
+}
+#physics-2027 .lv-comic-summary:not([open]) .lv-comic-heading{padding-bottom:4px}
+#physics-2027 .lv-comic-intro{display:flex;align-items:center;gap:12px;margin:4px 0 16px;min-width:0}
+#physics-2027 .lv-comic-mascot{width:75px;height:auto;flex:0 0 75px;align-self:flex-end;max-width:25%}
+#physics-2027 .lv-comic-bubble{position:relative;flex:1;border:2px solid #263849;border-radius:20px;background:#fff;padding:10px 14px;box-shadow:2px 2px 0 #a7c7c8;min-width:0}
+#physics-2027 .lv-comic-bubble::before{content:"";position:absolute;left:-8px;top:40%;width:12px;height:12px;background:#fff;border-bottom:2px solid #263849;border-left:2px solid #263849;transform:rotate(45deg)}
+#physics-2027 .lv-comic-cue-title{display:block;font-weight:800;color:#166c67;font-size:14px;margin-bottom:3px}
+#physics-2027 .lv-comic-bubble p{margin:0;color:#263849;font-size:15px;line-height:1.5}
+#physics-2027 .lv-comic-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;align-items:start}
+#physics-2027 .lv-comic-panel{min-width:0;overflow:hidden;border:2px solid #263849;background:#fff;border-radius:9px;box-shadow:2px 2px 0 #263849}
+#physics-2027 .lv-comic-panel-title{background:#cbe9df;margin:0;padding:9px 12px;border-bottom:2px solid #263849;color:#263849;font:800 17px/1.35 system-ui,sans-serif;overflow-wrap:anywhere}
+#physics-2027 .lv-comic-panel:nth-child(even) .lv-comic-panel-title{background:#d9e9fc}
+#physics-2027 .lv-comic-figure{margin:0;padding:4px;background:#fffbef;border:0}
+#physics-2027 .lv-comic-figure canvas{display:block;width:100%;height:auto;max-width:660px;margin:auto}
+#physics-2027 .lv-comic-formula{font:750 clamp(14px,2vw,18px)/1.5 system-ui,sans-serif;text-align:center;padding:9px 10px;background:#fff0c7;color:#573906;border-top:1px solid #d4c598;overflow-wrap:anywhere}
+#physics-2027 .lv-comic-caption{padding:10px 12px;margin:0;font-size:14px;line-height:1.5;color:#263849}
+#physics-2027 .lv-comic-flow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:16px 9px;background:#f5f9f9}
+#physics-2027 .lv-comic-node{background:#dcebe7;border:1px solid #263849;border-radius:7px;padding:10px 6px;flex:1 1 70px;font-size:13px;font-weight:700;text-align:center}
+#physics-2027 .lv-comic-arrow{color:#a86213;font-weight:900}
+@media (max-width:600px){#physics-2027 .lv-comic-summary{padding:9px;box-shadow:2px 3px 0 #263849}#physics-2027 .lv-comic-mascot{width:52px;flex-basis:52px}#physics-2027 .lv-comic-bubble{padding:8px 10px}#physics-2027 .lv-comic-bubble p{font-size:14px}#physics-2027 .lv-comic-panels{gap:12px}}
+@media print{#physics-2027 .lv-comic-summary{box-shadow:none;break-inside:avoid}#physics-2027 .lv-comic-panel{box-shadow:none;break-inside:avoid}}

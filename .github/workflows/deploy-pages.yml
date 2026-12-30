@@ -46,113 +46,11 @@ jobs:
             tests
           sparse-checkout-cone-mode: true
       - name: Check interactive lab models
-        run: node --test tests/interactive-science-pilot.test.cjs tests/interactive-lab-science.test.mjs tests/circuit-lab.test.mjs tests/interactive-lab-more.test.mjs tests/written-answer-checker.test.mjs tests/practice-studio-sequence.test.mjs tests/lower-school-mathematics.test.mjs tests/statistics-import-and-order.test.mjs tests/number-geometry-import.test.mjs tests/probability-import.test.mjs tests/algebra-910-import.test.mjs tests/practice-studio-hierarchy.test.mjs tests/data-910-import.test.mjs tests/reward-progression.test.mjs tests/champion-hall.test.mjs tests/physics-projectile-import.test.mjs tests/physics-relativity-import.test.mjs tests/question-source-display.test.mjs tests/labelling.test.mjs tests/lesson-video-player.test.cjs
+        run: node --test tests/interactive-science-pilot.test.cjs tests/interactive-lab-science.test.mjs tests/circuit-lab.test.mjs tests/interactive-lab-more.test.mjs tests/written-answer-checker.test.mjs tests/practice-studio-sequence.test.mjs tests/lower-school-mathematics.test.mjs tests/statistics-import-and-order.test.mjs tests/number-geometry-import.test.mjs tests/probability-import.test.mjs tests/algebra-910-import.test.mjs tests/practice-studio-hierarchy.test.mjs tests/data-910-import.test.mjs tests/reward-progression.test.mjs tests/champion-hall.test.mjs tests/physics-projectile-import.test.mjs tests/physics-relativity-import.test.mjs tests/question-source-display.test.mjs tests/labelling.test.mjs tests/physics-visual-overview.test.cjs
       - name: Build complete update history
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/build-update-history.py
-      - name: Restore Year 12 Physics video cache
-        uses: actions/cache@v4
-        with:
-          path: .lesson-video-cache
-          key: lv-physics-video-v1-${{ runner.os }}-${{ hashFiles('scripts/render-physics-videos.cjs','learning-vault-assets/physics-2027/catalogue.json','learning-vault-assets/physics-2027/interactive-index.js','learning-vault-assets/physics-2027/lesson-visuals.js','learning-vault-assets/physics-2027/g*/y12-*.txt','learning-vault-assets/curriculum-planner/year12.json') }}
-      - name: Produce narrated Year 12 Physics lesson videos
-        run: |
-          if [ ! -s .lesson-video-cache/physics-y12.json ]; then
-            npm install --prefix "$RUNNER_TEMP/lv-video-tools" --no-audit --no-fund @napi-rs/canvas@0.1.100
-            export NODE_PATH="$RUNNER_TEMP/lv-video-tools/node_modules"
-            if ! ffmpeg -hide_banner -filters 2>/dev/null | grep ' flite ' >/dev/null; then
-              sudo apt-get update
-              sudo apt-get install -y ffmpeg fonts-dejavu-core
-            fi
-            node scripts/render-physics-videos.cjs . .lesson-video-cache --validate
-            pids=()
-            for i in 0 1 2; do
-              node scripts/render-physics-videos.cjs . .lesson-video-cache --shard="$i/3" &
-              pids+=("$!")
-            done
-            failed=0
-            for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
-            test "$failed" -eq 0
-            node scripts/render-physics-videos.cjs . .lesson-video-cache --merge
-          fi
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          cache = Path('.lesson-video-cache')
-          m = json.loads((cache / 'physics-y12.json').read_text())
-          assert len(m['videos']) == 135
-          for lesson, video in m['videos'].items():
-              assert video['file'] == lesson + '.mp4' and video['captions'] == lesson + '.vtt'
-              assert (cache / video['file']).stat().st_size > 10000
-              assert (cache / video['captions']).stat().st_size > 30
-          PY
-      - name: Restore Stage 2 Physics video cache
-        uses: actions/cache@v4
-        with:
-          path: .lesson-video-physics11-cache
-          key: lv-physics11-video-v1-${{ runner.os }}-${{ hashFiles('scripts/render-science-videos.cjs','learning-vault-assets/physics-2027/catalogue.json','learning-vault-assets/physics-2027/interactive-index.js','learning-vault-assets/physics-2027/lesson-visuals.js','learning-vault-assets/physics-2027/g*/y11-*.txt','learning-vault-assets/curriculum-planner/year11.json') }}
-      - name: Restore Stage 3 Chemistry video cache
-        uses: actions/cache@v4
-        with:
-          path: .lesson-video-chemistry12-cache
-          key: lv-chemistry12-video-v1-${{ runner.os }}-${{ hashFiles('scripts/render-science-videos.cjs','chemistry-atar-course.js','chemistry-visuals.js','learning-vault-assets/science-2027/reader.js','learning-vault-assets/curriculum-planner/year12.json') }}
-      - name: Restore compact Stage 1 video cache
-        uses: actions/cache@v4
-        with:
-          path: .lesson-video-physics12-compact
-          key: lv-physics12-compact-v1-${{ runner.os }}-${{ hashFiles('scripts/render-physics-videos.cjs','learning-vault-assets/physics-2027/catalogue.json','learning-vault-assets/physics-2027/interactive-index.js','learning-vault-assets/physics-2027/lesson-visuals.js','learning-vault-assets/physics-2027/g*/y12-*.txt','learning-vault-assets/curriculum-planner/year12.json') }}
-      - name: Render Stage 2 and Stage 3 narrated lesson videos
-        run: |
-          if [ ! -s .lesson-video-physics11-cache/physics-y11.json ] || [ ! -s .lesson-video-chemistry12-cache/chemistry-y12.json ]; then
-            npm install --prefix "$RUNNER_TEMP/lv-video-tools" --no-audit --no-fund @napi-rs/canvas@0.1.100
-            export NODE_PATH="$RUNNER_TEMP/lv-video-tools/node_modules"
-          fi
-          if ! ffmpeg -hide_banner -filters 2>/dev/null | grep ' flite ' >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y ffmpeg fonts-dejavu-core
-          fi
-          render_course() {
-            local slug="$1" out="$2"
-            if [ -s "$out/$slug.json" ]; then return; fi
-            node scripts/render-science-videos.cjs . "$out" --validate "$slug"
-            local pids=() failed=0
-            for i in 0 1 2; do
-              node scripts/render-science-videos.cjs . "$out" --shard="$i/3" "$slug" &
-              pids+=("$!")
-            done
-            for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
-            test "$failed" -eq 0
-            node scripts/render-science-videos.cjs . "$out" --merge "$slug"
-          }
-          render_course physics-y11 .lesson-video-physics11-cache
-          render_course chemistry-y12 .lesson-video-chemistry12-cache
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          for d, slug, count in [('.lesson-video-physics11-cache','physics-y11',144),('.lesson-video-chemistry12-cache','chemistry-y12',136)]:
-              cache = Path(d)
-              manifest = json.loads((cache / (slug + '.json')).read_text())
-              assert len(manifest['videos']) == count
-              for lesson, video in manifest['videos'].items():
-                  assert video['file'] == lesson + '.mp4' and video['captions'] == lesson + '.vtt'
-                  assert (cache / video['file']).stat().st_size > 10000
-                  assert (cache / video['captions']).stat().st_size > 30
-          PY
-      - name: Optimise Stage 1 video delivery size
-        run: |
-          mkdir -p .lesson-video-physics12-compact
-          if [ ! -f .lesson-video-physics12-compact/.complete ]; then
-            find .lesson-video-cache -maxdepth 1 -name 'y12-*.mp4' -print0 | xargs -0 -P 3 -I '{}' bash -e -c 'ffmpeg -nostdin -hide_banner -loglevel error -y -i "$1" -vf fps=5 -c:v libx264 -preset veryfast -crf 31 -g 50 -threads 2 -c:a aac -b:a 20k -ar 16000 -ac 1 -movflags +faststart ".lesson-video-physics12-compact/$(basename "$1")"' _ '{}'
-            test "$(find .lesson-video-physics12-compact -maxdepth 1 -name '*.mp4' | wc -l)" -eq 135
-            touch .lesson-video-physics12-compact/.complete
-          fi
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          manifest = json.loads(Path('.lesson-video-cache/physics-y12.json').read_text())
-          assert all((Path('.lesson-video-physics12-compact') / v['file']).stat().st_size > 10000 for v in manifest['videos'].values())
-          PY
       - name: Build lightweight site artifact
         run: |
           python scripts/build-vault-catalog.py
@@ -181,28 +79,6 @@ jobs:
           fi
 
           cp -R learning-vault-assets _site/
-          # Decode repository-safe video sources into standard browser-playable MP4s.
-          python - <<'PY'
-          import base64, hashlib
-          from pathlib import Path
-          directory = Path('_site/learning-vault-assets/lesson-videos')
-          for prefix in sorted({p.name.rsplit('.b64-', 1)[0] for p in directory.glob('*.mp4.b64-*')}):
-              parts = sorted(directory.glob(prefix + '.b64-*'))
-              assert [p.name.rsplit('-', 1)[-1] for p in parts] == [f'{i:02d}' for i in range(len(parts))], 'Missing video part: ' + prefix
-              payload = base64.b64decode(''.join(p.read_text().strip() for p in parts), validate=True)
-              assert payload[4:8] == b'ftyp', 'Invalid MP4 file: ' + prefix
-              if prefix == 'projectile-motion.mp4':
-                  assert hashlib.sha256(payload).hexdigest() == '9b5ba603f597cdd3a04d0887fa041bb52d7948d89666793e1c037a3f08d7abb6', 'Video integrity mismatch'
-              if prefix == 'torque-premium.mp4':
-                  assert hashlib.sha256(payload).hexdigest() == '7c76520c1017111a0789fbffca398e0aa9709fed240053f0069943b48b2a7817', 'Premium torque video integrity mismatch'
-              (directory / prefix).write_bytes(payload)
-              for part in parts:
-                  part.unlink()
-          PY
-          cp .lesson-video-cache/*.mp4 .lesson-video-cache/*.vtt .lesson-video-cache/physics-y12.json _site/learning-vault-assets/lesson-videos/
-          cp .lesson-video-physics12-compact/*.mp4 _site/learning-vault-assets/lesson-videos/
-          cp .lesson-video-physics11-cache/*.mp4 .lesson-video-physics11-cache/*.vtt .lesson-video-physics11-cache/physics-y11.json _site/learning-vault-assets/lesson-videos/
-          cp .lesson-video-chemistry12-cache/*.mp4 .lesson-video-chemistry12-cache/*.vtt .lesson-video-chemistry12-cache/chemistry-y12.json _site/learning-vault-assets/lesson-videos/
           test ! -e _site/scripts && test ! -e _site/.ai-backend-build
           python - <<'PY'
           import re
