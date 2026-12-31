@@ -1,0 +1,951 @@
+{
+  "Physics ATAR|12|y12-t2-w02-l1": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Explain proper and dilated time",
+      "question": "A clock aboard a uniformly moving spacecraft records two successive ticks. An Earth inertial observer uses synchronised clocks to measure those same events. Identify which interval is proper and which is longer.",
+      "steps": [
+        {
+          "explanation": "Both ticks occur at the same position in the clock's rest frame; one clock is present at both. Its elapsed time is proper time Δτ.",
+          "equation": null
+        },
+        {
+          "explanation": "In Earth's frame the spacecraft changes position between ticks. Earth measures coordinate interval Δt.",
+          "equation": null
+        },
+        {
+          "explanation": "Time dilation gives the relationship.",
+          "equation": "Δt = γΔτ; γ = 1 / √(1 − v²/c²)"
+        },
+        {
+          "explanation": "For nonzero sublight relative speed γ>1, so Earth's coordinate interval for these specific events is longer.",
+          "equation": null
+        }
+      ],
+      "answer": "Spacecraft interval proper, Earth interval dilated.",
+      "check": "The proper time labels the event pair, not Earth or spacecraft permanently."
+    },
+    {
+      "type": "Diagram and derivation",
+      "title": "Derive time dilation with a transverse light clock",
+      "question": "A light clock consists of two mirrors separated by distance L perpendicular to its direction of motion. Explain the difference between rest and laboratory paths for a half-tick.",
+      "steps": [
+        {
+          "explanation": "In clock rest frame the light travels vertically distance L in proper time.",
+          "equation": "L = cΔτ"
+        },
+        {
+          "explanation": "In laboratory frame the mirrors move horizontally at v. The light travels a diagonal path with horizontal leg vΔt and vertical leg L.",
+          "equation": null
+        },
+        {
+          "explanation": "Light speed is c in both frames, so apply Pythagoras.",
+          "equation": "(cΔt)² = L² + (vΔt)²"
+        },
+        {
+          "explanation": "Substitute L=cΔτ, rearrange and take positive root.",
+          "equation": "Δt²(c² − v²) = c²Δτ²; Δt = Δτ / √(1 − v²/c²)"
+        }
+      ],
+      "answer": "Δt=γΔτ; longer laboratory light path requires larger interval because c is invariant.",
+      "check": "The transverse mirror separation is perpendicular to relative motion, so it is unchanged."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find observer time for a moving clock",
+      "question": "A spacecraft clock measures 8.00 s between events on its worldline. It moves at 0.75c relative to an inertial laboratory. Determine lab interval.",
+      "steps": [
+        {
+          "explanation": "The spacecraft clock records proper time because both events occur on that clock.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate gamma.",
+          "equation": "γ = 1 / √(1 − 0.75²) = 1.51186"
+        },
+        {
+          "explanation": "Multiply proper time by gamma.",
+          "equation": "Δt = 1.51186 × 8.00 = 12.0949 s"
+        }
+      ],
+      "answer": "12.1 s in laboratory.",
+      "check": "Lab interval must be larger than proper time."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find proper time from laboratory interval",
+      "question": "A moving clock's two ticks are separated by 18.0 s in the laboratory, speed 0.60c. Find elapsed time on the moving clock.",
+      "steps": [
+        {
+          "explanation": "Compute gamma.",
+          "equation": "γ = 1 / √(1 − 0.60²) = 1.25"
+        },
+        {
+          "explanation": "Rearrange dilation equation to divide rather than multiply.",
+          "equation": "Δτ = Δt / γ = 18.0 / 1.25 = 14.4 s"
+        }
+      ],
+      "answer": "14.4 s.",
+      "check": "The shorter interval is proper time for these two events."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Explain reciprocal time dilation without a contradiction",
+      "question": "Two free-moving inertial observers each say the other's clock runs slow. Explain how this is possible.",
+      "steps": [
+        {
+          "explanation": "Each observer's own rest-frame clock measures proper time between its own ticks.",
+          "equation": null
+        },
+        {
+          "explanation": "When comparing the other clock's separated ticks, each observer assigns a larger coordinate time to that other clock's event pair.",
+          "equation": null
+        },
+        {
+          "explanation": "The comparisons use different pairs of events and different simultaneity conventions between separated locations, not the same endpoint events for both observers.",
+          "equation": null
+        },
+        {
+          "explanation": "If the clocks reunite after one changes inertial frames, analyse the entire worldlines; the simple symmetric steady-frame comparison no longer applies.",
+          "equation": null
+        }
+      ],
+      "answer": "Reciprocity is consistent because different event pairs and simultaneity conventions are used.",
+      "check": "Do not assume distant clocks that appear simultaneous in one frame remain simultaneous in the other."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse a travelling light clock",
+      "question": "A light clock in its rest frame has transverse mirror separation 0.600 m. It moves at 0.80c relative to a laboratory. c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Full light path in rest frame is 2L.",
+          "equation": "Δτ = 2 × 0.600 / (3.00 × 10⁸) = 4.00 × 10⁻⁹ s"
+        },
+        {
+          "explanation": "(b) Calculate factor and multiply.",
+          "equation": "γ = 1 / √(1 − 0.80²) = 1.6667; Δt = 1.6667 × 4.00 × 10⁻⁹ = 6.6667 × 10⁻⁹ s"
+        },
+        {
+          "explanation": "(c) Laboratory clock displacement is relative speed times lab time.",
+          "equation": "Δx = 0.80 × 3.00 × 10⁸ × 6.6667 × 10⁻⁹ = 1.60 m"
+        },
+        {
+          "explanation": "The lab observes two diagonal segments, longer than the vertical rest-frame path. Invariant c then gives larger lab duration.",
+          "equation": null
+        }
+      ],
+      "answer": "Proper tick 4.00 ns; gamma 1.67; lab tick 6.67 ns; movement 1.60 m.",
+      "check": "Use the full round-trip path for a full tick.",
+      "parts": [
+        {
+          "prompt": "Find proper time for one full out-and-back light tick.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate gamma and lab tick duration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate laboratory horizontal displacement during one tick and explain differing time measurements.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One path; one proper time."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One gamma equation; one gamma; one lab time."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One displacement equation; one value; one physical explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare clocks at two speeds",
+      "question": "Two identical moving clocks each record proper intervals 5.00 s over their own tick sequences. Lab speeds are 0.50c and 0.90c.",
+      "steps": [
+        {
+          "explanation": "(a) Calculate gamma for each speed.",
+          "equation": "γ_A = 1 / √(1 − 0.50²) = 1.1547; γ_B = 1 / √(1 − 0.90²) = 2.2942"
+        },
+        {
+          "explanation": "(b) Multiply each proper interval by its own gamma.",
+          "equation": "Δt_A = 1.1547 × 5.00 = 5.7735 s; Δt_B = 2.2942 × 5.00 = 11.471 s"
+        },
+        {
+          "explanation": "Difference.",
+          "equation": "Δt_B − Δt_A = 5.6975 s"
+        },
+        {
+          "explanation": "(c) B has higher speed, giving larger gamma and greater lab coordinate interval; special relativity predicts this even for ideal functioning clocks.",
+          "equation": null
+        }
+      ],
+      "answer": "γ_A=1.15, γ_B=2.29; intervals 5.77 s and 11.5 s; difference 5.70 s.",
+      "check": "These are the lab intervals for each clock's own proper-time event pair.",
+      "parts": [
+        {
+          "prompt": "Find Lorentz factor of each.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate lab interval in each case and their difference.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain which clock's events are measured further apart in lab time and why this is not malfunction.",
+          "marks": 2
+        }
+      ],
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One per gamma."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One per interval; one difference."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One speed dependence; one physical explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w02-l2": [
+    {
+      "type": "Frame identification",
+      "title": "Identify proper time for production and decay",
+      "question": "A particle is produced at laboratory position x=0 and decays at x=300 m. In its inertial rest frame, both events occur at x'=0. Which measured interval is proper?",
+      "steps": [
+        {
+          "explanation": "The events are production and decay of the same particle.",
+          "equation": null
+        },
+        {
+          "explanation": "In particle rest frame it remains at one spatial position, so a hypothetical clock co-moving with it is present at both events. That interval is proper lifetime.",
+          "equation": null
+        },
+        {
+          "explanation": "In laboratory frame events occur at different positions and require synchronised lab clocks or reconstructed coordinates. The lab interval is dilated.",
+          "equation": null
+        }
+      ],
+      "answer": "Particle-rest-frame lifetime is proper; lab interval longer.",
+      "check": "Earth does not automatically measure proper time."
+    },
+    {
+      "type": "Frame identification",
+      "title": "Identify proper time for a stationary laboratory timer",
+      "question": "A lab timer in its rest frame ticks at one location at t=0 and t=12.0 s. A passing inertial observer moves at 0.80c. Identify proper interval and find the passing observer's interval.",
+      "steps": [
+        {
+          "explanation": "For this event pair the lab timer is at rest and present at both events. Its 12.0 s interval is proper.",
+          "equation": null
+        },
+        {
+          "explanation": "The passing frame sees timer moving; compute gamma.",
+          "equation": "γ = 1 / √(1 − 0.80²) = 1.6667"
+        },
+        {
+          "explanation": "Multiply lab proper interval.",
+          "equation": "Δt_moving = 1.6667 × 12.0 = 20.0 s"
+        }
+      ],
+      "answer": "Lab proper time 12.0 s; passing observer coordinate time 20.0 s.",
+      "check": "The proper frame is determined by the events, not by which observer is moving relative to the ground."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Infer gamma and speed from two measured intervals",
+      "question": "A moving particle has rest-frame proper lifetime 2.40 μs and lab average lifetime 6.00 μs. Determine gamma and speed.",
+      "steps": [
+        {
+          "explanation": "Proper interval is shorter; lab divided by rest gives gamma.",
+          "equation": "γ = 6.00 / 2.40 = 2.50"
+        },
+        {
+          "explanation": "Rearrange gamma for speed fraction.",
+          "equation": "v / c = √(1 − 1 / γ²) = √(1 − 1 / 2.50²) = 0.9165"
+        },
+        {
+          "explanation": "Convert to SI if required.",
+          "equation": "v = 0.9165 × 3.00 × 10⁸ = 2.7495 × 10⁸ m/s"
+        }
+      ],
+      "answer": "γ=2.50; speed 0.917c or 2.75×10⁸ m/s.",
+      "check": "Both intervals must describe the same pair of events or corresponding mean lifetime distributions."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Reject an impossible time-dilation assignment",
+      "question": "A student labels a moving clock's lab interval 4.0 s and its proper interval 7.0 s. They calculate gamma 0.57. Explain what is wrong.",
+      "steps": [
+        {
+          "explanation": "For an inertial clock and timelike pair on its worldline, coordinate time in another inertial frame satisfies Δt≥Δτ.",
+          "equation": null
+        },
+        {
+          "explanation": "The reported ratio is less than 1.",
+          "equation": "γ = 4.0 / 7.0 = 0.571"
+        },
+        {
+          "explanation": "Gamma cannot be below 1. The intervals may have been swapped, the events mismatched, or measurement error present. Confirm event pair before reassigning labels.",
+          "equation": null
+        }
+      ],
+      "answer": "The stated assignment is inconsistent; verify which clock is present at both events.",
+      "check": "Do not blindly reverse labels without checking event identity."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Interpret measured elapsed time versus proper time",
+      "question": "Several events on a moving clock's worldline have measured laboratory interval proportional to proper interval, line slope 1.80. Find speed fraction and explain graph.",
+      "steps": [
+        {
+          "explanation": "Plot lab interval Δt vertically and proper interval Δτ horizontally.",
+          "equation": null
+        },
+        {
+          "explanation": "The slope is gamma because the relation is Δt=γΔτ.",
+          "equation": null
+        },
+        {
+          "explanation": "Infer speed.",
+          "equation": "v / c = √(1 − 1 / 1.80²) = 0.83148"
+        }
+      ],
+      "answer": "Gamma 1.80; relative speed 0.831c.",
+      "check": "The slope is fixed only for constant relative speed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare event pairs on different clocks",
+      "question": "Clock P is stationary in frame P and clock Q in frame Q. The frames move relative to each other at 0.60c. P records 20.0 s between its ticks; Q records 16.0 s between its own distinct ticks.",
+      "steps": [
+        {
+          "explanation": "(a) For P's tick pair, proper time is 20.0 s on P; for Q's separate tick pair, proper time is 16.0 s on Q.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Common relative-speed gamma.",
+          "equation": "γ = 1 / √(1 − 0.60²) = 1.25"
+        },
+        {
+          "explanation": "Apply to P's ticks in Q frame.",
+          "equation": "Δt_Q(P ticks) = 1.25 × 20.0 = 25.0 s"
+        },
+        {
+          "explanation": "Apply to Q's ticks in P frame.",
+          "equation": "Δt_P(Q ticks) = 1.25 × 16.0 = 20.0 s"
+        },
+        {
+          "explanation": "(c) Each comparison uses different production/tick events, and each frame synchronises distant clocks differently. Neither frame is preferred, so reciprocal time dilation is consistent.",
+          "equation": null
+        }
+      ],
+      "answer": "Proper 20.0 s and 16.0 s respectively; other-frame intervals 25.0 s and 20.0 s.",
+      "check": "Do not compare two distinct event pairs as though they had common endpoints.",
+      "parts": [
+        {
+          "prompt": "Identify proper time for each event pair.",
+          "marks": 2
+        },
+        {
+          "prompt": "Compute Q-frame interval for P's ticks and P-frame interval for Q's ticks.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why the two comparisons do not contradict one another.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One per proper interval."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One gamma method; one gamma; one interval each."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One distinct-pair point; one simultaneity point; one no-preferred-frame point."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Infer particle speed from timing and evaluate consistency",
+      "question": "A particle's production and detection are separated by 600 m in a laboratory. The laboratory time interval is 2.50 μs. Treat the speed as constant and c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Convert lab time to seconds and divide.",
+          "equation": "v = 600 / (2.50 × 10⁻⁶) = 2.40 × 10⁸ m/s"
+        },
+        {
+          "explanation": "Speed fraction.",
+          "equation": "v / c = 0.800"
+        },
+        {
+          "explanation": "(b) Lorentz factor.",
+          "equation": "γ = 1 / √(1 − 0.800²) = 1.6667"
+        },
+        {
+          "explanation": "Divide lab time by gamma.",
+          "equation": "Δτ = 2.50 / 1.6667 = 1.50 μs"
+        },
+        {
+          "explanation": "(c) Lab events occur at different lab positions; the co-moving particle clock is present at both. The speed is below c and proper interval is shorter than lab interval.",
+          "equation": null
+        }
+      ],
+      "answer": "v=2.40×10⁸ m/s=0.800c; γ=1.67; proper time 1.50 μs.",
+      "check": "Use positions and time measured in the same laboratory frame.",
+      "parts": [
+        {
+          "prompt": "Determine particle speed and speed fraction.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate gamma and proper time of the two events.",
+          "marks": 3
+        },
+        {
+          "prompt": "State why the laboratory interval is not proper and explain a consistency check.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One conversion; one speed; one fraction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One gamma method; one gamma; one proper time."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One frame argument; one consistency check."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w02-l3": [
+    {
+      "type": "Direct calculation",
+      "title": "Calculate laboratory lifetime using a speed in SI units",
+      "question": "A particle's proper mean lifetime is 1.80 μs and laboratory speed 2.88×10⁸ m/s. Find mean lab lifetime; c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "Convert to fraction of c.",
+          "equation": "β = 2.88 / 3.00 = 0.960"
+        },
+        {
+          "explanation": "Calculate gamma without early rounding.",
+          "equation": "γ = 1 / √(1 − 0.960²) = 3.57143"
+        },
+        {
+          "explanation": "Multiply proper lifetime.",
+          "equation": "Δt = 3.57143 × 1.80 = 6.42857 μs"
+        }
+      ],
+      "answer": "Mean lab lifetime 6.43 μs.",
+      "check": "Proper mean lifetime is the mean in particle rest frame."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find unknown proper time from lab time",
+      "question": "A laboratory measures 7.50 μs between two events on a moving object's worldline. The object travels at 0.920c. Find proper time.",
+      "steps": [
+        {
+          "explanation": "Compute gamma.",
+          "equation": "γ = 1 / √(1 − 0.920²) = 2.55155"
+        },
+        {
+          "explanation": "Divide lab interval by gamma.",
+          "equation": "Δτ = 7.50 / 2.55155 = 2.93939 μs"
+        }
+      ],
+      "answer": "2.94 μs.",
+      "check": "Proper interval must be shorter than the lab value."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find required speed for tripled mean lifetime",
+      "question": "A hypothetical particle's mean proper lifetime is 3.00 μs. Its lab mean lifetime must be 9.00 μs in a constant-speed model. Determine speed.",
+      "steps": [
+        {
+          "explanation": "Use ratio of lab to proper mean interval.",
+          "equation": "γ = 9.00 / 3.00 = 3.00"
+        },
+        {
+          "explanation": "Rearrange for β.",
+          "equation": "β = √(1 − 1 / 3.00²) = 0.942809"
+        },
+        {
+          "explanation": "Convert to SI using c=3.00×10⁸.",
+          "equation": "v = 2.82843 × 10⁸ m/s"
+        }
+      ],
+      "answer": "0.943c, or 2.83×10⁸ m/s.",
+      "check": "The mean lifetime triples here, so gamma equals three; use the actual ratio."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Find travel distance in laboratory frame",
+      "question": "A particle with proper mean lifetime 2.20 μs moves at 0.995c. Find lab mean lifetime and mean travel distance under constant speed.",
+      "steps": [
+        {
+          "explanation": "Compute gamma.",
+          "equation": "γ = 1 / √(1 − 0.995²) = 10.0125"
+        },
+        {
+          "explanation": "Obtain lab mean lifetime.",
+          "equation": "τ_lab = 10.0125 × 2.20 = 22.0275 μs"
+        },
+        {
+          "explanation": "Use laboratory velocity and convert time to seconds.",
+          "equation": "d = 0.995 × 3.00 × 10⁸ × 22.0275 × 10⁻⁶ = 6575.2 m"
+        }
+      ],
+      "answer": "Mean lab lifetime 22.0 μs; mean distance 6.58 km.",
+      "check": "Mean travel distance is not a maximum; decay is statistical."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Determine speed from measured proper and lab intervals",
+      "question": "At constant particle speed, a graph of lab interval versus corresponding proper interval passes through (2.0 μs, 5.0 μs) and (4.0 μs, 10.0 μs). Infer gamma and speed.",
+      "steps": [
+        {
+          "explanation": "The relation is Δt=γΔτ. Gradient is dimensionless.",
+          "equation": "γ = (10.0 − 5.0) / (4.0 − 2.0) = 2.50"
+        },
+        {
+          "explanation": "Invert gamma for speed fraction.",
+          "equation": "β = √(1 − 1 / 2.50²) = 0.9165"
+        }
+      ],
+      "answer": "γ=2.50; v≈0.917c.",
+      "check": "The graph axes must use the same time units."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Check a high-speed calculation",
+      "question": "A particle moves at 0.98c with proper lifetime 2.00 μs. A student uses gamma rounded to 5 and reports 10 μs. Calculate more accurately and evaluate.",
+      "steps": [
+        {
+          "explanation": "Compute unrounded gamma.",
+          "equation": "γ = 1 / √(1 − 0.98²) = 5.02519"
+        },
+        {
+          "explanation": "Multiply.",
+          "equation": "Δt = 5.02519 × 2.00 = 10.0504 μs"
+        },
+        {
+          "explanation": "The rough result 10 μs may be close for limited precision, but round only at final step. Relative error from using γ=5 is about 0.50%.",
+          "equation": null
+        }
+      ],
+      "answer": "10.1 μs to three significant figures; approximately 10 μs at two significant figures.",
+      "check": "Early rounding propagates, especially if later calculating distance or another quantity."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Predict a particle's lab travel distance",
+      "question": "A particle travels at 0.94c with proper mean lifetime 1.60 μs. c=3.00×10⁸ m/s. Assume constant speed.",
+      "steps": [
+        {
+          "explanation": "(a) Compute gamma.",
+          "equation": "γ = 1 / √(1 − 0.94²) = 2.93105"
+        },
+        {
+          "explanation": "(b) Dilated mean lifetime.",
+          "equation": "τ_lab = 2.93105 × 1.60 = 4.68968 μs"
+        },
+        {
+          "explanation": "(c) Use laboratory speed and dilated time.",
+          "equation": "d_rel = 0.94 × 3.00 × 10⁸ × 4.68968 × 10⁻⁶ = 1322.5 m"
+        },
+        {
+          "explanation": "Classical estimate incorrectly uses proper duration as lab time.",
+          "equation": "d_class = 0.94 × 3.00 × 10⁸ × 1.60 × 10⁻⁶ = 451.2 m"
+        },
+        {
+          "explanation": "Ratio is gamma.",
+          "equation": "d_rel / d_class = 2.93105"
+        }
+      ],
+      "answer": "γ=2.93; lab lifetime 4.69 μs; mean lab distance 1.32 km versus 451 m naive; ratio 2.93.",
+      "check": "Distance and time must belong to the same frame.",
+      "parts": [
+        {
+          "prompt": "Calculate gamma.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find mean laboratory lifetime.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find mean distance travelled in lab and compare with a naive classical no-dilation estimate.",
+          "marks": 4
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One equation; one gamma."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One relation; one lifetime."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One rel distance; one naive method; one naive value; one comparison."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine speed from two clocks",
+      "question": "A laboratory measures a particle's transit interval as 12.50 μs. A co-moving clock records 4.00 μs between identical start and finish events.",
+      "steps": [
+        {
+          "explanation": "(a) Proper interval is 4.00 μs on co-moving clock; lab time is 12.50 μs.",
+          "equation": "γ = 12.50 / 4.00 = 3.125"
+        },
+        {
+          "explanation": "(b) Rearrange.",
+          "equation": "β = √(1 − 1 / 3.125²) = 0.94742"
+        },
+        {
+          "explanation": "Convert to SI.",
+          "equation": "v = 0.94742 × 3.00 × 10⁸ = 2.8423 × 10⁸ m/s"
+        },
+        {
+          "explanation": "(c) Multiply by laboratory time in seconds.",
+          "equation": "d = 2.8423 × 10⁸ × 12.50 × 10⁻⁶ = 3552.9 m"
+        },
+        {
+          "explanation": "The particle remains at a single position in its own inertial frame, so its coordinate displacement there is zero despite the nonzero lab distance.",
+          "equation": null
+        }
+      ],
+      "answer": "γ=3.125; v=0.947c or 2.84×10⁸ m/s; lab travel distance 3.55 km.",
+      "check": "Proper time is measured along particle worldline; lab distance is not v times proper time.",
+      "parts": [
+        {
+          "prompt": "Identify proper and lab intervals and calculate gamma.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine v/c and speed in m/s.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine lab distance travelled and state why it differs from the co-moving frame's coordinate displacement for the particle.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One per interval label; one ratio."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One rearrangement; one fraction; one speed."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One distance equation; one distance; one frame explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w02-l4": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Explain why atmospheric muons reach ground",
+      "question": "Muons formed high in the atmosphere can be detected near Earth's surface despite their short mean proper lifetime. Explain both Earth and muon frames.",
+      "steps": [
+        {
+          "explanation": "Muon mean proper lifetime is about 2.2 μs. Classical use of this interval in Earth's frame predicts too short a typical travel distance.",
+          "equation": null
+        },
+        {
+          "explanation": "In Earth frame the muon moves near c. Its mean lifetime is dilated by gamma: τ_lab=γτ_0.",
+          "equation": null
+        },
+        {
+          "explanation": "In muon frame its lifetime remains proper, but atmosphere's thickness along motion is length-contracted: L'=L/γ.",
+          "equation": null
+        },
+        {
+          "explanation": "Both descriptions predict the same detection event probability; no contradiction. Individual particles can decay earlier or later than the mean.",
+          "equation": null
+        }
+      ],
+      "answer": "Lab: longer lifetime. Muon rest frame: shorter atmosphere. Same survival observations.",
+      "check": "Mean lifetime is not a hard cutoff."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Calculate classical and relativistic mean distances",
+      "question": "A muon moves at 0.980c, proper mean lifetime 2.20 μs. Find gamma, lab mean lifetime and both predicted distances.",
+      "steps": [
+        {
+          "explanation": "Compute gamma.",
+          "equation": "γ = 1 / √(1 − 0.980²) = 5.02519"
+        },
+        {
+          "explanation": "Dilated lifetime.",
+          "equation": "τ_lab = 5.02519 × 2.20 = 11.0554 μs"
+        },
+        {
+          "explanation": "Classical and relativistic distances for same lab speed.",
+          "equation": "d_class = 0.980 × 3.00 × 10⁸ × 2.20 × 10⁻⁶ = 646.8 m"
+        },
+        {
+          "explanation": "Use dilated lab lifetime.",
+          "equation": "d_rel = 646.8 × 5.02519 = 3250.3 m"
+        }
+      ],
+      "answer": "γ=5.03; mean lab lifetime 11.1 μs; naive 647 m versus relativistic 3.25 km.",
+      "check": "Multiply lab speed by lab lifetime for lab distance."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find speed needed for a specified mean lab lifetime",
+      "question": "If a muon with mean proper lifetime 2.20 μs has observed mean lab lifetime 15.0 μs, infer v/c.",
+      "steps": [
+        {
+          "explanation": "Calculate observed gamma.",
+          "equation": "γ = 15.0 / 2.20 = 6.81818"
+        },
+        {
+          "explanation": "Solve gamma equation.",
+          "equation": "β = √(1 − 1 / 6.81818²) = 0.98919"
+        }
+      ],
+      "answer": "Approximately 0.989c.",
+      "check": "Use mean intervals from corresponding ensembles, not one arbitrary individual decay."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Interpret a decay-survival model",
+      "question": "A supplied exponential model gives fraction remaining N/N_0=e^(−t/τ) for mean lifetime τ. What fraction remains after one and two mean lifetimes?",
+      "steps": [
+        {
+          "explanation": "At one mean lifetime t/τ=1.",
+          "equation": "N / N_0 = e^(-1) ≈ 0.368"
+        },
+        {
+          "explanation": "At two mean lifetimes the exponent is −2.",
+          "equation": "N / N_0 = e^(-2) ≈ 0.135"
+        },
+        {
+          "explanation": "These fractions are expected values for a large ensemble; individual outcomes vary. The mean is not a deadline.",
+          "equation": null
+        }
+      ],
+      "answer": "About 36.8% after one mean lifetime; 13.5% after two.",
+      "check": "The exponential decay model is provided here as an extension; mean lifetime differs from half-life."
+    },
+    {
+      "type": "Experimental reasoning",
+      "title": "Design a fair comparison of muon count data",
+      "question": "A study compares counts of atmospheric muons at two heights. Identify controls and what would support time dilation.",
+      "steps": [
+        {
+          "explanation": "Use calibrated comparable detectors, known acceptance and identical or normalised counting duration.",
+          "equation": null
+        },
+        {
+          "explanation": "Measure or model speed distribution, detector efficiency, altitude separation, backgrounds and other losses; use uncertainty estimates for count rates.",
+          "equation": null
+        },
+        {
+          "explanation": "Predict detector count ratio with and without dilation under the same source distribution and compare measured ratio with uncertainty.",
+          "equation": null
+        },
+        {
+          "explanation": "More survival than classical no-dilation model predicts, consistent with relativistic prediction, supports time dilation; counts alone without controls are insufficient.",
+          "equation": null
+        }
+      ],
+      "answer": "Compare appropriately normalised counts and model predictions with uncertainties.",
+      "check": "Muon decay is stochastic; do not expect all particles to have the mean lifetime."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Muon flight through an ideal atmosphere",
+      "question": "A muon moves at 0.998c towards ground, altitude 8.00 km. Mean rest lifetime 2.20 μs, c=3.00×10⁸ m/s. Assume constant speed and use survival model P=e^(−t/τ).",
+      "steps": [
+        {
+          "explanation": "(a) Calculate gamma.",
+          "equation": "γ = 1 / √(1 − 0.998²) = 15.8193"
+        },
+        {
+          "explanation": "Dilate proper mean lifetime.",
+          "equation": "τ_lab = 15.8193 × 2.20 = 34.8025 μs"
+        },
+        {
+          "explanation": "(b) Convert altitude and divide by speed.",
+          "equation": "t_E = 8000 / (0.998 × 3.00 × 10⁸) = 26.7201 μs"
+        },
+        {
+          "explanation": "In survival equation use lab time and lab mean lifetime.",
+          "equation": "P = exp(−26.7201 / 34.8025) = 0.4643"
+        },
+        {
+          "explanation": "(c) In muon frame length contracts along motion.",
+          "equation": "L' = 8000 / 15.8193 = 505.7 m"
+        },
+        {
+          "explanation": "Atmosphere approaches at same speed magnitude; proper transit time.",
+          "equation": "t' = 505.7 / (0.998 × 3.00 × 10⁸) = 1.6891 μs"
+        },
+        {
+          "explanation": "P'=exp(−1.6891/2.20) is the same fraction.",
+          "equation": null
+        }
+      ],
+      "answer": "γ=15.8, lab mean 34.8 μs; Earth transit 26.7 μs, P≈46.4%; contracted distance 506 m, proper transit 1.69 μs.",
+      "check": "Both frame calculations use consistent length, time and speed within that frame.",
+      "parts": [
+        {
+          "prompt": "Find gamma and mean laboratory lifetime.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find Earth-frame transit time and predicted survival fraction.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate contracted distance in muon frame and explain consistency.",
+          "marks": 3
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One gamma method; one value; one lifetime."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One conversion; one transit; one survival substitution; one fraction."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One contracted length; one proper time; one consistency explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare observed counts with the no-dilation prediction",
+      "question": "A simplified muon experiment has 2000 particles at initial height and a detector 3.00 km lower. Muons move at 0.990c, proper mean lifetime 2.20 μs. Assume equal acceptance, no other losses, and supplied survival model P=e^(−t/τ).",
+      "steps": [
+        {
+          "explanation": "(a) Earth transit time.",
+          "equation": "t_E = 3000 / (0.990 × 3.00 × 10⁸) = 10.1010 μs"
+        },
+        {
+          "explanation": "Compute gamma and lab lifetime.",
+          "equation": "γ = 1 / √(1 − 0.990²) = 7.08881; τ_lab = 7.08881 × 2.20 = 15.5954 μs"
+        },
+        {
+          "explanation": "(b) Classical model uses proper mean lifetime as lab mean.",
+          "equation": "N_class = 2000 exp(−10.1010 / 2.20) ≈ 20.3"
+        },
+        {
+          "explanation": "Relativistic model uses dilated lifetime.",
+          "equation": "N_rel = 2000 exp(−10.1010 / 15.5954) ≈ 1047"
+        },
+        {
+          "explanation": "Expected counts need not be integer; actual counts fluctuate.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) 1020 is far closer to relativistic prediction than classical estimate. Under assumed controls this supports dilation. Real speed distributions, detector effects, background and statistical uncertainty must be considered before quantitative agreement.",
+          "equation": null
+        }
+      ],
+      "answer": "Transit 10.1 μs; γ=7.09; mean lab lifetime 15.6 μs; expected counts ≈20 and ≈1047, observed 1020 supports relativistic model.",
+      "check": "Do not assert exact agreement without error analysis.",
+      "parts": [
+        {
+          "prompt": "Calculate flight time in Earth frame and relativistic lifetime.",
+          "marks": 4
+        },
+        {
+          "prompt": "Predict counts for classical no-dilation and relativistic models.",
+          "marks": 4
+        },
+        {
+          "prompt": "If 1020 muons are detected, explain what evidence this provides and identify one limitation.",
+          "marks": 3
+        }
+      ],
+      "marks": 11,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One unit-consistent time formula; one time; one gamma; one lifetime."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One classical expression; one count; one relativistic expression; one count."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One comparison; one justified model conclusion; one limitation."
+        }
+      ]
+    }
+  ]
+}
