@@ -84,6 +84,34 @@ window.PhysicsComicArtwork2027={
     "alt": "A student isolates a loaded bridge and draws a free-body diagram with upward support reactions and downward beam weight and load. Choose the left support as pivot, apply zero net torque, then zero net force, and check directions, units and reasonableness.",
     "sha256": "6f6a113362f57f03b41d93047d6a0ba849ef3c3786c70a387def522434526b9e"
   },
+  "y12-t1-w04-l1": {
+    "file": "y12-t1-w04-l1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A student observes a car travelling at constant speed on a circular track. At the rightmost point, velocity points up tangent to the path and acceleration points left toward the centre. A released object initially follows the tangent.",
+    "sha256": "9b18c22fb1cbbd13c6866a9feda4a78b4e6e658ed1b71d6319d26174ed71ee5e"
+  },
+  "y12-t1-w04-l2": {
+    "file": "y12-t1-w04-l2.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A rotating bicycle wheel demonstrates period, frequency and radius. One revolution covers 2πr; frequency is 1/T, tangential speed is 2πr/T or 2πrf, and angular speed is 2π/T in radians per second.",
+    "sha256": "5c34f7764181ddc470ba64e6976bb0f8f5daa6efdd31e9e060636558a88ee39b"
+  },
+  "y12-t1-w04-l3": {
+    "file": "y12-t1-w04-l3.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Two cars on equal-radius circular paths have inward accelerations. Doubling speed quadruples acceleration. The relationships a_c = v²/r and a_c = ω²r distinguish a fixed tangential speed from fixed angular speed.",
+    "sha256": "164325567874d91336fe0dffc9f913f5f6a4ced90edf66835229e0bd5223280c"
+  },
+  "y12-t1-w04-l4": {
+    "file": "y12-t1-w04-l4.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A car on a flat bend is shown from the front: normal force upwards, weight downwards, and static friction sideways toward the centre. The radial resultant is mv²/r; centripetal force is not a separate physical force.",
+    "sha256": "7a2a85a330fcba800f39dc93e14c6120e436d384cf44ccdd886609cf3af5cf03"
+  },
   "y12-t1-w09-l1": {
     "file": "y12-t1-w09-l1.webp",
     "width": 1122,
