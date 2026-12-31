@@ -126,12 +126,47 @@ window.PhysicsComicArtwork2027={
     "alt": "A bob moves in a horizontal circle on a tilted string, with tension up toward the pivot and weight down; equations resolve the components.",
     "sha256": "786ddc8fb955c36145d2f654ba55f8d7946f8971e58ad32c69634ad1766f1322"
   },
+  "y12-t1-w05-l3": {
+    "file": "y12-t1-w05-l3.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Banked car and turning aircraft front-view diagrams with tilted inward normal or lift and vertical weight; ideal bank angle model tan theta equals speed squared divided by radius times gravitational field strength.",
+    "sha256": "c547fa2c9f25501792e4c26dd9740c3444f4dd9dae38c2b9870ad0b8383db060"
+  },
   "y12-t1-w05-l4": {
     "file": "y12-t1-w05-l4.webp",
     "width": 1122,
     "height": 1402,
     "alt": "A circular-motion apparatus, repeated timing, controlled variables, and a plot of force against squared speed, with gradient mass divided by radius.",
     "sha256": "8526d7693bf9e9a71d2347142640aaa629b8d440b87b74a326e986628296be29"
+  },
+  "y12-t1-w06-l1": {
+    "file": "y12-t1-w06-l1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A vertical circle with force diagrams at the top and bottom; tension points inward and weight points down, so the inward radial equation changes with position.",
+    "sha256": "432ba9741ff1fa688a68c7406cd22c1595e921d8a74528544c3b3e5e90f079bd"
+  },
+  "y12-t1-w06-l2": {
+    "file": "y12-t1-w06-l2.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A rider on a vertical loop compares normal contact force at the top and bottom; at weightlessness the normal force is zero, but gravity remains.",
+    "sha256": "84769c910e11a3cd08834a0f2af9589167cf334b3e759a87516d5dea6319d707"
+  },
+  "y12-t1-w06-l3": {
+    "file": "y12-t1-w06-l3.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "At the top of a vertical circle gravitational potential energy increases and kinetic energy decreases, with constant total mechanical energy when losses are negligible.",
+    "sha256": "44905444d2f6430e69ac9aa703dea635b157f53d9ee8ab98a77a737c0f646012"
+  },
+  "y12-t1-w06-l4": {
+    "file": "y12-t1-w06-l4.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Minimum-speed vertical circle: at the top a string has zero tension and gravity provides the radial force; energy conservation gives the corresponding bottom speed for the ideal string model.",
+    "sha256": "c8a16dd40eafb657c0dd782fca2e12c730d93d8127197960936afe82df36925f"
   },
   "y12-t1-w09-l1": {
     "file": "y12-t1-w09-l1.webp",
