@@ -1,0 +1,1081 @@
+{
+  "Physics ATAR|12|y12-t2-w05-l1": [
+    {
+      "type": "Diagram interpretation",
+      "title": "Choose a pivot to eliminate an unknown reaction",
+      "question": "A 3.00 m uniform horizontal beam of weight 180 N rests on supports at both ends. An extra 240 N load acts 1.00 m from the left support. Find the right and left reactions.",
+      "steps": [
+        {
+          "explanation": "Use an upward reaction at each end and downward forces at beam midpoint and load. Choose left support as pivot; its reaction has zero moment arm.",
+          "equation": null
+        },
+        {
+          "explanation": "Take anticlockwise as positive and use moments.",
+          "equation": "R_R × 3.00 − 180 × 1.50 − 240 × 1.00 = 0"
+        },
+        {
+          "explanation": "Solve and then use vertical force equilibrium.",
+          "equation": "R_R = 510 / 3.00 = 170 N; R_L = 180 + 240 − 170 = 250 N"
+        }
+      ],
+      "answer": "Right reaction 170 N up; left reaction 250 N up.",
+      "check": "The two reactions sum to 420 N; the load is closer to the left, so left reaction is greater."
+    },
+    {
+      "type": "Angle and torque",
+      "title": "Calculate torque from an inclined applied force",
+      "question": "A mechanic applies a 120 N force at the end of a 0.350 m handle; the angle between handle from pivot and force is 40.0°. Find torque magnitude and compare with perpendicular force.",
+      "steps": [
+        {
+          "explanation": "Only the perpendicular component contributes to torque.",
+          "equation": "F_perp = 120 sin(40.0°) = 77.13 N"
+        },
+        {
+          "explanation": "Multiply by the distance from pivot.",
+          "equation": "τ = 0.350 × 77.13 = 26.996 N m"
+        },
+        {
+          "explanation": "A perpendicular force gives the maximum torque for the same lever arm.",
+          "equation": "τ_max = 0.350 × 120 = 42.0 N m"
+        }
+      ],
+      "answer": "27.0 N m; maximum 42.0 N m.",
+      "check": "Use sine of the angle between force and radius vector, not automatically cosine."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find unknown load position from support reactions",
+      "question": "A uniform 4.00 m beam weighs 400 N. A 600 N crate is at unknown position x from left support. Left and right reactions are 350 N and 650 N. Find x.",
+      "steps": [
+        {
+          "explanation": "Use left pivot and balance moments. Beam weight acts at 2.00 m.",
+          "equation": "650 × 4.00 = 400 × 2.00 + 600x"
+        },
+        {
+          "explanation": "Solve the linear equation.",
+          "equation": "x = (2600 − 800) / 600 = 3.00 m"
+        }
+      ],
+      "answer": "Crate is 3.00 m from left support.",
+      "check": "Reactions total 1000 N; x is inside the beam and closer to the greater reaction."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Explain why torque balance alone is insufficient",
+      "question": "A light beam has two equal 90 N downward forces, one each 0.50 m on opposite sides of its centre. A student says the object must be in static equilibrium because net torque about centre is zero.",
+      "steps": [
+        {
+          "explanation": "The equal downward forces produce opposite-sign torques of equal magnitude around the midpoint.",
+          "equation": "Στ = +90 × 0.50 − 90 × 0.50 = 0"
+        },
+        {
+          "explanation": "But vertical force sum is not zero; the beam would accelerate downward if unsupported.",
+          "equation": "ΣF_y = −90 − 90 = −180 N"
+        },
+        {
+          "explanation": "Static equilibrium needs zero resultant force and zero resultant torque, plus initial rest. A 180 N upward force through the centre would balance both conditions in this idealised model.",
+          "equation": null
+        }
+      ],
+      "answer": "Torque equilibrium alone is not sufficient; total force is 180 N down.",
+      "check": "Check horizontal and vertical forces as well as moments."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Hinged sign with angled cable",
+      "question": "A uniform horizontal sign support of length 2.00 m has weight 160 N and is hinged to a wall at left. A 240 N sign hangs at its outer end. A cable attached at the outer end rises towards the wall at 30.0° above horizontal.",
+      "steps": [
+        {
+          "explanation": "(a) Hinge at x=0 has horizontal and vertical reactions. Beam weight downward at x=1.00 m, sign weight downward at x=2.00 m; cable pulls up and left at x=2.00 m. Choose hinge as origin.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Moment from horizontal cable component vanishes because its line of action follows beam.",
+          "equation": "(T sin(30.0°)) × 2.00 = 160 × 1.00 + 240 × 2.00"
+        },
+        {
+          "explanation": "Solve for tension.",
+          "equation": "T = 640 / (2.00 × 0.500) = 640 N"
+        },
+        {
+          "explanation": "(c) Cable horizontal pull left is T cos30°; hinge acts right.",
+          "equation": "H_x = 640 cos(30.0°) = 554.26 N"
+        },
+        {
+          "explanation": "Vertical balance with upward positive.",
+          "equation": "H_y + 640 sin(30.0°) − 160 − 240 = 0; H_y = +80.0 N"
+        }
+      ],
+      "answer": "T=640 N; hinge 554 N right and 80.0 N up.",
+      "check": "Vertical upward forces total 400 N; moments about hinge balance.",
+      "parts": [
+        {
+          "prompt": "Draw/describe the complete force diagram and identify pivot.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate tension.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate horizontal and vertical hinge force components.",
+          "marks": 4
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One hinge components; one correct two weights and positions; one cable direction/hinge pivot."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One perpendicular component; one moment balance; one value."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One horizontal equation and result; one vertical equation and signed result."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two-support beam with overhang",
+      "question": "A uniform beam of length 5.00 m and weight 300 N is supported at x=0 and x=3.50 m. An additional 420 N load is hung at x=4.50 m.",
+      "steps": [
+        {
+          "explanation": "(a) Take moments around left support; uniform beam weight acts at x=2.50.",
+          "equation": "R_R × 3.50 = 300 × 2.50 + 420 × 4.50; R_R = 754.286 N"
+        },
+        {
+          "explanation": "Apply vertical balance.",
+          "equation": "R_L = 300 + 420 − 754.286 = −34.286 N"
+        },
+        {
+          "explanation": "(b) The negative left reaction means equilibrium would require a downward holding force at left; a free contact cannot exert it. Beam would start lifting there.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) At threshold left reaction is zero. Right pivot makes beam weight and load moments opposite.",
+          "equation": "300 × (3.50 − 2.50) = W × (4.50 − 3.50); W = 300 N"
+        }
+      ],
+      "answer": "R_R=754 N up; required R_L=34.3 N down; maximum freely supported extra load 300 N.",
+      "check": "At threshold, right support carries all 600 N.",
+      "parts": [
+        {
+          "prompt": "Calculate the two vertical support reactions.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain the physical meaning of the sign of the left reaction.",
+          "marks": 2
+        },
+        {
+          "prompt": "If the left support cannot pull down, determine maximum allowed load at x=4.50 m before lifting.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One moment equation; right reaction; one force equation; left signed reaction."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One directional interpretation; one support-contact limitation."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One zero-left condition; one moment equation about right support; one maximum load."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Find the centre of mass and suspension position",
+      "question": "A light 2.40 m rod has point masses 2.00 kg at x=0, 5.00 kg at x=0.800 m and 3.00 kg at x=2.40 m from its left end. Take g=9.81 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Total mass 10.0 kg. Weighted positions determine the balance point.",
+          "equation": "x_CM = (2.00 × 0 + 5.00 × 0.800 + 3.00 × 2.40) / 10.0 = 1.12 m"
+        },
+        {
+          "explanation": "(b) One vertical support balances total weight.",
+          "equation": "R = 10.0 × 9.81 = 98.1 N"
+        },
+        {
+          "explanation": "(c) Equivalent total weight acts at x=1.12 m; displacement from support is +0.220 m. Weight acts downward, giving clockwise torque.",
+          "equation": "τ = −98.1 × 0.220 = −21.582 N m"
+        }
+      ],
+      "answer": "Centre of mass 1.12 m from left; support 98.1 N up; net torque 21.6 N m clockwise.",
+      "check": "The centre of mass lies within the range of mass positions.",
+      "parts": [
+        {
+          "prompt": "Determine the centre of mass position.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine support force if hung at centre of mass.",
+          "marks": 2
+        },
+        {
+          "prompt": "If instead a single vertical support is at x=0.900 m and the rod starts horizontal, calculate initial net torque about it and state rotation direction.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One weighted-average equation; one substitution; one position."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One weight equation; one force."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One signed moment equation; one magnitude; one direction."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w05-l2": [
+    {
+      "type": "Force identification",
+      "title": "Distinguish centripetal force from an extra force",
+      "question": "A ball moves in a horizontal circle attached to a string on a smooth horizontal table. Draw/describe all real forces, explaining what provides centripetal acceleration.",
+      "steps": [
+        {
+          "explanation": "Vertically, weight acts downward and normal force upward; they balance if no vertical acceleration.",
+          "equation": null
+        },
+        {
+          "explanation": "Horizontally, string tension points towards the centre.",
+          "equation": null
+        },
+        {
+          "explanation": "The inward resultant force is called centripetal force; it is not an additional force.",
+          "equation": "T = mv² / r"
+        }
+      ],
+      "answer": "The string tension supplies the centripetal force.",
+      "check": "Do not add a separate centripetal arrow to the free-body diagram."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Calculate period, speed and radial acceleration",
+      "question": "A disk travels in a circular path radius 0.750 m, completing 30.0 revolutions in 18.0 s. Find its frequency, period, speed and centripetal acceleration.",
+      "steps": [
+        {
+          "explanation": "Frequency counts revolutions per second.",
+          "equation": "f = 30.0 / 18.0 = 1.6667 Hz; T = 1/f = 0.600 s"
+        },
+        {
+          "explanation": "Find tangential speed from travel per revolution and time.",
+          "equation": "v = 2π × 0.750 / 0.600 = 7.85398 m/s"
+        },
+        {
+          "explanation": "Acceleration points to centre and depends on square speed.",
+          "equation": "a_c = (7.85398)² / 0.750 = 82.2467 m/s²"
+        }
+      ],
+      "answer": "f=1.67 Hz; T=0.600 s; v=7.85 m/s; a_c=82.2 m/s² inward.",
+      "check": "Speed can be constant even though velocity changes direction."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find maximum speed before friction fails",
+      "question": "A 1100 kg vehicle turns on a level road radius 36.0 m. Static friction coefficient 0.700. With g=9.81 m/s², find maximum ideal no-skid speed.",
+      "steps": [
+        {
+          "explanation": "No vertical acceleration, N=mg. Static friction inward supplies the centripetal force and cannot exceed μ_s N.",
+          "equation": null
+        },
+        {
+          "explanation": "At limiting speed equate maximum friction and required inward force.",
+          "equation": "μ_s mg = mv² / r"
+        },
+        {
+          "explanation": "Cancel mass, solve and convert to km/h.",
+          "equation": "v_max = √(0.700 × 9.81 × 36.0) = 15.723 m/s = 56.6 km/h"
+        }
+      ],
+      "answer": "15.7 m/s (56.6 km/h) in the simplified model.",
+      "check": "Maximum static friction is not the actual friction at every speed."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Determine mass from force versus speed-squared graph",
+      "question": "A rotating object moves at constant radius 0.500 m. A plot of measured inward force against v² is linear through the origin with gradient 1.80 kg/m. Find the object's mass.",
+      "steps": [
+        {
+          "explanation": "Rewrite force relation as straight line.",
+          "equation": "F = (m/r)v²"
+        },
+        {
+          "explanation": "Gradient equals mass divided by radius.",
+          "equation": "m = gradient × r = 1.80 × 0.500 = 0.900 kg"
+        }
+      ],
+      "answer": "Mass 0.900 kg.",
+      "check": "Units of slope times radius simplify to kg."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Vehicle motion on a banked track",
+      "question": "A vehicle travels around a frictionless banked circular track of radius 48.0 m, banked at 20.0° to horizontal. g=9.81 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Weight acts down; normal force perpendicular to the bank points up and inward. Vertical component N cosθ, inward N sinθ.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Resolve equations for steady horizontal circular motion.",
+          "equation": "N cosθ = mg; N sinθ = mv²/r"
+        },
+        {
+          "explanation": "Divide to eliminate N and m.",
+          "equation": "tanθ = v²/(rg); v = √(rg tanθ)"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "v = √(48.0 × 9.81 × tan(20.0°)) = 13.091 m/s"
+        },
+        {
+          "explanation": "(c) Higher speed requires a greater inward resultant acceleration than this frictionless balance supplies. The vehicle tends to move outward/up the bank relative to the ideal path.",
+          "equation": null
+        }
+      ],
+      "answer": "Ideal speed 13.1 m/s, about 47.1 km/h.",
+      "check": "At zero bank angle the frictionless ideal speed tends to zero.",
+      "parts": [
+        {
+          "prompt": "Describe the real forces and resolve normal force into vertical and horizontal components.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the ideal speed.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain what happens if the vehicle travels faster with no friction.",
+          "marks": 2
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One weight and normal; one vertical component; one inward component."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One vertical balance; one inward force equation; one derived relation; one result."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One inward acceleration deficiency; one tendency to slide outward/up the bank."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Tension through a vertical circular path",
+      "question": "A 0.250 kg ball on a 0.900 m string is swung through a vertical circle in two separate trials. In trial A its instantaneous speed at the bottom is 5.50 m/s. In trial B its instantaneous speed at the top is 3.50 m/s. Analyse the two measurements independently. g=9.81 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) At bottom centre is above ball. Tension upward, weight down.",
+          "equation": "T_b − mg = mv_b²/r; T_b = 0.250 × 5.50² / 0.900 + 0.250 × 9.81 = 10.8553 N"
+        },
+        {
+          "explanation": "(b) At top both weight and tension point towards centre downward.",
+          "equation": "T_t + mg = mv_t²/r; T_t = 0.250 × 3.50² / 0.900 − 0.250 × 9.81 = 0.95028 N"
+        },
+        {
+          "explanation": "(c) String can pull but not push. Tension just zero gives gravity alone providing inward acceleration.",
+          "equation": "mg = mv_min²/r; v_min = √(9.81 × 0.900) = 2.97136 m/s"
+        }
+      ],
+      "answer": "Bottom 10.9 N up; top 0.950 N down; minimum top speed 2.97 m/s.",
+      "check": "Trial B top speed 3.50 m/s exceeds the minimum, so positive tension is consistent. The two speeds are from separate trials and are not an energy-conservation pair.",
+      "parts": [
+        {
+          "prompt": "Calculate tension at bottom and show inward direction.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate tension at top.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine minimum top speed for string just taut and explain condition.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One downward weight and upward tension; one equation; one value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One inward force description; one equation; one value."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One zero-tension statement; one equation; one speed."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Conical pendulum",
+      "question": "A 0.400 kg bob on a string of length 1.25 m describes a steady horizontal circle with string making 35.0° to vertical. g=9.81 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Horizontal radius is horizontal projection of string.",
+          "equation": "r = 1.25 sin(35.0°) = 0.716971 m"
+        },
+        {
+          "explanation": "(b) Bob does not accelerate vertically.",
+          "equation": "T cos(35.0°) = mg; T = 0.400 × 9.81 / cos(35.0°) = 4.7903 N"
+        },
+        {
+          "explanation": "Horizontal component is inward.",
+          "equation": "F_c = T sin(35.0°) = 2.7476 N"
+        },
+        {
+          "explanation": "(c) Use inward force relation.",
+          "equation": "v = √(F_c r/m) = √(2.7476 × 0.716971 / 0.400) = 2.219 m/s"
+        },
+        {
+          "explanation": "Apply circular distance per revolution.",
+          "equation": "period = 2π × 0.716971 / 2.219 = 2.030 s"
+        }
+      ],
+      "answer": "r=0.717 m; T=4.79 N; F_c=2.75 N; v=2.22 m/s; period=2.03 s.",
+      "check": "Tension exceeds weight because only its vertical component balances weight.",
+      "parts": [
+        {
+          "prompt": "Calculate horizontal circle radius.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find tension and centripetal force.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find speed and period.",
+          "marks": 4
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One geometric expression; one value."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One vertical balance; one tension; one inward component; one force."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One speed relation; one value; one period relation; one value."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w05-l3": [
+    {
+      "type": "Formula selection",
+      "title": "Compare projectiles on planets with different gravity",
+      "question": "A projectile is fired horizontally at 18.0 m/s from a 20.0 m cliff. Planet A has g=8.00 m/s² and planet B g=2.00 m/s². Ignore drag. Compare flight times and horizontal ranges.",
+      "steps": [
+        {
+          "explanation": "Horizontal launch means initial vertical velocity zero. Choose downward positive for fall equation.",
+          "equation": "h = ½gt²; t = √(2h/g)"
+        },
+        {
+          "explanation": "Calculate A.",
+          "equation": "t_A = √(40.0 / 8.00) = 2.2361 s; R_A = 18.0 × 2.2361 = 40.249 m"
+        },
+        {
+          "explanation": "Calculate B.",
+          "equation": "t_B = √(40.0 / 2.00) = 4.4721 s; R_B = 18.0 × 4.4721 = 80.498 m"
+        }
+      ],
+      "answer": "A: 2.24 s and 40.2 m; B: 4.47 s and 80.5 m.",
+      "check": "Quartering gravity doubles flight time for the same drop and doubles the range."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Find acceleration from vertical-velocity data",
+      "question": "Upward positive. A projectile's measured vertical velocity is +16.0 m/s at t=0, +7.00 m/s at t=1.00 s, −2.00 m/s at t=2.00 s. Ignore drag. Infer gravitational acceleration and time to apex.",
+      "steps": [
+        {
+          "explanation": "A straight-line velocity-time graph has gradient acceleration.",
+          "equation": "a_y = (−2.00 − 16.0) / (2.00 − 0) = −9.00 m/s²"
+        },
+        {
+          "explanation": "At apex vertical velocity zero; solve v_y = u_y + a_yt.",
+          "equation": "0 = 16.0 − 9.00t; t = 1.7778 s"
+        }
+      ],
+      "answer": "Gravity 9.00 m/s² downward; apex at 1.78 s.",
+      "check": "Horizontal velocity need not be zero at the apex."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Correct the same-height range formula for a cliff launch",
+      "question": "A student proposes R=u²sin(2θ)/g for a projectile landing below its launch height. Explain the problem and give the correct general approach.",
+      "steps": [
+        {
+          "explanation": "The standard range expression assumes identical initial and final vertical positions and constant gravity without air resistance. The cliff violates the equal-height condition.",
+          "equation": null
+        },
+        {
+          "explanation": "Resolve initial velocity into horizontal and vertical components.",
+          "equation": "u_x = u cosθ; u_y = u sinθ"
+        },
+        {
+          "explanation": "Define vertical displacement negative for lower landing with upward positive. Solve the vertical equation for the physically relevant positive time.",
+          "equation": "Δy = u_y t − ½gt²"
+        },
+        {
+          "explanation": "Use that time in horizontal displacement. Horizontal acceleration is zero in the ideal model.",
+          "equation": "R = u_x t"
+        }
+      ],
+      "answer": "Solve vertical displacement for landing time first, then calculate horizontal distance.",
+      "check": "Discard negative mathematical roots that correspond to times before launch."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Determine surface gravity and planet mass from projectile data",
+      "question": "A horizontal projectile falls 18.0 m in 3.00 s near a spherical planet's surface. Planet radius is 3.50×10⁶ m. Find surface gravity and planet mass. G=6.67×10⁻¹¹ N m²/kg²; g assumed constant across fall.",
+      "steps": [
+        {
+          "explanation": "Initial vertical velocity is zero; use downward positive.",
+          "equation": "g = 2h / t² = 2 × 18.0 / 3.00² = 4.00 m/s²"
+        },
+        {
+          "explanation": "Use surface field relation at planet radius.",
+          "equation": "M = gR² / G = 4.00 × (3.50 × 10⁶)² / (6.67 × 10⁻¹¹) = 7.3463 × 10²³ kg"
+        }
+      ],
+      "answer": "g=4.00 m/s² downward; M=7.35×10²³ kg.",
+      "check": "The fall height is negligible relative to radius, supporting the constant-g approximation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Angled projectile landing below launch",
+      "question": "A rescue marker is launched from a platform 15.0 m above level ground at speed 20.0 m/s and angle 30.0° above horizontal. Ignore drag; g=9.81 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Choose right and up positive.",
+          "equation": "u_x = 20.0 cos(30.0°) = 17.3205 m/s; u_y = 20.0 sin(30.0°) = 10.0 m/s"
+        },
+        {
+          "explanation": "(b) At maximum height vertical velocity zero.",
+          "equation": "0 = 10.0² − 2 × 9.81 × Δy; Δy = 5.09684 m"
+        },
+        {
+          "explanation": "Maximum height from ground is 15.0 + 5.09684 = 20.0968 m.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Landing displacement relative to launch is −15.0 m.",
+          "equation": "−15.0 = 10.0t − 4.905t²"
+        },
+        {
+          "explanation": "Solve quadratic and take positive root.",
+          "equation": "t = (10.0 + √(100 + 2 × 9.81 × 15.0)) / 9.81 = 3.04353 s"
+        },
+        {
+          "explanation": "Horizontal speed is constant.",
+          "equation": "R = 17.3205 × 3.04353 = 52.7154 m"
+        },
+        {
+          "explanation": "(d) Calculate vertical impact velocity.",
+          "equation": "v_y = 10.0 − 9.81 × 3.04353 = −19.8570 m/s"
+        },
+        {
+          "explanation": "Combine components and find angle below horizontal.",
+          "equation": "v = √(17.3205² + 19.8570²) = 26.3496 m/s; θ = tan⁻¹(19.8570 / 17.3205) = 48.9°"
+        }
+      ],
+      "answer": "u_x=17.3 m/s, u_y=10.0 m/s; max height 20.1 m; t=3.04 s; R=52.7 m; impact 26.3 m/s at 48.9° below horizontal.",
+      "check": "Speed increases compared with launch because the landing height is lower.",
+      "parts": [
+        {
+          "prompt": "Resolve initial velocity into components.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine maximum height above ground.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find landing time and horizontal distance.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate landing velocity magnitude and direction.",
+          "marks": 3
+        }
+      ],
+      "marks": 12,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One horizontal; one vertical."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One vertical equation or equivalent method; one rise; one total height."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One vertical displacement equation; one positive root; one horizontal equation; one range."
+        },
+        {
+          "part": "d",
+          "marks": 3,
+          "criteria": "One vertical component; one magnitude; one angle/direction."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Find launch speed to clear a barrier",
+      "question": "A ball is fired horizontally from a roof 12.0 m above a landing surface. A wall top 6.00 m above the landing surface stands 14.0 m horizontally from launcher. g=9.81 m/s²; neglect drag.",
+      "steps": [
+        {
+          "explanation": "(a) The ball can drop at most 12.0−6.00=6.00 m before reaching the wall.",
+          "equation": "t_wall = √(2 × 6.00 / 9.81) = 1.1060 s"
+        },
+        {
+          "explanation": "(b) The ball reaches x=14.0 m at this time for the limiting idealised trajectory.",
+          "equation": "u_min = 14.0 / 1.1060 = 12.66 m/s"
+        },
+        {
+          "explanation": "For strict clearance or a finite-sized ball, choose a speed above this mathematical threshold.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Total fall height is 12.0 m.",
+          "equation": "t_ground = √(2 × 12.0 / 9.81) = 1.5641 s"
+        },
+        {
+          "explanation": "Horizontal range follows.",
+          "equation": "R = 12.66 × 1.5641 = 19.80 m"
+        }
+      ],
+      "answer": "Limiting speed 12.7 m/s; total flight time 1.56 s; range 19.8 m.",
+      "check": "Distance at touchdown exceeds wall position.",
+      "parts": [
+        {
+          "prompt": "Determine time to descend to wall-top height.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find minimum horizontal speed to just clear the ideal point barrier.",
+          "marks": 3
+        },
+        {
+          "prompt": "At this launch speed, determine range to the landing surface.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One height difference; one vertical equation; one time."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One relation; one calculation; one limiting interpretation."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One time equation; one total time; one range."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Infer surface projectile motion from orbit data",
+      "question": "A spherical nonrotating planet has radius 2.00×10⁶ m. A circular satellite at radius 4.00×10⁶ m experiences gravitational acceleration 1.50 m/s². A lab near the surface launches a small object vertically upwards at 12.0 m/s. Ignore local variation in g, air drag and rotation.",
+      "steps": [
+        {
+          "explanation": "(a) Field varies as reciprocal radius squared.",
+          "equation": "g_surface = 1.50 × (4.00 × 10⁶ / 2.00 × 10⁶)² = 6.00 m/s²"
+        },
+        {
+          "explanation": "(b) Circular acceleration equals gravity at orbit radius.",
+          "equation": "v_orbit = √(1.50 × 4.00 × 10⁶) = 2449.49 m/s"
+        },
+        {
+          "explanation": "(c) At top vertical velocity zero.",
+          "equation": "h_max = 12.0² / (2 × 6.00) = 12.0 m"
+        },
+        {
+          "explanation": "Time to apex is 12.0/6.00=2.00 s. Return to same height takes twice as long.",
+          "equation": "t_total = 2 × 12.0 / 6.00 = 4.00 s"
+        }
+      ],
+      "answer": "Surface g=6.00 m/s²; orbital speed 2.45 km/s; maximum rise 12.0 m; flight time 4.00 s.",
+      "check": "The projectile height is tiny relative to planetary radius.",
+      "parts": [
+        {
+          "prompt": "Determine surface gravity using proportionality.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find orbital speed of satellite.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate projectile maximum height above launch and time to return to launch height.",
+          "marks": 4
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One inverse-square principle; one correct radius ratio; one value."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One centripetal relation; one value."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One height equation and result; one time equation and result."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w05-l4": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Choose a frame before using the Lorentz factor",
+      "question": "Two fixed markers on Earth are passed by a moving astronaut. Identify which frame measures proper distance and which measures proper travel time.",
+      "steps": [
+        {
+          "explanation": "Marker separation is measured in their stationary frame (Earth), so this is proper length.",
+          "equation": null
+        },
+        {
+          "explanation": "Both passage events happen at the astronaut's position in the astronaut frame, so the astronaut's clock measures proper time.",
+          "equation": null
+        },
+        {
+          "explanation": "Earth measures longer coordinate time; astronaut measures shorter marker spacing. The same relative speed relates both descriptions.",
+          "equation": null
+        }
+      ],
+      "answer": "Earth measures proper marker length; astronaut measures proper time.",
+      "check": "The proper time and proper length need not belong to the same frame."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Infer speed from length contraction",
+      "question": "A spacecraft is 75.0 m long at rest and 45.0 m long in a laboratory frame along motion. Calculate the speed.",
+      "steps": [
+        {
+          "explanation": "Rest length is proper. Divide by measured length to determine gamma.",
+          "equation": "γ = 75.0 / 45.0 = 1.66667"
+        },
+        {
+          "explanation": "Rearrange gamma to obtain speed fraction.",
+          "equation": "v/c = √(1 − 1/1.66667²) = 0.800"
+        }
+      ],
+      "answer": "v=0.800c, or 2.40×10⁸ m/s.",
+      "check": "Contracted length is 60% of proper length, so gamma is reciprocal 0.600."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Reject superluminal addition",
+      "question": "A ship moves +0.55c relative to Earth and emits a probe at +0.65c relative to ship. A student's answer is 1.20c. Correct it.",
+      "steps": [
+        {
+          "explanation": "Input velocities are in different frames. Use the collinear relativistic velocity-addition formula.",
+          "equation": null
+        },
+        {
+          "explanation": "Substitute both signed speeds as fractions of c.",
+          "equation": "u/c = (0.55 + 0.65) / (1 + 0.55 × 0.65) = 1.20 / 1.3575 = 0.88398"
+        }
+      ],
+      "answer": "+0.884c, rather than 1.20c.",
+      "check": "The result is larger than either speed but below c."
+    },
+    {
+      "type": "Data analysis",
+      "title": "Interpret a graph of measured lifetime against gamma",
+      "question": "A student plots lab mean particle lifetime against Lorentz factor, getting a linear fit with gradient 2.40 μs and near-zero intercept. Explain the gradient and predict lifetime for gamma=4.20.",
+      "steps": [
+        {
+          "explanation": "Time dilation formula gives a direct proportionality.",
+          "equation": "τ_lab = γτ_0"
+        },
+        {
+          "explanation": "As gamma is dimensionless, the gradient is a time: proper mean lifetime 2.40 μs.",
+          "equation": null
+        },
+        {
+          "explanation": "Substitute gamma.",
+          "equation": "τ_lab = 4.20 × 2.40 = 10.08 μs"
+        }
+      ],
+      "answer": "Proper mean lifetime=2.40 μs; predicted lab lifetime=10.1 μs.",
+      "check": "The measured intercept should be consistent with zero within experimental uncertainty."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse relativistic travel between stations",
+      "question": "Two fixed stations are 180 km apart in their common inertial frame. A craft passes both at constant speed 0.960c, c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Convert distance and speed.",
+          "equation": "Δt = 180000 / (0.960 × 3.00 × 10⁸) = 6.250 × 10⁻⁴ s = 625 μs"
+        },
+        {
+          "explanation": "(b) The craft measures proper time on a single clock.",
+          "equation": "γ = 1 / √(1 − 0.960²) = 3.57143; Δτ = 625 / 3.57143 = 175 μs"
+        },
+        {
+          "explanation": "(c) In craft frame moving station separation is contracted.",
+          "equation": "L = 180000 / 3.57143 = 50400 m"
+        },
+        {
+          "explanation": "Calculate passing interval using this distance.",
+          "equation": "Δτ = 50400 / (0.960 × 3.00 × 10⁸) = 175 μs"
+        },
+        {
+          "explanation": "(d) The station events occur at two different station positions; synchronised clocks in the station frame assign times to the events.",
+          "equation": null
+        }
+      ],
+      "answer": "Station time 625 μs; γ=3.57; craft time 175 μs; contracted separation 50.4 km.",
+      "check": "Both methods agree on proper time.",
+      "parts": [
+        {
+          "prompt": "Calculate station-frame travel time.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate Lorentz factor and craft proper time.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find station separation in craft frame and show the two results are consistent.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how station observers measure the coordinate time at different locations.",
+          "marks": 2
+        }
+      ],
+      "marks": 11,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One distance conversion; one speed/distance relation; one result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One gamma; one time equation; one value."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One length contraction; one time calculation; one consistency statement."
+        },
+        {
+          "part": "d",
+          "marks": 2,
+          "criteria": "One synchronised station clocks point; one stationary reference-frame point."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine survival of high-speed particles",
+      "question": "The supplied mean-lifetime model has survival fraction exp(−t/τ). A particle beam travels 1.80 km at 0.995c. Proper mean lifetime is 2.20 μs; c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Use constant particle speed.",
+          "equation": "t = 1800 / (0.995 × 3.00 × 10⁸) = 6.03015 μs"
+        },
+        {
+          "explanation": "Find gamma without rounding early.",
+          "equation": "γ = 1 / √(1 − 0.995²) = 10.0125"
+        },
+        {
+          "explanation": "(b) Moving mean lifetime is dilated in lab.",
+          "equation": "τ_lab = 10.0125 × 2.20 = 22.0275 μs"
+        },
+        {
+          "explanation": "Apply the supplied model.",
+          "equation": "P_rel = exp(−6.03015 / 22.0275) = 0.76052"
+        },
+        {
+          "explanation": "(c) A no-dilation calculation uses the rest lifetime in lab incorrectly.",
+          "equation": "P_class = exp(−6.03015 / 2.20) = 0.0645"
+        },
+        {
+          "explanation": "Relativistic lab mean lifetime is much longer, allowing many more particles to survive the same travel time.",
+          "equation": null
+        }
+      ],
+      "answer": "t=6.03 μs; γ=10.0; lab mean=22.0 μs; relativistic survival approximately 76.1%, no-dilation approximately 6.45%.",
+      "check": "Both probabilities are between zero and one; relativistic prediction is greater.",
+      "parts": [
+        {
+          "prompt": "Find lab travel time and gamma.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find lab mean lifetime and expected survival fraction.",
+          "marks": 4
+        },
+        {
+          "prompt": "Predict survival without dilation and explain the large difference.",
+          "marks": 3
+        }
+      ],
+      "marks": 11,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One distance conversion and time method; one time; one gamma expression; one gamma."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One dilation relation; one lifetime; one probability substitution; one probability."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One classical probability calculation; one comparative value; one time-dilation explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate a relativistic timing experiment",
+      "question": "Two identical clocks are compared against a common Earth reference. Clock A stays at higher gravitational potential, with modelled gain +25.0 μs/day. Clock B has the same gravitational contribution plus a kinematic loss −8.00 μs/day. They run for 4.00 reference days.",
+      "steps": [
+        {
+          "explanation": "(a) Multiply A rate by time.",
+          "equation": "Δt_A = +25.0 × 4.00 = +100 μs"
+        },
+        {
+          "explanation": "For B first add signed rates.",
+          "equation": "Δt_B = (25.0 − 8.00) × 4.00 = +68.0 μs"
+        },
+        {
+          "explanation": "(b) Take A minus B.",
+          "equation": "Δt_A − Δt_B = 100 − 68.0 = +32.0 μs"
+        },
+        {
+          "explanation": "The model gives both equal gravitational contribution, so the reading difference arises from B's negative kinematic term.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Convert B offset to seconds and multiply by c.",
+          "equation": "|Δr| = 3.00 × 10⁸ × 68.0 × 10⁻⁶ = 2.04 × 10⁴ m"
+        },
+        {
+          "explanation": "(d) Calibrate/synchronise clocks and hold reference potential constant; real clock comparisons include changing orbits, reference-frame conventions and other environmental effects not included.",
+          "equation": null
+        }
+      ],
+      "answer": "A ahead 100 μs; B ahead 68.0 μs; A ahead of B by 32.0 μs; B range-equivalent offset 20.4 km.",
+      "check": "The equivalent range offset is not necessarily the receiver's spatial position error.",
+      "parts": [
+        {
+          "prompt": "Calculate each clock's total offset relative to reference.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find difference in readings and explain the source.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the equivalent signal-distance offset for clock B.",
+          "marks": 2
+        },
+        {
+          "prompt": "State one control and one limitation of the simplified model.",
+          "marks": 2
+        }
+      ],
+      "marks": 11,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One A calculation and value; one B calculation and value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One subtraction; one signed result; one kinematic explanation."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One conversion/expression; one distance."
+        },
+        {
+          "part": "d",
+          "marks": 2,
+          "criteria": "One meaningful control; one model limitation."
+        }
+      ]
+    }
+  ]
+}
