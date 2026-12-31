@@ -576,5 +576,655 @@
       "answer": "The wider, lower-centre-of-mass object is generally more stable against tipping.",
       "check": "Stability also depends on direction of the disturbance and whether sliding occurs."
     }
+  ],
+  "Physics ATAR|12|y12-t1-w02-l1": [
+    {
+      "type": "Conceptual",
+      "title": "Static and translational equilibrium",
+      "question": "A trolley moves horizontally at constant velocity and a lamp hangs motionless. Which is in static equilibrium?",
+      "steps": [
+        {
+          "explanation": "Constant velocity means zero acceleration. Newton's second law gives zero resultant force.",
+          "equation": "ΣF = ma = 0"
+        },
+        {
+          "explanation": "The trolley is translationally balanced but moving, so it is not in static equilibrium.",
+          "equation": null
+        },
+        {
+          "explanation": "The motionless lamp has balanced forces and moments. It satisfies the rest condition, force balance and moment balance.",
+          "equation": null
+        }
+      ],
+      "answer": "Only the stationary lamp is in static equilibrium; both have translational equilibrium.",
+      "check": "Static equilibrium requires rest as well as zero net force and zero net torque."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find the torque of a force couple",
+      "question": "A board experiences 50 N right along its upper edge and 50 N left along its lower edge. Their lines of action are 0.24 m apart. Find resultant force and moment.",
+      "steps": [
+        {
+          "explanation": "Take right as positive. The two forces cancel translationally.",
+          "equation": "ΣF_x = 50 − 50 = 0 N"
+        },
+        {
+          "explanation": "Choose a pivot on the lower force's line of action. That force has zero moment arm, and the other force has a perpendicular arm of 0.24 m.",
+          "equation": "τ = 50 × 0.24 = 12 N·m"
+        },
+        {
+          "explanation": "The upper edge tends right while the lower edge tends left, giving clockwise rotation.",
+          "equation": null
+        }
+      ],
+      "answer": "Zero resultant force; 12 N·m clockwise couple.",
+      "check": "A couple's moment is independent of pivot location."
+    },
+    {
+      "type": "Explain / justify",
+      "title": "Zero moment does not guarantee equilibrium",
+      "question": "An unbalanced horizontal 80 N force acts through a block's centre of mass. Explain why its zero torque does not mean it is in equilibrium.",
+      "steps": [
+        {
+          "explanation": "The force passes through the chosen pivot, so its moment arm is zero.",
+          "equation": "τ = 80 × 0 = 0 N·m"
+        },
+        {
+          "explanation": "Its resultant horizontal force remains 80 N, so it causes horizontal acceleration.",
+          "equation": "a = 80 / m"
+        },
+        {
+          "explanation": "Only the moment condition holds. Static equilibrium requires translational balance too.",
+          "equation": null
+        }
+      ],
+      "answer": "The block is not in equilibrium because its resultant force is nonzero.",
+      "check": "Check horizontal, vertical and rotational balances independently."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Resolve forces for a stationary load",
+      "question": "A stationary 120 N load has an upward support and horizontal tie. An extra 50 N force acts 30° above the rightward horizontal. Find the support and tie forces.",
+      "steps": [
+        {
+          "explanation": "Choose right and up as positive. Resolve the angled force; its horizontal component is adjacent to the angle.",
+          "equation": "F_x = 50 cos(30°) = 43.3 N"
+        },
+        {
+          "explanation": "Its vertical component is opposite to the angle.",
+          "equation": "F_y = 50 sin(30°) = 25.0 N"
+        },
+        {
+          "explanation": "Horizontal equilibrium requires the tie to act left at 43.3 N.",
+          "equation": null
+        },
+        {
+          "explanation": "The vertical balance includes weight, support and the angled component.",
+          "equation": "N + 25.0 − 120 = 0"
+        },
+        {
+          "explanation": "Subtract 25.0 N from the total weight to get the upward support.",
+          "equation": "N = 120 − 25.0 = 95.0 N"
+        }
+      ],
+      "answer": "Tie 43.3 N left; support 95.0 N up.",
+      "check": "The angled force contributes to both horizontal and vertical balance."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Find support reactions using both balances",
+      "question": "A 5.0 m uniform beam weighing 250 N has supports A and B at its ends. A 400 N load acts at 1.5 m from A. Find both reactions.",
+      "steps": [
+        {
+          "explanation": "The beam weight acts at its midpoint, 2.5 m from A. Sketch both upward reactions and both downward loads.",
+          "equation": null
+        },
+        {
+          "explanation": "Take moments about A to eliminate its unknown force. Balance the clockwise and anticlockwise moments.",
+          "equation": "5.0 R_B = 250 × 2.5 + 400 × 1.5"
+        },
+        {
+          "explanation": "Solve for the right reaction.",
+          "equation": "R_B = (625 + 600) / 5.0 = 245 N"
+        },
+        {
+          "explanation": "Apply vertical force balance to determine the other reaction.",
+          "equation": "R_A = 250 + 400 − 245 = 405 N"
+        }
+      ],
+      "answer": "A = 405 N upward; B = 245 N upward.",
+      "check": "Both reactions total 650 N, equal to the downward weight."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Recognise loss of contact",
+      "question": "A light 2.0 m beam rests on supports at x = 0 and x = 1.5 m. A 90 N load acts at x = 2.0 m. Find and interpret both reactions.",
+      "steps": [
+        {
+          "explanation": "Take moments about A to remove the unknown reaction A.",
+          "equation": "1.5 R_B = 90 × 2.0"
+        },
+        {
+          "explanation": "Divide by the lever arm of B.",
+          "equation": "R_B = 180 / 1.5 = 120 N"
+        },
+        {
+          "explanation": "Apply vertical balance to find the signed left reaction.",
+          "equation": "R_A = 90 − 120 = −30 N"
+        },
+        {
+          "explanation": "A negative result means A must pull down. An unanchored resting support cannot exert this force; the assumed two-contact model is not viable.",
+          "equation": null
+        }
+      ],
+      "answer": "B = 120 N up; A would need 30 N down. Without an anchor the beam tips about B.",
+      "check": "A negative calculated support force must be checked against what its actual support can do."
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w02-l2": [
+    {
+      "type": "Direct calculation",
+      "title": "Find balancing position",
+      "question": "A 36.0 kg child sits 1.60 m left of a light seesaw pivot. A 48.0 kg child sits on the right. Find the balancing position.",
+      "steps": [
+        {
+          "explanation": "Their vertical weights produce opposite moments about the pivot; equate moment magnitudes.",
+          "equation": "36.0 g × 1.60 = 48.0 g × d"
+        },
+        {
+          "explanation": "The common factor g cancels, as both forces are weights.",
+          "equation": "36.0 × 1.60 = 48.0 × d"
+        },
+        {
+          "explanation": "Divide by the right child's mass.",
+          "equation": "d = 57.6 / 48.0 = 1.20 m"
+        }
+      ],
+      "answer": "1.20 m right of pivot.",
+      "check": "The heavier child sits closer to the pivot."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find an unknown mass",
+      "question": "A 54 kg child sits 1.25 m left of a light seesaw pivot. An unknown mass sits 2.25 m right. Find the mass.",
+      "steps": [
+        {
+          "explanation": "Write the moments of the two weights and cancel the shared gravitational acceleration.",
+          "equation": "54 × 1.25 = m × 2.25"
+        },
+        {
+          "explanation": "Isolate the unknown mass by dividing both sides by 2.25 m.",
+          "equation": "m = (54 × 1.25) / 2.25"
+        },
+        {
+          "explanation": "Evaluate with the given distances.",
+          "equation": "m = 30.0 kg"
+        }
+      ],
+      "answer": "30 kg.",
+      "check": "This assumes the beam's own weight produces no moment about the chosen pivot."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Include a centred beam's weight",
+      "question": "A uniform 18 kg seesaw pivots at its midpoint. A 30 kg child is 1.8 m to the left; a 45 kg child sits right. Find balancing distance and support reaction.",
+      "steps": [
+        {
+          "explanation": "The beam weight acts through the pivot and has zero torque. Balance the two children's moments.",
+          "equation": "30 × 1.8 = 45 × d"
+        },
+        {
+          "explanation": "Find the balancing position.",
+          "equation": "d = 54 / 45 = 1.20 m"
+        },
+        {
+          "explanation": "For vertical balance, the support carries both children and beam, even though beam torque is zero.",
+          "equation": "R = (30 + 45 + 18) × 9.80 = 911.4 N"
+        }
+      ],
+      "answer": "1.20 m to the right; approximately 911 N upward.",
+      "check": "Zero torque from beam weight does not mean zero beam weight."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Include off-centre beam weight",
+      "question": "A uniform 4.0 m beam of mass 20 kg pivots 1.5 m from its left end. A 40 kg child sits at the left end; a 30 kg child sits right of pivot. Find right position and reaction.",
+      "steps": [
+        {
+          "explanation": "The beam centre is at x = 2.0 m, so its moment arm is 0.50 m to the right of pivot.",
+          "equation": null
+        },
+        {
+          "explanation": "The left child's moment is anticlockwise; beam weight and right child's weight are clockwise. Cancel the common g.",
+          "equation": "40 × 1.5 = 20 × 0.50 + 30 × d"
+        },
+        {
+          "explanation": "Subtract the beam moment contribution before dividing by mass.",
+          "equation": "d = (60 − 10) / 30 = 1.67 m"
+        },
+        {
+          "explanation": "Calculate the vertical reaction from the total mass.",
+          "equation": "R = (40 + 30 + 20) × 9.80 = 882 N"
+        }
+      ],
+      "answer": "1.67 m right of the pivot; 882 N upward.",
+      "check": "The required seat position is 3.17 m from the left end and fits on the beam."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Locate a movable pivot",
+      "question": "A uniform 6.0 m beam of mass 24 kg carries a 36 kg load at x = 1.0 m and 12 kg load at x = 5.0 m. Where should a single pivot be placed, and what reaction does it supply?",
+      "steps": [
+        {
+          "explanation": "Take the left end as origin. The beam's own mass acts at its midpoint x = 3.0 m.",
+          "equation": null
+        },
+        {
+          "explanation": "Sum masses multiplied by their positions.",
+          "equation": "Σmx = 24 × 3.0 + 36 × 1.0 + 12 × 5.0 = 168 kg·m"
+        },
+        {
+          "explanation": "Divide by total mass for the combined centre of mass. At this point the weight's moment is zero.",
+          "equation": "x_cm = 168 / (24 + 36 + 12) = 2.33 m"
+        },
+        {
+          "explanation": "Calculate the support reaction, equal to total weight.",
+          "equation": "R = 72 × 9.80 = 705.6 N"
+        }
+      ],
+      "answer": "Pivot 2.33 m from the left end; reaction approximately 706 N upward.",
+      "check": "As the heavier added mass is to the left, the combined centre is left of the beam midpoint."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Balance with an angled cable",
+      "question": "A light horizontal beam is pivoted at its centre. A 90 N load acts 0.80 m left. A cable 1.20 m right pulls down-left at 30° below horizontal. Find cable tension and components of pivot reaction.",
+      "steps": [
+        {
+          "explanation": "The downward cable component creates clockwise moment. Its horizontal component acts along the beam and creates no torque.",
+          "equation": null
+        },
+        {
+          "explanation": "Equate clockwise and anticlockwise moments.",
+          "equation": "90 × 0.80 = 1.20 T sin(30°)"
+        },
+        {
+          "explanation": "Isolate the full tension rather than only its perpendicular component.",
+          "equation": "T = 72 / (1.20 sin(30°)) = 120 N"
+        },
+        {
+          "explanation": "The horizontal reaction acts right to cancel the cable's leftward component.",
+          "equation": "R_x = 120 cos(30°) = 104 N"
+        },
+        {
+          "explanation": "The upward reaction balances both downward forces.",
+          "equation": "R_y = 90 + 120 sin(30°) = 150 N"
+        }
+      ],
+      "answer": "Tension 120 N; pivot reaction 104 N right and 150 N up.",
+      "check": "Use only the perpendicular component for torque, but both components for force balance."
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w02-l3": [
+    {
+      "type": "Diagram",
+      "title": "Identify pin, roller and fixed supports",
+      "question": "Draw the supports' reaction forces for a horizontal bridge with a pin at A and frictionless roller at B, and for a cantilever fixed to a wall.",
+      "steps": [
+        {
+          "explanation": "An ideal pin can supply horizontal and vertical forces but permits rotation, so it cannot exert an independent reaction moment.",
+          "equation": null
+        },
+        {
+          "explanation": "A frictionless roller on a horizontal surface supplies a vertical normal reaction only.",
+          "equation": null
+        },
+        {
+          "explanation": "A fixed support can supply horizontal and vertical reactions and an independent reaction moment. Draw a curved arrow for this moment.",
+          "equation": null
+        },
+        {
+          "explanation": "Add all applied loads and the beam's own weight at the actual positions.",
+          "equation": null
+        }
+      ],
+      "answer": "Pin: two reaction forces. Roller: vertical normal. Fixed support: two forces and a moment.",
+      "check": "Choose the support model from the physical connection, not convenience."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Simply supported bridge with multiple loads",
+      "question": "An 8.0 m uniform beam weighs 800 N. Loads of 1200 N and 600 N act at 2.0 m and 6.0 m from support A. Find end reactions A and B.",
+      "steps": [
+        {
+          "explanation": "Draw beam weight at 4.0 m, the two loads and the two upward reactions.",
+          "equation": null
+        },
+        {
+          "explanation": "Take moments about A, removing the unknown A reaction.",
+          "equation": "8.0 R_B = 800 × 4.0 + 1200 × 2.0 + 600 × 6.0"
+        },
+        {
+          "explanation": "Sum the clockwise moments and divide by span.",
+          "equation": "R_B = 9200 / 8.0 = 1150 N"
+        },
+        {
+          "explanation": "Use vertical balance for the left reaction.",
+          "equation": "R_A = 800 + 1200 + 600 − 1150 = 1450 N"
+        }
+      ],
+      "answer": "A = 1450 N; B = 1150 N upward.",
+      "check": "They sum to 2600 N, the total downward load."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Overhanging beam and uplift",
+      "question": "A 5.0 m uniform beam weighs 200 N and has supports at x = 0 and 4.0 m. A 400 N load is at x = 5.0 m. Find the reactions.",
+      "steps": [
+        {
+          "explanation": "Beam weight acts at x = 2.5 m; the point load lies outside span B.",
+          "equation": null
+        },
+        {
+          "explanation": "Take moments about A.",
+          "equation": "4.0 R_B = 200 × 2.5 + 400 × 5.0"
+        },
+        {
+          "explanation": "Solve for B.",
+          "equation": "R_B = 2500 / 4.0 = 625 N"
+        },
+        {
+          "explanation": "Apply vertical balance.",
+          "equation": "R_A = 200 + 400 − 625 = −25 N"
+        },
+        {
+          "explanation": "A would need to exert a downward pull. A contact-only support cannot do that, so contact is lost.",
+          "equation": null
+        }
+      ],
+      "answer": "B = 625 N up; A would need 25 N down. The contact-only beam tips.",
+      "check": "A negative reaction may show that assumed support/contact is impossible."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Fixed-end cantilever",
+      "question": "A 2.4 m uniform balcony weighing 600 N is fixed horizontally to a wall. A 500 N planter is 1.8 m from the wall. Find the wall force and moment.",
+      "steps": [
+        {
+          "explanation": "The balcony weight acts 1.2 m from the wall. Both weights are vertical, so no horizontal force is required.",
+          "equation": null
+        },
+        {
+          "explanation": "The upward reaction equals total downward force.",
+          "equation": "R_y = 600 + 500 = 1100 N"
+        },
+        {
+          "explanation": "The weights create clockwise moments about the wall; the fixed support provides an equal opposite moment.",
+          "equation": "M_wall = 600 × 1.2 + 500 × 1.8 = 1620 N·m"
+        }
+      ],
+      "answer": "1100 N upward; 1620 N·m anticlockwise.",
+      "check": "A reaction moment is not a force and has different units."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find load position",
+      "question": "In an ideal model a 2.0 m uniform cantilever weighs 300 N and has a stipulated 1000 N·m reaction-moment limit. A downward 400 N load is added. Find the greatest distance from wall.",
+      "steps": [
+        {
+          "explanation": "Beam weight acts at its midpoint 1.0 m from wall; let load distance be d.",
+          "equation": null
+        },
+        {
+          "explanation": "At the stipulated limit set the total clockwise moment equal to the reaction moment.",
+          "equation": "300 × 1.0 + 400d = 1000"
+        },
+        {
+          "explanation": "Subtract the beam moment and then divide by the load.",
+          "equation": "d = (1000 − 300) / 400 = 1.75 m"
+        }
+      ],
+      "answer": "1.75 m in the idealised model.",
+      "check": "This classroom torque calculation is not a real structural safety assessment."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Hinged beam with a supporting cable",
+      "question": "A 3.0 m horizontal beam weighs 300 N and is hinged to a wall. A 450 N load acts 2.0 m from the hinge. A cable at its free end pulls toward the wall 40° above the beam. Find tension and hinge components.",
+      "steps": [
+        {
+          "explanation": "Take moments about hinge. Only cable's upward component produces a moment; beam weight acts 1.5 m from hinge.",
+          "equation": null
+        },
+        {
+          "explanation": "Write torque balance.",
+          "equation": "3.0 T sin(40°) = 300 × 1.5 + 450 × 2.0"
+        },
+        {
+          "explanation": "Find the cable tension, retaining calculator precision.",
+          "equation": "T = 1350 / (3.0 sin(40°)) = 700 N"
+        },
+        {
+          "explanation": "The hinge pushes right to cancel the leftward tension component.",
+          "equation": "R_x = 700 cos(40°) = 536 N"
+        },
+        {
+          "explanation": "The torque equation gives the upward component 450 N. Balance the remaining vertical forces.",
+          "equation": "R_y = 300 + 450 − 450 = 300 N"
+        }
+      ],
+      "answer": "Tension approximately 700 N; hinge 536 N right and 300 N up.",
+      "check": "An ideal hinge has no independent reaction moment; the cable balances rotation."
+    },
+    {
+      "type": "Graph / data",
+      "title": "Moving load versus support reaction",
+      "question": "A light 6.0 m beam carries a 900 N moving load at position x from A. Determine the gradient of a graph of reaction at B versus x, then find both reactions when x = 4.0 m.",
+      "steps": [
+        {
+          "explanation": "Taking moments about A gives a relation in x.",
+          "equation": "6.0 R_B = 900x"
+        },
+        {
+          "explanation": "Divide by 6.0 m.",
+          "equation": "R_B = 150x"
+        },
+        {
+          "explanation": "The graph rises linearly from the origin; its gradient is 150 N/m.",
+          "equation": null
+        },
+        {
+          "explanation": "Substitute the position.",
+          "equation": "R_B = 150 × 4.0 = 600 N"
+        },
+        {
+          "explanation": "Determine the remaining reaction using force balance.",
+          "equation": "R_A = 900 − 600 = 300 N"
+        }
+      ],
+      "answer": "Gradient 150 N/m; A = 300 N, B = 600 N upward.",
+      "check": "At x = 0, A takes all load; at x = 6 m, B takes all load."
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w02-l4": [
+    {
+      "type": "Direct calculation",
+      "title": "Symmetric cable tension",
+      "question": "A 420 N sign hangs from two cables, each at 35° above horizontal. Find the two tensions.",
+      "steps": [
+        {
+          "explanation": "Draw weight down and tensions towards anchors. Symmetry means equal tensions with cancelling horizontal components.",
+          "equation": null
+        },
+        {
+          "explanation": "Balance vertical components.",
+          "equation": "2T sin(35°) = 420"
+        },
+        {
+          "explanation": "Divide by twice the sine to find full cable tension.",
+          "equation": "T = 420 / (2 sin(35°)) = 366 N"
+        }
+      ],
+      "answer": "366 N in each cable.",
+      "check": "Each vertical component is 210 N, less than the full tension."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find the cable angle",
+      "question": "Two identical cables each have a tension of 400 N and support a 500 N load. Find their common angle above horizontal.",
+      "steps": [
+        {
+          "explanation": "Vertical force balance equates the two upward components to weight.",
+          "equation": "2 × 400 sin(θ) = 500"
+        },
+        {
+          "explanation": "Divide by 800.",
+          "equation": "sin(θ) = 500 / 800 = 0.625"
+        },
+        {
+          "explanation": "Apply inverse sine in degree mode.",
+          "equation": "θ = 38.7°"
+        }
+      ],
+      "answer": "38.7° above horizontal.",
+      "check": "An impossible sine ratio greater than one indicates invalid model inputs."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Unequal cable tensions",
+      "question": "A 600 N load hangs from a knot. The left cable is at 40° and the right at 65° above horizontal. Find their tensions.",
+      "steps": [
+        {
+          "explanation": "Take right and up as positive, so horizontal components must balance.",
+          "equation": "T_L cos(40°) = T_R cos(65°)"
+        },
+        {
+          "explanation": "Rearrange for right tension.",
+          "equation": "T_R = (T_L cos(40°)) / cos(65°)"
+        },
+        {
+          "explanation": "Substitute this expression in vertical equilibrium.",
+          "equation": "T_L sin(40°) + T_R sin(65°) = 600"
+        },
+        {
+          "explanation": "Solving the resulting single-unknown equation using the sine addition identity gives the left tension.",
+          "equation": "T_L = (600 cos(65°)) / sin(105°) = 262.5 N"
+        },
+        {
+          "explanation": "Substitute the unrounded left tension in horizontal balance to obtain right tension.",
+          "equation": "T_R = (262.5 cos(40°)) / cos(65°) = 475.8 N"
+        }
+      ],
+      "answer": "Left 263 N; right 476 N approximately.",
+      "check": "The upward components are approximately 169 N and 431 N, summing to the stated 600 N weight."
+    },
+    {
+      "type": "Diagram / vector triangle",
+      "title": "Solve using the sine rule",
+      "question": "A 360 N load is supported by cables at 30° left and 45° right above horizontal. Use a force triangle to find both tensions.",
+      "steps": [
+        {
+          "explanation": "Draw the force vectors head-to-tail, forming a closed triangle: weight down, tensions up-left and up-right.",
+          "equation": null
+        },
+        {
+          "explanation": "The angle between cables at the knot is 105°. Its supplement, 75°, is opposite weight in the triangle. The sines of the angles opposite left and right tensions are cos 45° and cos 30°.",
+          "equation": null
+        },
+        {
+          "explanation": "Apply sine rule to the left tension.",
+          "equation": "T_L = (360 cos(45°)) / sin(75°) = 263.5 N"
+        },
+        {
+          "explanation": "Apply sine rule to the right tension.",
+          "equation": "T_R = (360 cos(30°)) / sin(75°) = 322.8 N"
+        }
+      ],
+      "answer": "Left approximately 264 N; right approximately 323 N.",
+      "check": "Use the actual interior angles of the force triangle."
+    },
+    {
+      "type": "Explain / justify",
+      "title": "Why shallow cables carry more tension",
+      "question": "Two symmetric cables support 200 N. Compare tension at 60° and 10° above horizontal and explain why it changes.",
+      "steps": [
+        {
+          "explanation": "Only vertical components support weight. A shallower cable contributes a smaller vertical component for the same tension.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate tension at 60°.",
+          "equation": "T_60 = 200 / (2 sin(60°)) = 115.5 N"
+        },
+        {
+          "explanation": "Repeat for 10°.",
+          "equation": "T_10 = 200 / (2 sin(10°)) = 575.9 N"
+        },
+        {
+          "explanation": "Compare the magnitudes.",
+          "equation": "575.9 / 115.5 ≈ 4.99"
+        }
+      ],
+      "answer": "The tension is about five times greater at 10°.",
+      "check": "Perfectly horizontal cables have zero vertical component and cannot support a vertical load in this ideal model."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Wall-mounted sign and cable",
+      "question": "A 2.0 m horizontal beam weighs 160 N, hinged at a wall. A 240 N sign acts 1.5 m away. A cable at the tip pulls toward wall at 50° above horizontal. Find tension and hinge reactions.",
+      "steps": [
+        {
+          "explanation": "The beam's weight acts 1.0 m from hinge. The sign and beam are not concurrent forces, so apply torque balance before force balance.",
+          "equation": null
+        },
+        {
+          "explanation": "Balance moments about hinge.",
+          "equation": "2.0 T sin(50°) = 160 × 1.0 + 240 × 1.5"
+        },
+        {
+          "explanation": "Solve for cable tension.",
+          "equation": "T = 520 / (2.0 sin(50°)) = 339.4 N"
+        },
+        {
+          "explanation": "Hinge reacts right to balance horizontal cable component.",
+          "equation": "R_x = 339.4 cos(50°) = 218.2 N"
+        },
+        {
+          "explanation": "Vertical cable component is 260 N from the moment equation. Balance total weight.",
+          "equation": "R_y = 160 + 240 − 260 = 140 N"
+        }
+      ],
+      "answer": "Tension 339 N; hinge components 218 N right, 140 N up.",
+      "check": "The hinge carries some weight, unlike a sign supported by two concurrent cables."
+    },
+    {
+      "type": "Graph / data",
+      "title": "Cable angle and stipulated tension limit",
+      "question": "In a classroom idealisation each of two symmetric cables has a stated 500 N tension limit. Determine maximum supported weight at angles 15°, 30°, 60° and describe the graph.",
+      "steps": [
+        {
+          "explanation": "Maximum weight is the sum of both upward components at the given tension limit.",
+          "equation": "W_max = 2 × 500 sin(θ)"
+        },
+        {
+          "explanation": "Evaluate for 15°.",
+          "equation": "W_15 = 1000 sin(15°) = 259 N"
+        },
+        {
+          "explanation": "Evaluate at 30°.",
+          "equation": "W_30 = 1000 sin(30°) = 500 N"
+        },
+        {
+          "explanation": "Evaluate at 60°.",
+          "equation": "W_60 = 1000 sin(60°) = 866 N"
+        },
+        {
+          "explanation": "A graph of maximum weight versus angle from zero to 90° is an increasing sine curve, flattening near 90°.",
+          "equation": null
+        }
+      ],
+      "answer": "259 N, 500 N and 866 N respectively; an increasing sine relationship.",
+      "check": "This ideal classroom calculation is not a recommendation for actual installations."
+    }
   ]
 }
