@@ -1,0 +1,772 @@
+{
+  "Physics ATAR|12|y12-t2-w07-l1": [
+    {
+      "type": "Assessment preparation",
+      "title": "Scheduled examination session",
+      "question": "This scheduled session is reserved for the school examination. How should a student prepare and review independently without accessing assessed content?",
+      "steps": [
+        {
+          "explanation": "Before the session, check the official school timetable, permitted equipment and any reading or writing times supplied by the teacher.",
+          "equation": null
+        },
+        {
+          "explanation": "Review formula conditions, SI conversions and common error checks in the Unit 3 Formula and Graph Revision and earlier worked examples. Use original practice questions, not a copy of the supervised paper.",
+          "equation": null
+        },
+        {
+          "explanation": "During the examination follow the teacher's instructions; after authorised feedback, identify error categories and practise similar independent questions from the review collection.",
+          "equation": null
+        }
+      ],
+      "answer": "Use original study examples and follow examination conditions. The supervised paper and its answers are not part of this collection.",
+      "check": "Confirm arrangements with the school rather than guessing date, duration or permitted aids."
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w07-l2": [
+    {
+      "type": "Graph interpretation",
+      "title": "Read a torque-versus-distance graph",
+      "question": "A graph of clockwise torque magnitude against perpendicular distance is a straight line from (0,0) to (0.800 m, 36.0 N m). Find force and torque at 0.350 m.",
+      "steps": [
+        {
+          "explanation": "Torque is force times perpendicular moment arm, so slope is force.",
+          "equation": "F = Δτ / Δd_perp = 36.0 / 0.800 = 45.0 N"
+        },
+        {
+          "explanation": "Multiply by required lever arm.",
+          "equation": "τ = 45.0 × 0.350 = 15.75 N m"
+        }
+      ],
+      "answer": "Force 45.0 N; torque 15.8 N m clockwise.",
+      "check": "A force whose line of action passes through pivot has zero moment."
+    },
+    {
+      "type": "Graph interpretation",
+      "title": "Linearise orbital period versus radius",
+      "question": "For circular orbits around one planet, a graph of T versus r is curved. Choose transformed axes to determine central mass and explain gradient.",
+      "steps": [
+        {
+          "explanation": "From Newtonian circular orbit dynamics derive Kepler relation.",
+          "equation": "T² = (4π²/(GM))r³"
+        },
+        {
+          "explanation": "Plot T² (s²) on vertical axis and r³ (m³) on horizontal axis.",
+          "equation": null
+        },
+        {
+          "explanation": "Gradient k=4π²/(GM). Rearrange.",
+          "equation": "M = 4π² / (Gk)"
+        }
+      ],
+      "answer": "Use T² against r³; gradient gives central mass through M=4π²/(Gk).",
+      "check": "Use radius from centre and convert all data to SI before calculating gradient."
+    },
+    {
+      "type": "Graph interpretation",
+      "title": "Interpret position-time curvature for a projectile",
+      "question": "A vertical position graph is a downward-opening parabola with y(0)=2.00 m and highest point y=6.50 m at t=0.960 s. Assuming constant gravity, find initial vertical speed and g.",
+      "steps": [
+        {
+          "explanation": "At apex v_y=0. Rising distance is 6.50−2.00=4.50 m.",
+          "equation": null
+        },
+        {
+          "explanation": "Average vertical speed from start to apex equals (u_y+0)/2 for constant acceleration.",
+          "equation": "4.50 = (u_y / 2) × 0.960; u_y = 9.375 m/s"
+        },
+        {
+          "explanation": "Use v_y=u_y−gt at apex.",
+          "equation": "g = 9.375 / 0.960 = 9.765625 m/s²"
+        }
+      ],
+      "answer": "Initial vertical speed 9.38 m/s; g=9.77 m/s² downward.",
+      "check": "The curve slope at apex must be zero and tangent at launch positive."
+    },
+    {
+      "type": "Choose a formula",
+      "title": "Match relative motion quantities with graph slopes",
+      "question": "A lab plots measured moving-clock interval Δt versus proper interval Δτ for a fixed speed. In another experiment, moving length L is plotted against 1/γ for one rod. State both gradients.",
+      "steps": [
+        {
+          "explanation": "For elapsed time the dilation expression is linear.",
+          "equation": "Δt = γΔτ"
+        },
+        {
+          "explanation": "Time plot gradient is dimensionless Lorentz factor; it should be at least one.",
+          "equation": null
+        },
+        {
+          "explanation": "For longitudinal length contraction write L=L_0(1/γ). Gradient of length plot is proper length in metres.",
+          "equation": null
+        },
+        {
+          "explanation": "Both relationships have zero intercept in ideal conditions.",
+          "equation": null
+        }
+      ],
+      "answer": "Time plot slope γ; length plot slope L_0.",
+      "check": "Do not reverse axis labels; reversing slope takes reciprocal."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Extract physical quantities from two independent plots",
+      "question": "A student gives two line fits from experiments: (A) inward force in N against speed squared in m²/s² has slope 0.750 kg/m at radius 0.600 m. (B) gravitational field in N/kg against 1/r² in m⁻² has slope 2.80×10¹⁴ m³/s². G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "(a) Centripetal force plot relation.",
+          "equation": "F = (m/r)v²; m = slope × r = 0.750 × 0.600 = 0.450 kg"
+        },
+        {
+          "explanation": "(b) Field plot relation.",
+          "equation": "g = GM(1/r²); M = 2.80 × 10¹⁴ / (6.67 × 10⁻¹¹) = 4.19790 × 10²⁴ kg"
+        },
+        {
+          "explanation": "(c) Both ideal relationships pass through origin. A fitted nonzero intercept could reflect systematic zero error or unmodelled effects, but assess whether it is distinguishable from zero using fit uncertainty before concluding.",
+          "equation": null
+        }
+      ],
+      "answer": "A mass 0.450 kg; B planet mass 4.20×10²⁴ kg.",
+      "check": "Check gradient units and axis labels; slope is not necessarily the quantity requested.",
+      "parts": [
+        {
+          "prompt": "Identify formula and determine rotating mass in A.",
+          "marks": 3
+        },
+        {
+          "prompt": "Identify formula and determine planet mass in B.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how intercept and uncertainty should be interpreted.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One formula; one slope relation; one mass."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One formula; one slope relation; one mass."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One ideal origin expectation; one possible systematic offset; one compare with uncertainty."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse vertical-velocity and position data",
+      "question": "A projectile's measured vertical velocities at times 0, 0.50, 1.00 and 1.50 s are +14.0, +9.00, +4.00 and −1.00 m/s. Horizontal velocity is constant +11.0 m/s. The launch height is 1.80 m above ground.",
+      "steps": [
+        {
+          "explanation": "(a) Find straight-line slope.",
+          "equation": "a_y = (−1.00 − 14.0) / 1.50 = −10.0 m/s²"
+        },
+        {
+          "explanation": "Negative sign signifies downwards with upward positive.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Set v_y=0.",
+          "equation": "t_top = 14.0 / 10.0 = 1.40 s"
+        },
+        {
+          "explanation": "Area under vertical-velocity graph until apex is a triangle.",
+          "equation": "rise = ½ × 1.40 × 14.0 = 9.80 m; y_top = 1.80 + 9.80 = 11.60 m"
+        },
+        {
+          "explanation": "(c) Constant horizontal velocity.",
+          "equation": "x_top = 11.0 × 1.40 = 15.4 m"
+        },
+        {
+          "explanation": "(d) Signed area under linear velocity graph equals displacement.",
+          "equation": "Δy = ½(14.0 − 1.00) × 1.50 = 9.75 m"
+        }
+      ],
+      "answer": "a_y=−10.0 m/s²; apex 1.40 s and 11.6 m above ground; x_top=15.4 m; vertical displacement at 1.50 s=+9.75 m.",
+      "check": "Final 0.10 s after apex reduces rise slightly.",
+      "parts": [
+        {
+          "prompt": "Calculate acceleration from velocity-time graph and explain sign.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine time of maximum height and height above ground.",
+          "marks": 4
+        },
+        {
+          "prompt": "Use graph or equation to find horizontal displacement at apex.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict vertical displacement between launch and t=1.50 s.",
+          "marks": 2
+        }
+      ],
+      "marks": 11,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One gradient expression; one value; one direction explanation."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One zero-velocity condition; one time; one area/height; one ground reference."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One expression; one result."
+        },
+        {
+          "part": "d",
+          "marks": 2,
+          "criteria": "One graph trapezoid or kinematics expression; one result."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpret a Lorentz-factor graph",
+      "question": "For a rod moving longitudinally, measurements of L against 1/γ include (0.400, 8.00 m) and (0.800, 16.0 m). For an independently moving clock, a graph of lab time versus proper time has gradient 1.60.",
+      "steps": [
+        {
+          "explanation": "(a) Length contraction is linear in inverse gamma.",
+          "equation": "L = L_0(1/γ); L_0 = (16.0 − 8.00) / (0.800 − 0.400) = 20.0 m"
+        },
+        {
+          "explanation": "(b) At 0.600c gamma is 1.25.",
+          "equation": "L = 20.0 / 1.25 = 16.0 m"
+        },
+        {
+          "explanation": "(c) Time graph slope equals gamma=1.60. Rearrange.",
+          "equation": "v/c = √(1 − 1/1.60²) = 0.780625"
+        }
+      ],
+      "answer": "Proper length 20.0 m; contracted length 16.0 m; independent clock speed 0.781c.",
+      "check": "Do not assume both independent experiments use the same speed.",
+      "parts": [
+        {
+          "prompt": "Determine rod proper length using graph gradient.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate rod length for speed 0.600c.",
+          "marks": 3
+        },
+        {
+          "prompt": "Use time graph to determine independent clock speed.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One correct linear relation; one gradient method; one value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One gamma; one relation; one length."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One gradient as gamma; one rearrangement; one speed."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w07-l3": [
+    {
+      "type": "Mixed calculation – mechanical equilibrium",
+      "title": "Find tension in a two-cable suspension",
+      "question": "A 220 N sign is suspended at rest by two cables from a junction. Cable A points up-left at 30.0° above horizontal, cable B up-right at 60.0°. Find tensions.",
+      "steps": [
+        {
+          "explanation": "Horizontal balance requires equal opposite horizontal components.",
+          "equation": "T_A cos30° = T_B cos60°; T_B = 1.73205T_A"
+        },
+        {
+          "explanation": "Vertical balance equals weight.",
+          "equation": "T_A sin30° + T_B sin60° = 220"
+        },
+        {
+          "explanation": "Substitute and solve.",
+          "equation": "0.500T_A + 0.866025 × 1.73205T_A = 220; T_A = 110 N"
+        },
+        {
+          "explanation": "Find second tension.",
+          "equation": "T_B = 1.73205 × 110 = 190.526 N"
+        }
+      ],
+      "answer": "A: 110 N; B: 191 N.",
+      "check": "Vertical components 55 N and 165 N sum to 220 N."
+    },
+    {
+      "type": "Mixed calculation – circular motion",
+      "title": "Calculate centripetal force at the crest of a curved track",
+      "question": "A 55.0 kg rider moves at 9.00 m/s over the top of a convex hill with instantaneous path radius 18.0 m. g=9.81 m/s². Find normal force at the crest.",
+      "steps": [
+        {
+          "explanation": "At crest inward direction is downward. Weight downward and track normal upward.",
+          "equation": null
+        },
+        {
+          "explanation": "Apply centripetal force relation.",
+          "equation": "mg − N = mv²/r"
+        },
+        {
+          "explanation": "Rearrange and substitute.",
+          "equation": "N = 55.0 × 9.81 − 55.0 × 9.00² / 18.0 = 292.05 N"
+        }
+      ],
+      "answer": "Normal force 292 N upwards.",
+      "check": "Normal force is less than weight; positive, so contact can be maintained."
+    },
+    {
+      "type": "Mixed calculation – projectile",
+      "title": "Find distance to landing from measured flight time",
+      "question": "A projectile is launched from height 4.00 m with unknown initial speed but measured horizontal velocity 9.00 m/s. It lands 2.00 s later, g=9.81 m/s². Find initial vertical velocity, launch speed and range.",
+      "steps": [
+        {
+          "explanation": "Choose upward positive, landing displacement −4.00 m. Rearrange vertical equation.",
+          "equation": "−4.00 = u_y × 2.00 − ½ × 9.81 × 2.00²; u_y = 7.81 m/s"
+        },
+        {
+          "explanation": "Combine components for speed.",
+          "equation": "u = √(9.00² + 7.81²) = 11.9162 m/s"
+        },
+        {
+          "explanation": "Horizontal velocity constant.",
+          "equation": "R = 9.00 × 2.00 = 18.0 m"
+        }
+      ],
+      "answer": "Initial vertical velocity +7.81 m/s; launch speed 11.9 m/s; range 18.0 m.",
+      "check": "Positive vertical component is consistent with flight lasting longer than simple fall time."
+    },
+    {
+      "type": "Mixed calculation – gravity and orbit",
+      "title": "Find satellite orbital radius from measured field and speed",
+      "question": "A circular satellite moves at 6.00 km/s while the local gravitational field is 4.50 N/kg. Calculate orbital radius and central mass. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "Convert speed and set centripetal acceleration equal to local gravity.",
+          "equation": "r = v² / g = (6.00 × 10³)² / 4.50 = 8.00 × 10⁶ m"
+        },
+        {
+          "explanation": "Use inverse-square field model.",
+          "equation": "M = gr² / G = 4.50 × (8.00 × 10⁶)² / (6.67 × 10⁻¹¹) = 4.31784 × 10²⁴ kg"
+        }
+      ],
+      "answer": "r=8.00×10⁶ m; planet mass=4.32×10²⁴ kg.",
+      "check": "Radius is from central body's centre."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Solve a balance-and-motion scenario",
+      "question": "A model apparatus consists of a 1.80 m uniform platform of weight 200 N supported at its ends. A 2.00 kg motor assembly rests at x=1.30 m from left support. When operating, its internal 0.150 kg rotating mass moves at radius 0.0800 m and speed 3.20 m/s. g=9.81 m/s². Analyse the platform only while motor is off, and the internal rotating mass independently while on.",
+      "steps": [
+        {
+          "explanation": "(a) Calculate motor assembly weight and use platform centre at 0.900 m.",
+          "equation": "W_m = 2.00 × 9.81 = 19.62 N"
+        },
+        {
+          "explanation": "Moment balance about left.",
+          "equation": "R_R × 1.80 = 200 × 0.900 + 19.62 × 1.30; R_R = 114.17 N"
+        },
+        {
+          "explanation": "Vertical balance.",
+          "equation": "R_L = 200 + 19.62 − 114.17 = 105.45 N"
+        },
+        {
+          "explanation": "(b) Inward acceleration and force of rotating mass.",
+          "equation": "a_c = 3.20² / 0.0800 = 128 m/s²; F_c = 0.150 × 128 = 19.2 N"
+        },
+        {
+          "explanation": "(c) Rotation can create time-varying forces through attachments; instantaneous support reactions can differ. Static model ignores operating dynamics and is not a strength/safety assessment.",
+          "equation": null
+        }
+      ],
+      "answer": "Off-state support right 114 N, left 105 N; rotating mass acceleration 128 m/s² and inward force 19.2 N.",
+      "check": "Rounding separately aside, reactions total 219.62 N.",
+      "parts": [
+        {
+          "prompt": "Calculate off-state support reactions.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find centripetal acceleration and inward force on the separate internal mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the static off-state calculation need not give instantaneous operating reactions.",
+          "marks": 2
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One motor weight; one torque equation; one right reaction; one left reaction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One acceleration expression/value; one force method; one force value."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One time-varying internal force effect; one static equilibrium limitation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Study terrestrial and planetary ball flight",
+      "question": "A planet's surface gravitational acceleration is 5.00 m/s². A ball is launched at 18.0 m/s and 45.0° above horizontal, landing on the same level. Earth comparison uses 9.81 m/s². Neglect drag in both cases.",
+      "steps": [
+        {
+          "explanation": "(a) At 45° horizontal and vertical components equal.",
+          "equation": "u_x = u_y = 18.0 / √2 = 12.7279 m/s"
+        },
+        {
+          "explanation": "Flight time to launch height.",
+          "equation": "t = 2 × 12.7279 / 5.00 = 5.09117 s"
+        },
+        {
+          "explanation": "Horizontal motion constant.",
+          "equation": "R = 12.7279 × 5.09117 = 64.8 m"
+        },
+        {
+          "explanation": "(b) At top v_y=0.",
+          "equation": "h = 12.7279² / (2 × 5.00) = 16.2 m"
+        },
+        {
+          "explanation": "(c) Same launch speed and angle, so R proportional to 1/g.",
+          "equation": "R_planet/R_Earth = 9.81 / 5.00 = 1.962"
+        },
+        {
+          "explanation": "Weaker gravity delays return to original height, allowing larger horizontal displacement at same horizontal velocity.",
+          "equation": null
+        }
+      ],
+      "answer": "Planet t=5.09 s, R=64.8 m, maximum rise 16.2 m; range 1.96 times Earth range.",
+      "check": "Earth range would be approximately 33.0 m.",
+      "parts": [
+        {
+          "prompt": "Determine flight time and range on planet.",
+          "marks": 4
+        },
+        {
+          "prompt": "Determine maximum height on planet.",
+          "marks": 2
+        },
+        {
+          "prompt": "Compare planet range with Earth range using a ratio and explain why.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One vertical component; one time; one horizontal relation; one range."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One equation; one value."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One inverse-g relationship; one ratio; one physical explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Combine independent orbital and relativistic observations",
+      "question": "A space science project observes a circular satellite at orbital radius 2.00×10⁷ m with period 4.50 h. In an independent particle laboratory a rod of proper length 5.00 m is measured along motion at 3.00 m. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "(a) Convert period into seconds.",
+          "equation": "T = 4.50 × 3600 = 16200 s"
+        },
+        {
+          "explanation": "Calculate orbit speed.",
+          "equation": "v = 2π × 2.00 × 10⁷ / 16200 = 7757.02 m/s"
+        },
+        {
+          "explanation": "Rearrange circular orbit relation.",
+          "equation": "M = v²r / G = (7757.02)² × 2.00 × 10⁷ / (6.67 × 10⁻¹¹) = 1.80424 × 10²⁵ kg"
+        },
+        {
+          "explanation": "(b) The moving rod is contracted.",
+          "equation": "γ = 5.00 / 3.00 = 1.66667; v/c = √(1 − 1/1.66667²) = 0.800"
+        },
+        {
+          "explanation": "(c) Co-moving clock measures proper time. It has same relative speed as rod, so same Lorentz factor.",
+          "equation": "Δt = 1.66667 × 6.00 = 10.0 ns"
+        }
+      ],
+      "answer": "Satellite speed 7.76 km/s; M=1.80×10²⁵ kg; rod γ=1.67, v=0.800c; lab time 10.0 ns.",
+      "check": "Independent setups use distinct velocities and physical models.",
+      "parts": [
+        {
+          "prompt": "Find orbit speed and central mass.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find rod gamma and speed fraction.",
+          "marks": 3
+        },
+        {
+          "prompt": "A clock moving with this rod measures 6.00 ns between ticks. Calculate lab interval and explain why the same gamma applies.",
+          "marks": 3
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One period conversion; one speed; one mass equation; one mass."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One length ratio; one rearrangement; one fraction."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One relation; one numeric interval; one same relative speed point."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w07-l4": [
+    {
+      "type": "Correction – torque error",
+      "title": "Fix a moment calculation that used the wrong distance",
+      "question": "An example solution finds torque from 80 N at 0.600 m and 30.0° to arm as 48.0 N m. Identify error, correct, and describe a prevention strategy.",
+      "steps": [
+        {
+          "explanation": "The incorrect answer multiplied by full radius and assumes perpendicular force.",
+          "equation": null
+        },
+        {
+          "explanation": "Only perpendicular component contributes.",
+          "equation": "τ = rF sinθ = 0.600 × 80 × sin30.0° = 24.0 N m"
+        },
+        {
+          "explanation": "In future, sketch line of action and label either perpendicular moment arm or perpendicular force; decide clockwise/anticlockwise from diagram.",
+          "equation": null
+        }
+      ],
+      "answer": "24.0 N m, not 48.0 N m.",
+      "check": "If θ=0°, torque should be zero; this tests whether sine is appropriate."
+    },
+    {
+      "type": "Correction – acceleration direction",
+      "title": "Correct an incorrect projectile apex statement",
+      "question": "The response says at maximum height both velocity and acceleration are zero. Correct it for a nonvertical ideal projectile.",
+      "steps": [
+        {
+          "explanation": "Vertical velocity is zero at apex, but horizontal component remains constant and nonzero.",
+          "equation": null
+        },
+        {
+          "explanation": "Gravity acts downward at all points, including apex. Acceleration remains 9.81 m/s² down on Earth if drag ignored.",
+          "equation": null
+        },
+        {
+          "explanation": "Total velocity is horizontal at apex; speed there is smallest for a typical upward angled launch but not zero.",
+          "equation": null
+        }
+      ],
+      "answer": "At apex v_y=0, v_x constant, a_y=−g.",
+      "check": "Use distinct vectors for velocity and acceleration."
+    },
+    {
+      "type": "Correction – radius",
+      "title": "Repair a gravity calculation using altitude by mistake",
+      "question": "A 200 km high satellite orbits a spherical planet with radius 4.00×10⁶ m and mass 2.50×10²⁴ kg. A solution uses 200 km as r in g=GM/r². Recalculate. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "The radius from centre is planet radius plus altitude.",
+          "equation": "r = 4.00 × 10⁶ + 2.00 × 10⁵ = 4.20 × 10⁶ m"
+        },
+        {
+          "explanation": "Use inverse-square relation.",
+          "equation": "g = 6.67 × 10⁻¹¹ × 2.50 × 10²⁴ / (4.20 × 10⁶)² = 9.45295 N/kg"
+        },
+        {
+          "explanation": "Check against surface value about 10.4 N/kg; lower field at altitude is plausible.",
+          "equation": null
+        }
+      ],
+      "answer": "9.45 N/kg inward.",
+      "check": "If altitude approaches zero, r approaches planet radius rather than zero."
+    },
+    {
+      "type": "Correction – proper time/length",
+      "title": "Diagnose wrong gamma operation",
+      "question": "A moving probe's onboard clock registers 3.00 s at speed 0.800c. A student divides by gamma to find lab time 1.80 s. Correct the method and state the reasoning.",
+      "steps": [
+        {
+          "explanation": "Onboard ticks occur at one location in the probe rest frame, so 3.00 s is proper time.",
+          "equation": null
+        },
+        {
+          "explanation": "Find gamma.",
+          "equation": "γ = 1 / √(1 − 0.800²) = 1.66667"
+        },
+        {
+          "explanation": "Lab interval is dilated and longer, so multiply proper time by gamma.",
+          "equation": "Δt = 1.66667 × 3.00 = 5.00 s"
+        },
+        {
+          "explanation": "Dividing by gamma is correct when solving for proper time from a known lab interval, or when finding contracted length from a known proper length.",
+          "equation": null
+        }
+      ],
+      "answer": "Lab interval 5.00 s.",
+      "check": "Always label known and unknown frame quantities before rearranging."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Review and improve an equilibrium solution",
+      "question": "An independent practice response considers a uniform 2.00 m beam weighing 150 N, supported at its ends, with 90 N load 0.500 m from left. It claims both support reactions are 120 N because total load is 240 N.",
+      "steps": [
+        {
+          "explanation": "(a) Reactions sum to 240 N, balancing downward total. But equal upward reactions need not balance moments with asymmetric loading.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Choose left pivot. Beam weight at midpoint 1.00 m.",
+          "equation": "R_R × 2.00 = 150 × 1.00 + 90 × 0.500; R_R = 97.5 N"
+        },
+        {
+          "explanation": "Force balance.",
+          "equation": "R_L = 240 − 97.5 = 142.5 N"
+        },
+        {
+          "explanation": "The 90 N extra load is closer to the left; left support must provide greater upward force.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Include a force diagram, chosen pivot, signed moments, force-balance equation, correctly rounded values and directions. Verify their sum and moments.",
+          "equation": null
+        }
+      ],
+      "answer": "Right 97.5 N up; left approximately 143 N up (unrounded 142.5 N).",
+      "check": "Unrounded total = 240 N.",
+      "parts": [
+        {
+          "prompt": "Identify what condition the proposed response satisfies.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate correct reactions and explain why left is greater.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain how to earn full marks in a corrected response.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One vertical force total; one recognition that torque still needs checking."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One moment equation; one right reaction; one left reaction; one physical comparison."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One show-labelled pivot/equation requirement; one numeric units/direction or check."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Review and improve an orbit and relativity solution",
+      "question": "A student gives two solutions: A satellite at circular radius 7.50×10⁶ m, speed 5.00×10³ m/s, has centripetal acceleration v/r. A rod of proper length 12.0 m moves at 0.600c and the student multiplies by γ to find lab length.",
+      "steps": [
+        {
+          "explanation": "(a) Circular acceleration requires speed squared divided by radius.",
+          "equation": "a_c = (5.00 × 10³)² / (7.50 × 10⁶) = 3.3333 m/s² inward"
+        },
+        {
+          "explanation": "(b) Find gamma.",
+          "equation": "γ = 1 / √(1 − 0.600²) = 1.25"
+        },
+        {
+          "explanation": "Contracted measured length along motion.",
+          "equation": "L = 12.0 / 1.25 = 9.60 m"
+        },
+        {
+          "explanation": "(c) Check dimensions: v/r gives s⁻¹, not m/s². Length contraction should yield a smaller longitudinal length than rest length for nonzero relative speed.",
+          "equation": null
+        }
+      ],
+      "answer": "a_c=3.33 m/s² inward; L=9.60 m.",
+      "check": "Dimensional analysis and limiting behaviour provide independent validation.",
+      "parts": [
+        {
+          "prompt": "Correct A and give numerical acceleration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine corrected lab rod length.",
+          "marks": 3
+        },
+        {
+          "prompt": "Describe two independent checks a student can use to avoid these errors.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One corrected squared-speed relation; one substitution; one magnitude and direction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One gamma; one contraction formula; one result."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One valid dimensional check; one length limiting/physical check."
+        }
+      ]
+    }
+  ]
+}
