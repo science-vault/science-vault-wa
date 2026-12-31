@@ -2254,5 +2254,962 @@
         }
       ]
     }
+  ],
+  "Physics ATAR|12|y12-t1-w03-l1": [
+    {
+      "type": "Diagram",
+      "title": "Construct a ladder free-body diagram",
+      "question": "A stationary 5.00 m uniform ladder leans to the right against a smooth vertical wall. Draw and label all external forces on the ladder.",
+      "steps": [
+        {
+          "explanation": "Isolate the ladder only. Its weight is exerted by Earth and acts downward at its midpoint.",
+          "equation": null
+        },
+        {
+          "explanation": "The wall is smooth: it exerts only a horizontal normal force directed left, away from the wall.",
+          "equation": null
+        },
+        {
+          "explanation": "The floor provides an upward normal force and rightward static friction. The friction opposes the tendency of the foot to slide left.",
+          "equation": null
+        },
+        {
+          "explanation": "Place the wall force at the upper end and both floor forces at the foot. Weight is placed 2.50 m along the ladder.",
+          "equation": null
+        }
+      ],
+      "answer": "Four arrows: weight down at midpoint, wall normal left at top, floor normal up and floor friction right at foot.",
+      "check": "Do not include a vertical wall friction force or draw a fifth force called the resultant."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find all reactions for an unloaded ladder",
+      "question": "A uniform ladder weighs 180 N and is 5.00 m long. It makes 53.0° with a level floor and rests against a smooth wall. Find each contact force.",
+      "steps": [
+        {
+          "explanation": "Take moments about the foot so both unknown floor forces have zero moment arms.",
+          "equation": null
+        },
+        {
+          "explanation": "Wall normal has vertical moment arm; weight has horizontal moment arm.",
+          "equation": "R_w(5.00 sin 53°) = 180(2.50 cos 53°)"
+        },
+        {
+          "explanation": "Rearrange and substitute.",
+          "equation": "R_w = 180(2.50 cos 53°) / (5.00 sin 53°) = 67.8 N"
+        },
+        {
+          "explanation": "The horizontal forces balance and vertical forces balance separately.",
+          "equation": "f_s = R_w = 67.8 N; N = 180 N"
+        }
+      ],
+      "answer": "Wall reaction 67.8 N away from wall; floor friction 67.8 N toward wall; floor normal 180 N upward.",
+      "check": "Check that the floor normal equals the total weight; there is no vertical wall force."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find the unknown ladder angle",
+      "question": "A uniform ladder of weight 260 N has a wall reaction of 75.0 N against a smooth wall. Find the angle above the floor.",
+      "steps": [
+        {
+          "explanation": "The ladder weight acts halfway along its length. Taking moments about the foot eliminates the floor forces.",
+          "equation": "R_w L sin θ = W(L / 2) cos θ"
+        },
+        {
+          "explanation": "Cancel length, divide by cosine to isolate tangent.",
+          "equation": "tan θ = W / (2R_w)"
+        },
+        {
+          "explanation": "Insert values and take inverse tangent in degree mode.",
+          "equation": "θ = tan⁻¹(260 / 150) = 60.0°"
+        }
+      ],
+      "answer": "60.0° above horizontal.",
+      "check": "If the wall reaction is small compared with weight, the ladder should be relatively steep."
+    },
+    {
+      "type": "Limiting friction",
+      "title": "Determine whether static equilibrium is possible",
+      "question": "A uniform 240 N ladder is placed at 40.0° to a horizontal surface in an idealised smooth-wall model. The static friction coefficient is 0.420. Test the proposed equilibrium.",
+      "steps": [
+        {
+          "explanation": "Calculate the horizontal force required from the moments balance.",
+          "equation": "R_w = (240 / 2) cot 40° = 143.0 N"
+        },
+        {
+          "explanation": "Horizontal balance requires the same friction at the floor. Vertical balance gives the normal reaction.",
+          "equation": "f_required = 143.0 N; N = 240 N"
+        },
+        {
+          "explanation": "Calculate the maximum available static friction, not the actual friction.",
+          "equation": "f_max = μ_s N = 0.420 × 240 = 100.8 N"
+        },
+        {
+          "explanation": "Compare the required friction with its maximum. A static solution is impossible under these assumptions.",
+          "equation": null
+        }
+      ],
+      "answer": "Required 143 N exceeds 101 N available; equilibrium is not possible.",
+      "check": "The formula μ_s N is a maximum, not automatically the value of static friction."
+    },
+    {
+      "type": "Conceptual explanation",
+      "title": "Why does increasing the angle change reactions?",
+      "question": "Explain how raising the angle of a uniform ladder in the smooth-wall model affects wall reaction, floor friction and floor normal, with weight unchanged.",
+      "steps": [
+        {
+          "explanation": "The weight moment arm decreases as the ladder is steeper; the wall reaction's moment arm increases.",
+          "equation": null
+        },
+        {
+          "explanation": "Taking moments about the foot gives the reaction relationship.",
+          "equation": "R_w = (W / 2) cot θ"
+        },
+        {
+          "explanation": "Since cotangent decreases from 0° to 90°, less horizontal reaction is required. Horizontal equilibrium means floor friction also falls. The floor normal still supports the weight.",
+          "equation": null
+        }
+      ],
+      "answer": "Wall reaction and floor friction decrease; floor normal is unchanged.",
+      "check": "A change in wall reaction does not transfer weight to a frictionless vertical wall."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Loaded ladder with a climber (idealised model)",
+      "question": "A 6.00 m uniform ladder weighing 220 N rests against a smooth wall at 60.0° above horizontal. In a theoretical static model a 550 N load is attached 4.50 m from the foot along the ladder. Use the given weights directly.",
+      "steps": [
+        {
+          "explanation": "(a) Draw the weight of the ladder downward at 3.00 m, load weight downward at 4.50 m, wall normal horizontally away from wall at top, floor normal up and friction toward wall at bottom.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) About the foot, wall normal produces anticlockwise torque (for a wall on the right); the two weights produce clockwise torque.",
+          "equation": "R_w(6.00 sin 60°) = 220(3.00 cos 60°) + 550(4.50 cos 60°)"
+        },
+        {
+          "explanation": "Sum the weight moments and divide by the vertical wall-force arm.",
+          "equation": "R_w = (330 + 1237.5) / 5.196 = 301.7 N"
+        },
+        {
+          "explanation": "(c) The floor normal supports both weights; the floor friction balances wall reaction.",
+          "equation": "N = 220 + 550 = 770 N; f_s = 301.7 N"
+        },
+        {
+          "explanation": "Divide required friction by normal for the threshold.",
+          "equation": "μ_min = 301.7 / 770 = 0.392"
+        }
+      ],
+      "answer": "Wall reaction 302 N; floor normal 770 N; friction 302 N towards wall; minimum coefficient 0.392.",
+      "check": "The loaded ladder's two downward forces have different moment arms. This is a theoretical problem, not safe-use guidance.",
+      "parts": [
+        {
+          "prompt": "Describe all five external forces, giving their directions and locations, including the load as a separate force.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the wall normal reaction.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the floor normal and required static friction coefficient.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One mark for both downward forces at correct positions; one for the wall normal; one for both floor forces."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for correct moment arms; one for equilibrium equation; one for 302 N."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One each for normal, friction and coefficient."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reaction data and model evaluation",
+      "question": "A theoretical smooth-wall experiment uses a uniform 300 N ladder. Wall reaction readings are 150 N at 45.0°, 89 N at 60.0°, and 42 N at 75.0°. The floor normal is 300 N at all angles.",
+      "steps": [
+        {
+          "explanation": "(a) Torque balance about the foot eliminates floor forces.",
+          "equation": "R_w L sin θ = W(L / 2) cos θ"
+        },
+        {
+          "explanation": "Cancel L and compute.",
+          "equation": "R_w = 150 cot 60° = 86.6 N"
+        },
+        {
+          "explanation": "(b) Compare the absolute difference with the prediction.",
+          "equation": "% difference = |89 − 86.6025| / 86.6025 × 100 = 2.77%"
+        },
+        {
+          "explanation": "(c) Increasing θ lowers the weight moment arm while raising the wall reaction moment arm, so reaction and required floor friction decrease. Measurement uncertainty in angle or a small unmodelled wall friction could cause discrepancies.",
+          "equation": null
+        }
+      ],
+      "answer": "Prediction 86.6 N; percentage difference 2.77%; decreasing reaction with increasing angle.",
+      "check": "Use the theoretical value as denominator when comparing an observation to a model.",
+      "parts": [
+        {
+          "prompt": "Predict the wall reaction at 60.0°.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the percentage difference between the measured and predicted value at 60.0°.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the trend and suggest one plausible source of discrepancy.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for moment balance; one for rearrangement; one for result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One for calculation setup; one for result."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for weight arm; one for wall reaction arm/trend; one for plausible discrepancy."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w03-l2": [
+    {
+      "type": "Direct calculation",
+      "title": "Mean period from repeated timing",
+      "question": "At a length of 0.640 m a student records times of 16.1 s, 16.0 s and 16.2 s for ten oscillations. Calculate mean period and period squared.",
+      "steps": [
+        {
+          "explanation": "Average the three total times first.",
+          "equation": "t_mean = (16.1 + 16.0 + 16.2) / 3 = 16.1 s"
+        },
+        {
+          "explanation": "One period is the time for one whole cycle; divide by ten.",
+          "equation": "T = 16.1 / 10 = 1.61 s"
+        },
+        {
+          "explanation": "Square the period, not the total time.",
+          "equation": "T² = 1.61² = 2.5921 s²"
+        }
+      ],
+      "answer": "T = 1.61 s; T² = 2.59 s².",
+      "check": "Count a complete oscillation as a return to the same position moving the same way."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Calculate period or length from the model",
+      "question": "Assume small amplitude and g = 9.81 m/s². (i) Predict T for L = 0.360 m. (ii) Calculate L for T = 1.80 s.",
+      "steps": [
+        {
+          "explanation": "For (i) use the supplied simple pendulum equation.",
+          "equation": "T = 2π √(0.360 / 9.81) = 1.204 s"
+        },
+        {
+          "explanation": "For (ii), square both sides, then isolate length.",
+          "equation": "T² = 4π²L / g; L = gT² / (4π²)"
+        },
+        {
+          "explanation": "Substitute the period.",
+          "equation": "L = 9.81 × 1.80² / (4π²) = 0.805 m"
+        }
+      ],
+      "answer": "1.20 s; 0.805 m.",
+      "check": "Longer pendulums have longer periods but period is proportional to square root of length, not length."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Linearise a non-linear relationship",
+      "question": "For L values 0.20, 0.40, 0.60 and 0.80 m, measured T values are 0.90, 1.27, 1.56 and 1.80 s. Transform data and describe the graph.",
+      "steps": [
+        {
+          "explanation": "Square each measured period, keeping the unrounded results for analysis.",
+          "equation": "T² = 0.8100, 1.6129, 2.4336, 3.2400 s²"
+        },
+        {
+          "explanation": "Put L in metres on the x-axis and T² in seconds squared on the y-axis. Plot each pair and use a best-fit line.",
+          "equation": null
+        },
+        {
+          "explanation": "The model predicts a straight line through the origin if systematic offsets are negligible.",
+          "equation": "T² = (4π² / g)L"
+        },
+        {
+          "explanation": "Approximate a slope using the first and last values as representative points for this near-linear illustration.",
+          "equation": "m ≈ (3.2400 − 0.8100) / (0.80 − 0.20) = 4.05 s²/m"
+        }
+      ],
+      "answer": "Approximately linear increasing graph, gradient about 4.05 s²/m.",
+      "check": "In an experiment use two distant points on the fitted line rather than automatically joining measured points."
+    },
+    {
+      "type": "Uncertainty",
+      "title": "Estimate timing uncertainty and percentage uncertainty",
+      "question": "Ten swings are timed at 14.8, 15.2 and 15.0 s. Estimate random uncertainty as half the range, then find period and relative uncertainty.",
+      "steps": [
+        {
+          "explanation": "Mean total time is 15.0 s; half-range estimates repeat scatter.",
+          "equation": "Δt = (15.2 − 14.8) / 2 = 0.2 s"
+        },
+        {
+          "explanation": "Divide both time and absolute uncertainty by ten.",
+          "equation": "T = 15.0 / 10 = 1.50 s; ΔT = 0.2 / 10 = 0.02 s"
+        },
+        {
+          "explanation": "Find percentage uncertainty and approximate the uncertainty in the square using the power rule.",
+          "equation": "%ΔT = 0.02 / 1.50 × 100 = 1.33%; %Δ(T²) ≈ 2 × 1.33% = 2.67%"
+        },
+        {
+          "explanation": "The squared period is 2.25 s²; its absolute uncertainty is approximately 0.06 s².",
+          "equation": "Δ(T²) ≈ 2.25 × 0.0267 = 0.060 s²"
+        }
+      ],
+      "answer": "T = (1.50 ± 0.02) s; T² ≈ (2.25 ± 0.06) s².",
+      "check": "Half-range is an estimate of random scatter; include instrument uncertainty if the method requires it."
+    },
+    {
+      "type": "Experimental reasoning",
+      "title": "Plan a valid pendulum experiment",
+      "question": "Design a method to investigate how pendulum length affects period. Identify variables, controls and steps to improve reliability.",
+      "steps": [
+        {
+          "explanation": "Independent variable is pivot-to-bob-centre length; dependent variable is period, found by timing multiple complete swings.",
+          "equation": null
+        },
+        {
+          "explanation": "Use a range of lengths and repeat each measurement. Keep the release angle small and consistent, use the same bob and do not push it.",
+          "equation": null
+        },
+        {
+          "explanation": "Measure length from the pivot to the centre of the bob. Time ten or more cycles, repeat, average, calculate period and transform T².",
+          "equation": null
+        },
+        {
+          "explanation": "Plot T² against L, label units, estimate uncertainty and fit a line. Compare the fitted gradient with the supplied model.",
+          "equation": null
+        }
+      ],
+      "answer": "Vary L, measure T, control angle and release; repeat and average; use fitted T² vs L gradient.",
+      "check": "Repeating reduces random scatter but will not remove a systematic length offset."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Find g from a fitted graph with uncertainty",
+      "question": "A separate practice experiment produces a T²-versus-L best-fit line passing through (0.25 m, 1.04 s²) and (0.85 m, 3.45 s²). Maximum and minimum plausible gradients are 4.12 and 3.91 s²/m.",
+      "steps": [
+        {
+          "explanation": "(a) Subtract the fitted-line y-values, then divide by the difference in x.",
+          "equation": "m = (3.45 − 1.04) / (0.85 − 0.25) = 4.0167 s²/m"
+        },
+        {
+          "explanation": "(b) Rearrange the theoretical gradient.",
+          "equation": "g = 4π² / m = 39.4784 / 4.0167 = 9.8287 m/s²"
+        },
+        {
+          "explanation": "Calculate the relative difference.",
+          "equation": "% difference = |9.8287 − 9.81| / 9.81 × 100 = 0.191%"
+        },
+        {
+          "explanation": "(c) The smallest gradient gives the largest g, and the largest gradient gives the smallest g.",
+          "equation": "g_max = 39.4784 / 3.91 = 10.10 m/s²; g_min = 39.4784 / 4.12 = 9.58 m/s²"
+        },
+        {
+          "explanation": "The half-range is approximately 0.26 m/s²; 9.81 lies inside these bounds.",
+          "equation": null
+        }
+      ],
+      "answer": "Gradient 4.02 s²/m; g = 9.83 m/s²; difference 0.19%; uncertainty approximately 0.26 m/s²; reference compatible.",
+      "check": "An agreement within estimated uncertainty supports compatibility, not proof that the model is correct.",
+      "parts": [
+        {
+          "prompt": "Calculate the gradient and state its units.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine g and compare it to 9.81 m/s² using percentage difference.",
+          "marks": 3
+        },
+        {
+          "prompt": "Estimate the uncertainty in g using the extreme gradients and judge whether the reference value is compatible.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for rise/run; one for gradient and unit."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for model rearrangement; one for g; one for percentage difference."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for each extreme estimate; one for compatibility and uncertainty."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Diagnose a shifted graph",
+      "question": "In a new practice experiment the fitted relationship is T² = 4.00L_meas + 0.12, with T in s and length in m. The student may have measured to the top rather than the centre of the bob.",
+      "steps": [
+        {
+          "explanation": "(a) With true length and ideal model, intercept is zero. Gradient equals 4π²/g.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Invert the gradient relation.",
+          "equation": "g = 4π² / 4.00 = 9.87 m/s²"
+        },
+        {
+          "explanation": "(c) If true length is measured length plus constant δ, expand the equation.",
+          "equation": "T² = 4.00(L_meas + δ) = 4.00L_meas + 4.00δ"
+        },
+        {
+          "explanation": "Equate intercepts and isolate offset.",
+          "equation": "δ = 0.12 / 4.00 = 0.030 m"
+        },
+        {
+          "explanation": "A positive intercept suggests measured length was too short by 3.0 cm under this interpretation. Measure to the centre of the bob. Repeated readings can be precise yet inaccurate if the same offset affects all.",
+          "equation": null
+        }
+      ],
+      "answer": "Ideal intercept zero; g = 9.87 m/s²; offset +0.030 m; measure to bob centre.",
+      "check": "A nonzero intercept alone does not uniquely identify the cause. Other systematic effects can produce an offset.",
+      "parts": [
+        {
+          "prompt": "State the ideal intercept and give the physical meaning of the gradient.",
+          "marks": 2
+        },
+        {
+          "prompt": "Estimate g from the gradient.",
+          "marks": 2
+        },
+        {
+          "prompt": "Use the intercept to estimate the possible constant length offset and explain its sign.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest one improvement and distinguish precision from accuracy.",
+          "marks": 2
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for intercept; one for gradient meaning."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One for equation; one for value."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for shifted model; one for offset; one for explanation of sign."
+        },
+        {
+          "part": "d",
+          "marks": 2,
+          "criteria": "One for improvement; one for distinction."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w03-l3": [
+    {
+      "type": "Graph/data analysis",
+      "title": "Assessment preparation: independent data organisation",
+      "question": "In an unrelated practice experiment a cart travels 0.90 m in 1.20, 1.23 and 1.17 s in three trials. Organise the values and calculate mean speed.",
+      "steps": [
+        {
+          "explanation": "Record the distance, the three times and their units in separate columns, then average the times.",
+          "equation": "t_mean = (1.20 + 1.23 + 1.17) / 3 = 1.20 s"
+        },
+        {
+          "explanation": "Use the pooled travel time for this estimate of speed.",
+          "equation": "v = d / t_mean = 0.90 / 1.20 = 0.75 m/s"
+        },
+        {
+          "explanation": "Retain raw measurements; the processed value should be distinguishable from measured values.",
+          "equation": null
+        }
+      ],
+      "answer": "Mean time 1.20 s; estimated speed 0.75 m/s.",
+      "check": "This uses an unrelated dataset and does not reveal any supervised portfolio question."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Assessment preparation: gradient and intercept",
+      "question": "A fitted graph of force F against spring extension x passes through (0.020 m, 1.20 N) and (0.100 m, 5.20 N). Calculate gradient and intercept.",
+      "steps": [
+        {
+          "explanation": "The gradient is change in force divided by change in extension.",
+          "equation": "m = (5.20 − 1.20) / (0.100 − 0.020) = 50.0 N/m"
+        },
+        {
+          "explanation": "Use the line equation with either point to determine intercept.",
+          "equation": "b = F − mx = 1.20 − 50.0 × 0.020 = 0.20 N"
+        },
+        {
+          "explanation": "The positive intercept could represent a zero offset or preload, but the graph alone cannot distinguish causes.",
+          "equation": null
+        }
+      ],
+      "answer": "Gradient 50.0 N/m; intercept 0.20 N.",
+      "check": "Use fitted-line points, not arbitrary neighbouring raw points."
+    },
+    {
+      "type": "Experimental reasoning",
+      "title": "Assessment preparation: handle an anomalous reading",
+      "question": "Four repeated times in an unrelated experiment are 2.11, 2.09, 2.10 and 3.84 s. Describe a defensible approach to the fourth value.",
+      "steps": [
+        {
+          "explanation": "Compare repeat scatter: the first three form a close group, the last is much larger.",
+          "equation": null
+        },
+        {
+          "explanation": "Check notes and equipment for a documented procedural cause, such as accidentally timing an extra event.",
+          "equation": null
+        },
+        {
+          "explanation": "Repeat under the same controlled conditions. Retain the raw value and document any reason for exclusion; if unresolved, report how its inclusion affects the analysis.",
+          "equation": null
+        },
+        {
+          "explanation": "Do not remove measurements simply because they differ from the expected model.",
+          "equation": null
+        }
+      ],
+      "answer": "Investigate the cause, repeat, document any justified exclusion and assess the impact.",
+      "check": "Avoid cherry-picking values to produce a desired gradient."
+    },
+    {
+      "type": "Uncertainty",
+      "title": "Assessment preparation: compare a result with a reference",
+      "question": "An unrelated spring experiment gives a stiffness of (52 ± 4) N/m. A reference value is 50 N/m. Evaluate agreement.",
+      "steps": [
+        {
+          "explanation": "Form the experimental interval.",
+          "equation": "k_min = 52 − 4 = 48 N/m; k_max = 52 + 4 = 56 N/m"
+        },
+        {
+          "explanation": "The reference lies within the estimated uncertainty interval.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate percentage difference if requested.",
+          "equation": "% difference = |52 − 50| / 50 × 100 = 4.0%"
+        },
+        {
+          "explanation": "The result is compatible with the reference; agreement does not prove systematic errors are absent.",
+          "equation": null
+        }
+      ],
+      "answer": "48–56 N/m interval; 4.0% difference; compatible.",
+      "check": "Compare the reference with the uncertainty interval rather than applying arbitrary percentage thresholds."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Unrelated practice: model a spring",
+      "question": "This original generic science inquiry exercise is not the scheduled portfolio. A student measures force and extension for a spring. A fitted force-versus-extension line passes through (0.020 m, 0.84 N) and (0.100 m, 4.04 N). The supplied model is F = kx for a zeroed spring.",
+      "steps": [
+        {
+          "explanation": "(a) Extension is represented on the horizontal axis in metres and force on the vertical axis in newtons; for a setup that varies extension, x is the independent variable.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Use the two fitted-line coordinates.",
+          "equation": "k = (4.04 − 0.84) / (0.100 − 0.020) = 40.0 N/m"
+        },
+        {
+          "explanation": "The gradient represents stiffness because the model predicts F = kx.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Substitute a fitted point into the straight line relationship.",
+          "equation": "b = F − kx = 0.84 − 40.0 × 0.020 = 0.040 N"
+        },
+        {
+          "explanation": "A nonzero intercept could arise from a force sensor zero offset; re-zero without load and repeat.",
+          "equation": null
+        }
+      ],
+      "answer": "Extension (m), force (N); stiffness 40.0 N/m; intercept 0.040 N, possible zero offset.",
+      "check": "This exercise assesses transferable graph skills in a distinct context, not the formal portfolio.",
+      "parts": [
+        {
+          "prompt": "State the independent and dependent variables and axis units.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate the fitted gradient and identify its meaning.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine the intercept and propose one reasonable explanation.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One per correctly identified axis and unit."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for rise/run; one for gradient; one for meaning."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for method; one for intercept; one for plausible cause."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Unrelated practice: repeated measurements and validity",
+      "question": "This generic practice task uses a cart rolling down a ramp, unrelated to the formal portfolio. For a fixed distance of 1.50 m, measured travel times are 2.01, 2.05 and 1.99 s. Use half-range as an estimate of timing scatter.",
+      "steps": [
+        {
+          "explanation": "(a) Calculate the mean.",
+          "equation": "t_mean = (2.01 + 2.05 + 1.99) / 3 = 2.0167 s"
+        },
+        {
+          "explanation": "Estimate the uncertainty from half the range.",
+          "equation": "Δt = (2.05 − 1.99) / 2 = 0.030 s"
+        },
+        {
+          "explanation": "(b) Divide the measured distance by mean time.",
+          "equation": "v = 1.50 / 2.0167 = 0.7438 m/s"
+        },
+        {
+          "explanation": "For v inversely proportional to t, the approximate relative speed uncertainty equals the relative time uncertainty if distance uncertainty is ignored.",
+          "equation": "%Δv ≈ 0.030 / 2.0167 × 100 = 1.49%"
+        },
+        {
+          "explanation": "(c) Release the cart without an extra push from the same starting position; use an electronic timing gate and repeat trials to reduce timing variation.",
+          "equation": null
+        }
+      ],
+      "answer": "Time (2.02 ± 0.03) s; speed 0.744 m/s; timing contribution approximately 1.49%.",
+      "check": "The full uncertainty would also require distance uncertainty. No official assessment materials are used.",
+      "parts": [
+        {
+          "prompt": "Find the mean time and absolute uncertainty.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the estimated average speed and percentage uncertainty from timing alone.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain two ways to improve validity and reliability of the experiment.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for mean method; one for mean; one for half-range."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for speed calculation; one for result; one for correct relative uncertainty."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One per appropriate improvement with explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w03-l4": [
+    {
+      "type": "Multistep calculation",
+      "title": "Reactions on a nonuniform loaded beam",
+      "question": "A 5.00 m beam has weight 180 N acting 1.60 m from the left. Supports are located at each end; a 300 N load acts 4.20 m from the left. Find both reactions.",
+      "steps": [
+        {
+          "explanation": "Draw both upward supports and both downward weights at their specified positions. Choose left support as pivot.",
+          "equation": null
+        },
+        {
+          "explanation": "Take anticlockwise as positive. The right support balances both clockwise weight moments.",
+          "equation": "5.00R_B = 180(1.60) + 300(4.20)"
+        },
+        {
+          "explanation": "Calculate and divide by the right support's moment arm.",
+          "equation": "R_B = (288 + 1260) / 5.00 = 309.6 N"
+        },
+        {
+          "explanation": "Vertical force balance gives the left reaction.",
+          "equation": "R_A = 180 + 300 − 309.6 = 170.4 N"
+        }
+      ],
+      "answer": "Left 170 N upward; right 310 N upward.",
+      "check": "Do not assume a nonuniform beam's weight acts at its geometric centre."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Locate an unknown load from support readings",
+      "question": "A 4.00 m uniform beam weighs 120 N. End reactions are 190 N left and 230 N right. A single unknown load rests somewhere between the ends. Determine its weight and position.",
+      "steps": [
+        {
+          "explanation": "Use vertical equilibrium first to find the unknown load.",
+          "equation": "W = 190 + 230 − 120 = 300 N"
+        },
+        {
+          "explanation": "Take moments about left end to eliminate its support reaction.",
+          "equation": "230(4.00) = 120(2.00) + 300x"
+        },
+        {
+          "explanation": "Rearrange for the load position x.",
+          "equation": "x = (920 − 240) / 300 = 2.27 m"
+        }
+      ],
+      "answer": "300 N located 2.27 m from the left support.",
+      "check": "The larger right support reaction is consistent with the added load being to the right of centre."
+    },
+    {
+      "type": "Limiting condition",
+      "title": "Evaluate an overhanging beam",
+      "question": "A uniform 6.0 m beam weighs 240 N; supports are at x = 1.0 m and x = 4.0 m from the left end. A downward point load of 400 N is placed at x = 6.0 m. Can simple unanchored supports sustain equilibrium?",
+      "steps": [
+        {
+          "explanation": "Take moments about the left support. The beam's weight is 2.0 m right of this pivot, load is 5.0 m right, and right support is 3.0 m right.",
+          "equation": null
+        },
+        {
+          "explanation": "Apply rotational equilibrium.",
+          "equation": "3.0R_B = 240(2.0) + 400(5.0)"
+        },
+        {
+          "explanation": "Find the right and left reactions.",
+          "equation": "R_B = 2480 / 3.0 = 826.7 N; R_A = 640 − 826.7 = −186.7 N"
+        },
+        {
+          "explanation": "The negative left reaction means it would have to act downward. A simple unanchored support cannot pull down; the assumed equilibrium is impossible.",
+          "equation": null
+        }
+      ],
+      "answer": "Required left reaction −187 N (down), so the proposed arrangement cannot remain static.",
+      "check": "A negative numerical reaction is not automatically an error; interpret the support's physical capabilities."
+    },
+    {
+      "type": "Diagram and components",
+      "title": "Select force components and an efficient pivot",
+      "question": "A horizontal beam is fixed by a pin at its left and held by a cable at the right angled 35° above the beam towards the wall. The cable tension is 500 N. Explain how the tension enters each equilibrium equation.",
+      "steps": [
+        {
+          "explanation": "Draw the tension up and left at the right end. Choose right as positive x and up as positive y.",
+          "equation": null
+        },
+        {
+          "explanation": "Resolve tension into horizontal and vertical components.",
+          "equation": "T_x = −500 cos 35° = −409.6 N; T_y = 500 sin 35° = 286.8 N"
+        },
+        {
+          "explanation": "With pin as pivot, horizontal tension acts along the beam with zero moment arm, while the vertical component creates anticlockwise torque.",
+          "equation": "τ_T = LT_y"
+        },
+        {
+          "explanation": "Horizontal pin reaction balances the leftward cable component; vertical pin reaction depends on the total load.",
+          "equation": null
+        }
+      ],
+      "answer": "Components −410 N horizontal and +287 N vertical; torque = 287L N·m anticlockwise.",
+      "check": "Only the perpendicular component of a force creates torque about the pin."
+    },
+    {
+      "type": "Conceptual explanation",
+      "title": "Prove zero resultant is insufficient",
+      "question": "Two forces of 50 N act on a 2.0 m horizontal rigid bar: upward at its left end and downward at its right. Explain whether the bar is in equilibrium.",
+      "steps": [
+        {
+          "explanation": "The forces have equal magnitude and opposite directions, so their vector sum is zero.",
+          "equation": "ΣF_y = 50 − 50 = 0"
+        },
+        {
+          "explanation": "Choose the left end as pivot. The upward force has zero torque, but the right force acts perpendicularly at 2.0 m.",
+          "equation": "Στ = −50 × 2.0 = −100 N·m"
+        },
+        {
+          "explanation": "The torque is clockwise; rotation is not balanced, so the bar is not in static equilibrium.",
+          "equation": null
+        }
+      ],
+      "answer": "Net force 0 N; net torque 100 N·m clockwise; not in static equilibrium.",
+      "check": "Two opposite forces on distinct parallel lines form a couple."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Suspended platform with unequal loading",
+      "question": "A 4.80 m horizontal platform of weight 320 N has its centre of mass 1.80 m from a pin at its left end. A 480 N load acts 3.60 m from the pin. A cable at the right end pulls towards the wall at 50.0° above the platform.",
+      "steps": [
+        {
+          "explanation": "(a) Mark pin reactions in both x and y, both weights downward at their separate positions and cable tension up-left at 4.80 m. Select pin as pivot to remove its unknown reactions.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Vertical cable component alone creates a torque about the pin.",
+          "equation": "4.80T sin 50° = 320(1.80) + 480(3.60)"
+        },
+        {
+          "explanation": "Calculate the required upward cable component and tension.",
+          "equation": "T_y = 2304 / 4.80 = 480 N; T = 480 / sin 50° = 626.6 N"
+        },
+        {
+          "explanation": "(c) The horizontal pin component balances cable pull left.",
+          "equation": "R_x = T cos 50° = 402.8 N"
+        },
+        {
+          "explanation": "Vertical balance gives the remaining pin component.",
+          "equation": "R_y = 320 + 480 − 480 = 320 N"
+        },
+        {
+          "explanation": "(d) Verify vertical forces balance.",
+          "equation": "ΣF_y = 320 + 480 − 320 − 480 = 0 N"
+        }
+      ],
+      "answer": "Cable 627 N; pin reaction components 403 N right and 320 N up; vertical forces balance.",
+      "check": "Check moments separately from force balance; cable tension is not equal to its vertical component.",
+      "parts": [
+        {
+          "prompt": "Identify the external forces and explain the choice of pivot.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate the cable tension.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine the horizontal and vertical pin reaction components.",
+          "marks": 3
+        },
+        {
+          "prompt": "Check the vertical balance.",
+          "marks": 1
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for forces; one for pivot rationale."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for moment equation; one for vertical component; one for tension."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for horizontal component and direction; one for vertical equation; one for vertical component and direction."
+        },
+        {
+          "part": "d",
+          "marks": 1,
+          "criteria": "One for correct zero sum."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Shifted load and critical support reaction",
+      "question": "A uniform 7.00 m beam weighs 350 N. It rests on simple supports at x = 1.00 m and x = 5.00 m measured from its left end. A 500 N load can move to x = 7.00 m on the overhang.",
+      "steps": [
+        {
+          "explanation": "(a) About left support, beam weight acts 2.50 m right and load 3.00 m right. Right support arm is 4.00 m.",
+          "equation": "4.00R_B = 350(2.50) + 500(3.00) = 2375 N·m"
+        },
+        {
+          "explanation": "Compute the reactions.",
+          "equation": "R_B = 593.75 N; R_A = 850 − 593.75 = 256.25 N"
+        },
+        {
+          "explanation": "(b) At the limiting condition R_A = 0, so R_B carries 850 N. The variable load arm is x−1.00.",
+          "equation": "4.00(850) = 350(2.50) + 500(x − 1.00)"
+        },
+        {
+          "explanation": "Rearrange to obtain critical x.",
+          "equation": "x = 1.00 + (3400 − 875) / 500 = 6.05 m"
+        },
+        {
+          "explanation": "(c) At x=7.00 m, beyond the critical position, rotational balance would require a negative left reaction. A simple support provides upward contact only, so it lifts off in this idealisation.",
+          "equation": null
+        }
+      ],
+      "answer": "At 4.00 m: R_A = 256 N, R_B = 594 N. Critical position 6.05 m from left end. At 7.00 m, static equilibrium is impossible.",
+      "check": "Use distances relative to selected pivot—not absolute coordinate values—in the moment equation.",
+      "parts": [
+        {
+          "prompt": "Find both support reactions when the load is at x = 4.00 m.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the load position at which the left support reaction would become zero.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain whether static equilibrium is possible with the load at x = 7.00 m.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for moment equation; one for right reaction; one for left reaction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for limiting condition; one for equation; one for position."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for comparison with threshold; one for physical meaning."
+        }
+      ]
+    }
   ]
 }
