@@ -7054,5 +7054,992 @@
         }
       ]
     }
+  ],
+  "Physics ATAR|12|y12-t1-w08-l1": [
+    {
+      "type": "Diagram",
+      "title": "Represent the pair of gravitational forces",
+      "question": "Two spherical bodies of different masses are separated in empty space. Draw the gravitational force on each and compare magnitude and acceleration.",
+      "steps": [
+        {
+          "explanation": "Draw each force from its own body's centre toward the other body's centre. Gravity is attractive.",
+          "equation": null
+        },
+        {
+          "explanation": "Newton's third law gives equal and opposite forces on the two different bodies.",
+          "equation": "F_12 = F_21 = Gm_1m_2 / r²"
+        },
+        {
+          "explanation": "Acceleration is force divided by each body's own mass; the smaller mass has greater acceleration.",
+          "equation": "a_1 = F_12 / m_1; a_2 = F_21 / m_2"
+        }
+      ],
+      "answer": "Equal-magnitude, opposite-direction forces; different accelerations when masses differ.",
+      "check": "The two forces act on different objects and cannot cancel on either object alone."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find force between laboratory masses",
+      "question": "Ideal point masses 4.00 kg and 7.50 kg have centre separation 0.300 m. Calculate gravitational attraction. G=6.67×10⁻¹¹ N·m²/kg².",
+      "steps": [
+        {
+          "explanation": "Use centre-to-centre separation and SI units.",
+          "equation": "F = Gm_1m_2 / r²"
+        },
+        {
+          "explanation": "Insert masses and square separation.",
+          "equation": "F = (6.67 × 10⁻¹¹ × 4.00 × 7.50) / 0.300² = 2.223 × 10⁻⁸ N"
+        },
+        {
+          "explanation": "Each mass experiences attraction toward the other.",
+          "equation": null
+        }
+      ],
+      "answer": "2.22×10⁻⁸ N on each mass.",
+      "check": "The force is very small for everyday masses; do not omit the square on distance."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find unknown mass or separation",
+      "question": "For a force magnitude 2.00×10⁻⁸ N between point masses, (i) find second mass if first is 5.00 kg and separation 0.400 m; (ii) find separation if masses are 5.00 kg and 9.00 kg. G=6.67×10⁻¹¹.",
+      "steps": [
+        {
+          "explanation": "Rearrange to isolate second mass.",
+          "equation": "m_2 = Fr² / (Gm_1) = (2.00 × 10⁻⁸ × 0.400²) / (6.67 × 10⁻¹¹ × 5.00) = 9.595 kg"
+        },
+        {
+          "explanation": "For separation, rearrange for r², then take positive root.",
+          "equation": "r = √(Gm_1m_2 / F) = √(6.67 × 10⁻¹¹ × 5.00 × 9.00 / (2.00 × 10⁻⁸)) = 0.3874 m"
+        }
+      ],
+      "answer": "Mass 9.60 kg; separation 0.387 m.",
+      "check": "Distance is a magnitude; take the positive square root."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Apply the inverse-square relationship",
+      "question": "Mass one doubles, mass two triples and separation doubles. By what factor does gravitational attraction change?",
+      "steps": [
+        {
+          "explanation": "Write the ratio, because G cancels.",
+          "equation": "F_new / F_old = (2m_1 × 3m_2 / (2r)²) / (m_1m_2 / r²)"
+        },
+        {
+          "explanation": "Mass product increases sixfold, separation squared increases fourfold.",
+          "equation": "F_new / F_old = 6 / 4 = 1.50"
+        }
+      ],
+      "answer": "The attraction becomes 1.50 times original, a 50% increase.",
+      "check": "An inverse-square law is not an inverse-linear law."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Linearise gravitational force against separation",
+      "question": "A simulation of fixed masses produces measurements of F versus r. State a suitable transformed graph and show how to determine the mass product from its gradient.",
+      "steps": [
+        {
+          "explanation": "Force depends on reciprocal separation squared, so F versus r is a decreasing curve.",
+          "equation": null
+        },
+        {
+          "explanation": "Define x=1/r² and plot F in N against x in m⁻².",
+          "equation": "F = (Gm_1m_2)x"
+        },
+        {
+          "explanation": "The gradient k has units N·m² and is equal to G times mass product.",
+          "equation": "m_1m_2 = k / G"
+        }
+      ],
+      "answer": "Plot F versus 1/r², gradient Gm₁m₂.",
+      "check": "An inverse-square graph is linear only after the correct axis transformation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Gravitation on a moon-like body",
+      "question": "A fictional spherical moon has mass 7.20×10²² kg and radius 1.70×10⁶ m. A spacecraft of mass 480 kg is at altitude 300 km. G=6.67×10⁻¹¹ N·m²/kg².",
+      "steps": [
+        {
+          "explanation": "(a) Convert altitude to metres, then add radius.",
+          "equation": "r = 1.70 × 10⁶ + 300 × 10³ = 2.00 × 10⁶ m"
+        },
+        {
+          "explanation": "(b) Apply universal gravitation.",
+          "equation": "F = (6.67 × 10⁻¹¹ × 7.20 × 10²² × 480) / (2.00 × 10⁶)² = 576.288 N"
+        },
+        {
+          "explanation": "(c) Doubling centre distance divides force by four.",
+          "equation": "F_new = 576.288 / 4 = 144.072 N"
+        },
+        {
+          "explanation": "Newton's third law gives equal-magnitude forces, but spacecraft acceleration is much greater because its mass is much smaller.",
+          "equation": "a_craft = 576.288 / 480 = 1.2006 m/s²; a_moon = 576.288 / (7.20 × 10²²) = 8.00 × 10⁻²¹ m/s²"
+        }
+      ],
+      "answer": "Distance 2.00×10⁶ m; original force 576 N toward moon; new 144 N; spacecraft acceleration much greater.",
+      "check": "Altitude alone is not the separation used in the gravity law.",
+      "parts": [
+        {
+          "prompt": "Calculate centre-to-centre distance in metres.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate force on spacecraft.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find force at a new centre distance twice as large, and compare acceleration of the two bodies at the initial position.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One conversion; one distance."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One equation; one substitution; one force."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One new force; one equal-force statement; one acceleration comparison."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Find a net gravitational force along a line",
+      "question": "A 2.00 kg test mass is between two stationary point masses. Source A is 6.00 kg, 0.200 m left of it; source B is 12.0 kg, 0.400 m right. G=6.67×10⁻¹¹ N·m²/kg².",
+      "steps": [
+        {
+          "explanation": "(a) Force from A attracts toward left.",
+          "equation": "F_A = (6.67 × 10⁻¹¹ × 6.00 × 2.00) / 0.200² = 2.001 × 10⁻⁸ N"
+        },
+        {
+          "explanation": "Force from B attracts toward right.",
+          "equation": "F_B = (6.67 × 10⁻¹¹ × 12.0 × 2.00) / 0.400² = 1.0005 × 10⁻⁸ N"
+        },
+        {
+          "explanation": "(b) Choose right positive and add signed forces.",
+          "equation": "F_net = 1.0005 × 10⁻⁸ − 2.001 × 10⁻⁸ = −1.0005 × 10⁻⁸ N"
+        },
+        {
+          "explanation": "Divide by test mass.",
+          "equation": "a = −1.0005 × 10⁻⁸ / 2.00 = −5.0025 × 10⁻⁹ m/s²"
+        },
+        {
+          "explanation": "(c) Each source force is proportional to its own mass. Doubling both doubles each vector and the resultant, without changing the original direction.",
+          "equation": null
+        }
+      ],
+      "answer": "A 2.00×10⁻⁸ N left, B 1.00×10⁻⁸ N right; net 1.00×10⁻⁸ N left; acceleration 5.00×10⁻⁹ m/s² left.",
+      "check": "Forces between sources are not forces on the isolated test mass.",
+      "parts": [
+        {
+          "prompt": "Determine force from each mass with direction.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate resultant force and acceleration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why doubling both source masses changes resultant but leaves direction unchanged.",
+          "marks": 2
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One value and one direction per source."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One signed sum; one resultant; one acceleration."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One proportionality; one conclusion."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w08-l2": [
+    {
+      "type": "Diagram",
+      "title": "Explain gravitational field lines",
+      "question": "Sketch field lines around an isolated spherical mass. Explain their direction, spacing, and whether a test object needs to be present.",
+      "steps": [
+        {
+          "explanation": "Outside a spherical mass, draw radial arrows pointing into the centre, distributed symmetrically.",
+          "equation": null
+        },
+        {
+          "explanation": "Field lines are closer together near the surface and spread out farther away; this represents decreasing field strength.",
+          "equation": null
+        },
+        {
+          "explanation": "Field direction is the force direction on a small positive test mass. The field exists even if no test mass is actually present.",
+          "equation": null
+        },
+        {
+          "explanation": "At a fixed radius, symmetry gives the same field magnitude everywhere on the sphere.",
+          "equation": null
+        }
+      ],
+      "answer": "Radial inward arrows, decreasing density with distance; no test object needed.",
+      "check": "Gravitational field lines do not originate outward from positive mass."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find field and weight from spherical-body data",
+      "question": "A fictional planet has M=4.50×10²⁴ kg, R=6.00×10⁶ m. Find surface gravitational field and force on a 65.0 kg probe. G=6.67×10⁻¹¹.",
+      "steps": [
+        {
+          "explanation": "Calculate field of the planet at radius R.",
+          "equation": "g = GM / R² = (6.67 × 10⁻¹¹ × 4.50 × 10²⁴) / (6.00 × 10⁶)² = 8.3375 N/kg"
+        },
+        {
+          "explanation": "Multiply by test mass to find gravitational force.",
+          "equation": "F = mg = 65.0 × 8.3375 = 541.94 N"
+        }
+      ],
+      "answer": "8.34 N/kg inward; weight 542 N inward.",
+      "check": "Field strength is independent of test mass; gravitational force is proportional to test mass."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Determine source mass and distance",
+      "question": "(i) A spherical planet's field at radius 5.00×10⁶ m is 7.20 N/kg. Find its mass. (ii) At what centre distance is its field 1.80 N/kg? G=6.67×10⁻¹¹.",
+      "steps": [
+        {
+          "explanation": "Rearrange field model to solve for M.",
+          "equation": "M = gr² / G = 7.20 × (5.00 × 10⁶)² / (6.67 × 10⁻¹¹) = 2.699 × 10²⁴ kg"
+        },
+        {
+          "explanation": "The second field is one quarter as large, so r doubles by inverse-square scaling.",
+          "equation": "r_2 = r_1√(g_1 / g_2) = 5.00 × 10⁶√(7.20 / 1.80) = 1.00 × 10⁷ m"
+        }
+      ],
+      "answer": "Mass 2.70×10²⁴ kg; centre distance 1.00×10⁷ m.",
+      "check": "A fourfold decrease in field strength requires doubling distance, not quadrupling it."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find altitude for a given fraction of surface field",
+      "question": "Planet radius 6.40×10⁶ m, surface field 9.80 N/kg. Find altitude where field is 60.0% of surface.",
+      "steps": [
+        {
+          "explanation": "Use ratio so GM cancels.",
+          "equation": "g_h / g_surface = R² / (R + h)²"
+        },
+        {
+          "explanation": "Set ratio to 0.600 and rearrange.",
+          "equation": "R + h = R / √0.600"
+        },
+        {
+          "explanation": "Subtract the radius.",
+          "equation": "h = 6.40 × 10⁶(1 / √0.600 − 1) = 1.862 × 10⁶ m"
+        }
+      ],
+      "answer": "Altitude 1.86×10⁶ m (about 1860 km).",
+      "check": "The centre distance is R+h, not altitude alone."
+    },
+    {
+      "type": "Vector calculation",
+      "title": "Combine perpendicular gravitational fields",
+      "question": "At a point, one source creates field 3.00 N/kg east and another field 4.00 N/kg north. Determine resultant strength and force on a 2.50 kg test mass.",
+      "steps": [
+        {
+          "explanation": "Fields add as vectors; the two components are perpendicular.",
+          "equation": "g_net = √(3.00² + 4.00²) = 5.00 N/kg"
+        },
+        {
+          "explanation": "Find direction relative to east.",
+          "equation": "θ = tan⁻¹(4.00 / 3.00) = 53.13°"
+        },
+        {
+          "explanation": "Multiply by test mass.",
+          "equation": "F = 2.50 × 5.00 = 12.5 N"
+        }
+      ],
+      "answer": "5.00 N/kg, 53.1° north of east; force 12.5 N in same direction.",
+      "check": "Adding 3+4=7 gives incorrect magnitude for perpendicular components."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Infer mass from a field-strength graph",
+      "question": "A simulation gives a linear graph of g against 1/r² with measured gradient 2.40×10¹⁴ N·m²/kg. Determine the source mass using G=6.67×10⁻¹¹.",
+      "steps": [
+        {
+          "explanation": "Rearrange the field equation as a straight-line model.",
+          "equation": "g = (GM)(1 / r²)"
+        },
+        {
+          "explanation": "Gradient equals GM, with units m³/s² or N·m²/kg.",
+          "equation": null
+        },
+        {
+          "explanation": "Divide by G.",
+          "equation": "M = 2.40 × 10¹⁴ / (6.67 × 10⁻¹¹) = 3.598 × 10²⁴ kg"
+        }
+      ],
+      "answer": "3.60×10²⁴ kg.",
+      "check": "The gradient is not the mass itself; it includes the gravitational constant."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Gravitational field at altitude",
+      "question": "A spherical fictional planet has radius 4.00×10⁶ m and surface gravitational field 6.40 N/kg. A 120 kg probe is placed 1.00×10⁶ m above its surface. Use G=6.67×10⁻¹¹.",
+      "steps": [
+        {
+          "explanation": "(a) Surface model gives mass after rearranging.",
+          "equation": "M = gR² / G = 6.40 × (4.00 × 10⁶)² / (6.67 × 10⁻¹¹) = 1.535 × 10²⁴ kg"
+        },
+        {
+          "explanation": "(b) Centre distance is R+h=5.00×10⁶ m. Apply inverse-square ratio.",
+          "equation": "g_h = 6.40 × (4.00 / 5.00)² = 4.096 N/kg"
+        },
+        {
+          "explanation": "Multiply by probe mass.",
+          "equation": "F = 120 × 4.096 = 491.52 N"
+        },
+        {
+          "explanation": "Both vectors point toward planet centre.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Field is determined by source mass and position, so remains 4.096 N/kg. Gravitational force doubles because F=mg.",
+          "equation": null
+        }
+      ],
+      "answer": "M≈1.54×10²⁴ kg; field 4.10 N/kg inward; force 492 N inward.",
+      "check": "Do not multiply field by test mass until calculating force.",
+      "parts": [
+        {
+          "prompt": "Find the planet's mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the field at probe altitude and gravitational force on probe.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain how field differs from force if probe mass doubles.",
+          "marks": 2
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One rearrangement; one substitution; one mass."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One separation; one field calculation; one force; one direction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One field unchanged; one force doubles with reason."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Locate a zero-field point between two spherical masses",
+      "question": "Two small spherical sources have masses 9.00×10²¹ kg and 4.00×10²¹ kg. Their centres are separated by 1.00×10⁶ m. Find the zero-net-field point between them.",
+      "steps": [
+        {
+          "explanation": "(a) Each mass attracts a test object toward itself; between sources the two field directions are opposite.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Equal field magnitudes are required for cancellation.",
+          "equation": "GM_1 / x² = GM_2 / (d − x)²"
+        },
+        {
+          "explanation": "Cancel G and take positive square root of distances, since the point lies between sources.",
+          "equation": "x / (d − x) = √(9.00 / 4.00) = 1.50"
+        },
+        {
+          "explanation": "Solve.",
+          "equation": "x = 1.50(d − x); 2.50x = 1.50d; x = 0.600d = 6.00 × 10⁵ m"
+        },
+        {
+          "explanation": "(c) Net field is zero so net force F=mg_net=0. The individual fields are nonzero and opposite.",
+          "equation": null
+        }
+      ],
+      "answer": "6.00×10⁵ m from heavier source, 4.00×10⁵ m from lighter source.",
+      "check": "Cancellation lies closer to the smaller mass; outside both masses the fields point in the same direction.",
+      "parts": [
+        {
+          "prompt": "Explain why field vectors oppose between the masses.",
+          "marks": 2
+        },
+        {
+          "prompt": "Set up and solve the equation for distance x measured from heavier source.",
+          "marks": 4
+        },
+        {
+          "prompt": "State why a test mass at this point has zero gravitational force from these sources, but gravity from either source is not zero.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One direction per source."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One equal-fields equation; one cancellation/square root; one rearrangement; one position."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One zero-net-force statement; one individual-field distinction."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w08-l3": [
+    {
+      "type": "Direct calculation",
+      "title": "Work and potential energy in a uniform field",
+      "question": "A 12.0 kg box is lifted slowly 2.50 m vertically. Find change in potential energy, work by gravity and work by the lifting force. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Potential energy increases with height.",
+          "equation": "ΔU = mgΔh = 12.0 × 9.80 × 2.50 = 294 J"
+        },
+        {
+          "explanation": "Gravity opposes upward displacement.",
+          "equation": "W_g = −ΔU = −294 J"
+        },
+        {
+          "explanation": "At constant speed kinetic energy is unchanged; lifting work balances gravity's work.",
+          "equation": "W_lift = +294 J"
+        }
+      ],
+      "answer": "ΔU=+294 J; gravity work −294 J; lifting work +294 J.",
+      "check": "Work by gravity is negative on upward motion."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Solve for height and mass",
+      "question": "In uniform g=9.80 N/kg, (i) a 7.00 kg object gains 343 J of U. Find height gain. (ii) another object loses 196 J descending 2.00 m. Find mass.",
+      "steps": [
+        {
+          "explanation": "Rearrange ΔU=mgΔh for height.",
+          "equation": "Δh = 343 / (7.00 × 9.80) = 5.00 m"
+        },
+        {
+          "explanation": "For descent, Δh=-2.00 m and ΔU=-196 J.",
+          "equation": "m = ΔU / (gΔh) = −196 / (9.80 × −2.00) = 10.0 kg"
+        }
+      ],
+      "answer": "5.00 m; 10.0 kg.",
+      "check": "Use signed changes consistently; mass is positive."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Potential energy in a nonuniform field",
+      "question": "A fictional planet has GM=2.20×10¹⁴ m³/s². A 200 kg probe is at centre radius 8.00×10⁶ m. Find potential energy with zero at infinity.",
+      "steps": [
+        {
+          "explanation": "Choose the inverse-radius formula for a spherical gravitational field.",
+          "equation": "U = −GMm / r"
+        },
+        {
+          "explanation": "Insert values and retain the sign.",
+          "equation": "U = −(2.20 × 10¹⁴ × 200) / (8.00 × 10⁶) = −5.50 × 10⁹ J"
+        },
+        {
+          "explanation": "The negative value reflects the reference at infinity and attractive interaction.",
+          "equation": null
+        }
+      ],
+      "answer": "−5.50×10⁹ J.",
+      "check": "Negative potential energy is not negative mass."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Compare energies at different radii",
+      "question": "A 350 kg probe moves outward from centre radius 6.00×10⁶ m to 9.00×10⁶ m. GM=3.00×10¹⁴ m³/s². Find ΔU and gravity's work.",
+      "steps": [
+        {
+          "explanation": "Compute initial and final energies using the same reference.",
+          "equation": "U_i = −(3.00 × 10¹⁴ × 350) / (6.00 × 10⁶) = −1.75 × 10¹⁰ J"
+        },
+        {
+          "explanation": "The final energy is less negative.",
+          "equation": "U_f = −(3.00 × 10¹⁴ × 350) / (9.00 × 10⁶) = −1.1667 × 10¹⁰ J"
+        },
+        {
+          "explanation": "Subtract initial from final.",
+          "equation": "ΔU = U_f − U_i = +5.833 × 10⁹ J"
+        },
+        {
+          "explanation": "Conservative gravitational work equals the negative potential change.",
+          "equation": "W_g = −ΔU = −5.833 × 10⁹ J"
+        }
+      ],
+      "answer": "Energy increase +5.83×10⁹ J; gravity work −5.83×10⁹ J.",
+      "check": "A less negative energy is a larger energy."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find final radius from an energy change",
+      "question": "A 100 kg probe near a sphere with GM=2.00×10¹⁴ starts at radius 5.00×10⁶ m. Its gravitational potential energy increases by 1.00×10⁹ J. Find final radius.",
+      "steps": [
+        {
+          "explanation": "Calculate initial energy.",
+          "equation": "U_i = −2.00 × 10¹⁴ × 100 / (5.00 × 10⁶) = −4.00 × 10⁹ J"
+        },
+        {
+          "explanation": "Add the positive change.",
+          "equation": "U_f = −4.00 × 10⁹ + 1.00 × 10⁹ = −3.00 × 10⁹ J"
+        },
+        {
+          "explanation": "Rearrange U=-GMm/r for radius.",
+          "equation": "r_f = −GMm / U_f = (−2.00 × 10¹⁴ × 100) / (−3.00 × 10⁹) = 6.667 × 10⁶ m"
+        }
+      ],
+      "answer": "Centre radius 6.67×10⁶ m.",
+      "check": "Radius increases for a positive potential energy change."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Interpret the potential-energy curve",
+      "question": "Explain the shape of U against r for a test mass outside a spherical planet, and what the gradient represents.",
+      "steps": [
+        {
+          "explanation": "The relation U=−GMm/r is negative at finite radius and tends to zero from below as radius tends to infinity.",
+          "equation": null
+        },
+        {
+          "explanation": "The curve increases but flattens; its positive gradient decreases with distance.",
+          "equation": null
+        },
+        {
+          "explanation": "The signed radial force for outward-positive coordinates equals minus the slope; gravity points inward.",
+          "equation": "F_r = −dU / dr = −GMm / r²"
+        }
+      ],
+      "answer": "Increasing negative curve approaching zero; negative gradient value gives signed radial force.",
+      "check": "The gradient of U, not U itself, is related to force."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare uniform and inverse-radius energy predictions",
+      "question": "A fictional planet has GM=3.20×10¹⁴ m³/s² and radius 6.00×10⁶ m. A 75.0 kg payload rises radially by 600 km.",
+      "steps": [
+        {
+          "explanation": "(a) Compute surface field.",
+          "equation": "g_s = 3.20 × 10¹⁴ / (6.00 × 10⁶)² = 8.8889 N/kg"
+        },
+        {
+          "explanation": "Convert height and estimate.",
+          "equation": "ΔU_uniform = 75.0 × 8.8889 × 600 × 10³ = 4.00 × 10⁸ J"
+        },
+        {
+          "explanation": "(b) Final centre radius is 6.60×10⁶ m. Use exact difference.",
+          "equation": "ΔU_exact = GMm(1 / r_i − 1 / r_f)"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "ΔU_exact = 3.20 × 10¹⁴ × 75.0(1 / (6.00 × 10⁶) − 1 / (6.60 × 10⁶)) = 3.636 × 10⁸ J"
+        },
+        {
+          "explanation": "(c) The surface field decreases as distance increases, so holding its initial value constant overestimates the actual energy change.",
+          "equation": null
+        },
+        {
+          "explanation": "Compute relative overestimate.",
+          "equation": "%error = (4.00 × 10⁸ − 3.63636 × 10⁸) / (3.63636 × 10⁸) × 100 = 10.0%"
+        }
+      ],
+      "answer": "Uniform 4.00×10⁸ J; exact 3.64×10⁸ J; overestimate 10.0%.",
+      "check": "Use constant g only when height change is small relative to radius.",
+      "parts": [
+        {
+          "prompt": "Calculate surface field and uniform-field energy estimate.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate exact potential energy change.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain the discrepancy and calculate relative overestimate.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One field equation; one field; one energy estimate."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One final radius; one energy relation; one result."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One explanation; one percentage method; one value."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Energy and radial free fall",
+      "question": "A 250 kg probe falls radially inward from radius 1.40×10⁷ m to 7.00×10⁶ m around a planet with GM=3.60×10¹⁴ m³/s². Its initial speed is 800 m/s inward. Ignore resistance.",
+      "steps": [
+        {
+          "explanation": "(a) Use the inverse-radius energy change.",
+          "equation": "ΔU = GMm(1 / r_i − 1 / r_f) = 3.60 × 10¹⁴ × 250(1 / (1.40 × 10⁷) − 1 / (7.00 × 10⁶)) = −6.429 × 10⁹ J"
+        },
+        {
+          "explanation": "Work by gravity equals negative ΔU.",
+          "equation": "W_g = +6.429 × 10⁹ J"
+        },
+        {
+          "explanation": "(b) Find initial kinetic energy.",
+          "equation": "K_i = ½ × 250 × 800² = 8.00 × 10⁷ J"
+        },
+        {
+          "explanation": "Add positive work.",
+          "equation": "K_f = 8.00 × 10⁷ + 6.429 × 10⁹ = 6.509 × 10⁹ J"
+        },
+        {
+          "explanation": "(c) Determine speed.",
+          "equation": "v_f = √(2K_f / m) = √(2 × 6.50857 × 10⁹ / 250) = 7215.9 m/s"
+        },
+        {
+          "explanation": "Gravity and radial displacement are inward; gravity does positive work.",
+          "equation": null
+        }
+      ],
+      "answer": "ΔU=−6.43×10⁹ J; W_g=+6.43×10⁹ J; K_f=6.51×10⁹ J; final speed 7.22×10³ m/s inward.",
+      "check": "Do not forget the initial kinetic energy.",
+      "parts": [
+        {
+          "prompt": "Find ΔU and work by gravity.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find final kinetic energy.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find final speed and explain sign of work.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One energy model; one substitution; one ΔU; one work sign/value."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One initial energy; one final energy."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One speed rearrangement; one result/direction; one explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w08-l4": [
+    {
+      "type": "Diagram",
+      "title": "Resolve weight on a sloping surface",
+      "question": "A 5.00 kg block on a 35.0° slope is subject to gravity. Draw weight and resolve it into parallel and perpendicular components. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Draw weight vertically downward through centre of mass. Choose axes parallel and perpendicular to slope.",
+          "equation": null
+        },
+        {
+          "explanation": "The parallel component points down slope.",
+          "equation": "W_parallel = 5.00 × 9.80 × sin 35° = 28.11 N"
+        },
+        {
+          "explanation": "The perpendicular component points into slope.",
+          "equation": "W_perp = 5.00 × 9.80 × cos 35° = 40.14 N"
+        },
+        {
+          "explanation": "The two components together represent weight, rather than two additional forces.",
+          "equation": null
+        }
+      ],
+      "answer": "Weight 49.0 N down; 28.1 N downslope; 40.1 N into surface.",
+      "check": "At zero slope the parallel component vanishes, confirming use of sine."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find acceleration and normal on frictionless incline",
+      "question": "A 3.50 kg block slides down a 25.0° frictionless slope. Determine net force, acceleration and normal. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "The parallel weight component is the resultant along slope.",
+          "equation": "F_net = 3.50 × 9.80 × sin 25° = 14.49 N"
+        },
+        {
+          "explanation": "Use Newton's second law.",
+          "equation": "a = F_net / 3.50 = 4.142 m/s²"
+        },
+        {
+          "explanation": "Perpendicular acceleration is zero so normal balances perpendicular weight.",
+          "equation": "N = 3.50 × 9.80 × cos 25° = 31.09 N"
+        }
+      ],
+      "answer": "Net 14.5 N and acceleration 4.14 m/s² downslope; normal 31.1 N.",
+      "check": "Acceleration along incline is smaller than g for a slope below 90°."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Infer angle of slope from acceleration",
+      "question": "A frictionless block accelerates at 3.60 m/s² down a straight slope. Determine angle above horizontal. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Apply Newton's second law along the downslope axis, cancelling mass.",
+          "equation": "a = g sin θ"
+        },
+        {
+          "explanation": "Rearrange and take inverse sine in degree mode.",
+          "equation": "θ = sin⁻¹(3.60 / 9.80) = 21.55°"
+        }
+      ],
+      "answer": "21.6°.",
+      "check": "The ratio a/g must be between zero and one in this model."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Calculate acceleration with kinetic friction",
+      "question": "A 7.00 kg block slides down a 32.0° incline with μ_k=0.220. Find contact forces and acceleration. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "No perpendicular acceleration.",
+          "equation": "N = 7.00 × 9.80 × cos 32° = 58.18 N"
+        },
+        {
+          "explanation": "Friction opposes downward sliding.",
+          "equation": "f_k = 0.220 × 58.18 = 12.80 N"
+        },
+        {
+          "explanation": "Subtract friction from downslope component of weight.",
+          "equation": "F_net = 7.00 × 9.80 × sin 32° − 12.80 = 23.55 N"
+        },
+        {
+          "explanation": "Divide by mass.",
+          "equation": "a = 23.55 / 7.00 = 3.364 m/s²"
+        }
+      ],
+      "answer": "N=58.2 N; friction 12.8 N upslope; acceleration 3.36 m/s² downslope.",
+      "check": "Friction opposes relative motion, not necessarily the direction of gravity."
+    },
+    {
+      "type": "Limiting condition",
+      "title": "Test whether static equilibrium is possible",
+      "question": "A stationary block is on a 28.0° slope with μ_s=0.450. Determine whether it can remain stationary with gravity and contact forces only.",
+      "steps": [
+        {
+          "explanation": "Static friction must balance downslope weight.",
+          "equation": "f_required = mg sin θ"
+        },
+        {
+          "explanation": "Maximum is μ_smg cosθ. Divide required friction by normal to find threshold coefficient.",
+          "equation": "μ_min = tan 28° = 0.5317"
+        },
+        {
+          "explanation": "The available μ_s is below threshold; equilibrium is impossible in this model.",
+          "equation": null
+        }
+      ],
+      "answer": "Required coefficient 0.532 exceeds 0.450; cannot stay stationary.",
+      "check": "Static friction equals its maximum only at impending slip."
+    },
+    {
+      "type": "Work and energy",
+      "title": "Compare gravitational work on two routes",
+      "question": "A 6.50 kg block descends vertical height 1.80 m along either of two different slopes. Calculate gravitational work on both. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Gravity is conservative; only height change matters.",
+          "equation": "W_g = −mgΔh"
+        },
+        {
+          "explanation": "Both paths have Δh=−1.80 m.",
+          "equation": "W_g = −6.50 × 9.80 × (−1.80) = +114.66 J"
+        },
+        {
+          "explanation": "For a straight slope, parallel gravitational force times path length gives the same answer because L sinθ is the height loss.",
+          "equation": null
+        }
+      ],
+      "answer": "+115 J on either path.",
+      "check": "Frictional work may differ by path, but gravitational work does not."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Incline with friction and initial speed",
+      "question": "A 4.00 kg block begins moving downhill at 1.50 m/s on a straight 5.00 m incline at 30.0°. μ_k=0.150; g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Resolve weight perpendicularly and balance.",
+          "equation": "N = 4.00 × 9.80 × cos 30° = 33.95 N"
+        },
+        {
+          "explanation": "Calculate friction, opposite sliding.",
+          "equation": "f_k = 0.150 × 33.95 = 5.092 N"
+        },
+        {
+          "explanation": "(b) Vertical drop 5.00 sin30°=2.50 m.",
+          "equation": "W_g = 4.00 × 9.80 × 2.50 = 98.0 J"
+        },
+        {
+          "explanation": "Friction opposes movement.",
+          "equation": "W_f = −5.092 × 5.00 = −25.46 J"
+        },
+        {
+          "explanation": "(c) Use initial kinetic energy plus total work.",
+          "equation": "K_i = ½ × 4.00 × 1.50² = 4.50 J; K_f = 4.50 + 98.0 − 25.46 = 77.04 J"
+        },
+        {
+          "explanation": "Solve for final speed.",
+          "equation": "v_f = √(2 × 77.04 / 4.00) = 6.206 m/s"
+        }
+      ],
+      "answer": "N=34.0 N; friction 5.09 N upslope; gravitational work +98.0 J, friction −25.5 J; final speed 6.21 m/s downslope.",
+      "check": "Normal acts perpendicular to displacement, so it does no work.",
+      "parts": [
+        {
+          "prompt": "Calculate normal and friction forces.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate gravitational and frictional work along the slope.",
+          "marks": 3
+        },
+        {
+          "prompt": "Use work–energy theorem to find final speed.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One normal relation; one normal value; one friction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One height; one gravity work; one signed friction work."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One initial kinetic energy; one final kinetic energy; one speed."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two slopes with equal vertical drop",
+      "question": "Identical 3.00 kg blocks start from rest and slide down slopes of 20.0° and 50.0°. Each descends 2.00 m vertically. Kinetic friction coefficient 0.100 both; g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Identical mass and height change give identical gravitational work.",
+          "equation": "W_g = 3.00 × 9.80 × 2.00 = 58.8 J"
+        },
+        {
+          "explanation": "(b) Slope length equals height divided by sine of angle.",
+          "equation": "L_20 = 2.00 / sin 20° = 5.848 m; L_50 = 2.00 / sin 50° = 2.611 m"
+        },
+        {
+          "explanation": "Friction equals μ_kmg cosθ. Work is negative.",
+          "equation": "W_f,20 = −0.100 × 3.00 × 9.80 × cos 20° × 5.848 = −16.15 J"
+        },
+        {
+          "explanation": "Repeat for steeper slope.",
+          "equation": "W_f,50 = −0.100 × 3.00 × 9.80 × cos 50° × 2.611 = −4.934 J"
+        },
+        {
+          "explanation": "(c) Final kinetic energies equal total work since initial speed is zero.",
+          "equation": "K_20 = 58.8 − 16.15 = 42.65 J; K_50 = 58.8 − 4.934 = 53.866 J"
+        },
+        {
+          "explanation": "Find final speeds.",
+          "equation": "v_20 = √(2 × 42.65 / 3.00) = 5.332 m/s; v_50 = √(2 × 53.866 / 3.00) = 5.993 m/s"
+        },
+        {
+          "explanation": "The steeper ramp gives a shorter sliding distance and lower perpendicular weight/normal. It loses less energy to friction.",
+          "equation": null
+        }
+      ],
+      "answer": "Gravity work +58.8 J each; friction work −16.2 J and −4.93 J; speeds 5.33 and 5.99 m/s.",
+      "check": "Gravity is conservative; frictional energy transfer is path-dependent.",
+      "parts": [
+        {
+          "prompt": "Calculate gravitational work for both.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate frictional work on each slope.",
+          "marks": 4
+        },
+        {
+          "prompt": "Determine final speeds and explain the difference.",
+          "marks": 4
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One model; one numerical work."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One ramp length per slope; one signed friction work per slope."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One energy balance; one speed per slope; one explanation."
+        }
+      ]
+    }
   ]
 }
