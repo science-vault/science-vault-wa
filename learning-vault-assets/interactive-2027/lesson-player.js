@@ -43,7 +43,7 @@ function makeWorkedPanel({course,year,id,title,assessment,original}){
   if(!items.length){status.textContent='Expanded question-type coverage is being prepared for this lesson.';renderExisting();return}
   status.textContent=items.length+' detailed worked examples · Choose a question type or work through them all.';
   const controls=workedNode('div','lv-we-controls'),label=workedNode('label','','Question type'),select=workedNode('select'),types=[...new Set(items.map(x=>x.type))];
-  label.append(select);for(const t of ['All question types',...types]){const o=workedNode('option','',t);o.value=t;select.append(o)}controls.append(label);result.append(controls);
+  label.append(select);for(const t of ['All question types',...types]){const o=workedNode('option','',t);o.value=t;select.append(o)}select.value='All question types';controls.append(label);result.append(controls);
   const list=workedNode('div','lv-we-list');result.append(list);
   const draw=()=>{list.replaceChildren();for(const [i,item] of items.entries()){
    if(select.value!=='All question types'&&select.value!==item.type)continue;
@@ -237,7 +237,7 @@ function createInstance(page,meta,options){
  const self=el('input');self.type='checkbox';self.addEventListener('change',()=>{if(self.checked){done.add(stage)}else done.delete(stage);save();record();update()});
  const selfLabel=el('label','lv-ip-self');selfLabel.append(self,D.createTextNode(' I attempted this activity and checked my reasoning against the lesson guidance.'));
  const written=el('div','lv-ip-written');written.append(note,selfLabel);activity.append(written,feedback);controls.append(prev,next);bottom.append(activity,controls);
- const comicPanel=visualModePanel(p,meta,course,year,id,assessment);const original=p.stages.filter(s=>s.kind==='worked'&&!/assessment|test|exam|quiz|worksheet|independent practice/i.test(s.title)).flatMap(s=>s.nodes).filter(n=>!n.matches(QUESTION)&&!n.querySelector(QUESTION)).map(n=>n.cloneNode(true));
+ const comicPanel=visualModePanel(p,meta,course,year,id,assessment);const original=p.stages.filter(s=>s.kind==='worked'&&!/\b(?:assessment|test|exam(?:ination)?|quiz|worksheet|independent practice)\b/i.test(s.title)).flatMap(s=>s.nodes).filter(n=>!n.matches(QUESTION)&&!n.querySelector(QUESTION)).map(n=>n.cloneNode(true));
  const workedMode=makeWorkedPanel({course,year,id,title:meta.title||meta.m?.title||id,assessment,original});workedMode.panel.classList.add('lv-ip-ui');const header=page.querySelector(HEAD);if(header&&header.parentNode===page)header.after(tool,comicPanel,workedMode.panel,bar);else page.prepend(tool,comicPanel,workedMode.panel,bar);page.append(bottom);
  function save(){if(!M||uid&&uid===M.account())safeSet(sid,{stage,done:Array.from(done),notes,quiz:rv,quizSubmitted})}
  function update(){progress.value=done.size;status.textContent=done.size+' of '+p.stages.length+' steps completed';prev.disabled=stage===0;next.textContent=stage===p.stages.length-1?'Finish lesson':'Continue →';if(active&&p.stages[stage].kind==='quiz')next.disabled=x?(bank.length>0&&!quizSubmitted&&!done.has(stage)):!bank.every((q,i)=>Number.isInteger(rv[i]));else if(active&&p.stages[stage].kind==='practice')next.disabled=!self.checked;else next.disabled=false}

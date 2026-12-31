@@ -162,6 +162,10 @@ test('Interactive pictures and model diagrams render and textbook mode restores 
 class Node{
  constructor(tag='',txt=''){this.tagName=tag.toUpperCase();this.textContent=txt;this._children=[];this.parentNode=null;this.className='';this.style={};this.attrs={};this.events={};this.hidden=false;this.classList={contains:x=>this.className.split(' ').includes(x),add:x=>{if(!this.classList.contains(x))this.className+=' '+x},remove:x=>this.className=this.className.split(' ').filter(y=>y!==x).join(' ')}}
  get children(){return this._children.filter(x=>x.tagName!=='#COMMENT'&&x.tagName!=='#TEXT')}
+ get lastChild(){return this._children.at(-1)}
+ get isConnected(){return true}
+ cloneNode(deep=false){const n=new Node(this.tagName,this.textContent);n.className=this.className;n.id=this.id;n.attrs={...this.attrs};n.hidden=this.hidden;if(deep)n.append(...this._children.map(x=>x.cloneNode(true)));return n}
+ removeAttribute(k){delete this.attrs[k];if(k==='id')delete this.id}
  detach(){if(this.parentNode){const a=this.parentNode._children;a.splice(a.indexOf(this),1);this.parentNode=null}}
  append(...nodes){for(let n of nodes){n.detach();n.parentNode=this;this._children.push(n)}}
  prepend(n){n.detach();n.parentNode=this;this._children.unshift(n)}
@@ -172,15 +176,16 @@ class Node{
  remove(){this.detach()}
  contains(n){return this===n||this._children.some(x=>x.contains(n))}
  matches(q){return q.split(',').some(s=>{s=s.trim();if(s.startsWith('.'))return this.classList.contains(s.slice(1));if(s.includes('#'))return this.id===s.split('#')[1]&&(!s.split('#')[0]||this.tagName===s.split('#')[0].toUpperCase());return this.tagName===s.toUpperCase()})}
- querySelector(q){return this.descendants().find(x=>x.matches(q))||null}
+ querySelectorAll(q){return this.descendants().filter(x=>q==='[id]'?!!x.id:x.matches(q))}
+ querySelector(q){return this.querySelectorAll(q)[0]||null}
  descendants(){return this.children.flatMap(x=>[x,...x.descendants()])}
  setAttribute(k,v){this.attrs[k]=v}
  addEventListener(k,f){this.events[k]=f}
  click(){this.events.click?.()}
  focus(){}scrollIntoView(){} getContext(){return new Proxy({}, {get:()=>()=>{},set:()=>true})}
 }
-const map=new Map(),document={createElement:t=>new Node(t),createTextNode:t=>new Node('#text',t),createComment:t=>new Node('#comment',t)};
-const W={},ctx=vm.createContext({window:W,document,localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}});
+const map=new Map(),document={createElement:t=>new Node(t),createElementNS:(ns,t)=>{assert.equal(ns,'http://www.w3.org/1998/Math/MathML');return new Node(t)},createTextNode:t=>new Node('#text',t),createComment:t=>new Node('#comment',t)};
+const workedRegistry=JSON.parse(read('learning-vault-assets/worked-examples-2027/registry.json'));const W={},ctx=vm.createContext({window:W,document,URL,location:{href:'https://example.invalid/learning-vault-assets/physics-2027/interactive-player.js'},fetch:async()=>({ok:true,json:async()=>workedRegistry}),localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}});
 for(const f of ['mastery-bank','interactive-index','lesson-visuals','interactive-player'])vm.runInContext(read('learning-vault-assets/physics-2027/'+f+'.js'),ctx);
 async function exercise(id,assessment){
  const page=new Node('article'),content=new Node('div');page.append(content);const hero=new Node('div');hero.className='qhero';content.append(hero);
@@ -188,18 +193,18 @@ async function exercise(id,assessment){
  for(const key of ['goals','review','concepts','examples','sim','practice','exam','exit','resources']){let s=new Node('section');s.id=key;s.append(new Node('h2',key));holder.append(s);sections[key]=s}
  const concept=new Node('h3','Concept A'),para=new Node('p','Explanation'),choice=new Node('div');choice.className='qquiz';sections.concepts.append(concept,para,choice);
  const example1=new Node('div');example1.className='example';const example2=new Node('div');example2.className='example';sections.examples.append(example1,example2);
- const comicPanel=new Node('details');comicPanel.className='lv-comic-summary';page.insertBefore(comicPanel,content);const original=content.descendants().map(x=>x);assert(W.PhysicsInteractive2027.mount(page,content,{id},{photo:async()=>({src:'data:image/webp;base64,abcd',alt:'Physics experiment illustration'})}));const modes=page.querySelector('.p27-ip-modes').children,nav=content.querySelector('.p27-ip-steps'),textbook=modes[1],interactive=modes[0],comic=modes[2];assert.ok(comic,'Third Physics learning mode missing');
+ const comicPanel=new Node('details');comicPanel.className='lv-comic-summary';page.insertBefore(comicPanel,content);const original=content.descendants().map(x=>x);assert(W.PhysicsInteractive2027.mount(page,content,{id,year:Number(id.slice(1,3)),title:W.PhysicsInteractiveIndex2027[id].title},{photo:async()=>({src:'data:image/webp;base64,abcd',alt:'Physics experiment illustration'})}));const modes=page.querySelector('.p27-ip-modes').children,nav=content.querySelector('.p27-ip-steps'),textbook=modes[1],interactive=modes[0],comic=modes[2],worked=modes[3];assert.equal(modes.length,4,'All four Physics learning modes must be present');assert.equal(worked.textContent,'Worked examples');assert.ok(comic,'Third Physics learning mode missing');
  assert.equal(modes[assessment?1:0].attrs['aria-pressed'],'true');
  interactive.click();await new Promise(r=>setImmediate(r));assert(content.querySelector('.p27-ip-photo'));assert(content.querySelector('img').alt==='Physics experiment illustration');assert(content.classList.contains('p27-ip-active'));assert(content.querySelector('#goals')===sections.goals);
  let model=false;for(const step of [...nav.children]){step.click();await new Promise(r=>setImmediate(r));assert(content.querySelector('.p27-ip-stage').children.length>0);if(content.querySelector('.p27-ip-visual-model'))model=true}assert(model,'topic visual missing');
- comic.click();assert.equal(comic.attrs['aria-pressed'],'true');assert.equal(comicPanel.hidden,false);assert.equal(content.hidden,true);assert(!content.classList.contains('p27-ip-active'));assert.deepEqual(content.descendants().filter(x=>original.includes(x)),original);interactive.click();assert.equal(comicPanel.hidden,true);assert.equal(content.hidden,false);textbook.click();assert(!content.classList.contains('p27-ip-active'));assert(!content.querySelector('.p27-ip-photo'));assert(!content.querySelector('.p27-ip-visual-model'));assert(content.querySelector('#goals')===sections.goals);assert(sections.concepts.children.includes(concept));assert(sections.concepts.children.includes(para));assert(sections.examples.children.includes(example1));assert.deepEqual(content.descendants().filter(x=>original.includes(x)),original);
+ comic.click();assert.equal(comic.attrs['aria-pressed'],'true');assert.equal(comicPanel.hidden,false);assert.equal(content.hidden,true);assert(!content.classList.contains('p27-ip-active'));assert.deepEqual(content.descendants().filter(x=>original.includes(x)),original);worked.click();await new Promise(r=>setImmediate(r));assert.equal(worked.attrs['aria-pressed'],'true');const workedPanel=page.querySelector('.lv-we-panel');assert.equal(workedPanel.hidden,false);assert.equal(comicPanel.hidden,true);assert.equal(content.hidden,true);assert.equal(workedPanel.querySelectorAll('.lv-we-card').length,(workedRegistry['Physics ATAR|'+Number(id.slice(1,3))+'|'+id]||[]).length);if(id==='y12-t1-w01-l1'){assert.ok(workedPanel.querySelector('math'));assert.ok(workedPanel.querySelector('mfrac'));assert.ok(workedPanel.querySelector('.lv-we-answer'));const select=workedPanel.querySelector('select');select.value='Rearranging';select.events.change();assert.equal(workedPanel.querySelectorAll('.lv-we-card').length,1)}if(assessment)assert.match(workedPanel.querySelector('.lv-we-status').textContent,/Assessment preparation only/);assert.deepEqual(content.descendants().filter(x=>original.includes(x)),original);interactive.click();assert.equal(workedPanel.hidden,true);assert.equal(comicPanel.hidden,true);assert.equal(content.hidden,false);textbook.click();assert(!content.classList.contains('p27-ip-active'));assert(!content.querySelector('.p27-ip-photo'));assert(!content.querySelector('.p27-ip-visual-model'));assert(content.querySelector('#goals')===sections.goals);assert(sections.concepts.children.includes(concept));assert(sections.concepts.children.includes(para));assert(sections.examples.children.includes(example1));assert.deepEqual(content.descendants().filter(x=>original.includes(x)),original);
 }
 
-await exercise('y11-t1-w05-l1',false);await exercise(Object.entries(W.PhysicsInteractiveIndex2027).find(([,r])=>r.mode==='test')[0],true);
+await exercise('y11-t1-w05-l1',false);map.clear();await exercise('y12-t1-w01-l1',false);map.clear();await exercise(Object.entries(W.PhysicsInteractiveIndex2027).find(([,r])=>r.mode==='test')[0],true);
 });
 
 
-test('Shared interactive player preserves original teaching and questions in all six reader families',()=>{
+test('Shared interactive player preserves original teaching and questions in all six reader families',async()=>{
  const base='learning-vault-assets/', player=base+'interactive-2027/lesson-player.js';
  const readers=['science-2027','lower-science-2027','lower-hass-maths-2027','senior-hass-maths-2027','english-2027','health-2027'];
  assert.ok(scripts.includes(player));for(const r of readers){const file=base+r+'/reader.js';assert.ok(scripts.indexOf(player)<scripts.indexOf(file),r+' loaded before shared player');assert.match(read(file),/LessonInteractive2027\?\.mount\(/);new vm.Script(read(file))}
@@ -207,6 +212,8 @@ test('Shared interactive player preserves original teaching and questions in all
   constructor(tag,txt=''){this.tagName=tag.toUpperCase();this.textContent=txt;this.className='';this._children=[];this.parentNode=null;this.attrs={};this.events={};this.hidden=false;this.value='';this.checked=false}
   get children(){return this._children.filter(x=>x.tagName!=='#TEXT')}
   get isConnected(){return true}
+  cloneNode(deep=false){const n=new N(this.tagName,this.textContent);n.className=this.className;n.id=this.id;n.attrs={...this.attrs};n.hidden=this.hidden;if(deep)n.append(...this._children.map(x=>x.cloneNode(true)));return n}
+  removeAttribute(k){delete this.attrs[k];if(k==='id')delete this.id}
   get classList(){const n=this;return {contains:c=>n.className.split(' ').includes(c),add(...cs){n.className=Array.from(new Set([...n.className.split(' ').filter(Boolean),...cs])).join(' ')},remove(...cs){n.className=n.className.split(' ').filter(c=>!cs.includes(c)).join(' ')},toggle(c,v){const add=v??!this.contains(c);this[add?'add':'remove'](c);return add}}}
   detach(){if(this.parentNode){this.parentNode._children.splice(this.parentNode._children.indexOf(this),1);this.parentNode=null}}
   append(...a){a.forEach(n=>{n.detach();n.parentNode=this;this._children.push(n)})}
@@ -218,7 +225,7 @@ test('Shared interactive player preserves original teaching and questions in all
   matches(q){return q.split(',').some(raw=>{const s=raw.trim();if(s==='[role="img"]')return this.attrs.role==='img';if(s.startsWith('.'))return this.classList.contains(s.slice(1));const [tag,cls]=s.split('.');return this.tagName===tag.toUpperCase()&&(!cls||this.classList.contains(cls))})}
   contains(n){return this===n||this._children.some(x=>x.contains(n))}
   descendants(){return this.children.flatMap(x=>[x,...x.descendants()])}
-  querySelectorAll(q){return this.descendants().filter(x=>x.matches(q))}
+  querySelectorAll(q){return this.descendants().filter(x=>q==='[id]'?!!x.id:x.matches(q))}
   querySelector(q){return this.querySelectorAll(q)[0]||null}
   setAttribute(k,v){this.attrs[k]=String(v)}
   addEventListener(k,f){this.events[k]=f}
@@ -227,7 +234,7 @@ test('Shared interactive player preserves original teaching and questions in all
  }
  const map=new Map(),listeners={},document={createElement:t=>new N(t),createTextNode:s=>new N('#text',s)};
  const W={localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)},addEventListener:(k,fn)=>listeners[k]=fn};
- const ctx=vm.createContext({window:W,document,console,URLSearchParams});vm.runInContext(read(player),ctx);
+ const ctx=vm.createContext({window:W,document,console,URL,location:{href:'https://example.invalid/learning-vault-assets/interactive-2027/lesson-player.js'},fetch:async()=>({ok:true,json:async()=>({})}),URLSearchParams});vm.runInContext(read(player),ctx);
  vm.runInContext(read('learning-vault-assets/mastery-2027/mastery.js'),ctx); W.LessonMastery2027.setAccount({ready:true,user:{uid:'student'},member:{role:'student',status:'active',yearGroup:11,subjects:readers}},()=>true);vm.runInContext(read('learning-vault-assets/revision-2027/revision.js'),ctx); const A=W.LessonInteractive2027;
  const bank=A.getBank({title:'Cell membrane',m:{bank:[{q:'What crosses the cell membrane?',o:['Water','A whole cell'],a:0,why:'Water can move by osmosis.'},['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.'],{q:'Invalid',o:['A','B'],a:8}]}});
  assert.equal(bank.length,2);assert.equal(bank[0].correct,0);
@@ -236,7 +243,8 @@ test('Shared interactive player preserves original teaching and questions in all
   const english=/english|health/.test(name),header=mk('header',english?'e27-chapter':'s27-chapter-head');header.append(new N('h1','Cell membrane'));page.append(header);
   const goal=mk('section','s27-goal-grid');goal.append(new N('h2','Learning goals'),new N('p','Describe the membrane.'));page.append(goal);
   const wrap=mk('section','s27-reading');const heading=new N('h2','Concept instruction'),sub=mk('div','s27-subsection');const para=new N('p','Water can cross a membrane.'),figure=new N('figure'),img=new N('img');figure.append(img);sub.append(new N('h3','Membrane structure'),para,figure);wrap.append(heading,sub);page.append(wrap);
-  const practice=mk('section',english?'e27-practice':'s27-worksheet'),question=mk('div',english?'e27-question':'s27-question'),solution=new N('details');question.append(new N('p','Explain why water crosses the membrane.'),solution);practice.append(new N('h2','Independent practice'),question);page.append(practice);
+  const workedSource=mk('section','s27-examples');workedSource.append(new N('h2','Worked examples'),new N('p','Modelled membrane explanation.'));page.append(workedSource);
+   const practice=mk('section',english?'e27-practice':'s27-worksheet'),question=mk('div',english?'e27-question':'s27-question'),solution=new N('details');question.append(new N('p','Explain why water crosses the membrane.'),solution);practice.append(new N('h2','Independent practice'),question);page.append(practice);
   const ref=mk('section','s27-references');ref.append(new N('h2','References'),new N('p','Resource link'));page.append(ref);
   const original=page.descendants().slice(),meta={id:name,title:'Cell membrane',m:{bank:[['Which is a cell structure?',['Membrane','Rock'],0,'A membrane is a cell structure.']]}};
   const plan=A.plan(page);assert.ok(plan.stages.length>=3);assert.equal(new Set(plan.stages.flatMap(s=>Array.from(s.nodes))).size,plan.units.length);assert.ok(plan.units.includes(sub));assert.ok(plan.units.includes(question));
@@ -244,7 +252,7 @@ test('Shared interactive player preserves original teaching and questions in all
   const pick=page.querySelector('.lv-ip-select'),visited=new Set();
   for(let i=0;i<pick.children.length;i++){pick.value=String(i);pick.events.change();for(const n of plan.units)if(!n.classList.contains('lv-ip-off'))visited.add(n)}
   assert.equal(visited.size,plan.units.length,name+' hides an original teaching block permanently');assert.ok(page.querySelector('.lv-mastery-check'));const check=page.querySelector('.lv-mastery-check');check.querySelector('.lv-mastery-btn').click();const radios=check.querySelectorAll('input');const correct=radios.find(r=>String(r.parentNode._children[1]?.textContent).trim()==='Membrane');assert.ok(correct);correct.events.change();check.querySelector('.lv-mastery-btn').click();assert.match(check.querySelector('.lv-mastery-result').textContent,/1 \/ 1 correct/);assert.equal(W.LessonMastery2027.load().lessons[W.LessonMastery2027.key({course:name,year:11,id:name})].attempts.at(-1).earned,1);assert.ok(Object.values(W.LessonRevision2027.load().cards).some(c=>c.lesson.course===name&&c.question.prompt==='Which is a cell structure?'));
-  const modes=page.querySelector('.lv-ip-mode').children;assert.equal(modes.length,3,name+' third learning mode missing');modes[2].click();assert.ok(page.classList.contains('lv-ip-comic-active'));assert.equal(page.querySelector('.lv-ip-comic-panel').hidden,false);assert.equal(modes[2].attrs['aria-pressed'],'true');modes[1].click();assert.ok(!page.classList.contains('lv-ip-comic-active'));assert.equal(page.querySelector('.lv-ip-comic-panel').hidden,true);assert.ok(!page.classList.contains('lv-ip-active'));assert.equal(page.querySelectorAll('.lv-ip-off').length,0);assert.deepEqual(page.descendants().filter(n=>original.includes(n)),original);assert.ok(page.querySelector('details')===solution);assert.ok(page.querySelector('img')===img);
+  const modes=page.querySelector('.lv-ip-mode').children;assert.equal(modes.length,4,name+' all four learning modes must be present');assert.equal(modes[3].textContent,'Worked examples');modes[2].click();assert.ok(page.classList.contains('lv-ip-comic-active'));assert.equal(page.querySelector('.lv-ip-comic-panel').hidden,false);assert.equal(modes[2].attrs['aria-pressed'],'true');modes[3].click();await new Promise(r=>setImmediate(r));assert.ok(page.classList.contains('lv-ip-worked-active'));const workedPanel=page.querySelector('.lv-we-panel');assert.equal(workedPanel.hidden,false);assert.equal(modes[3].attrs['aria-pressed'],'true');assert.equal(page.querySelector('.lv-ip-comic-panel').hidden,true);assert.ok(workedPanel.descendants().some(n=>n.textContent==='Modelled membrane explanation.'));assert.ok(!workedPanel.descendants().some(n=>n.textContent==='Explain why water crosses the membrane.'));modes[1].click();assert.equal(workedPanel.hidden,true);assert.ok(!page.classList.contains('lv-ip-worked-active'));assert.ok(!page.classList.contains('lv-ip-comic-active'));assert.equal(page.querySelector('.lv-ip-comic-panel').hidden,true);assert.ok(!page.classList.contains('lv-ip-active'));assert.equal(page.querySelectorAll('.lv-ip-off').length,0);assert.deepEqual(page.descendants().filter(n=>original.includes(n)),original);assert.ok(practice.querySelector('details')===solution);assert.ok(page.querySelector('img')===img);
   modes[0].click();listeners.beforeprint();assert.equal(page.querySelectorAll('.lv-ip-off').length,0);listeners.afterprint();assert.ok(page.classList.contains('lv-ip-active'));
   modes[1].click();map.delete('lv-interactive-2027:mode');
  }
@@ -470,7 +478,7 @@ test('Universal core check engine validates access, transfer evidence, delayed f
 });
 test('Universal subject mastery entry points retain Physics and all lesson modes',()=>{
  for(const name of ['student-area.html','student-results.html']){const h=read(name);assert.ok(h.includes('id="physics-outcomes"')&&h.includes('id="course-outcomes"')&&h.includes('course-outcomes-2027/dashboard.mjs')&&h.includes('access-bootstrap.js'))}
- const player=read('learning-vault-assets/interactive-2027/lesson-player.js');assert.ok(player.includes('Textbook mode')&&player.includes('courseOutcomeLesson:x.id')&&player.includes('Adaptive practice →'));assert.ok(hub.includes('interactive-2027/lesson-player.js?v=5-all-adaptive'));
+ const player=read('learning-vault-assets/interactive-2027/lesson-player.js');assert.ok(player.includes('Textbook mode')&&player.includes('courseOutcomeLesson:x.id')&&player.includes('Adaptive practice →'));assert.match(hub,/interactive-2027\/lesson-player\.js\?v=[^"<>]+/);assert.ok(player.includes('Worked examples')&&player.includes('Visual / Comic')&&player.includes('Interactive lesson'));
 });
 
 // Run adaptive analytics regressions against the published artifact.

@@ -43,7 +43,7 @@ function makeWorkedPanel({course,year,id,title,assessment,original}){
   if(!items.length){status.textContent='Expanded question-type coverage is being prepared for this lesson.';renderExisting();return}
   status.textContent=items.length+' detailed worked examples · Choose a question type or work through them all.';
   const controls=workedNode('div','lv-we-controls'),label=workedNode('label','','Question type'),select=workedNode('select'),types=[...new Set(items.map(x=>x.type))];
-  label.append(select);for(const t of ['All question types',...types]){const o=workedNode('option','',t);o.value=t;select.append(o)}controls.append(label);result.append(controls);
+  label.append(select);for(const t of ['All question types',...types]){const o=workedNode('option','',t);o.value=t;select.append(o)}select.value='All question types';controls.append(label);result.append(controls);
   const list=workedNode('div','lv-we-list');result.append(list);
   const draw=()=>{list.replaceChildren();for(const [i,item] of items.entries()){
    if(select.value!=='All question types'&&select.value!==item.type)continue;
