@@ -40,6 +40,44 @@ function workedEquation(expression){
  chunks.forEach((part,i)=>{if(i)row.append(node('mo','='));const pieces=part.trim().split(/\s+\/\s+/);if(pieces.length===2){const fraction=node('mfrac'),numerator=node('mrow'),denominator=node('mrow');segment(pieces[0],numerator);segment(pieces[1],denominator);fraction.append(numerator,denominator);row.append(fraction)}else segment(part,row)});
  math.append(row);const box=workedNode('div','lv-we-equation');box.append(math);return box
 }
+// Diagram primitives are native canvas, with accessible descriptions and no external image dependencies.
+function workedDiagram(spec,heading){
+ if(!spec||!Array.isArray(spec.elements)||!spec.elements.length||typeof spec.alt!=='string')return null;
+ const fig=workedNode('figure','lv-we-diagram'),caption=workedNode('figcaption','',heading||spec.title||'Diagram'),canvas=workedNode('canvas');
+ Object.assign(fig.style,{margin:'14px 0',padding:'12px',border:'1px solid #cbd5e1',borderRadius:'12px',background:'#fff',color:'#172554',maxWidth:'100%',boxSizing:'border-box'});
+ Object.assign(caption.style,{fontWeight:'700',fontSize:'0.9rem',marginBottom:'8px'});
+ const w=Math.max(200,Math.min(800,Number(spec.w)||520)),h=Math.max(120,Math.min(520,Number(spec.h)||260));
+ canvas.width=w*2;canvas.height=h*2;Object.assign(canvas.style,{display:'block',width:'100%',maxWidth:w+'px',height:'auto',margin:'0 auto'});
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label',spec.alt);canvas.textContent=spec.alt;
+ const g=canvas.getContext?.('2d');if(!g)return null;
+ const palette={ink:'#172554',object:'#475569',surface:'#64748b',force:'#b91c1c',motion:'#047857',field:'#1d4ed8',dimension:'#78530d',muted:'#64748b',fill:'#dbeafe',paper:'#ffffff'};
+ const col=x=>palette[x]||palette.ink,pt=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite);
+ function line(a,b,arrow){if(!pt(a)||!pt(b))return;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();if(arrow){const ang=Math.atan2(b[1]-a[1],b[0]-a[0]),s=10;g.beginPath();g.moveTo(...b);g.lineTo(b[0]-s*Math.cos(ang-.45),b[1]-s*Math.sin(ang-.45));g.lineTo(b[0]-s*Math.cos(ang+.45),b[1]-s*Math.sin(ang+.45));g.closePath();g.fill()}}
+ g.scale(2,2);g.fillStyle='#ffffff';g.fillRect(0,0,w,h);g.lineCap='round';g.lineJoin='round';
+ for(const o of spec.elements.slice(0,200)){
+  if(!o||typeof o!=='object')continue;
+  g.save();g.strokeStyle=col(o.c);g.fillStyle=col(o.c);g.lineWidth=Math.max(1,Math.min(5,Number(o.width)||2));g.setLineDash(o.dash?[6,5]:[]);
+  if(o.t==='line'||o.t==='arrow')line(o.a,o.b,o.t==='arrow');
+  else if(o.t==='path'&&Array.isArray(o.points)&&o.points.length>1&&o.points.every(pt)){g.beginPath();g.moveTo(...o.points[0]);for(const p of o.points.slice(1))g.lineTo(...p);if(o.close)g.closePath();if(o.fill){g.fillStyle=col(o.fill);g.fill()}g.stroke()}
+  else if(o.t==='arc'&&pt(o.at)&&Number.isFinite(o.r)&&o.r>0){g.beginPath();g.arc(o.at[0],o.at[1],o.r,(Number(o.start)||0)*Math.PI/180,(Number(o.end)||360)*Math.PI/180,!!o.ccw);g.stroke()}
+  else if(o.t==='circle'&&pt(o.at)&&Number.isFinite(o.r)&&o.r>0){g.beginPath();g.arc(o.at[0],o.at[1],o.r,0,2*Math.PI);if(o.fill){g.fillStyle=col(o.fill);g.fill()}g.stroke()}
+  else if(o.t==='rect'&&pt(o.at)&&pt(o.size)){if(o.fill){g.fillStyle=col(o.fill);g.fillRect(...o.at,...o.size)}g.strokeRect(...o.at,...o.size)}
+  else if(o.t==='text'&&pt(o.at)&&typeof o.text==='string'){g.font=(o.bold?'700 ':'500 ')+Math.max(11,Math.min(23,Number(o.font)||15))+'px system-ui,sans-serif';g.textAlign=['left','center','right'].includes(o.align)?o.align:'left';g.textBaseline='middle';g.fillText(o.text.slice(0,140),...o.at)}
+  g.restore()
+ }
+ fig.append(caption,canvas);if(spec.note){const desc=workedNode('p','',spec.note);Object.assign(desc.style,{margin:'8px 0 0',fontSize:'0.82rem',color:'#475569'});fig.append(desc)}
+ return fig
+}
+async function workedDiagramOverlay(key,items){
+ try{
+  const manifest=await workedFile('diagram-index.json'),file=manifest[key];
+  if(typeof file!=='string'||!/^diagrams-[a-z0-9-]+\.json$/.test(file))return items;
+  const records=(await workedFile(file))[key];
+  if(!records||typeof records!=='object')return items;
+  return items.map(item=>{const overlay=Object.prototype.hasOwnProperty.call(records,item.title)?records[item.title]:null;return overlay?{...item,questionDiagram:item.questionDiagram||overlay.questionDiagram,solutionDiagrams:item.solutionDiagrams||overlay.solutionDiagrams}:item})
+ }catch(e){return items}
+}
+
 function makeWorkedPanel({course,year,id,title,assessment,original}){
  const panel=workedNode('section','lv-we-panel'),h=workedNode('h2','','Worked examples · '+title),status=workedNode('p','lv-we-status'),result=workedNode('div','lv-we-collection');
  panel.hidden=true;panel.append(h,status,result);
@@ -53,7 +91,7 @@ function makeWorkedPanel({course,year,id,title,assessment,original}){
  let started=false;
  async function open(){
   if(started)return;started=true;status.textContent='Loading lesson-specific worked examples…';
-  const k=course+'|'+year+'|'+id;let items;try{items=await workedLesson(k)}catch(e){started=false;status.textContent='The expanded question collection could not load. Switch modes and return to retry.';result.replaceChildren();renderExisting();return}
+  const k=course+'|'+year+'|'+id;let items;try{items=await workedLesson(k);if(items.length)items=await workedDiagramOverlay(k,items)}catch(e){started=false;status.textContent='The expanded question collection could not load. Switch modes and return to retry.';result.replaceChildren();renderExisting();return}
   if(!panel.isConnected)return;
   result.replaceChildren();
   if(!items.length){status.textContent='Expanded question-type coverage is being prepared for this lesson.';renderExisting();return}
@@ -65,10 +103,10 @@ function makeWorkedPanel({course,year,id,title,assessment,original}){
    if(select.value!=='All question types'&&select.value!==item.type)continue;
    const article=workedNode('article','lv-we-card'),type=workedNode('p','lv-we-type',item.type),name=workedNode('h3','',(i+1)+'. '+item.title),question=workedNode('p','lv-we-question',item.question);
    const detail=workedNode('details','lv-we-solution'),sum=workedNode('summary','','Show step-by-step solution'),steps=workedNode('ol','lv-we-steps');
-   for(const step of item.steps||[]){const li=workedNode('li'),explanation=workedNode('p','',step.explanation);li.append(explanation);if(step.equation)li.append(workedEquation(step.equation));steps.append(li)}
+   for(const step of item.steps||[]){const li=workedNode('li'),explanation=workedNode('p','',step.explanation);li.append(explanation);if(step.equation)li.append(workedEquation(step.equation));const stepDiagram=workedDiagram(step.diagram,step.diagram?.title||'Solution diagram');if(stepDiagram)li.append(stepDiagram);steps.append(li)}
    const final=workedNode('div','lv-we-answer');final.append(workedNode('strong','','Final answer'),workedNode('p','',item.answer));
    const check=workedNode('div','lv-we-check');check.append(workedNode('strong','','Check your understanding / avoid this error'),workedNode('p','',item.check));
-   detail.append(sum,steps,final,check);article.append(type,name,question);
+   detail.append(sum);for(const spec of item.solutionDiagrams||[]){const diagram=workedDiagram(spec,spec.title||'Solution diagram');if(diagram)detail.append(diagram)}detail.append(steps,final,check);article.append(type,name,question);const questionDiagram=workedDiagram(item.questionDiagram,'Question diagram');if(questionDiagram)article.append(questionDiagram);
    if(Number.isInteger(item.marks)&&item.marks>0&&Array.isArray(item.parts)&&item.parts.length){
     type.textContent=item.type+' · '+item.marks+' marks';
     const parts=workedNode('ol','lv-we-parts');parts.setAttribute('type','a');
