@@ -112,6 +112,27 @@ window.PhysicsComicArtwork2027={
     "alt": "A car on a flat bend is shown from the front: normal force upwards, weight downwards, and static friction sideways toward the centre. The radial resultant is mv²/r; centripetal force is not a separate physical force.",
     "sha256": "7a2a85a330fcba800f39dc93e14c6120e436d384cf44ccdd886609cf3af5cf03"
   },
+  "y12-t1-w05-l1": {
+    "file": "y12-t1-w05-l1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "On a flat road, static tyre friction provides the inward force; the normal and weight balance. The speed limit model is shown.",
+    "sha256": "70046f517274b97250ba571d456c392959571b1d6dd372cd198d9da63c0f5c17"
+  },
+  "y12-t1-w05-l2": {
+    "file": "y12-t1-w05-l2.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A bob moves in a horizontal circle on a tilted string, with tension up toward the pivot and weight down; equations resolve the components.",
+    "sha256": "786ddc8fb955c36145d2f654ba55f8d7946f8971e58ad32c69634ad1766f1322"
+  },
+  "y12-t1-w05-l4": {
+    "file": "y12-t1-w05-l4.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A circular-motion apparatus, repeated timing, controlled variables, and a plot of force against squared speed, with gradient mass divided by radius.",
+    "sha256": "8526d7693bf9e9a71d2347142640aaa629b8d440b87b74a326e986628296be29"
+  },
   "y12-t1-w09-l1": {
     "file": "y12-t1-w09-l1.webp",
     "width": 1122,
