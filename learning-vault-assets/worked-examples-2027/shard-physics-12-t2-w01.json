@@ -1,0 +1,928 @@
+{
+  "Physics ATAR|12|y12-t2-w01-l1": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Classify reference frames",
+      "question": "Consider a laboratory fixed on Earth (locally, over a short experiment), a train moving straight at 20 m/s steadily, a car braking, and a merry-go-round at constant angular speed. Which are approximately inertial?",
+      "steps": [
+        {
+          "explanation": "In an inertial frame a force-free object moves with constant velocity. A small local Earth laboratory is commonly approximated as inertial for short ordinary-speed experiments.",
+          "equation": null
+        },
+        {
+          "explanation": "A steadily translating train is also approximately inertial because it has no acceleration relative to the laboratory.",
+          "equation": null
+        },
+        {
+          "explanation": "A braking car accelerates opposite motion; a rotating platform changes velocity direction. Both are non-inertial.",
+          "equation": null
+        },
+        {
+          "explanation": "The Earth's rotation and detailed motion are ignored in the local approximation.",
+          "equation": null
+        }
+      ],
+      "answer": "Lab and straight steady train approximately inertial; braking car and rotating platform non-inertial.",
+      "check": "Constant speed around a curve does not mean zero acceleration."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find relative velocity for same-direction motion",
+      "question": "Two trains move east at 24.0 m/s and 18.0 m/s relative to ground. Find velocity of train A as observed by B and vice versa using classical low-speed relations.",
+      "steps": [
+        {
+          "explanation": "Choose east positive. To find a body's velocity in a moving frame subtract velocity of that frame.",
+          "equation": "v_A/B = v_A/G − v_B/G = 24.0 − 18.0 = +6.0 m/s"
+        },
+        {
+          "explanation": "Reverse roles to find B relative to A.",
+          "equation": "v_B/A = 18.0 − 24.0 = −6.0 m/s"
+        }
+      ],
+      "answer": "A is 6.0 m/s east relative to B; B is 6.0 m/s west relative to A.",
+      "check": "Relative velocity must name both object and reference frame."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Relative speed for opposite direction motion",
+      "question": "Car A moves east at 15.0 m/s, car B west at 22.0 m/s. Find A's velocity relative to B.",
+      "steps": [
+        {
+          "explanation": "Assign east positive. B's ground velocity is −22.0 m/s.",
+          "equation": null
+        },
+        {
+          "explanation": "Subtract signed frame velocity.",
+          "equation": "v_A/B = 15.0 − (−22.0) = +37.0 m/s"
+        }
+      ],
+      "answer": "37.0 m/s east, relative to B.",
+      "check": "Subtract a negative velocity when frames move in opposite directions."
+    },
+    {
+      "type": "Vector calculation",
+      "title": "Relative velocity in two dimensions",
+      "question": "A boat moves 4.00 m/s north relative to water. Water flows 3.00 m/s east relative to shore. Find velocity relative to shore.",
+      "steps": [
+        {
+          "explanation": "At ordinary speeds, add velocity vectors in their specified frames.",
+          "equation": "v_boat/shore = v_boat/water + v_water/shore"
+        },
+        {
+          "explanation": "Components east 3.00 m/s and north 4.00 m/s are perpendicular.",
+          "equation": "v = √(3.00² + 4.00²) = 5.00 m/s"
+        },
+        {
+          "explanation": "Find direction from east.",
+          "equation": "θ = tan⁻¹(4.00 / 3.00) = 53.13°"
+        }
+      ],
+      "answer": "5.00 m/s at 53.1° north of east, relative to shore.",
+      "check": "Do not sum perpendicular magnitudes as scalars."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Transform position between inertial frames",
+      "question": "A cart's ground-frame coordinate is x=2.0+5.0t (metres), while the second frame origin moves east at 3.0 m/s, coinciding with ground origin at t=0. Find x' equation and velocity.",
+      "steps": [
+        {
+          "explanation": "For classical low-speed frames, subtract displacement of moving origin.",
+          "equation": "x' = x − Vt"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "x' = 2.0 + 5.0t − 3.0t = 2.0 + 2.0t"
+        },
+        {
+          "explanation": "Slope of position–time graph gives velocity: +2.0 m/s.",
+          "equation": null
+        }
+      ],
+      "answer": "x'=2.0+2.0t; relative velocity 2.0 m/s east.",
+      "check": "The same event receives different position coordinates in different frames."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Explain an experiment in a steady train versus a braking train",
+      "question": "A passenger tosses a ball vertically up in a sealed steadily moving train. Predict motion as seen by passenger and someone standing outside; compare if train brakes.",
+      "steps": [
+        {
+          "explanation": "In the steady train's frame the ball has no initial horizontal velocity relative to passenger and returns to the launch position if drag negligible.",
+          "equation": null
+        },
+        {
+          "explanation": "Ground observer sees horizontal train velocity plus upward/downward motion, giving a parabolic path.",
+          "equation": null
+        },
+        {
+          "explanation": "During braking the train frame accelerates while the airborne ball tends to preserve its initial horizontal ground velocity. It moves forward relative to the train.",
+          "equation": null
+        }
+      ],
+      "answer": "Steady train: vertical path in train, parabola in ground frame; braking creates relative forward drift.",
+      "check": "The ball's horizontal ground velocity changes only if a horizontal real force acts."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Relative motion at ordinary speeds",
+      "question": "A rail vehicle travels east at 12.0 m/s relative to ground. A student walks west along the aisle at 1.50 m/s relative to the vehicle. A second vehicle travels west at 8.00 m/s relative to ground.",
+      "steps": [
+        {
+          "explanation": "(a) Ground locally and both steadily translating vehicles are approximately inertial.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Choose east positive. Add signed components.",
+          "equation": "v_student/G = 12.0 − 1.50 = 10.5 m/s"
+        },
+        {
+          "explanation": "(c) Subtract second vehicle ground velocity.",
+          "equation": "v_student/B = 10.5 − (−8.00) = +18.5 m/s"
+        },
+        {
+          "explanation": "Positive is east; the second vehicle travels west while the student still moves east relative to ground.",
+          "equation": null
+        }
+      ],
+      "answer": "Ground and two steady vehicles approximately inertial; student 10.5 m/s east in ground frame, 18.5 m/s east relative to second vehicle.",
+      "check": "Retain signed direction and frame labels.",
+      "parts": [
+        {
+          "prompt": "State which reference frames are approximately inertial while vehicles travel in straight lines at constant speed.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate student's ground velocity.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate student's velocity relative to second vehicle and explain sign.",
+          "marks": 3
+        }
+      ],
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for ground approximation; one for steady vehicles."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One relationship; one result/direction."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One sign convention; one subtraction; one result/explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare freely moving carts in different frames",
+      "question": "An ideal low-friction cart moves east at 4.00 m/s in a ground laboratory. Camera A moves east steadily at 2.00 m/s. Camera B initially travels east 2.00 m/s but then accelerates east at 1.00 m/s². No horizontal real force acts on cart.",
+      "steps": [
+        {
+          "explanation": "(a) Subtract A's steady velocity.",
+          "equation": "v_cart/A = 4.00 − 2.00 = 2.00 m/s"
+        },
+        {
+          "explanation": "(b) B's velocity increases.",
+          "equation": "v_B = 2.00 + 1.00 × 3.00 = 5.00 m/s"
+        },
+        {
+          "explanation": "Now subtract B's velocity from cart's unchanged ground velocity.",
+          "equation": "v_cart/B = 4.00 − 5.00 = −1.00 m/s"
+        },
+        {
+          "explanation": "(c) Relative acceleration is ground acceleration of cart minus frame acceleration.",
+          "equation": "a_cart/B = 0 − 1.00 = −1.00 m/s²"
+        },
+        {
+          "explanation": "B is accelerating and is non-inertial, so an apparent acceleration can be seen despite no horizontal real force on cart.",
+          "equation": null
+        }
+      ],
+      "answer": "Frame A: 2.00 m/s east; frame B at 3.00 s: 1.00 m/s west; relative acceleration 1.00 m/s² west.",
+      "check": "Classical relative-velocity formulas are used at ordinary speeds.",
+      "parts": [
+        {
+          "prompt": "Find cart velocity in frame A.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find cart relative velocity in frame B after 3.00 s.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find relative acceleration in B and explain why this does not contradict Newton's first law.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One formula; one value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One B velocity; one signed subtraction; one result."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One acceleration expression; one value/direction; one non-inertial explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w01-l2": [
+    {
+      "type": "Conceptual explanation",
+      "title": "State and interpret both postulates",
+      "question": "Explain the two postulates of special relativity and what each rules out.",
+      "steps": [
+        {
+          "explanation": "The laws of physics have the same form in all inertial reference frames; no local inertial experiment identifies an absolute state of rest.",
+          "equation": null
+        },
+        {
+          "explanation": "The speed of light in vacuum is the same value c for every inertial observer, independent of source motion.",
+          "equation": null
+        },
+        {
+          "explanation": "A moving observer cannot determine absolute uniform velocity using a local experiment, although relative motion to another object is detectable.",
+          "equation": null
+        },
+        {
+          "explanation": "Classical velocity addition does not apply to light. Special relativity instead preserves c through space-time coordinate transformations.",
+          "equation": null
+        }
+      ],
+      "answer": "Same inertial laws; invariant vacuum light speed c.",
+      "check": "The postulates concern inertial frames and vacuum light, not light's speed in matter."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find light travel time in an inertial laboratory",
+      "question": "In a laboratory frame, a pulse crosses a 900 m evacuated tube. Use c=3.00×10⁸ m/s to calculate time of flight.",
+      "steps": [
+        {
+          "explanation": "The tube length and travel time are measured in the laboratory frame. Vacuum light speed is c.",
+          "equation": null
+        },
+        {
+          "explanation": "Use distance divided by speed.",
+          "equation": "t = 900 / (3.00 × 10⁸) = 3.00 × 10⁻⁶ s"
+        }
+      ],
+      "answer": "3.00 μs in the laboratory frame.",
+      "check": "A different frame must use its own distance and time; c remains invariant."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Explain light speed versus everyday velocity addition",
+      "question": "A spacecraft recedes at 0.60c relative to Earth and emits a beam forward in vacuum. An observer claims Earth measures 1.60c. Evaluate.",
+      "steps": [
+        {
+          "explanation": "At ordinary speeds a Galilean sum works approximately for material objects, but not for light.",
+          "equation": null
+        },
+        {
+          "explanation": "The second postulate requires all inertial observers to measure the same vacuum light speed.",
+          "equation": "v_light = c = 3.00 × 10⁸ m/s"
+        },
+        {
+          "explanation": "The two observers measure different positions and times so that distance/time gives c in each frame.",
+          "equation": null
+        }
+      ],
+      "answer": "Earth and spacecraft observers both measure c; 1.60c is incorrect.",
+      "check": "Do not add source velocity to vacuum light speed."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Distinguish measured light speed and closing rate",
+      "question": "In a ground frame a pulse moves east at c and an observer travels west at 0.30c. A student says the observer measures speed 1.30c. Explain.",
+      "steps": [
+        {
+          "explanation": "Using ground-frame coordinates, their separation closes at rate c+0.30c=1.30c, but this is a rate of separation change between two locations in that chosen frame.",
+          "equation": null
+        },
+        {
+          "explanation": "The observer's own inertial frame has its own coordinate times and distances. Measuring the light pulse inside that frame gives c, not 1.30c.",
+          "equation": null
+        },
+        {
+          "explanation": "A closing rate in a third frame is not the relative speed measured in the moving observer's own frame.",
+          "equation": null
+        }
+      ],
+      "answer": "Ground-frame closing rate 1.30c; observer measures c.",
+      "check": "No signal or object exceeds c locally; coordinate separation rate is a different quantity."
+    },
+    {
+      "type": "Experimental reasoning",
+      "title": "Explain interferometer null result",
+      "question": "An experiment compares round-trip travel times of light along two perpendicular equal arms in a uniformly moving inertial laboratory, using vacuum paths. What result is consistent with relativity?",
+      "steps": [
+        {
+          "explanation": "In laboratory frame both arms have equal lengths and light travels at c in all directions.",
+          "equation": null
+        },
+        {
+          "explanation": "Travel times for equal round trips are equal, independent of orientation.",
+          "equation": "t_round = 2L / c"
+        },
+        {
+          "explanation": "Rotating the apparatus should not reveal an absolute rest frame in ideal conditions. Detectable deviations would require investigation of apparatus/systematic effects or evidence beyond the model.",
+          "equation": null
+        }
+      ],
+      "answer": "Equal round-trip travel times; no direction-dependent absolute-motion signal.",
+      "check": "Experimental null results support the model, not proof of every possible theory."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare light measurements between laboratories",
+      "question": "Two inertial labs pass one another at 0.70c. Lab A has a vacuum tube 120 m long in its own rest frame and sends a pulse from one end to the other.",
+      "steps": [
+        {
+          "explanation": "(a) Laws of physics have the same form in all inertial frames; speed of light in vacuum is invariant for all inertial observers regardless of source motion.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Lab A distance and time are its own frame measurements.",
+          "equation": "t_A = 120 / (3.00 × 10⁸) = 4.00 × 10⁻⁷ s"
+        },
+        {
+          "explanation": "(c) B measures c, not c+0.70c or c−0.70c. Time and distance transformations differ between inertial frames, preserving c.",
+          "equation": null
+        }
+      ],
+      "answer": "A time 0.400 μs; both labs measure c; classical light-speed addition rejected.",
+      "check": "Do not assume A's length and time are also B's.",
+      "parts": [
+        {
+          "prompt": "State both special-relativity postulates.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate travel time measured using Lab A's synchronised rest-frame clocks.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict light speed measured by Lab B and explain why classical addition is invalid.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "Two marks per accurately stated postulate."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One equation; one time."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One c; one rejection of Galilean addition; one explanatory sentence."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate an absolute-motion claim",
+      "question": "An ideal spacecraft moves uniformly through empty space at 0.45c relative to Earth. Its crew proposes three tests: drop a ball in a local inertial chamber, measure vacuum light speed both ways, compare positions relative to Earth's signals.",
+      "steps": [
+        {
+          "explanation": "(a) Local mechanics follows the same physical laws as in every inertial laboratory; a force-free object moves at constant velocity. The motion relative to Earth does not create a preferred mechanical direction.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) The two oppositely directed vacuum pulses have equal speed magnitude c.",
+          "equation": "|v_forward| = |v_backward| = 3.00 × 10⁸ m/s"
+        },
+        {
+          "explanation": "The direction differs but source/observer relative motion does not alter local vacuum speed.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Comparing signal coordinates relative to Earth can establish relative velocity, but relative velocity cannot reveal an absolute rest state. Both Earth and spacecraft are valid inertial frames in the ideal model.",
+          "equation": null
+        }
+      ],
+      "answer": "Local physics same; both light speed magnitudes c; Earth comparison gives relative—not absolute—velocity.",
+      "check": "Do not confuse relative motion detection with detecting absolute velocity.",
+      "parts": [
+        {
+          "prompt": "Explain the first postulate's implication for local mechanics.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict the two local light-speed measurements and explain.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain what the Earth comparison can and cannot establish.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One laws same; one local implication."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One per speed direction; one invariant explanation."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One relative measure; one no absolute state; one reason."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w01-l3": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Distinguish arrival time from emission time",
+      "question": "Two lamps at different distances from an observer are switched on. The observer receives both signals at the same instant. Must the lamps have emitted simultaneously in that observer's inertial frame?",
+      "steps": [
+        {
+          "explanation": "Equal arrival times do not guarantee equal emission times, because light takes time to travel.",
+          "equation": null
+        },
+        {
+          "explanation": "For stationary sources and observer in one frame, emission coordinate time equals arrival time minus light travel time.",
+          "equation": "t_emit = t_arrival − d / c"
+        },
+        {
+          "explanation": "If lamps have different distances, their emission times can differ while the arrival times are equal. Use frame-consistent distance and synchronised clocks for simultaneity.",
+          "equation": null
+        }
+      ],
+      "answer": "No. Different distances can produce equal signal arrival times despite different emission times.",
+      "check": "Always distinguish events at sources from the reception events."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Correct for unequal light travel distances",
+      "question": "In one inertial lab two stationary lamps lie at distances 300 m and 900 m from a detector. Both signals arrive at t=10.0 μs. Calculate emission times in that frame; c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "Find propagation times for each path.",
+          "equation": "t_A = 300 / (3.00 × 10⁸) = 1.00 μs; t_B = 900 / (3.00 × 10⁸) = 3.00 μs"
+        },
+        {
+          "explanation": "Subtract from observed reception time.",
+          "equation": "t_emit,A = 10.0 − 1.00 = 9.00 μs"
+        },
+        {
+          "explanation": "For B.",
+          "equation": "t_emit,B = 10.0 − 3.00 = 7.00 μs"
+        }
+      ],
+      "answer": "B emitted at 7.00 μs; A at 9.00 μs; B emitted 2.00 μs earlier in this frame.",
+      "check": "This is light-travel correction within one frame, not yet a change of inertial frame."
+    },
+    {
+      "type": "Diagram",
+      "title": "Reason about train and midpoint light signals",
+      "question": "At the instant the centre of a moving train passes a platform midpoint, two lightning events occur simultaneously in the platform frame at its left and right ends. Train moves to the right. Explain signal arrival at train midpoint and event timing in train frame.",
+      "steps": [
+        {
+          "explanation": "In platform frame, flashes are equally distant from the stationary midpoint and reach it simultaneously.",
+          "equation": null
+        },
+        {
+          "explanation": "Train midpoint moves right toward the signal from the right and away from signal from the left, so in the platform frame it meets the right flash first.",
+          "equation": null
+        },
+        {
+          "explanation": "In the train frame the two events occur at the train's opposite ends, equal distances from its midpoint in that frame; vacuum light speed is the same both ways.",
+          "equation": null
+        },
+        {
+          "explanation": "Since right signal reaches midpoint first with equal train-frame travel distances, right emission occurs earlier in train frame.",
+          "equation": null
+        }
+      ],
+      "answer": "Platform: simultaneous events. Train: right-end event earlier.",
+      "check": "Do not infer emission order from arrival order unless travel distances have been accounted for in the relevant frame."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Identify events whose coincidence is invariant",
+      "question": "Classify (i) two clocks crossing at the same spacetime event; (ii) two distant lights flashing at the same coordinate time in one frame; (iii) two events on one clock's worldline separated by 2 s.",
+      "steps": [
+        {
+          "explanation": "A single spacetime event is shared by all inertial observers; coincident events remain coincident (coordinates may be different).",
+          "equation": null
+        },
+        {
+          "explanation": "Distant simultaneous events can be nonsimultaneous in another moving frame when separation has a component along relative motion.",
+          "equation": null
+        },
+        {
+          "explanation": "Two events on a clock worldline are causally ordered; every inertial frame agrees which comes first, though measured coordinate time interval can differ.",
+          "equation": null
+        }
+      ],
+      "answer": "Coincidence invariant; distant simultaneity generally frame-dependent; proper-time ordered events remain ordered.",
+      "check": "Relativity of simultaneity does not imply arbitrary reversal of cause and effect."
+    },
+    {
+      "type": "Extension calculation",
+      "title": "Apply a supplied Lorentz time transformation",
+      "question": "Two events are simultaneous in frame S and separated by Δx=600 m along +x. Frame S' moves at +0.60c. Using supplied Δt'=γ(Δt−vΔx/c²), calculate S' time difference.",
+      "steps": [
+        {
+          "explanation": "For S simultaneous, Δt=0. Compute gamma.",
+          "equation": "γ = 1 / √(1 − 0.60²) = 1.25"
+        },
+        {
+          "explanation": "Insert v=0.60c into the supplied formula.",
+          "equation": "Δt' = −1.25 × 0.60 × 600 / (3.00 × 10⁸) = −1.50 × 10⁻⁶ s"
+        },
+        {
+          "explanation": "If Δx means event B minus A, negative Δt' means B occurs earlier.",
+          "equation": null
+        }
+      ],
+      "answer": "Δt'=−1.50 μs: event B on right earlier in moving frame.",
+      "check": "This extension uses the supplied transformation; sign depends on frame motion and event order."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse three light-reception clocks",
+      "question": "In a stationary inertial platform frame, lamps A and B are 600 m apart. At platform midpoint, both light signals arrive at 5.00 μs. A detector is fixed 150 m from A and 450 m from B. c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Each path to midpoint is 300 m. Travel time 1.00 μs.",
+          "equation": "t_emit = 5.00 − 1.00 = 4.00 μs"
+        },
+        {
+          "explanation": "Thus both emissions simultaneous in platform frame.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Travel from A is 0.500 μs and from B is 1.50 μs.",
+          "equation": "t_arr,A = 4.00 + 0.500 = 4.50 μs; t_arr,B = 4.00 + 1.50 = 5.50 μs"
+        },
+        {
+          "explanation": "(c) The unequal arrival times simply reflect path-length differences in platform frame. Spatially separated simultaneous events can have unequal coordinate times in another moving inertial frame because clock synchronisation transforms while c stays invariant.",
+          "equation": null
+        }
+      ],
+      "answer": "Emissions 4.00 μs; second detector arrival A=4.50 μs, B=5.50 μs; distinct arrival times do not prove different emission times.",
+      "check": "Use the same frame's distance and time throughout correction.",
+      "parts": [
+        {
+          "prompt": "Calculate both emission times using midpoint information.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict arrival times at the second detector.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why unequal arrival at detector does not imply unequal emission and why another moving frame may disagree about simultaneity.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One midpoint distance/time; one emission time; one simultaneity."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One A travel and result; one B travel and result; one consistent timings."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One path explanation; one distinction; one frame-dependent simultaneity."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine simultaneity in a moving frame (supplied transformation)",
+      "question": "In frame S, events A and B occur at the same coordinate time, with B 900 m farther along +x. Frame S' moves +0.80c relative to S. Use supplied Δt'=γ(Δt−vΔx/c²), γ=1/√(1−v²/c²), and c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Substitute speed fraction.",
+          "equation": "γ = 1 / √(1 − 0.80²) = 1.6667"
+        },
+        {
+          "explanation": "(b) Simultaneous in S means Δt=0, and Δx=+900 m.",
+          "equation": "Δt' = 1.6667(0 − 0.80 × 900 / (3.00 × 10⁸)) = −4.00 × 10⁻⁶ s"
+        },
+        {
+          "explanation": "Thus B occurs 4.00 μs before A in S'.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Space and time coordinates transform together so light speed remains c. The two simultaneous separated events cannot be connected by a causal signal within S because their spatial separation is nonzero and time separation is zero. Causal ordering remains invariant for timelike/lightlike connected events.",
+          "equation": null
+        }
+      ],
+      "answer": "γ=1.67; Δt'=−4.00 μs, B earlier; no causal-order paradox.",
+      "check": "The transformation is provided for extension; the conceptual result follows from the two postulates.",
+      "parts": [
+        {
+          "prompt": "Calculate γ.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate Δt' and identify which event is earlier in S'.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why this is compatible with invariant light speed and does not reverse causally connected events.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One formula; one value."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One Δt and Δx; one signed substitution; one time; one earlier event."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One invariance; one spatial separation; one causal ordering."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w01-l4": [
+    {
+      "type": "Direct calculation",
+      "title": "Compute gamma from speed expressed as a fraction of c",
+      "question": "Calculate Lorentz factor at 0.30c and 0.80c.",
+      "steps": [
+        {
+          "explanation": "Using β=v/c, Lorentz factor is γ=1/√(1−β²). For first speed square 0.30.",
+          "equation": "γ_1 = 1 / √(1 − 0.30²) = 1.0483"
+        },
+        {
+          "explanation": "Repeat for β=0.80.",
+          "equation": "γ_2 = 1 / √(1 − 0.80²) = 1.6667"
+        }
+      ],
+      "answer": "γ=1.05 at 0.30c; 1.67 at 0.80c (dimensionless).",
+      "check": "Do not substitute β directly as γ or omit the square root."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Compute gamma using SI speed",
+      "question": "A particle moves at 2.70×10⁸ m/s relative to the laboratory. Find gamma; c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "Calculate speed fraction.",
+          "equation": "β = 2.70 × 10⁸ / (3.00 × 10⁸) = 0.900"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "γ = 1 / √(1 − 0.900²) = 2.2942"
+        }
+      ],
+      "answer": "γ=2.29.",
+      "check": "Gamma has no units because v²/c² is dimensionless."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find relative speed from gamma",
+      "question": "A relativistic model gives γ=2.50. Find v in terms of c and SI units.",
+      "steps": [
+        {
+          "explanation": "Invert and square equation.",
+          "equation": "1 / γ² = 1 − v² / c²"
+        },
+        {
+          "explanation": "Rearrange for speed fraction.",
+          "equation": "v / c = √(1 − 1 / γ²) = √(1 − 1 / 2.50²) = 0.9165"
+        },
+        {
+          "explanation": "Use c=3.00×10⁸ m/s.",
+          "equation": "v = 0.9165 × 3.00 × 10⁸ = 2.7495 × 10⁸ m/s"
+        }
+      ],
+      "answer": "0.917c or 2.75×10⁸ m/s.",
+      "check": "Gamma ≥1 for real physical speeds below c."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Interpret the nonlinear Lorentz factor",
+      "question": "Evaluate gamma at 0, 0.50c, 0.90c and 0.99c and explain graph shape.",
+      "steps": [
+        {
+          "explanation": "At zero relative speed, γ=1.",
+          "equation": null
+        },
+        {
+          "explanation": "Evaluate the function at each speed.",
+          "equation": "γ(0.50c) = 1.1547; γ(0.90c) = 2.2942; γ(0.99c) = 7.0888"
+        },
+        {
+          "explanation": "A γ versus v/c graph begins at 1, rises slowly at first and increases very steeply near 1. The denominator approaches zero as v approaches c from below.",
+          "equation": null
+        }
+      ],
+      "answer": "Values 1.00, 1.15, 2.29, 7.09; rapidly increasing near c.",
+      "check": "Do not extrapolate γ beyond v=c for a massive object's sublight motion."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Assess low-speed approximation",
+      "question": "Compare γ for a spacecraft at 0.010c and one at 0.90c. Explain why everyday classical mechanics is accurate.",
+      "steps": [
+        {
+          "explanation": "Compute the low-speed value without prematurely rounding.",
+          "equation": "γ_1 = 1 / √(1 − 0.010²) = 1.0000500"
+        },
+        {
+          "explanation": "Compute high-speed value.",
+          "equation": "γ_2 = 1 / √(1 − 0.90²) = 2.2942"
+        },
+        {
+          "explanation": "At small β, γ is nearly 1, so relativistic correction factors are tiny. They become significant at large fractions of c.",
+          "equation": null
+        }
+      ],
+      "answer": "γ=1.000050 and 2.294; corrections are about 0.005% and 129% relative to γ=1.",
+      "check": "Keep sufficient precision when quantifying very small deviations."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Check a reported Lorentz factor",
+      "question": "A student reports γ=0.60 for speed 0.60c, another reports γ=1.56 after forgetting square root. Correct.",
+      "steps": [
+        {
+          "explanation": "The ratio β=0.60 is not gamma. Calculate β²=0.36.",
+          "equation": null
+        },
+        {
+          "explanation": "Subtract from one, then take square root.",
+          "equation": "√(1 − β²) = √0.64 = 0.800"
+        },
+        {
+          "explanation": "Take reciprocal.",
+          "equation": "γ = 1 / 0.800 = 1.25"
+        },
+        {
+          "explanation": "1/0.64=1.5625 is γ², not γ. A gamma below one is impossible for this model.",
+          "equation": null
+        }
+      ],
+      "answer": "Correct gamma 1.25.",
+      "check": "Use the entire square root in the denominator."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Lorentz factor from particle velocities",
+      "question": "Particles A and B move at 1.80×10⁸ and 2.85×10⁸ m/s respectively. c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Divide each speed by c.",
+          "equation": "β_A = 0.600; β_B = 0.950"
+        },
+        {
+          "explanation": "(b) Insert β in Lorentz relation.",
+          "equation": "γ_A = 1 / √(1 − 0.600²) = 1.25"
+        },
+        {
+          "explanation": "For particle B.",
+          "equation": "γ_B = 1 / √(1 − 0.950²) = 3.2026"
+        },
+        {
+          "explanation": "(c) Invert gamma equation.",
+          "equation": "β_C = √(1 − 1 / 4.00²) = 0.96825"
+        },
+        {
+          "explanation": "As β approaches 1, denominator √(1−β²) approaches zero and gamma grows rapidly; massive particles remain below c.",
+          "equation": null
+        }
+      ],
+      "answer": "β: 0.600 and 0.950; γ:1.25 and 3.20; third speed 0.968c.",
+      "check": "The Lorentz factor is a dimensionless nonlinear correction.",
+      "parts": [
+        {
+          "prompt": "Calculate their speed fractions.",
+          "marks": 2
+        },
+        {
+          "prompt": "Compute gamma for each, showing substitution.",
+          "marks": 4
+        },
+        {
+          "prompt": "A third particle has γ=4.00. Find speed fraction and explain why gamma rises much faster near c.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One per fraction."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One method and one factor per particle."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One rearrangement; one speed; one explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpret precision and relativistic limits",
+      "question": "A numerical model is intended to select whether relativistic effects can be ignored. Compare speeds 0.050c and 0.995c.",
+      "steps": [
+        {
+          "explanation": "(a) Substitute each fraction.",
+          "equation": "γ_low = 1 / √(1 − 0.050²) = 1.001252"
+        },
+        {
+          "explanation": "High speed.",
+          "equation": "γ_high = 1 / √(1 − 0.995²) = 10.01252"
+        },
+        {
+          "explanation": "(b) Percentage excess equals (γ−1)×100.",
+          "equation": "%_low = 0.1252%; %_high = 901.25%"
+        },
+        {
+          "explanation": "(c) High-speed corrections are enormous and cannot be neglected. At zero speed numerator and denominator equal one; at c denominator is zero, so the expression diverges. Low speed is near classical, depending on required accuracy.",
+          "equation": null
+        }
+      ],
+      "answer": "γ≈1.00125 and 10.01; excesses 0.125% and 901%. High speed requires relativity.",
+      "check": "An approximation decision depends on required measurement precision; low speed is not exactly γ=1.",
+      "parts": [
+        {
+          "prompt": "Calculate γ for both speeds, retaining precision.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate percentage excess of gamma over 1 for each.",
+          "marks": 2
+        },
+        {
+          "prompt": "State which case requires relativistic treatment and explain why γ=1 at v=0 and cannot remain finite at v=c.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One substitution and one value each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One percentage each."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One classification; one zero-speed reason; one limit reason."
+        }
+      ]
+    }
+  ]
+}

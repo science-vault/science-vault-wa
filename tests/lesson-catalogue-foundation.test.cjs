@@ -185,7 +185,7 @@ class Node{
  focus(){}scrollIntoView(){} getContext(){return new Proxy({}, {get:()=>()=>{},set:()=>true})}
 }
 const map=new Map(),document={createElement:t=>new Node(t),createElementNS:(ns,t)=>{assert.equal(ns,'http://www.w3.org/1998/Math/MathML');return new Node(t)},createTextNode:t=>new Node('#text',t),createComment:t=>new Node('#comment',t)};
-const workedRegistry=JSON.parse(read('learning-vault-assets/worked-examples-2027/registry.json'));const W={},ctx=vm.createContext({window:W,document,URL,location:{href:'https://example.invalid/learning-vault-assets/physics-2027/interactive-player.js'},fetch:async()=>({ok:true,json:async()=>workedRegistry}),localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}});
+const workedRegistry=json('learning-vault-assets/worked-examples-2027/registry.json'),workedIndex=json('learning-vault-assets/worked-examples-2027/shards.json'),workedBase={...workedRegistry},shardKey='Physics ATAR|12|y12-t1-w01-l1';delete workedBase[shardKey];const W={},ctx=vm.createContext({window:W,document,URL,location:{href:'https://example.invalid/learning-vault-assets/physics-2027/interactive-player.js'},fetch:async(url)=>({ok:true,json:async()=>{const file=String(url).split('/').pop();if(file==='registry.json')return workedBase;if(file==='shards.json')return {...workedIndex,[shardKey]:'shard-test-fixture.json'};if(file==='shard-test-fixture.json')return {[shardKey]:workedRegistry[shardKey]};return json('learning-vault-assets/worked-examples-2027/'+file)}}),localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}});
 for(const f of ['mastery-bank','interactive-index','lesson-visuals','interactive-player'])vm.runInContext(read('learning-vault-assets/physics-2027/'+f+'.js'),ctx);
 async function exercise(id,assessment){
  const page=new Node('article'),content=new Node('div');page.append(content);const hero=new Node('div');hero.className='qhero';content.append(hero);
@@ -477,7 +477,13 @@ test('Universal core check engine validates access, transfer evidence, delayed f
  O.setAccess(access('e',11,['Chemistry ATAR'],'teacher'),can);assert.equal(O.list().length,0)
 });
 test('Exam-style worked questions have complete part allocations and solutions',()=>{
- const registry=JSON.parse(read('learning-vault-assets/worked-examples-2027/registry.json'));
+ const dir='learning-vault-assets/worked-examples-2027/',registry=json(dir+'registry.json'),index=json(dir+'shards.json'),seen=new Set(Object.keys(registry));
+ for(const file of new Set(Object.values(index))){
+   assert.match(file,/^shard-[a-z0-9-]+\.json$/);
+   const rows=json(dir+file);
+   for(const [key,items] of Object.entries(rows)){assert.equal(index[key],file,'Shard index mismatch '+key);assert(!seen.has(key),'Duplicate worked lesson '+key);assert(Array.isArray(items)&&items.length>0);seen.add(key);registry[key]=items}
+ }
+ for(const key of Object.keys(index))assert(seen.has(key)&&Array.isArray(registry[key]),'Indexed lesson absent '+key);
  for(const items of Object.values(registry))for(const x of items.filter(v=>v.type==='Exam-style question')){
    assert(Number.isInteger(x.marks)&&x.marks>0,x.title+' total marks');
    assert(Array.isArray(x.parts)&&x.parts.length>=2,x.title+' parts');

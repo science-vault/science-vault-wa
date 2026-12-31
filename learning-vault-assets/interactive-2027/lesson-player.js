@@ -2,8 +2,25 @@
 'use strict';
 
 const workedRegistryScript=typeof document!=='undefined'?document.currentScript?.src:null;
-let workedRegistryLoading;
-function workedRegistry(){return workedRegistryLoading||(workedRegistryLoading=fetch(new URL('../worked-examples-2027/registry.json',workedRegistryScript||location.href),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Worked example collection unavailable');return r.json()}).catch(e=>{workedRegistryLoading=null;throw e}))}
+const workedFileLoads=new Map();
+function workedFile(file){
+ if(!workedFileLoads.has(file)){
+  const p=fetch(new URL('../worked-examples-2027/'+file,workedRegistryScript||location.href),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Worked example collection unavailable');return r.json()}).catch(e=>{workedFileLoads.delete(file);throw e});
+  workedFileLoads.set(file,p)
+ }
+ return workedFileLoads.get(file)
+}
+async function workedLesson(key){
+ const base=await workedFile('registry.json');
+ if(Array.isArray(base[key]))return base[key];
+ const index=await workedFile('shards.json');
+ const file=index[key];
+ if(file==null)return [];
+ if(typeof file!=='string'||!/^shard-[a-z0-9-]+\.json$/.test(file))throw Error('Invalid worked example shard');
+ const data=await workedFile(file);
+ if(!Array.isArray(data[key]))throw Error('Worked example lesson missing from shard');
+ return data[key]
+}
 function workedNode(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 // Native MathML keeps equations selectable, accessible and properly formatted, without an external rendering service.
 function workedEquation(expression){
@@ -36,9 +53,8 @@ function makeWorkedPanel({course,year,id,title,assessment,original}){
  let started=false;
  async function open(){
   if(started)return;started=true;status.textContent='Loading lesson-specific worked examples…';
-  let data;try{data=await workedRegistry()}catch(e){started=false;status.textContent='The expanded question collection could not load. Switch modes and return to retry.';result.replaceChildren();renderExisting();return}
+  const k=course+'|'+year+'|'+id;let items;try{items=await workedLesson(k)}catch(e){started=false;status.textContent='The expanded question collection could not load. Switch modes and return to retry.';result.replaceChildren();renderExisting();return}
   if(!panel.isConnected)return;
-  const k=course+'|'+year+'|'+id,items=Array.isArray(data[k])?data[k]:[];
   result.replaceChildren();
   if(!items.length){status.textContent='Expanded question-type coverage is being prepared for this lesson.';renderExisting();return}
   status.textContent=items.length+' detailed worked examples · Choose a question type or work through them all.';
