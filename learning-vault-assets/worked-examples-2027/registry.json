@@ -5134,5 +5134,1019 @@
         }
       ]
     }
+  ],
+  "Physics ATAR|12|y12-t1-w06-l1": [
+    {
+      "type": "Diagram",
+      "title": "Draw free-body diagrams at three positions",
+      "question": "A ball attached to a light string moves in a vertical circle. Describe its force and velocity directions at the top, bottom and right side, when moving anticlockwise as viewed from the front.",
+      "steps": [
+        {
+          "explanation": "Only tension and weight act on the ball in the ideal model. Weight is vertically down at every position.",
+          "equation": null
+        },
+        {
+          "explanation": "At the top, tension and weight point inward/down; velocity points left. At the bottom, tension points inward/up and weight down; velocity points right.",
+          "equation": null
+        },
+        {
+          "explanation": "At the right, tension points left towards the centre, weight points down and velocity points up. Weight has no radial component at this instant.",
+          "equation": null
+        },
+        {
+          "explanation": "At each position the radial acceleration is inward, while a tangential acceleration may also exist.",
+          "equation": null
+        }
+      ],
+      "answer": "Top: T and mg down, v left. Bottom: T up, mg down, v right. Right: T left, mg down, v up.",
+      "check": "Gravity is never redirected toward the circular centre unless the ball is at the top."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find tension at the bottom of a vertical circle",
+      "question": "A 0.450 kg ball moves at 5.20 m/s at the bottom of a vertical circle of radius 0.950 m. Calculate its string tension. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Choose inward/up as positive; tension is inward, weight outward.",
+          "equation": null
+        },
+        {
+          "explanation": "Apply Newton's second law radially.",
+          "equation": "T − mg = mv² / r"
+        },
+        {
+          "explanation": "Rearrange and evaluate the two contributions.",
+          "equation": "T = mg + mv² / r = 0.450 × 9.80 + 0.450 × 5.20² / 0.950 = 17.218 N"
+        }
+      ],
+      "answer": "17.2 N upwards towards the centre.",
+      "check": "At the bottom tension is greater than weight because the resultant must be upward."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find tension at the top and test the assumption",
+      "question": "A 0.320 kg bob moves at 4.80 m/s at the top of a vertical circle of radius 1.10 m. Find tension; use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "At the top, both weight and tension act inward/down.",
+          "equation": "T + mg = mv² / r"
+        },
+        {
+          "explanation": "Solve for tension.",
+          "equation": "T = 0.320 × 4.80² / 1.10 − 0.320 × 9.80 = 3.5665 N"
+        },
+        {
+          "explanation": "The value is positive so a taut string is consistent with the stated instantaneous speed.",
+          "equation": null
+        }
+      ],
+      "answer": "3.57 N down toward the centre.",
+      "check": "Do not add weight to the required radial force at the top; weight already provides part of that force."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find speed using measured tension",
+      "question": "A 0.600 kg object is at the bottom of a radius 1.20 m vertical loop. String tension is 22.0 N. Determine speed. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "The inward resultant is tension minus weight.",
+          "equation": "F_radial = 22.0 − 0.600 × 9.80 = 16.12 N"
+        },
+        {
+          "explanation": "Set this equal to mv²/r, and isolate v.",
+          "equation": "v = √(F_radial r / m) = √(16.12 × 1.20 / 0.600) = 5.678 m/s"
+        }
+      ],
+      "answer": "5.68 m/s.",
+      "check": "The measured tension is not itself the net inward force."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Calculate acceleration at the side of the circle",
+      "question": "A 0.250 kg mass moves upward at 3.50 m/s at the rightmost point of radius 0.700 m. Find tension, radial and tangential acceleration, and total acceleration magnitude. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "At the rightmost point tension is horizontal toward the centre and gravity is vertical. Thus gravity is purely tangential and opposes upward motion.",
+          "equation": null
+        },
+        {
+          "explanation": "Radial acceleration and tension are calculated using speed and radius.",
+          "equation": "a_c = 3.50² / 0.700 = 17.5 m/s²; T = 0.250 × 17.5 = 4.375 N"
+        },
+        {
+          "explanation": "Tangential acceleration is gravitational acceleration downward.",
+          "equation": "a_t = 9.80 m/s²"
+        },
+        {
+          "explanation": "Combine perpendicular components.",
+          "equation": "a_total = √(17.5² + 9.80²) = 20.06 m/s²"
+        }
+      ],
+      "answer": "Tension 4.38 N left; radial acceleration 17.5 m/s² left; tangential acceleration 9.80 m/s² down; total 20.1 m/s².",
+      "check": "The radial component determines curvature, but the total acceleration need not point exactly inward."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Forces around a vertical string circle",
+      "question": "Consider a 0.400 kg bob on a 1.20 m string. At bottom, side and top its measured speeds are respectively 7.00, 5.02 and 2.50 m/s. Treat these as independent measured instantaneous values. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) At bottom, inward is up. Weight opposes tension.",
+          "equation": "T_b − mg = mv_b² / r"
+        },
+        {
+          "explanation": "Calculate.",
+          "equation": "T_b = 0.400 × 9.80 + 0.400 × 7.00² / 1.20 = 20.253 N"
+        },
+        {
+          "explanation": "(b) At side gravity is entirely tangential. Tension supplies the radial resultant.",
+          "equation": "T_s = 0.400 × 5.02² / 1.20 = 8.400 N"
+        },
+        {
+          "explanation": "The tangential acceleration is 9.80 m/s² vertically down, independent of mass.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) At top both forces would act inward if string taut.",
+          "equation": "T_t = 0.400 × 2.50² / 1.20 − 0.400 × 9.80 = −1.837 N"
+        },
+        {
+          "explanation": "A negative required tension is impossible for a string: it would have to push outward, so the bob cannot follow this ideal circular path at that speed.",
+          "equation": null
+        }
+      ],
+      "answer": "Bottom 20.3 N up; side 8.40 N inward and tangential acceleration 9.80 m/s² down; top required tension −1.84 N, incompatible with taut string.",
+      "check": "A negative result here requires a different physical model, not a negative tensile force.",
+      "parts": [
+        {
+          "prompt": "Write the radial force equation at bottom and calculate tension.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate side tension and state the tangential acceleration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the required tension at top and explain its meaning.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One direction/equation; one substitution; one answer."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One radial equation; one tension; one tangential acceleration and direction."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One equation; one calculated signed value; one physical interpretation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine tension at an intermediate angle",
+      "question": "A 0.500 kg ball is 60.0° from the bottom of a radius 1.00 m vertical circle, moving upward on the right side at 5.00 m/s. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Radial points inward/up-left, tangent points up-right along the direction of travel.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) The radius from the lowest position has turned 60°, so weight has outward radial component mg cosθ and backward tangential component mg sinθ.",
+          "equation": null
+        },
+        {
+          "explanation": "Take inward positive.",
+          "equation": "T − mg cos θ = mv² / r"
+        },
+        {
+          "explanation": "Compute weight's outward component and tension.",
+          "equation": "W_radial = 0.500 × 9.80 × cos 60° = 2.45 N"
+        },
+        {
+          "explanation": "Rearrange.",
+          "equation": "T = 0.500 × 5.00² / 1.00 + 2.45 = 14.95 N"
+        },
+        {
+          "explanation": "(c) Weight is the only tangential force, opposite motion while ascending.",
+          "equation": "a_t = −g sin θ = −9.80 sin 60° = −8.487 m/s²"
+        },
+        {
+          "explanation": "The speed decreases because the tangential acceleration is opposite the velocity.",
+          "equation": null
+        }
+      ],
+      "answer": "Radial inward/up-left, tangent upward/right; weight radial 2.45 N outward; T = 15.0 N inward; tangential acceleration 8.49 m/s² opposite motion.",
+      "check": "At angle measured from bottom, cosθ supplies the outward radial component; verify limiting cases at 0° and 180°.",
+      "parts": [
+        {
+          "prompt": "Describe the radial and tangential directions at this position.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find the radial component of weight and tension.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find tangential acceleration and explain change in speed.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One mark for each direction."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One weight component; one sign; one equation; one tension."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One tangential force argument; one acceleration; one slowing explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w06-l2": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Distinguish true weight and apparent weight",
+      "question": "Explain why a rider can feel heavier at the bottom of a circular track and lighter at the top although mass and g barely change.",
+      "steps": [
+        {
+          "explanation": "True weight is gravitational force mg, downward. Apparent weight here is the magnitude of the normal contact force on the rider.",
+          "equation": null
+        },
+        {
+          "explanation": "At bottom normal points inward/up and must exceed weight by the required radial resultant.",
+          "equation": "N_b = mg + mv² / r"
+        },
+        {
+          "explanation": "At top on an inside loop, weight and normal point inward/down, so normal supplies only the remaining force.",
+          "equation": "N_t = mv² / r − mg"
+        },
+        {
+          "explanation": "The feeling of weightlessness occurs when the contact force is zero; gravity still acts.",
+          "equation": null
+        }
+      ],
+      "answer": "True weight stays approximately constant; apparent weight changes with contact force.",
+      "check": "The apparent weight must not be confused with net force."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Calculate apparent weight at bottom and ratio",
+      "question": "A 52.0 kg model rider moves at 9.00 m/s at the bottom of a 6.50 m radius circular track. Calculate contact force and apparent-weight ratio. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Choose up/inward positive.",
+          "equation": "N − mg = mv² / r"
+        },
+        {
+          "explanation": "Calculate weight and the required inward resultant.",
+          "equation": "mg = 52.0 × 9.80 = 509.6 N; mv² / r = 52.0 × 9.00² / 6.50 = 648 N"
+        },
+        {
+          "explanation": "Sum the two contributions and compare with true weight.",
+          "equation": "N = 1157.6 N; N / mg = 1157.6 / 509.6 = 2.272"
+        }
+      ],
+      "answer": "1.16 × 10³ N upward, or 2.27 times true weight.",
+      "check": "If the speed were zero at bottom, this model would give N=mg."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Apparent weight at top of an inside loop",
+      "question": "A 70.0 kg idealised passenger reaches the top of a 12.0 m radius loop at speed 13.0 m/s. The contact can only push inward. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "At top inward is down; gravity and the seat's normal point inward.",
+          "equation": "N + mg = mv² / r"
+        },
+        {
+          "explanation": "Rearrange and substitute.",
+          "equation": "N = 70.0 × 13.0² / 12.0 − 70.0 × 9.80 = 299.83 N"
+        },
+        {
+          "explanation": "Compare to weight.",
+          "equation": "N / mg = 299.83 / 686 = 0.437"
+        }
+      ],
+      "answer": "300 N downward/inward, or 0.437 times true weight.",
+      "check": "This is an inside-loop model. The normal force at the crest of a hill points in the opposite direction."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Infer speed from an apparent-weight reading",
+      "question": "A 60.0 kg idealised rider at the bottom of an 8.00 m radius loop experiences normal force 1080 N. Find speed. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "The net radial force is the normal after subtracting gravitational weight.",
+          "equation": "F_radial = 1080 − 60.0 × 9.80 = 492 N"
+        },
+        {
+          "explanation": "Solve radial second law for positive speed.",
+          "equation": "v = √(F_radial r / m) = √(492 × 8.00 / 60.0) = 8.10 m/s"
+        }
+      ],
+      "answer": "8.10 m/s.",
+      "check": "Subtract weight first; normal force is not the resultant."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Compare the inside-loop top and a convex hill crest",
+      "question": "At the top of an inside circular loop and at the crest of a convex hill, a 55 kg rider has speed 8.0 m/s and radius 10 m. Determine the contact forces permitted by each ideal model. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Both radial directions are downward at the top. For an inside loop normal is downward, so N=mv²/r−mg.",
+          "equation": null
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "N_inside = 55 × 8.0² / 10 − 55 × 9.80 = −187 N"
+        },
+        {
+          "explanation": "A push-only inward contact cannot produce a negative normal. This model is not maintained at the stated speed.",
+          "equation": null
+        },
+        {
+          "explanation": "At a hill crest the upward normal opposes gravity.",
+          "equation": "mg − N = mv² / r; N_hill = 55 × 9.80 − 55 × 8.0² / 10 = 187 N"
+        }
+      ],
+      "answer": "Inside: no possible push-only contact at stated speed. Hill: 187 N upward.",
+      "check": "Always draw the normal direction before choosing a sign."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare a passenger's scale readings",
+      "question": "An idealised 64.0 kg passenger moves at the bottom and top of a 9.00 m radius inside loop. Speeds recorded are 14.0 and 11.0 m/s respectively. Assume an inward contact at both positions, g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Weight is the gravitational force.",
+          "equation": "W = 64.0 × 9.80 = 627.2 N"
+        },
+        {
+          "explanation": "A contact-force sensor reads the normal rather than weight directly.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) At bottom normal exceeds weight by inward resultant.",
+          "equation": "N_b = 627.2 + 64.0 × 14.0² / 9.00 = 2020.98 N"
+        },
+        {
+          "explanation": "(c) At top normal and weight act inward together.",
+          "equation": "N_t = 64.0 × 11.0² / 9.00 − 627.2 = 233.24 N"
+        },
+        {
+          "explanation": "Divide each by true weight.",
+          "equation": "N_b / W = 3.222; N_t / W = 0.372"
+        }
+      ],
+      "answer": "True weight 627 N; bottom 2.02 kN upward (3.22 times weight); top 233 N downward (0.372 times weight).",
+      "check": "Recorded speeds are treated as given; these need not describe an energy-conserving loop.",
+      "parts": [
+        {
+          "prompt": "Find true weight and explain what a force sensor measures.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find apparent weight at bottom.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find apparent weight at top and both load ratios.",
+          "marks": 4
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One true weight; one sensor explanation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One sign/equation; one substitution; one result."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One equation and sign; one top force; one per ratio."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Find when contact force vanishes",
+      "question": "A 45.0 kg idealised cart rider travels over a convex hill of radius 15.0 m; the vertical normal is measured at the crest. Initially speed is 9.00 m/s. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) At the crest, radial is down; gravity is inward, normal upward.",
+          "equation": "mg − N = mv² / r"
+        },
+        {
+          "explanation": "Calculate.",
+          "equation": "N = 45.0 × 9.80 − 45.0 × 9.00² / 15.0 = 198 N"
+        },
+        {
+          "explanation": "(b) At the zero-contact limiting condition gravity alone supplies the radial force.",
+          "equation": "mg = mv² / r; v = √(gr) = √(9.80 × 15.0) = 12.12 m/s"
+        },
+        {
+          "explanation": "(c) Zero normal means the supporting surface does not press on the rider; gravity is still nonzero. At higher speed the equation requires negative normal, impossible for an upward push-only support.",
+          "equation": null
+        }
+      ],
+      "answer": "198 N upward; zero-contact speed 12.1 m/s under ideal model; weightlessness is not absence of gravity.",
+      "check": "This problem is a mathematical idealisation, not guidance on operating a ride or vehicle.",
+      "parts": [
+        {
+          "prompt": "Calculate normal at 9.00 m/s.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the speed at which the normal becomes zero.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain physically what zero normal means and why larger speed is incompatible with the assumed contact model.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One force equation; one substitution; one result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One zero-contact criterion; one rearrangement; one speed."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One weightlessness explanation; one contact interpretation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w06-l3": [
+    {
+      "type": "Derivation",
+      "title": "Derive the top-speed relation from conservation of energy",
+      "question": "For an object moving around a vertical circle of radius r with negligible losses, derive its speed at top in terms of its speed at bottom.",
+      "steps": [
+        {
+          "explanation": "Set gravitational potential energy to zero at bottom. Height at top is twice radius.",
+          "equation": null
+        },
+        {
+          "explanation": "Mechanical energy is conserved between bottom and top.",
+          "equation": "½mv_b² = ½mv_t² + mg(2r)"
+        },
+        {
+          "explanation": "Multiply by 2/m and rearrange.",
+          "equation": "v_t² = v_b² − 4gr"
+        },
+        {
+          "explanation": "Take positive square root for speed.",
+          "equation": "v_t = √(v_b² − 4gr)"
+        }
+      ],
+      "answer": "Top speed √(v_b²−4gr), provided the path is physically maintained.",
+      "check": "The equation assumes negligible losses and does not independently guarantee contact."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find top and side speed from bottom speed",
+      "question": "A bob enters the bottom of a vertical circle of radius 0.900 m at 7.50 m/s. Ignore losses; g=9.80 m/s². Find speed at side and top.",
+      "steps": [
+        {
+          "explanation": "The side is one radius higher than the bottom. Energy conservation gives the relation below.",
+          "equation": "v² = v_b² − 2gΔh"
+        },
+        {
+          "explanation": "At side substitute height 0.900 m.",
+          "equation": "v_s = √(7.50² − 2 × 9.80 × 0.900) = 6.214 m/s"
+        },
+        {
+          "explanation": "At top the height is 1.80 m.",
+          "equation": "v_t = √(7.50² − 2 × 9.80 × 1.80) = 4.579 m/s"
+        }
+      ],
+      "answer": "Side 6.21 m/s; top 4.58 m/s if contact is maintained.",
+      "check": "Check contact separately; the speed falls when potential energy increases."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find required bottom speed for a given top speed",
+      "question": "The top speed of a bob on a 1.40 m vertical circle is 4.00 m/s. Assuming no losses, find the bottom speed. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Rearrange the energy relation for bottom speed squared.",
+          "equation": "v_b² = v_t² + 4gr"
+        },
+        {
+          "explanation": "Evaluate and take the positive square root.",
+          "equation": "v_b = √(4.00² + 4 × 9.80 × 1.40) = √70.88 = 8.419 m/s"
+        }
+      ],
+      "answer": "8.42 m/s at bottom.",
+      "check": "The bottom speed should exceed top speed."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Calculate speed and tension at a specified height",
+      "question": "A 0.350 kg ball on a radius 1.10 m string travels at 8.00 m/s at the bottom. At an angle of 70.0° measured from bottom, calculate height, speed and tension. Ignore losses; g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "The height above the bottom depends on the vertical projection of radius.",
+          "equation": "h = r(1 − cos θ) = 1.10(1 − cos 70°) = 0.7238 m"
+        },
+        {
+          "explanation": "Use energy conservation.",
+          "equation": "v² = 8.00² − 2 × 9.80 × 0.7238 = 49.8135 m²/s²"
+        },
+        {
+          "explanation": "Take square root.",
+          "equation": "v = 7.058 m/s"
+        },
+        {
+          "explanation": "The component of weight acting outward is mg cosθ; take inward positive.",
+          "equation": "T = mv² / r + mg cos θ"
+        },
+        {
+          "explanation": "Evaluate.",
+          "equation": "T = 0.350 × 49.8135 / 1.10 + 0.350 × 9.80 × cos 70° = 17.02 N"
+        }
+      ],
+      "answer": "Height 0.724 m, speed 7.06 m/s, tension 17.0 N inward.",
+      "check": "Height is measured vertically, not as distance along the arc."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Account for nonconservative work",
+      "question": "A 0.600 kg object follows a constrained circular track of radius 0.800 m. Bottom speed 7.00 m/s; measured top speed 3.80 m/s. Find mechanical energy lost from bottom to top. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Calculate initial kinetic energy (zero gravitational potential at bottom).",
+          "equation": "E_b = ½ × 0.600 × 7.00² = 14.7 J"
+        },
+        {
+          "explanation": "Top mechanical energy includes kinetic and potential energy.",
+          "equation": "E_t = ½ × 0.600 × 3.80² + 0.600 × 9.80 × 1.60 = 13.74 J"
+        },
+        {
+          "explanation": "The mechanical energy difference is energy transferred out of the mechanical system.",
+          "equation": "E_loss = 14.7 − 13.74 = 0.96 J"
+        }
+      ],
+      "answer": "0.96 J of mechanical energy transferred away; nonconservative net work −0.96 J.",
+      "check": "Mechanical energy can decrease through friction/drag, while total energy is conserved."
+    },
+    {
+      "type": "Conceptual explanation",
+      "title": "Does sufficient energy guarantee a taut string?",
+      "question": "A bob's energy calculation predicts a real, positive top speed. Explain why this alone is not proof that it reaches the top in a taut-string circle.",
+      "steps": [
+        {
+          "explanation": "A real speed means enough energy to reach the specified height in a hypothetical constrained path.",
+          "equation": null
+        },
+        {
+          "explanation": "A string can only pull inward. At the top, Newton's second law must have nonnegative tension.",
+          "equation": "T = mv_t² / r − mg ≥ 0"
+        },
+        {
+          "explanation": "If the calculated top speed is less than √(gr), the predicted tension is negative. The assumed circular trajectory cannot continue with a taut string.",
+          "equation": null
+        }
+      ],
+      "answer": "Energy is necessary but not sufficient; check the radial force/contact condition as well.",
+      "check": "A rigid rod or two-sided guide can exert outward force and has different constraints."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Use energy and Newton's second law together",
+      "question": "A 0.500 kg bob travels at 9.00 m/s at bottom of a vertical string circle of radius 1.30 m. Neglect resistance and use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Mechanical energy is conserved; top is 2r above bottom.",
+          "equation": "v_t² = 9.00² − 4 × 9.80 × 1.30 = 30.04 m²/s²"
+        },
+        {
+          "explanation": "Take square root.",
+          "equation": "v_t = √30.04 = 5.481 m/s"
+        },
+        {
+          "explanation": "(b) At bottom upward is inward.",
+          "equation": "T_b = mg + mv_b² / r = 0.500 × 9.80 + 0.500 × 9.00² / 1.30 = 36.05 N"
+        },
+        {
+          "explanation": "(c) At top inward is downward, so gravity contributes to the radial resultant.",
+          "equation": "T_t = mv_t² / r − mg = 0.500 × 30.04 / 1.30 − 0.500 × 9.80 = 6.654 N"
+        },
+        {
+          "explanation": "Tension is positive, so a taut string is compatible with the top condition.",
+          "equation": null
+        }
+      ],
+      "answer": "Top speed 5.48 m/s; bottom tension 36.1 N; top tension 6.65 N inward; taut at top.",
+      "check": "Do not use the bottom speed in the top force equation.",
+      "parts": [
+        {
+          "prompt": "Calculate speed at top.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate bottom tension.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate top tension and determine whether the ideal string can remain taut at top.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One energy equation; one substitution; one speed."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One radial equation; one substitution; one force."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One radial equation; one tension; one justified interpretation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Energy loss in a constrained model track",
+      "question": "A 0.800 kg model cart follows an inside vertical circle of radius 1.50 m. It enters at bottom with speed 10.0 m/s. By top, 3.20 J of mechanical energy has been transferred to thermal energy. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Compute initial kinetic energy.",
+          "equation": "K_b = ½ × 0.800 × 10.0² = 40.0 J"
+        },
+        {
+          "explanation": "The top is 3.00 m above the bottom.",
+          "equation": "U_t = 0.800 × 9.80 × 3.00 = 23.52 J"
+        },
+        {
+          "explanation": "(b) Remaining kinetic energy is initial energy minus potential increase and loss.",
+          "equation": "K_t = 40.0 − 23.52 − 3.20 = 13.28 J"
+        },
+        {
+          "explanation": "Rearrange kinetic energy.",
+          "equation": "v_t = √(2 × 13.28 / 0.800) = √33.20 = 5.762 m/s"
+        },
+        {
+          "explanation": "(c) Top normal and gravity act inward.",
+          "equation": "N = 0.800 × 33.20 / 1.50 − 0.800 × 9.80 = 9.867 N"
+        },
+        {
+          "explanation": "Normal is positive, compatible with inward-only contact at the top.",
+          "equation": null
+        }
+      ],
+      "answer": "Initial energy 40.0 J; top U=23.5 J; top speed 5.76 m/s; normal 9.87 N inward, positive.",
+      "check": "When energy is lost, subtract the stated energy loss rather than adding it.",
+      "parts": [
+        {
+          "prompt": "Find initial kinetic energy and top gravitational potential energy relative to bottom.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate top speed accounting for the specified loss.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find top normal force if contact is maintained and evaluate the result.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One per energy value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One energy balance; one kinetic energy; one top speed."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One radial force equation; one normal magnitude; one interpretation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w06-l4": [
+    {
+      "type": "Derivation",
+      "title": "Derive minimum top speed for a string circle",
+      "question": "Show why the minimum top speed of an ideal taut string circle of radius r equals √(gr).",
+      "steps": [
+        {
+          "explanation": "At the top, inward is vertical down. Both tension and gravity can act inward.",
+          "equation": "T + mg = mv_t² / r"
+        },
+        {
+          "explanation": "A string cannot push outward. At the limiting case T=0.",
+          "equation": "mg = mv_t,min² / r"
+        },
+        {
+          "explanation": "Divide by mass and multiply by radius.",
+          "equation": "v_t,min² = gr"
+        },
+        {
+          "explanation": "Take the positive square root.",
+          "equation": "v_t,min = √(gr)"
+        }
+      ],
+      "answer": "√(gr) for the limiting top speed.",
+      "check": "This is the limiting pull-only/contact-only model, not a universal circular-motion requirement."
+    },
+    {
+      "type": "Derivation",
+      "title": "Derive the minimum bottom speed",
+      "question": "In a lossless vertical string circle, derive the bottom speed corresponding to zero tension at top.",
+      "steps": [
+        {
+          "explanation": "At top, limiting condition gives the squared speed.",
+          "equation": "v_t,min² = gr"
+        },
+        {
+          "explanation": "The top is 2r higher; use mechanical energy.",
+          "equation": "v_b² = v_t² + 4gr"
+        },
+        {
+          "explanation": "Combine top condition with energy equation.",
+          "equation": "v_b,min² = gr + 4gr = 5gr"
+        },
+        {
+          "explanation": "Take positive root.",
+          "equation": "v_b,min = √(5gr)"
+        }
+      ],
+      "answer": "Minimum bottom speed √(5gr).",
+      "check": "The energy-only condition to reach the height with zero speed is smaller, √(4gr), and insufficient for a taut string."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Calculate both limiting speeds and compare",
+      "question": "Calculate minimum top and bottom speeds for r=1.60 m in a lossless string-circle model. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Use limiting top condition.",
+          "equation": "v_t,min = √(9.80 × 1.60) = 3.960 m/s"
+        },
+        {
+          "explanation": "Use the bottom condition.",
+          "equation": "v_b,min = √(5 × 9.80 × 1.60) = 8.854 m/s"
+        },
+        {
+          "explanation": "Their ratio does not depend on radius.",
+          "equation": "v_b,min / v_t,min = √5 = 2.236"
+        }
+      ],
+      "answer": "Top 3.96 m/s; bottom 8.85 m/s; ratio √5.",
+      "check": "The speeds refer to different positions, not two different force models."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find maximum radius for a given bottom speed",
+      "question": "A theoretical string system starts at the bottom with speed 8.40 m/s. In the lossless model, find the largest possible circle radius consistent with reaching the top taut. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "The required bottom speed must be at least √(5gr).",
+          "equation": null
+        },
+        {
+          "explanation": "Square the inequality and rearrange for radius.",
+          "equation": "r ≤ v_b² / (5g)"
+        },
+        {
+          "explanation": "Evaluate the boundary.",
+          "equation": "r_max = 8.40² / (5 × 9.80) = 1.44 m"
+        }
+      ],
+      "answer": "Maximum radius 1.44 m at limiting zero top tension.",
+      "check": "Larger radius requires both more potential energy and a larger top minimum speed."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Evaluate why a rigid rod differs from a string",
+      "question": "Compare a rigid massless rod to a flexible string when an object is moving slowly at the top of a vertical circle.",
+      "steps": [
+        {
+          "explanation": "For a string, tension can act only inward and must satisfy T≥0. A too-small speed would require outward force and the string goes slack.",
+          "equation": null
+        },
+        {
+          "explanation": "A rigid rod can exert compression outward as well as tension inward, balancing part of gravity if needed to provide a smaller radial resultant.",
+          "equation": null
+        },
+        {
+          "explanation": "In the ideal rod model, the energy threshold to reach the top height with arbitrarily small positive speed approaches the value below.",
+          "equation": "v_b = √(4gr)"
+        },
+        {
+          "explanation": "At exactly zero speed at the highest point the limiting motion may not complete a revolution; a positive excess is needed to pass through.",
+          "equation": null
+        }
+      ],
+      "answer": "String threshold √(5gr); ideal rod energy threshold approaches √(4gr), with positive excess for passing through.",
+      "check": "Do not assume a rod necessarily pulls inward at all points."
+    },
+    {
+      "type": "Limiting condition",
+      "title": "Find the angle at which a string becomes slack",
+      "question": "A ball passes bottom of a radius 1.00 m circle at 6.70 m/s. With no losses, determine the angle from bottom at which tension first becomes zero, if it occurs. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "At angle θ measured from bottom, height is r(1−cosθ). Energy gives speed squared.",
+          "equation": "v² = v_b² − 2gr(1 − cos θ)"
+        },
+        {
+          "explanation": "Radial force balance includes outward component mg cosθ.",
+          "equation": "T = mv² / r + mg cos θ"
+        },
+        {
+          "explanation": "Substitute energy and set tension zero; divide out mass.",
+          "equation": "0 = v_b² / r − 2g + 3g cos θ"
+        },
+        {
+          "explanation": "Isolate cosine and use degree mode.",
+          "equation": "cos θ = (2gr − v_b²) / (3gr) = (19.6 − 44.89) / 29.4 = −0.8602"
+        },
+        {
+          "explanation": "Find angle.",
+          "equation": "θ = cos⁻¹(−0.8602) = 149.3°"
+        }
+      ],
+      "answer": "String first becomes slack at approximately 149° from bottom on ascent.",
+      "check": "At this angle speed squared is positive; after slackening, the circular path model no longer applies."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Test a borderline bottom speed",
+      "question": "A 0.300 kg ball on a 1.20 m string has bottom speed 7.40 m/s in a lossless model. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Limiting top tension zero yields v_t,min²=gr. Adding the bottom-to-top energy change gives v_b,min²=5gr.",
+          "equation": "v_b,min = √(5 × 9.80 × 1.20) = 7.668 m/s"
+        },
+        {
+          "explanation": "(b) Apply conservation of mechanical energy to the assumed trajectory.",
+          "equation": "v_t² = 7.40² − 4 × 9.80 × 1.20 = 7.72 m²/s²"
+        },
+        {
+          "explanation": "Take root.",
+          "equation": "v_t = 2.779 m/s"
+        },
+        {
+          "explanation": "(c) Inward is down at top; the tension would need to be",
+          "equation": "T_t = 0.300 × 7.72 / 1.20 − 0.300 × 9.80 = −1.010 N"
+        },
+        {
+          "explanation": "Negative tension would mean pushing outward. The stated bottom speed is below threshold, so the string cannot stay taut through top. The predicted speed is hypothetical.",
+          "equation": null
+        }
+      ],
+      "answer": "Minimum 7.67 m/s; hypothetical top speed 2.78 m/s; required −1.01 N tension impossible.",
+      "check": "A positive hypothetical top speed does not imply circular contact.",
+      "parts": [
+        {
+          "prompt": "Calculate required minimum bottom speed.",
+          "marks": 3
+        },
+        {
+          "prompt": "Use energy to predict speed at top if a circle were maintained.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the required top tension and interpret the result.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One limiting condition; one energy relationship; one speed."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One energy equation; one substituted squared value; one speed."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One top radial equation; one signed tension; one interpretation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Account for a specified energy loss at the threshold",
+      "question": "A 0.750 kg cart on an ideal inside vertical loop of radius 1.40 m loses 2.10 J of mechanical energy between bottom and top. Use g=9.80 m/s². The cart must reach the top with nonnegative inward normal.",
+      "steps": [
+        {
+          "explanation": "(a) At top with zero normal, gravity is the radial resultant.",
+          "equation": "v_t,min = √(9.80 × 1.40) = 3.704 m/s"
+        },
+        {
+          "explanation": "Calculate limiting top kinetic energy.",
+          "equation": "K_t = ½ × 0.750 × 13.72 = 5.145 J"
+        },
+        {
+          "explanation": "(b) Height increases by 2r.",
+          "equation": "ΔU = 0.750 × 9.80 × 2.80 = 20.58 J"
+        },
+        {
+          "explanation": "Add the specified dissipated energy.",
+          "equation": "K_b,min = 5.145 + 20.58 + 2.10 = 27.825 J"
+        },
+        {
+          "explanation": "(c) Rearrange kinetic energy.",
+          "equation": "v_b,min = √(2 × 27.825 / 0.750) = √74.20 = 8.614 m/s"
+        },
+        {
+          "explanation": "Compare with energy-conserving limit.",
+          "equation": "v_b,lossless = √(5 × 9.80 × 1.40) = 8.283 m/s"
+        },
+        {
+          "explanation": "Extra initial kinetic energy is required to compensate for losses. This calculation gives the top-contact energy constraint; full contact also requires checking the loss profile along the path.",
+          "equation": null
+        }
+      ],
+      "answer": "Minimum top 3.70 m/s; top K=5.15 J; bottom K at least 27.8 J; bottom speed at least 8.61 m/s versus 8.28 m/s lossless.",
+      "check": "The given total loss does not specify where energy is dissipated; confirm contact around the full path separately.",
+      "parts": [
+        {
+          "prompt": "Calculate limiting top speed and corresponding kinetic energy.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate required minimum initial kinetic energy allowing for the height increase and stated loss.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the minimum bottom speed for this top constraint and compare with lossless model.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One contact condition; one speed; one top energy."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One height relationship; one potential energy; one initial energy."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One speed equation/result; one lossless comparison; one qualified conclusion."
+        }
+      ]
+    }
   ]
 }
