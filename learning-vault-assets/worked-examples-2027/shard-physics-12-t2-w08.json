@@ -1,0 +1,957 @@
+{
+  "Physics ATAR|12|y12-t2-w08-l1": [
+    {
+      "type": "Diagram construction",
+      "title": "Sketch field lines around isolated charges",
+      "question": "Describe how to draw electric field lines for an isolated positive point charge and an isolated negative point charge. State how line spacing represents field strength.",
+      "steps": [
+        {
+          "explanation": "For a positive charge, draw radial lines extending away in all directions. Put arrowheads outward because a positive test charge is repelled.",
+          "equation": null
+        },
+        {
+          "explanation": "For a negative charge, draw equally symmetric radial lines towards the charge. Put arrowheads inward because a positive test charge is attracted.",
+          "equation": null
+        },
+        {
+          "explanation": "Space lines closer near a point charge than far away: density indicates stronger electric field. Lines never cross because the net field has one direction at a nonzero-field point.",
+          "equation": null
+        }
+      ],
+      "answer": "Positive: radially outward. Negative: radially inward. Closer lines indicate greater field strength.",
+      "check": "Field lines represent a vector field, not paths that particles necessarily follow."
+    },
+    {
+      "type": "Diagram interpretation",
+      "title": "Compare like and unlike pairs of charges",
+      "question": "Two equal point charges are separated horizontally. Explain field-line patterns for +,+ and +,− pairs, including the midpoint field.",
+      "steps": [
+        {
+          "explanation": "For two positive charges, lines leave each charge and curve away from the region between them; they do not end on either positive charge.",
+          "equation": null
+        },
+        {
+          "explanation": "At exact midpoint, equal fields of opposite direction cancel by superposition.",
+          "equation": null
+        },
+        {
+          "explanation": "For opposite equal charges, many lines connect positive to negative; symmetry gives rightward direction at midpoint if positive is left.",
+          "equation": null
+        },
+        {
+          "explanation": "Between unlike charges, both individual field vectors at midpoint point from positive towards negative and add.",
+          "equation": null
+        }
+      ],
+      "answer": "Equal like charges: midpoint net field zero. Equal opposite charges: midpoint field points from + to − and is nonzero.",
+      "check": "Zero field at a point is not the same as no charges."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find field from measured force on a test charge",
+      "question": "A small +3.00 μC test charge experiences force 0.0240 N east in an electric field. Find electric field magnitude and direction.",
+      "steps": [
+        {
+          "explanation": "Electric field is force per unit positive charge. Convert μC into C.",
+          "equation": "q = +3.00 × 10⁻⁶ C"
+        },
+        {
+          "explanation": "Divide force by charge.",
+          "equation": "E = F / q = 0.0240 / (3.00 × 10⁻⁶) = 8.00 × 10³ N/C"
+        }
+      ],
+      "answer": "8.00×10³ N/C east.",
+      "check": "A positive test charge experiences force in the field direction."
+    },
+    {
+      "type": "Signed charges",
+      "title": "Find force direction for an electron",
+      "question": "A region has uniform electric field 2.50×10⁴ N/C directed west. Determine the force on an electron of charge −1.60×10⁻¹⁹ C.",
+      "steps": [
+        {
+          "explanation": "Use vector relation F=qE. A negative charge reverses field direction.",
+          "equation": null
+        },
+        {
+          "explanation": "Multiply magnitude of charge and field.",
+          "equation": "|F| = 1.60 × 10⁻¹⁹ × 2.50 × 10⁴ = 4.00 × 10⁻¹⁵ N"
+        }
+      ],
+      "answer": "4.00×10⁻¹⁵ N east.",
+      "check": "Field itself remains west; only the force on a negative charge reverses."
+    },
+    {
+      "type": "Inverse-square field",
+      "title": "Compare point-charge fields at two distances",
+      "question": "A +4.00 nC point charge is in vacuum. Determine field at 0.200 m and 0.400 m from the charge. k=8.99×10⁹ N m²/C².",
+      "steps": [
+        {
+          "explanation": "For isolated point charge, E=k|Q|/r². Convert nC into C.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate closer field.",
+          "equation": "E_1 = 8.99 × 10⁹ × 4.00 × 10⁻⁹ / 0.200² = 899 N/C"
+        },
+        {
+          "explanation": "Calculate farther field or use inverse-square ratio.",
+          "equation": "E_2 = 899 / 4 = 224.75 N/C"
+        }
+      ],
+      "answer": "At 0.200 m: 899 N/C outward; at 0.400 m: 225 N/C outward.",
+      "check": "Doubling radius reduces field magnitude to one-quarter."
+    },
+    {
+      "type": "Vector superposition",
+      "title": "Determine net field from perpendicular components",
+      "question": "At point P, charge A creates field 6.00×10³ N/C east and charge B creates 8.00×10³ N/C north. Determine resultant field and force on +2.00 nC.",
+      "steps": [
+        {
+          "explanation": "Electric fields are vectors; perpendicular components combine by Pythagoras.",
+          "equation": "E = √((6.00 × 10³)² + (8.00 × 10³)²) = 1.00 × 10⁴ N/C"
+        },
+        {
+          "explanation": "Determine angle north of east.",
+          "equation": "θ = tan⁻¹(8.00/6.00) = 53.1°"
+        },
+        {
+          "explanation": "Positive charge force is parallel to field.",
+          "equation": "F = 2.00 × 10⁻⁹ × 1.00 × 10⁴ = 2.00 × 10⁻⁵ N"
+        }
+      ],
+      "answer": "Field 1.00×10⁴ N/C at 53.1° north of east; force 2.00×10⁻⁵ N same direction.",
+      "check": "Do not add perpendicular magnitudes arithmetically."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine midpoint field between unequal charges",
+      "question": "Charge A=+6.00 nC lies at x=0; charge B=−2.00 nC at x=0.400 m. Point P is midpoint. k=8.99×10⁹ N m²/C².",
+      "steps": [
+        {
+          "explanation": "(a) Electric field points away from positive A and towards negative B; both are to right at midpoint.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Each radius is 0.200 m.",
+          "equation": "E_A = 8.99 × 10⁹ × 6.00 × 10⁻⁹ / 0.200² = 1348.5 N/C; E_B = 449.5 N/C"
+        },
+        {
+          "explanation": "Add the parallel components.",
+          "equation": "E_net = 1348.5 + 449.5 = 1798 N/C right"
+        },
+        {
+          "explanation": "(c) Electron charge is negative, so force points left.",
+          "equation": "|F| = 1.60 × 10⁻¹⁹ × 1798 = 2.8768 × 10⁻¹⁶ N"
+        }
+      ],
+      "answer": "Net field 1.80×10³ N/C right; electron force 2.88×10⁻¹⁶ N left.",
+      "check": "Unlike charges have same midpoint field direction, not cancellation.",
+      "parts": [
+        {
+          "prompt": "Sketch/describe field directions at P from each charge.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate each magnitude and resultant.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate force on an electron at P, e=1.60×10⁻¹⁹ C.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One A right; one B right."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One point-charge equation; one each field; one total with direction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One magnitude; one left direction."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Locate zero net field for unequal positive charges",
+      "question": "Point charges +4.00 nC and +9.00 nC are separated by 0.500 m in vacuum, with smaller charge at x=0. Find the zero-field point between them.",
+      "steps": [
+        {
+          "explanation": "(a) Between like positive charges field from left is rightwards and field from right leftwards.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Point distances x and 0.500−x. Equate magnitudes.",
+          "equation": "k(4.00 × 10⁻⁹)/x² = k(9.00 × 10⁻⁹)/(0.500−x)²"
+        },
+        {
+          "explanation": "Cancel k and common nC factor; take positive square roots for distances.",
+          "equation": "2/x = 3/(0.500−x)"
+        },
+        {
+          "explanation": "Solve.",
+          "equation": "2(0.500−x) = 3x; x = 0.200 m"
+        },
+        {
+          "explanation": "(c) The smaller charge requires closer distance for its field magnitude to match the larger charge. Net electric force qE is zero for a small test charge at this point.",
+          "equation": null
+        }
+      ],
+      "answer": "0.200 m from smaller charge, 0.300 m from larger charge.",
+      "check": "Substitute: 4/0.200² = 9/0.300² = 100 in common scaled units.",
+      "parts": [
+        {
+          "prompt": "Explain why cancellation can occur between charges.",
+          "marks": 2
+        },
+        {
+          "prompt": "Set up an equation and solve for x.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why the point is closer to the smaller charge and what a test charge there experiences.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One away-from-positive direction; one opposing field vectors."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One distance expressions; one equality; one algebraic rearrangement; one position."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One distance-strength explanation; one zero resultant electric force."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w08-l2": [
+    {
+      "type": "Direct calculation",
+      "title": "Find force between two charges",
+      "question": "Two point charges +2.00 μC and −3.00 μC are 0.300 m apart in air approximated as vacuum. k=8.99×10⁹ N m²/C². Determine force on either charge.",
+      "steps": [
+        {
+          "explanation": "Opposite charge signs attract. Convert charges to coulombs.",
+          "equation": null
+        },
+        {
+          "explanation": "Use Coulomb's law for magnitude.",
+          "equation": "F = k|q_1q_2| / r²"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "F = 8.99 × 10⁹ × (2.00 × 10⁻⁶)(3.00 × 10⁻⁶) / 0.300² = 0.59933 N"
+        }
+      ],
+      "answer": "0.599 N attractive on each, towards the other charge.",
+      "check": "Newton's third-law forces have equal magnitudes and opposite directions."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find unknown charge magnitude",
+      "question": "A +4.00 μC charge repels an unknown point charge with force 0.720 N at separation 0.250 m. k=8.99×10⁹ N m²/C². Find unknown charge.",
+      "steps": [
+        {
+          "explanation": "Repulsion from positive means unknown is positive.",
+          "equation": null
+        },
+        {
+          "explanation": "Rearrange Coulomb's law.",
+          "equation": "|q_2| = Fr² / (k|q_1|)"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "q_2 = 0.720 × 0.250² / (8.99 × 10⁹ × 4.00 × 10⁻⁶) = 1.25139 × 10⁻⁶ C"
+        }
+      ],
+      "answer": "+1.25 μC.",
+      "check": "Sign comes from attraction/repulsion, not magnitude equation."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find charge separation from force",
+      "question": "Charges +5.00 μC and +2.00 μC repel with magnitude 0.360 N. Determine separation in vacuum. k=8.99×10⁹ N m²/C².",
+      "steps": [
+        {
+          "explanation": "Coulomb force magnitude decreases with square distance. Rearrange for positive separation.",
+          "equation": "r = √(k|q_1q_2|/F)"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "r = √(8.99 × 10⁹ × 5.00 × 10⁻⁶ × 2.00 × 10⁻⁶ / 0.360) = 0.49972 m"
+        }
+      ],
+      "answer": "0.500 m.",
+      "check": "Distance is between the point charges, not from arbitrary coordinate origin."
+    },
+    {
+      "type": "Proportional reasoning",
+      "title": "Predict force under changed charge and distance",
+      "question": "Force between charges is F. One charge triples, other charge doubles in magnitude, separation doubles. Find new force magnitude.",
+      "steps": [
+        {
+          "explanation": "Coulomb force is proportional to product of magnitudes, so numerator multiplies by 3×2=6.",
+          "equation": null
+        },
+        {
+          "explanation": "Distance doubles, denominator multiplies by 2²=4.",
+          "equation": "F_new/F = (3 × 2) / 2² = 1.50"
+        }
+      ],
+      "answer": "New force magnitude 1.50F.",
+      "check": "Attraction or repulsion remains unchanged if charge signs do not change."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Find charge product from Coulomb-force graph",
+      "question": "A graph of force magnitude versus 1/r² has slope 0.0360 N m². If one charge has magnitude 2.00 μC, determine other magnitude using k=8.99×10⁹ N m²/C².",
+      "steps": [
+        {
+          "explanation": "Rewrite Coulomb relation as linear.",
+          "equation": "F = (k|q_1q_2|)(1/r²)"
+        },
+        {
+          "explanation": "Slope equals k times charge product.",
+          "equation": null
+        },
+        {
+          "explanation": "Solve for second magnitude.",
+          "equation": "|q_2| = 0.0360 / (8.99 × 10⁹ × 2.00 × 10⁻⁶) = 2.00222 × 10⁻⁶ C"
+        }
+      ],
+      "answer": "2.00 μC; magnitude-only plot does not identify sign.",
+      "check": "Slope units N m² agree with kq_1q_2."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Find net Coulomb force in a line",
+      "question": "Charges A=+4.00 μC at x=0, B=+2.00 μC at x=0.300 m and C=−3.00 μC at x=0.500 m. k=8.99×10⁹ N m²/C². Find net force on B.",
+      "steps": [
+        {
+          "explanation": "(a) A and B repel so A pushes B right. C attracts B so C pulls B right.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Distances AB=0.300 m and BC=0.200 m.",
+          "equation": "F_AB = 8.99 × 10⁹ × 4.00 × 10⁻⁶ × 2.00 × 10⁻⁶ / 0.300² = 0.79911 N"
+        },
+        {
+          "explanation": "Force from C.",
+          "equation": "F_CB = 8.99 × 10⁹ × 3.00 × 10⁻⁶ × 2.00 × 10⁻⁶ / 0.200² = 1.3485 N"
+        },
+        {
+          "explanation": "(c) Same direction, add.",
+          "equation": "F_net = 0.79911 + 1.3485 = 2.14761 N right"
+        },
+        {
+          "explanation": "Third-law partner to A-on-B acts on A, not B, so it does not cancel forces in B's force diagram.",
+          "equation": null
+        }
+      ],
+      "answer": "2.15 N to right.",
+      "check": "Use separation from charge B for each force independently.",
+      "parts": [
+        {
+          "prompt": "State directions of A-on-B and C-on-B forces.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate both force magnitudes.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find net force on B and explain whether A-on-B and B-on-A cancel on B.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One correct each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One relation and value for each."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One sum; one direction; one third-law distinct-body explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Vector Coulomb force in two dimensions",
+      "question": "A +1.00 μC test charge is at origin. A +4.00 μC charge lies at (0.300 m,0); a −3.00 μC charge lies at (0,0.400 m). k=8.99×10⁹ N m²/C².",
+      "steps": [
+        {
+          "explanation": "(a) Positive charge at right repels test charge left; negative charge above attracts it upward.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Signed horizontal component.",
+          "equation": "F_x = −8.99 × 10⁹ × 1.00 × 10⁻⁶ × 4.00 × 10⁻⁶ / 0.300² = −0.399556 N"
+        },
+        {
+          "explanation": "Signed vertical component.",
+          "equation": "F_y = +8.99 × 10⁹ × 1.00 × 10⁻⁶ × 3.00 × 10⁻⁶ / 0.400² = +0.168563 N"
+        },
+        {
+          "explanation": "(c) Combine perpendicular vectors.",
+          "equation": "F = √(0.399556² + 0.168563²) = 0.43364 N"
+        },
+        {
+          "explanation": "Angle from negative x-axis towards positive y.",
+          "equation": "θ = tan⁻¹(0.168563 / 0.399556) = 22.87°"
+        }
+      ],
+      "answer": "0.434 N at 22.9° north of west.",
+      "check": "Net magnitude greater than either component but less than their sum.",
+      "parts": [
+        {
+          "prompt": "Identify force directions on test charge.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate horizontal and vertical force components.",
+          "marks": 4
+        },
+        {
+          "prompt": "Determine resultant magnitude and angle north of west.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One left; one up."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One Coulomb equation and component magnitude for each."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One Pythagorean magnitude; one angle method; one directional answer."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w08-l3": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Distinguish electric potential, energy and field work",
+      "question": "Define electric potential at a point, potential difference between points and the work done by an electrostatic field.",
+      "steps": [
+        {
+          "explanation": "Potential is potential energy per unit charge relative to a chosen zero. It is a scalar measured in volts (J/C).",
+          "equation": null
+        },
+        {
+          "explanation": "Potential difference is final minus initial potential.",
+          "equation": "ΔV = V_f − V_i"
+        },
+        {
+          "explanation": "Potential energy change depends on signed charge.",
+          "equation": "ΔU = qΔV"
+        },
+        {
+          "explanation": "Work done by electrostatic field is negative of change in potential energy. External quasistatic work equals ΔU if kinetic energy is unchanged.",
+          "equation": "W_field = −qΔV; W_ext = qΔV"
+        }
+      ],
+      "answer": "ΔU=qΔV; W_field=−ΔU.",
+      "check": "Always distinguish work by the field from work by an external agent."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find signed energy change for a positive charge",
+      "question": "A +5.00 μC particle moves from 20.0 V to 80.0 V. Calculate ΔU and electric field work.",
+      "steps": [
+        {
+          "explanation": "Use final minus initial potential.",
+          "equation": "ΔV = 80.0 − 20.0 = +60.0 V"
+        },
+        {
+          "explanation": "Convert charge to coulombs and multiply.",
+          "equation": "ΔU = 5.00 × 10⁻⁶ × 60.0 = +3.00 × 10⁻⁴ J"
+        },
+        {
+          "explanation": "Reverse sign for field work.",
+          "equation": "W_field = −3.00 × 10⁻⁴ J"
+        }
+      ],
+      "answer": "ΔU=+3.00×10⁻⁴ J; W_field=−3.00×10⁻⁴ J.",
+      "check": "Positive charge going to higher potential increases potential energy."
+    },
+    {
+      "type": "Signed-charge calculation",
+      "title": "Find energy change for an electron",
+      "question": "An electron moves from −30.0 V to +50.0 V. q=−1.60×10⁻¹⁹ C. Calculate ΔU and field work.",
+      "steps": [
+        {
+          "explanation": "Determine signed potential difference.",
+          "equation": "ΔV = 50.0 − (−30.0) = +80.0 V"
+        },
+        {
+          "explanation": "Use signed charge.",
+          "equation": "ΔU = −1.60 × 10⁻¹⁹ × 80.0 = −1.28 × 10⁻¹⁷ J"
+        },
+        {
+          "explanation": "Field work is positive.",
+          "equation": "W_field = +1.28 × 10⁻¹⁷ J"
+        }
+      ],
+      "answer": "ΔU=−1.28×10⁻¹⁷ J; field work +1.28×10⁻¹⁷ J.",
+      "check": "A negative charge loses potential energy as its potential increases."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find potential difference from work",
+      "question": "The electric field does positive work 4.80×10⁻⁶ J on a +2.00 μC particle travelling from A to B. Find V_B−V_A.",
+      "steps": [
+        {
+          "explanation": "Use field work, not external work.",
+          "equation": "W_field = −qΔV"
+        },
+        {
+          "explanation": "Rearrange.",
+          "equation": "ΔV = −W_field/q = −4.80 × 10⁻⁶ / (2.00 × 10⁻⁶) = −2.40 V"
+        }
+      ],
+      "answer": "B is 2.40 V lower than A.",
+      "check": "Positive charge moving under positive field work goes to lower potential."
+    },
+    {
+      "type": "Electronvolt conversion",
+      "title": "Convert energy from eV to joules",
+      "question": "An electron gains 350 eV kinetic energy. Calculate energy in joules and equivalent accelerating voltage magnitude.",
+      "steps": [
+        {
+          "explanation": "An electronvolt is the energy magnitude acquired by one elementary charge across 1 V.",
+          "equation": "1 eV = 1.60 × 10⁻¹⁹ J"
+        },
+        {
+          "explanation": "Convert.",
+          "equation": "ΔK = 350 × 1.60 × 10⁻¹⁹ = 5.60 × 10⁻¹⁷ J"
+        },
+        {
+          "explanation": "For single elementary charge, this energy corresponds to 350 V accelerating potential magnitude.",
+          "equation": null
+        }
+      ],
+      "answer": "5.60×10⁻¹⁷ J; 350 V magnitude.",
+      "check": "eV is a unit of energy, not potential."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Find final speed of an accelerated proton",
+      "question": "Proton initially at rest moves through a potential drop of 450 V due solely to electric force. q=1.60×10⁻¹⁹ C, m=1.67×10⁻²⁷ kg.",
+      "steps": [
+        {
+          "explanation": "Potential drop means ΔV=−450 V. Field work increases kinetic energy.",
+          "equation": "K_f = −qΔV = 1.60 × 10⁻¹⁹ × 450 = 7.20 × 10⁻¹⁷ J"
+        },
+        {
+          "explanation": "Classical kinetic energy applies if v is much less than c.",
+          "equation": "v = √(2K_f/m) = √(2 × 7.20 × 10⁻¹⁷ / (1.67 × 10⁻²⁷)) = 2.9364 × 10⁵ m/s"
+        }
+      ],
+      "answer": "Final speed 2.94×10⁵ m/s.",
+      "check": "Speed is below 0.001c, validating classical treatment."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse motion of a negative ion",
+      "question": "An ion charge −3.20×10⁻¹⁹ C, mass 6.64×10⁻²⁷ kg starts from rest at −100 V and reaches +200 V under electric force only.",
+      "steps": [
+        {
+          "explanation": "(a) Calculate final minus initial.",
+          "equation": "ΔV = 200 − (−100) = +300 V"
+        },
+        {
+          "explanation": "Multiply by signed charge.",
+          "equation": "ΔU = −3.20 × 10⁻¹⁹ × 300 = −9.60 × 10⁻¹⁷ J"
+        },
+        {
+          "explanation": "(b) Field work equals negative ΔU; energy initially zero kinetically.",
+          "equation": "W_field = +9.60 × 10⁻¹⁷ J; K_f = 9.60 × 10⁻¹⁷ J"
+        },
+        {
+          "explanation": "(c) Rearrange classical kinetic energy.",
+          "equation": "v = √(2 × 9.60 × 10⁻¹⁷ / (6.64 × 10⁻²⁷)) = 1.7004 × 10⁵ m/s"
+        },
+        {
+          "explanation": "Negative charge lowers its potential energy as potential increases, gaining kinetic energy; force is opposite electric field direction.",
+          "equation": null
+        }
+      ],
+      "answer": "ΔV=+300 V; ΔU=−9.60×10⁻¹⁷ J; K_f=9.60×10⁻¹⁷ J; speed 1.70×10⁵ m/s.",
+      "check": "Speed is well below c.",
+      "parts": [
+        {
+          "prompt": "Calculate signed potential difference and ΔU.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find electric field work and final kinetic energy.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find final speed and explain why it accelerates towards higher potential.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One potential difference; one signed equation; one energy."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One work; one kinetic energy."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One speed formula; one value; one signed-charge explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Find electric stopping potential",
+      "question": "An electron initially travels at 3.20×10⁶ m/s and is slowed to rest by electric force alone. m=9.11×10⁻³¹ kg, q=−1.60×10⁻¹⁹ C.",
+      "steps": [
+        {
+          "explanation": "(a) Use classical kinetic energy.",
+          "equation": "K_i = ½ × 9.11 × 10⁻³¹ × (3.20 × 10⁶)² = 4.66432 × 10⁻¹⁸ J"
+        },
+        {
+          "explanation": "(b) Kinetic energy decreases to zero; potential energy increases by the same magnitude.",
+          "equation": "ΔU = +4.66432 × 10⁻¹⁸ J"
+        },
+        {
+          "explanation": "Calculate signed potential difference.",
+          "equation": "ΔV = ΔU/q = 4.66432 × 10⁻¹⁸ / (−1.60 × 10⁻¹⁹) = −29.152 V"
+        },
+        {
+          "explanation": "(c) For negative charge, decreasing potential increases potential energy. The field does negative work to reduce kinetic energy.",
+          "equation": null
+        }
+      ],
+      "answer": "ΔV=−29.2 V; final potential 29.2 V lower.",
+      "check": "Speed is about 1% of c, so classical kinetic energy is suitable.",
+      "parts": [
+        {
+          "prompt": "Find initial kinetic energy.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find signed final-minus-initial potential change.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain the negative potential change.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One formula; one value."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One energy conservation relation; one ΔU sign; one substitution; one result."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One kinetic energy decrease; one negative charge reasoning."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w08-l4": [
+    {
+      "type": "Diagram construction",
+      "title": "Draw uniform field and equipotential lines",
+      "question": "Two broad parallel conducting plates have left plate at higher potential than right. Describe the field lines and equipotential surfaces between them.",
+      "steps": [
+        {
+          "explanation": "Draw straight evenly spaced field lines perpendicular to the plates, arrows from higher left potential to lower right.",
+          "equation": null
+        },
+        {
+          "explanation": "Equipotential planes are parallel to plates and perpendicular to field direction. Motion along equipotential causes no potential energy change.",
+          "equation": null
+        },
+        {
+          "explanation": "Uniformity holds away from edges; fringing occurs near edges.",
+          "equation": null
+        }
+      ],
+      "answer": "Field rightwards, ideal uniform spacing, equipotentials parallel to plates.",
+      "check": "The field direction is the force direction on a positive test charge."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find field from voltage and gap",
+      "question": "Upper plate is 240 V above lower plate, separated by 15.0 mm. Calculate uniform electric field.",
+      "steps": [
+        {
+          "explanation": "Convert gap.",
+          "equation": "d = 0.0150 m"
+        },
+        {
+          "explanation": "Divide magnitude of voltage difference by gap.",
+          "equation": "E = 240 / 0.0150 = 1.60 × 10⁴ V/m"
+        },
+        {
+          "explanation": "Direction is from higher upper plate to lower plate, downward.",
+          "equation": null
+        }
+      ],
+      "answer": "1.60×10⁴ V/m down (N/C equivalent).",
+      "check": "Use metres for spacing."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Calculate required gap",
+      "question": "Voltage difference across plates is 180 V, desired field magnitude 3.00×10⁴ N/C. Find separation.",
+      "steps": [
+        {
+          "explanation": "Rearrange the uniform-field equation.",
+          "equation": "d = |ΔV|/E"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "d = 180 / (3.00 × 10⁴) = 6.00 × 10⁻³ m"
+        }
+      ],
+      "answer": "6.00 mm.",
+      "check": "Increasing gap at fixed voltage reduces field magnitude."
+    },
+    {
+      "type": "Force and acceleration",
+      "title": "Find electron acceleration in uniform field",
+      "question": "Field 4.00×10³ N/C upwards, electron q=−1.60×10⁻¹⁹ C, m=9.11×10⁻³¹ kg released from rest. Neglect gravity.",
+      "steps": [
+        {
+          "explanation": "Negative electron accelerates opposite field direction. Find force magnitude.",
+          "equation": "|F| = 1.60 × 10⁻¹⁹ × 4.00 × 10³ = 6.40 × 10⁻¹⁶ N"
+        },
+        {
+          "explanation": "Use Newton's second law at release.",
+          "equation": "a = 6.40 × 10⁻¹⁶ / (9.11 × 10⁻³¹) = 7.02525 × 10¹⁴ m/s²"
+        }
+      ],
+      "answer": "Force 6.40×10⁻¹⁶ N down; initial acceleration 7.03×10¹⁴ m/s² down.",
+      "check": "Classical initial acceleration is appropriate from rest; high-speed motion requires relativistic treatment."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Find field from potential gradient",
+      "question": "Potential varies linearly from +120 V at x=0 to +20 V at x=0.0500 m. Determine field component.",
+      "steps": [
+        {
+          "explanation": "Electric field component is negative potential gradient.",
+          "equation": "E_x = −ΔV/Δx"
+        },
+        {
+          "explanation": "Calculate gradient.",
+          "equation": "ΔV/Δx = (20 − 120) / 0.0500 = −2000 V/m"
+        },
+        {
+          "explanation": "Reverse sign.",
+          "equation": "E_x = +2000 V/m"
+        }
+      ],
+      "answer": "2.00×10³ V/m in positive x direction.",
+      "check": "Field points towards lower potential."
+    },
+    {
+      "type": "Force balance",
+      "title": "Suspend a negative droplet",
+      "question": "Droplet mass 4.00×10⁻¹³ kg, charge −2.00×10⁻¹⁶ C. Horizontal parallel plates gap 0.0200 m. Find field and voltage difference to balance gravity g=9.81 m/s².",
+      "steps": [
+        {
+          "explanation": "Weight acts down; electric force must act up. Negative charge needs downward field.",
+          "equation": null
+        },
+        {
+          "explanation": "Balance magnitudes.",
+          "equation": "E = mg/|q| = 4.00 × 10⁻¹³ × 9.81 / (2.00 × 10⁻¹⁶) = 1.962 × 10⁴ N/C"
+        },
+        {
+          "explanation": "Find voltage magnitude.",
+          "equation": "|ΔV| = 1.962 × 10⁴ × 0.0200 = 392.4 V"
+        }
+      ],
+      "answer": "Field 1.96×10⁴ N/C down; upper plate 392 V higher than lower.",
+      "check": "Electric force and weight are opposite and equal in ideal static equilibrium."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Use energy and kinematics for a proton between plates",
+      "question": "Upper plate +150 V, lower plate 0 V, gap 30.0 mm. Proton released from rest near upper plate, q=+1.60×10⁻¹⁹ C, m=1.67×10⁻²⁷ kg. Neglect gravity and fringe effects.",
+      "steps": [
+        {
+          "explanation": "(a) Convert d=0.0300 m.",
+          "equation": "E = 150 / 0.0300 = 5.00 × 10³ N/C down"
+        },
+        {
+          "explanation": "(b) Proton force follows field.",
+          "equation": "F = 1.60 × 10⁻¹⁹ × 5.00 × 10³ = 8.00 × 10⁻¹⁶ N"
+        },
+        {
+          "explanation": "Acceleration.",
+          "equation": "a = 8.00 × 10⁻¹⁶ / (1.67 × 10⁻²⁷) = 4.79042 × 10¹¹ m/s² down"
+        },
+        {
+          "explanation": "(c) Energy gain equals −qΔV.",
+          "equation": "K = 1.60 × 10⁻¹⁹ × 150 = 2.40 × 10⁻¹⁷ J"
+        },
+        {
+          "explanation": "Speed via energy.",
+          "equation": "v = √(2 × 2.40 × 10⁻¹⁷ / (1.67 × 10⁻²⁷)) = 1.6954 × 10⁵ m/s"
+        },
+        {
+          "explanation": "Check via uniform acceleration.",
+          "equation": "v = √(2 × 4.79042 × 10¹¹ × 0.0300) = 1.6954 × 10⁵ m/s"
+        }
+      ],
+      "answer": "Field 5.00×10³ N/C down; a=4.79×10¹¹ m/s² down; final speed 1.70×10⁵ m/s.",
+      "check": "Independent energy and motion methods agree.",
+      "parts": [
+        {
+          "prompt": "Calculate field magnitude and direction.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine force and acceleration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find final speed at lower plate using energy and verify with kinematics.",
+          "marks": 4
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One gap conversion; one value; one direction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One force; one acceleration method; one result with direction."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One energy gain; one speed; one motion equation; one agreement."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine charged particle deflection between plates",
+      "question": "An electron enters horizontally midway between plates at 2.00×10⁶ m/s. Plates length 0.0200 m, gap 0.0100 m, potential difference 1.00 V, upper at higher potential. q=−1.60×10⁻¹⁹ C, m=9.11×10⁻³¹ kg. Neglect gravity and fringing.",
+      "steps": [
+        {
+          "explanation": "(a) Potential falls downwards.",
+          "equation": "E = 1.00 / 0.0100 = 100 N/C down"
+        },
+        {
+          "explanation": "Electron accelerates opposite field.",
+          "equation": "a_y = 1.60 × 10⁻¹⁹ × 100 / (9.11 × 10⁻³¹) = 1.75631 × 10¹³ m/s² up"
+        },
+        {
+          "explanation": "(b) No horizontal acceleration.",
+          "equation": "t = 0.0200 / (2.00 × 10⁶) = 1.00 × 10⁻⁸ s"
+        },
+        {
+          "explanation": "Initially vertical velocity zero.",
+          "equation": "y = ½ × 1.75631 × 10¹³ × (1.00 × 10⁻⁸)² = 8.78156 × 10⁻⁴ m up"
+        },
+        {
+          "explanation": "(c) 0.878 mm is less than half-gap 5.00 mm, so electron exits before striking plate.",
+          "equation": null
+        },
+        {
+          "explanation": "Vertical exit speed.",
+          "equation": "v_y = 1.75631 × 10¹³ × 1.00 × 10⁻⁸ = 1.75631 × 10⁵ m/s up"
+        }
+      ],
+      "answer": "Field 100 N/C down; a=1.76×10¹³ m/s² up; transit 10.0 ns; deflection 0.878 mm up; exit v_y=1.76×10⁵ m/s up.",
+      "check": "Trajectory remains within gap and total speed is far below c.",
+      "parts": [
+        {
+          "prompt": "Calculate field and electron acceleration with directions.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate transit time and vertical deflection.",
+          "marks": 4
+        },
+        {
+          "prompt": "Determine whether it hits a plate and calculate exit vertical velocity.",
+          "marks": 3
+        }
+      ],
+      "marks": 11,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One field method; one field/direction; one acceleration method; one acceleration/direction."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One horizontal equation; one time; one vertical equation; one displacement."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One half-gap comparison; one velocity method; one value/direction."
+        }
+      ]
+    }
+  ]
+}
