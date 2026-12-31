@@ -1,0 +1,580 @@
+{
+  "Physics ATAR|12|y12-t1-w01-l1": [
+    {
+      "type": "Diagram",
+      "title": "Draw a free-body diagram for a crate",
+      "question": "A 12.0 kg crate is pushed horizontally to the right with 45 N. Kinetic friction is 15 N. The crate stays on a level floor. Draw and label all external forces.",
+      "steps": [
+        {
+          "explanation": "Isolate the crate. Only forces exerted on the crate belong in its diagram; the floor and the person are not the system.",
+          "equation": null
+        },
+        {
+          "explanation": "Weight is the gravitational force. It acts vertically down through the centre of mass.",
+          "equation": "W = mg = 12.0 × 9.80 = 117.6 N"
+        },
+        {
+          "explanation": "There is no vertical acceleration and the applied push is horizontal. The upward normal force therefore balances the weight.",
+          "equation": "N = W = 117.6 N"
+        },
+        {
+          "explanation": "Draw the applied force right and the friction force left. Use a longer arrow for the 45 N force than the 15 N force. The vertical arrows have equal lengths.",
+          "equation": null
+        }
+      ],
+      "answer": "Up: normal 118 N; down: weight 118 N; right: applied 45 N; left: friction 15 N.",
+      "check": "Do not draw velocity, acceleration or a separate net-force arrow as an external force."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Calculate the net force and acceleration",
+      "question": "A 5.0 kg trolley experiences a 22 N force right and 7 N friction left. Find the net horizontal force and acceleration.",
+      "steps": [
+        {
+          "explanation": "Take right as positive. Forces opposite to the positive axis carry a negative sign.",
+          "equation": "ΣF_x = 22 − 7 = 15 N"
+        },
+        {
+          "explanation": "Newton’s second law links the resultant force, not any individual force, to the acceleration.",
+          "equation": "ΣF_x = ma_x"
+        },
+        {
+          "explanation": "Divide both sides by mass, then substitute the known values.",
+          "equation": "a_x = 15 / 5.0 = 3.0 m/s²"
+        }
+      ],
+      "answer": "Net force 15 N right; acceleration 3.0 m/s² right.",
+      "check": "The units N/kg are equivalent to m/s²."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find an unknown applied force",
+      "question": "A 9.0 kg cart accelerates right at 2.0 m/s² against 6.0 N friction. Calculate the horizontal applied force.",
+      "steps": [
+        {
+          "explanation": "Draw the horizontal forces: applied force to the right and friction to the left. Take right as positive.",
+          "equation": null
+        },
+        {
+          "explanation": "Write the resultant equation, retaining the unknown applied force.",
+          "equation": "F_applied − 6.0 = 9.0 × 2.0"
+        },
+        {
+          "explanation": "Evaluate the right side, then add 6.0 N to both sides to isolate the unknown.",
+          "equation": "F_applied = 18 + 6.0 = 24 N"
+        }
+      ],
+      "answer": "24 N to the right.",
+      "check": "The applied force must be greater than the resultant because friction opposes it."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Pulling at an angle",
+      "question": "A 20.0 kg box is pulled with a 100 N rope at 30° above the horizontal. Resistive friction is 25 N. Find its normal force and horizontal acceleration. It remains on the floor.",
+      "steps": [
+        {
+          "explanation": "Resolve the rope force. The horizontal component is adjacent to the angle, so use cosine; the vertical component is opposite, so use sine.",
+          "equation": "F_x = 100 cos(30°) = 86.6 N"
+        },
+        {
+          "explanation": "The rope also pulls upwards.",
+          "equation": "F_y = 100 sin(30°) = 50.0 N"
+        },
+        {
+          "explanation": "There is no vertical acceleration. Weight is 196 N down and the upward rope component reduces the normal force.",
+          "equation": "N + 50.0 − 196 = 0"
+        },
+        {
+          "explanation": "Rearrange the vertical balance.",
+          "equation": "N = 146 N"
+        },
+        {
+          "explanation": "Apply Newton’s second law horizontally. Only the horizontal component of the rope contributes directly.",
+          "equation": "a_x = (86.6 − 25) / 20.0 = 3.08 m/s²"
+        }
+      ],
+      "answer": "Normal force 146 N upward; acceleration 3.08 m/s² right.",
+      "check": "Normal force is not always equal to weight: an angled pull changes the vertical balance."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Forces on a frictionless incline",
+      "question": "A 4.0 kg block slides down a frictionless slope at 25° to the horizontal. Calculate the normal reaction and acceleration along the slope.",
+      "steps": [
+        {
+          "explanation": "Choose axes parallel and perpendicular to the slope. Weight is vertically down and the normal is perpendicular to the slope.",
+          "equation": null
+        },
+        {
+          "explanation": "Resolve weight parallel to the slope. This component causes the acceleration.",
+          "equation": "W_parallel = 4.0 × 9.80 sin(25°) = 16.6 N"
+        },
+        {
+          "explanation": "The perpendicular component is balanced by the normal reaction.",
+          "equation": "N = 4.0 × 9.80 cos(25°) = 35.5 N"
+        },
+        {
+          "explanation": "Divide the parallel resultant by the mass.",
+          "equation": "a = 16.57 / 4.0 = 4.14 m/s²"
+        }
+      ],
+      "answer": "35.5 N perpendicular out of the slope; 4.14 m/s² down the slope.",
+      "check": "Gravity is vertical, not perpendicular to the slope; components are not additional forces."
+    },
+    {
+      "type": "Conceptual",
+      "title": "Constant velocity versus balanced forces",
+      "question": "A delivery trolley moves at a constant velocity to the right. Its pull is 32 N horizontally. What is friction? Explain.",
+      "steps": [
+        {
+          "explanation": "Constant velocity means its speed and direction do not change, so acceleration is zero.",
+          "equation": "a_x = 0"
+        },
+        {
+          "explanation": "From Newton’s second law, the net horizontal force must be zero.",
+          "equation": "ΣF_x = ma_x = 0"
+        },
+        {
+          "explanation": "The friction force must be 32 N in the opposite direction to cancel the pull.",
+          "equation": null
+        }
+      ],
+      "answer": "32 N to the left.",
+      "check": "Motion does not require a nonzero net force; only a change in velocity does."
+    },
+    {
+      "type": "Graph / data",
+      "title": "Interpret a net-force versus acceleration graph",
+      "question": "An experiment uses the same trolley, varying its net force. The straight line passes through (0 m/s², 0 N) and (4.0 m/s², 12 N). Determine its mass.",
+      "steps": [
+        {
+          "explanation": "Use acceleration on the horizontal axis and net force on the vertical axis. The slope is rise divided by run.",
+          "equation": null
+        },
+        {
+          "explanation": "Newton’s second law has the form of a straight-line relationship with mass as gradient.",
+          "equation": "F = ma"
+        },
+        {
+          "explanation": "Calculate the gradient using the two stated points.",
+          "equation": "gradient = (12 − 0) / (4.0 − 0) = 3.0 kg"
+        }
+      ],
+      "answer": "Mass = 3.0 kg.",
+      "check": "Choose widely spaced points on the best-fit line, not necessarily raw data points."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Spot a Newton’s third-law misconception",
+      "question": "A student adds the upward force that a crate exerts on Earth to the crate’s own free-body diagram. Why is this wrong?",
+      "steps": [
+        {
+          "explanation": "Identify the system: the crate. Its weight is the force Earth exerts on the crate.",
+          "equation": null
+        },
+        {
+          "explanation": "The reaction to that force is the crate’s gravitational force on Earth. It acts on Earth, not on the crate.",
+          "equation": null
+        },
+        {
+          "explanation": "Only include forces acting on the isolated object. Equal-and-opposite third-law pairs act on different objects and cannot cancel on one diagram.",
+          "equation": null
+        }
+      ],
+      "answer": "Remove the force acting on Earth. Keep weight acting on the crate.",
+      "check": "Two balanced forces on the same object, such as weight and normal, are not a third-law pair."
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w01-l2": [
+    {
+      "type": "Conceptual",
+      "title": "Compare turning effects",
+      "question": "A door is pushed with the same perpendicular 20 N force at 0.20 m and 0.80 m from its hinge. Which way is easier?",
+      "steps": [
+        {
+          "explanation": "Torque is the turning effect of a force about a pivot. For a perpendicular force, multiply force by perpendicular distance.",
+          "equation": "τ = Fd"
+        },
+        {
+          "explanation": "Compare the torques for the two points.",
+          "equation": "τ_near = 20 × 0.20 = 4.0 N·m"
+        },
+        {
+          "explanation": "The farther point gives a greater turning effect.",
+          "equation": "τ_far = 20 × 0.80 = 16 N·m"
+        }
+      ],
+      "answer": "Push at 0.80 m; torque is four times as large.",
+      "check": "Both the size of the force and its line of action matter."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Determine torque magnitude and sense",
+      "question": "A horizontal lever extends 0.45 m to the right of a pivot. A 60 N force pushes vertically downward at the end.",
+      "steps": [
+        {
+          "explanation": "The force is perpendicular to the lever, so the moment arm equals 0.45 m.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate torque magnitude.",
+          "equation": "τ = 60 × 0.45 = 27 N·m"
+        },
+        {
+          "explanation": "Imagine the right end moving down about a fixed pivot: this is clockwise. Choose anticlockwise positive if using signed torque.",
+          "equation": null
+        }
+      ],
+      "answer": "27 N·m clockwise.",
+      "check": "Torque units are N·m, not J, even though the dimensions match energy."
+    },
+    {
+      "type": "Diagram",
+      "title": "Identify the perpendicular moment arm",
+      "question": "A 50 N force acts 0.60 m from a pivot at 30° to the lever. Find the perpendicular distance from the pivot to the force’s line of action.",
+      "steps": [
+        {
+          "explanation": "Draw the force arrow and extend its line in both directions. Draw the shortest perpendicular line from pivot to that line.",
+          "equation": null
+        },
+        {
+          "explanation": "In the right triangle, 0.60 m is the hypotenuse and the perpendicular arm is opposite the 30° angle.",
+          "equation": "d = 0.60 sin(30°) = 0.30 m"
+        },
+        {
+          "explanation": "Check by calculating the moment using the perpendicular arm.",
+          "equation": "τ = 50 × 0.30 = 15 N·m"
+        }
+      ],
+      "answer": "Moment arm 0.30 m; torque magnitude 15 N·m.",
+      "check": "The distance along the lever is not automatically the moment arm."
+    },
+    {
+      "type": "Explain / justify",
+      "title": "Why a radial force has zero torque",
+      "question": "A person pushes a lever directly toward its pivot with 200 N. Explain why increasing the force does not turn the lever about the pivot.",
+      "steps": [
+        {
+          "explanation": "The line of action passes through the pivot, so the perpendicular moment arm is zero.",
+          "equation": null
+        },
+        {
+          "explanation": "Torque equals force multiplied by perpendicular distance.",
+          "equation": "τ = 200 × 0 = 0 N·m"
+        },
+        {
+          "explanation": "Even increasing the force leaves the moment arm zero. There may be other mechanical effects, but there is no turning effect about the pivot.",
+          "equation": null
+        }
+      ],
+      "answer": "Torque is zero about that pivot.",
+      "check": "A zero torque does not necessarily mean zero force."
+    },
+    {
+      "type": "Graph / data",
+      "title": "Interpret torque versus moment arm",
+      "question": "A constant perpendicular force is applied at different distances. A torque–distance graph contains points (0.20 m, 10 N·m) and (0.60 m, 30 N·m). Determine the force.",
+      "steps": [
+        {
+          "explanation": "Plot torque vertically and distance horizontally. Compare the relationship to the straight-line equation.",
+          "equation": "τ = Fd"
+        },
+        {
+          "explanation": "The gradient is the applied perpendicular force.",
+          "equation": "F = (30 − 10) / (0.60 − 0.20) = 50 N"
+        }
+      ],
+      "answer": "50 N.",
+      "check": "If the angle changes while the distance changes, this simple interpretation is not valid."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Choose sine or cosine correctly",
+      "question": "A learner calculates torque as rF cos θ where θ = 60° between the lever and its force. Explain the correction.",
+      "steps": [
+        {
+          "explanation": "Only the force component perpendicular to the lever causes rotation.",
+          "equation": null
+        },
+        {
+          "explanation": "With θ measured between lever and force, the perpendicular component is opposite θ.",
+          "equation": "F_perp = F sin(θ)"
+        },
+        {
+          "explanation": "Therefore multiply the lever length by the perpendicular component.",
+          "equation": "τ = rF sin(θ)"
+        },
+        {
+          "explanation": "As a check, at 90° the torque should be maximum, not zero.",
+          "equation": null
+        }
+      ],
+      "answer": "Use sin θ when θ is the angle between r and F.",
+      "check": "If an angle is measured from the perpendicular instead, cosine may be appropriate."
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w01-l3": [
+    {
+      "type": "Direct calculation",
+      "title": "Find torque from an angled force",
+      "question": "A wrench of length 0.32 m is pulled with 75 N at 40° to the wrench. Calculate torque.",
+      "steps": [
+        {
+          "explanation": "Identify r, F and the included angle. Only the perpendicular component turns the wrench.",
+          "equation": "F_perp = 75 sin(40°) = 48.2 N"
+        },
+        {
+          "explanation": "Multiply by lever length.",
+          "equation": "τ = 0.32 × 48.2 = 15.4 N·m"
+        }
+      ],
+      "answer": "15 N·m (2 significant figures).",
+      "check": "Round only at the end; direction requires the force's orientation."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find the required force",
+      "question": "A torque of 45 N·m is needed using a 0.30 m wrench with perpendicular force. Find F.",
+      "steps": [
+        {
+          "explanation": "Use the perpendicular-force case of the torque equation.",
+          "equation": "τ = rF"
+        },
+        {
+          "explanation": "Divide both sides by r before substituting.",
+          "equation": "F = τ / r"
+        },
+        {
+          "explanation": "Evaluate.",
+          "equation": "F = 45 / 0.30 = 150 N"
+        }
+      ],
+      "answer": "150 N.",
+      "check": "A shorter wrench requires greater force for the same torque."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find the required lever length",
+      "question": "A 90 N force is applied at 60° to a lever. What lever length produces 31.2 N·m?",
+      "steps": [
+        {
+          "explanation": "Write the full angle-dependent equation.",
+          "equation": "τ = rF sin(θ)"
+        },
+        {
+          "explanation": "Isolate r by dividing through by F sin θ.",
+          "equation": "r = τ / (F sin(θ))"
+        },
+        {
+          "explanation": "Insert values and use degree mode.",
+          "equation": "r = 31.2 / (90 sin(60°)) = 0.400 m"
+        }
+      ],
+      "answer": "0.400 m.",
+      "check": "The denominator includes the entire perpendicular component."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find the force angle",
+      "question": "A 50 N force acts 0.80 m from a pivot and produces 20 N·m. Find the acute angle between force and lever.",
+      "steps": [
+        {
+          "explanation": "Isolate sine using the torque equation.",
+          "equation": "sin(θ) = 20 / (0.80 × 50) = 0.50"
+        },
+        {
+          "explanation": "Apply inverse sine in degree mode.",
+          "equation": "θ = 30°"
+        },
+        {
+          "explanation": "The question asks for the acute angle; an obtuse 150° angle has the same magnitude of sine.",
+          "equation": null
+        }
+      ],
+      "answer": "30°.",
+      "check": "Check the ratio lies between zero and one before using inverse sine."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Add opposing torques",
+      "question": "A 40 N downward force acts 0.50 m left of a pivot and a 60 N downward force acts 0.30 m right. Find the resultant torque.",
+      "steps": [
+        {
+          "explanation": "Choose anticlockwise positive. Downward on the left turns anticlockwise; downward on the right turns clockwise.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate each signed moment.",
+          "equation": "τ_left = +40 × 0.50 = +20 N·m"
+        },
+        {
+          "explanation": "Calculate the opposing moment.",
+          "equation": "τ_right = −60 × 0.30 = −18 N·m"
+        },
+        {
+          "explanation": "Add the signed torques.",
+          "equation": "Στ = 20 − 18 = +2 N·m"
+        }
+      ],
+      "answer": "2 N·m anticlockwise.",
+      "check": "Do not add magnitudes when moments have opposing directions."
+    },
+    {
+      "type": "Exam-style application",
+      "title": "Use torque balance to locate a load",
+      "question": "A light horizontal beam extends from a pivot. A 180 N downward load is 0.50 m to its left. Find the distance to place a 120 N load on the right so moments balance.",
+      "steps": [
+        {
+          "explanation": "At equilibrium, signed moments sum to zero. The pivot force has zero moment about the pivot.",
+          "equation": null
+        },
+        {
+          "explanation": "Set clockwise and anticlockwise moment magnitudes equal.",
+          "equation": "180 × 0.50 = 120 × d"
+        },
+        {
+          "explanation": "Rearrange and solve.",
+          "equation": "d = 90 / 120 = 0.75 m"
+        },
+        {
+          "explanation": "A lighter load needs a longer lever arm; this agrees with the result.",
+          "equation": null
+        }
+      ],
+      "answer": "0.75 m to the right.",
+      "check": "This moment calculation assumes the beam's own weight has negligible torque about the pivot."
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w01-l4": [
+    {
+      "type": "Conceptual",
+      "title": "Locate the centre of mass",
+      "question": "Explain the centre of mass of a uniform rectangular block, and whether it must be inside the material.",
+      "steps": [
+        {
+          "explanation": "For a uniform symmetric rectangular block, equal masses balance symmetrically around the geometric centre.",
+          "equation": null
+        },
+        {
+          "explanation": "The centre of mass is the point representing the mass-weighted average position. In a uniform gravitational field, weight can be modelled as acting through this point.",
+          "equation": null
+        },
+        {
+          "explanation": "For shapes with holes, such as a uniform ring, the centre of mass can lie in empty space.",
+          "equation": null
+        }
+      ],
+      "answer": "At the geometric centre for the block; a centre of mass need not lie in the material.",
+      "check": "Do not automatically use the geometric centre if density is nonuniform."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Centre of mass of two point masses",
+      "question": "A 2.0 kg mass is at x = 0 m and a 6.0 kg mass is at x = 4.0 m. Find the system’s centre of mass.",
+      "steps": [
+        {
+          "explanation": "Set an origin and list each mass and position. Centre of mass is a mass-weighted average.",
+          "equation": null
+        },
+        {
+          "explanation": "Multiply each mass by its position and sum the products.",
+          "equation": "Σmx = 2.0 × 0 + 6.0 × 4.0 = 24 kg·m"
+        },
+        {
+          "explanation": "Divide by the total mass.",
+          "equation": "x_cm = 24 / (2.0 + 6.0) = 3.0 m"
+        }
+      ],
+      "answer": "3.0 m from the origin.",
+      "check": "The heavier mass pulls the centre of mass closer to its position."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Combine a beam and an added mass",
+      "question": "A uniform 2.0 m beam of mass 5.0 kg has a 3.0 kg mass fixed at its right end. Find the combined centre of mass measured from the left.",
+      "steps": [
+        {
+          "explanation": "Represent the uniform beam's mass at its midpoint, x = 1.0 m. The point mass is at x = 2.0 m.",
+          "equation": null
+        },
+        {
+          "explanation": "Form the mass-weighted sum.",
+          "equation": "Σmx = 5.0 × 1.0 + 3.0 × 2.0 = 11 kg·m"
+        },
+        {
+          "explanation": "Divide by total mass.",
+          "equation": "x_cm = 11 / 8.0 = 1.375 m"
+        }
+      ],
+      "answer": "1.38 m from the left end.",
+      "check": "The result must be between the component positions."
+    },
+    {
+      "type": "Diagram",
+      "title": "Predict whether a tilted object tips",
+      "question": "A rigid box rests tilted about its lower right edge. The vertical line through its centre of mass is to the right of that edge. Predict what happens if released.",
+      "steps": [
+        {
+          "explanation": "Treat the lower right contact as the pivot. Draw the weight vertically down through the centre of mass, not along the tilted box.",
+          "equation": null
+        },
+        {
+          "explanation": "Locate where the line of action crosses the floor. It is outside the base of support, to the right of the pivot.",
+          "equation": null
+        },
+        {
+          "explanation": "Weight creates a clockwise moment about the pivot and tends to rotate the box farther from its original base.",
+          "equation": null
+        }
+      ],
+      "answer": "The box tends to tip clockwise.",
+      "check": "If the line lies inside the base, gravity instead tends to restore it."
+    },
+    {
+      "type": "Multi-step calculation",
+      "title": "Find the critical tipping angle",
+      "question": "A uniform rectangular block is 0.40 m wide and 0.80 m high. It is slowly tilted about a bottom edge without sliding. At what angle from vertical is its centre of mass directly above the pivot?",
+      "steps": [
+        {
+          "explanation": "The centre of mass is halfway across the width and halfway up the height.",
+          "equation": null
+        },
+        {
+          "explanation": "At the critical tilt, the horizontal displacement of the centre of mass from the pivot is zero. The right triangle gives tan θ = half-width divided by half-height.",
+          "equation": "tan(θ) = 0.20 / 0.40 = 0.50"
+        },
+        {
+          "explanation": "Use inverse tangent in degree mode.",
+          "equation": "θ = 26.6°"
+        },
+        {
+          "explanation": "At greater tilt, the weight’s line of action passes outside the pivot and gravity promotes tipping.",
+          "equation": null
+        }
+      ],
+      "answer": "26.6° from vertical.",
+      "check": "Assumes a rigid block, no slipping and a horizontal surface."
+    },
+    {
+      "type": "Explain / justify",
+      "title": "Compare stability of two objects",
+      "question": "Two objects have the same mass and height, but one has a wider base and lower centre of mass. Explain which is harder to tip.",
+      "steps": [
+        {
+          "explanation": "Tipping requires the weight's vertical line of action to pass beyond a base edge.",
+          "equation": null
+        },
+        {
+          "explanation": "A wider base increases the horizontal distance from centre of mass to a pivot edge. A lower centre of mass means a larger angle of tilt is needed to move the line of action past that edge.",
+          "equation": null
+        },
+        {
+          "explanation": "Consequently the restoring moment persists over a larger range of tilt angles.",
+          "equation": null
+        }
+      ],
+      "answer": "The wider, lower-centre-of-mass object is generally more stable against tipping.",
+      "check": "Stability also depends on direction of the disturbance and whether sliding occurs."
+    }
+  ]
+}

@@ -1,5 +1,64 @@
 (function(){
 'use strict';
+
+const workedRegistryScript=typeof document!=='undefined'?document.currentScript?.src:null;
+let workedRegistryLoading;
+function workedRegistry(){return workedRegistryLoading||(workedRegistryLoading=fetch(new URL('../worked-examples-2027/registry.json',workedRegistryScript||location.href),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Worked example collection unavailable');return r.json()}).catch(e=>{workedRegistryLoading=null;throw e}))}
+function workedNode(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+// Native MathML keeps equations selectable, accessible and properly formatted, without an external rendering service.
+function workedEquation(expression){
+ const ns='http://www.w3.org/1998/Math/MathML',math=document.createElementNS(ns,'math'),row=document.createElementNS(ns,'mrow');
+ math.setAttribute('display','block');math.setAttribute('aria-label',expression);
+ const node=(tag,value)=>{const e=document.createElementNS(ns,tag);if(value!=null)e.textContent=value;return e};
+ function segment(value,target){
+ const tokens=String(value).match(/\d+(?:\.\d+)?|[A-Za-zα-ωΑ-Ω]+(?:_[A-Za-z0-9]+)?|[²³]|[^\s]/gu)||[];
+ for(const token of tokens){
+  if(token==='²'||token==='³'){const prev=target.lastChild;if(prev){const n=node('msup');n.append(prev,node('mn',token==='²'?'2':'3'));target.append(n);continue}}
+  if(token.includes('_')){const [base,sub]=token.split('_');const n=node('msub');n.append(node('mi',base),node(sub.match(/^\d+$/)?'mn':'mi',sub));target.append(n)}
+  else if(/^\d/.test(token))target.append(node('mn',token));
+  else if(/^[A-Za-zα-ωΑ-Ω]+$/u.test(token))target.append(node(token.length===1?'mi':'mtext',token));
+  else target.append(node('mo',token));
+ }}
+ const chunks=String(expression).split('=');
+ chunks.forEach((part,i)=>{if(i)row.append(node('mo','='));const pieces=part.trim().split(/\s+\/\s+/);if(pieces.length===2){const fraction=node('mfrac'),numerator=node('mrow'),denominator=node('mrow');segment(pieces[0],numerator);segment(pieces[1],denominator);fraction.append(numerator,denominator);row.append(fraction)}else segment(part,row)});
+ math.append(row);const box=workedNode('div','lv-we-equation');box.append(math);return box
+}
+function makeWorkedPanel({course,year,id,title,assessment,original}){
+ const panel=workedNode('section','lv-we-panel'),h=workedNode('h2','','Worked examples · '+title),status=workedNode('p','lv-we-status'),result=workedNode('div','lv-we-collection');
+ panel.hidden=true;panel.append(h,status,result);
+ if(assessment){status.textContent='Assessment preparation only. Revisit the worked examples in the relevant teaching lessons outside the supervised assessment.';return {panel,open(){}}}
+ const renderExisting=()=>{
+  if(!original?.length){result.append(workedNode('p','lv-we-note','Detailed worked examples for this lesson are being prepared. Use the original lesson explanations in the meantime.'));return}
+  const section=workedNode('details','lv-we-existing'),summary=workedNode('summary','','Worked examples already in the original lesson');section.append(summary);
+  const intro=workedNode('p','lv-we-note','These existing examples are available while the expanded question-type collection is being developed. They do not indicate that every question type has been covered.');section.append(intro);
+  original.forEach(n=>{const clone=n.cloneNode(true);if(clone.removeAttribute)clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));clone.querySelectorAll('script,button,input,textarea,select').forEach(x=>x.remove());clone.querySelectorAll('details').forEach(x=>x.open=true);section.append(clone)});result.append(section)
+ };
+ let started=false;
+ async function open(){
+  if(started)return;started=true;status.textContent='Loading lesson-specific worked examples…';
+  let data;try{data=await workedRegistry()}catch(e){started=false;status.textContent='The expanded question collection could not load. Switch modes and return to retry.';result.replaceChildren();renderExisting();return}
+  if(!panel.isConnected)return;
+  const k=course+'|'+year+'|'+id,items=Array.isArray(data[k])?data[k]:[];
+  result.replaceChildren();
+  if(!items.length){status.textContent='Expanded question-type coverage is being prepared for this lesson.';renderExisting();return}
+  status.textContent=items.length+' detailed worked examples · Choose a question type or work through them all.';
+  const controls=workedNode('div','lv-we-controls'),label=workedNode('label','','Question type'),select=workedNode('select'),types=[...new Set(items.map(x=>x.type))];
+  label.append(select);for(const t of ['All question types',...types]){const o=workedNode('option','',t);o.value=t;select.append(o)}controls.append(label);result.append(controls);
+  const list=workedNode('div','lv-we-list');result.append(list);
+  const draw=()=>{list.replaceChildren();for(const [i,item] of items.entries()){
+   if(select.value!=='All question types'&&select.value!==item.type)continue;
+   const article=workedNode('article','lv-we-card'),type=workedNode('p','lv-we-type',item.type),name=workedNode('h3','',(i+1)+'. '+item.title),question=workedNode('p','lv-we-question',item.question);
+   const detail=workedNode('details','lv-we-solution'),sum=workedNode('summary','','Show step-by-step solution'),steps=workedNode('ol','lv-we-steps');
+   for(const step of item.steps||[]){const li=workedNode('li'),explanation=workedNode('p','',step.explanation);li.append(explanation);if(step.equation)li.append(workedEquation(step.equation));steps.append(li)}
+   const final=workedNode('div','lv-we-answer');final.append(workedNode('strong','','Final answer'),workedNode('p','',item.answer));
+   const check=workedNode('div','lv-we-check');check.append(workedNode('strong','','Check your understanding / avoid this error'),workedNode('p','',item.check));
+   detail.append(sum,steps,final,check);article.append(type,name,question,detail);list.append(article)
+  }};
+  select.addEventListener('change',draw);draw();renderExisting()
+ }
+ return {panel,open}
+}
+
 const W=window, index=W.PhysicsInteractiveIndex2027||{}, bank=W.PhysicsMasteryBank2027?.topics||{};
 const api={mount,buildMastery,scoreMastery};
 const visuals=W.PhysicsLessonVisuals2027;
@@ -62,7 +121,9 @@ function mount(page,content,meta,options={}){
  const toolbar=el('div','p27-ip-toolbar'),modes=el('div','p27-ip-modes'),modeStatus=el('p','p27-ip-mode-desc');
  const interactive=button(assessment?'Revision pathway':'Interactive lesson',()=>setMode(true),'p27-ip-mode'),textbook=button('Textbook mode',()=>setMode(false),'p27-ip-mode');
  const comicPanel=page.querySelector('.lv-comic-summary'),comic=comicPanel?button('Visual / Comic',()=>setMode('comic'),'p27-ip-mode'):null;
- modes.setAttribute('role','group');modes.setAttribute('aria-label','Lesson display mode');modes.append(interactive,textbook);if(comic)modes.append(comic);
+ const worked=button('Worked examples',()=>setMode('worked'),'p27-ip-mode'), originalExamples=content.querySelector('section#examples');
+ const workedMode=makeWorkedPanel({course:'Physics ATAR',year:meta.year,id:meta.id,title:meta.title,assessment,original:originalExamples?[originalExamples.cloneNode(true)]:[]});
+ modes.setAttribute('role','group');modes.setAttribute('aria-label','Lesson display mode');modes.append(interactive,textbook);if(comic)modes.append(comic);modes.append(worked);
  toolbar.append(modes,modeStatus);
  try{const revision=W.LessonRevision2027?.lessonControls(content,x,pool,uid,false);if(revision)toolbar.append(revision)}catch(error){console.warn('Optional revision tools unavailable.',error)}
  try{const outcomes=W.PhysicsOutcome2027?.lessonControls(x);if(outcomes)toolbar.append(outcomes)}catch(error){console.warn('Optional topic checks unavailable.',error)}
@@ -72,7 +133,7 @@ function mount(page,content,meta,options={}){
  nav.setAttribute('aria-label','Lesson steps');msg.setAttribute('aria-live','polite');heading.tabIndex=-1;
  const back=button('Previous step',()=>go(cur-1),'p27-ip-secondary'),next=button('Continue',advance,'p27-ip-primary');
  foot.append(back,next);top.append(counter,heading);side.append(progress,nav);main.append(top,host,msg,foot);layout.append(side,main);
- content.append(layout);page.insertBefore(toolbar,comicPanel||content);layout.hidden=true;
+ content.append(layout);page.insertBefore(toolbar,comicPanel||content);page.insertBefore(workedMode.panel,content);layout.hidden=true;
  function persist(){state.stage=cur;if(!M||uid&&uid===M.account())save(key,state)}
  function record(){M?.recordProgress(x,stages.filter(s=>state.done[s.id]).length,stages.length,uid)}
  function restore(){safeVisual(clearColours);clearColours=()=>{};for(const {node,anchor} of moves)if(anchor.parentNode)anchor.replaceWith(node);moves=[];host.replaceChildren()}
@@ -138,16 +199,16 @@ function mount(page,content,meta,options={}){
  function go(i){if(i<0||i>=stages.length)return;cur=i;render();heading.focus({preventScroll:true});layout.scrollIntoView({block:'start',behavior:'smooth'})}
  function advance(){const s=stages[cur];if(['attempt','example','reason'].includes(s.kind)&&!state.self[s.id]){msg.textContent='Complete the attempt and confirm your self-check before continuing.';return}if(s.kind==='mastery'&&(!state.submitted||state.score<Math.ceil((state.masterMax||items.length)*.8))){msg.textContent='Complete the mastery check and reach the target score before finishing.';return}state.done[s.id]=true;persist();record();updateProgress();if(cur<stages.length-1){go(cur+1);return}let outstanding=stages.findIndex(t=>!state.done[t.id]);if(outstanding>=0){go(outstanding);msg.textContent='Mastery achieved. Complete the remaining steps to finish the lesson.';return}msg.textContent='Lesson complete! You can return to any step or review the full textbook.';next.textContent='Completed';}
  function setMode(request,remember=true){
-  const isComic=request==='comic'&&!!comicPanel,on=request===true;active=on;
-  colourKey.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on&&!isComic));comic?.setAttribute('aria-pressed',String(isComic));
+  const isComic=request==='comic'&&!!comicPanel,isWorked=request==='worked',on=request===true;active=on;
+  colourKey.hidden=!on;interactive.setAttribute('aria-pressed',String(on));textbook.setAttribute('aria-pressed',String(!on&&!isComic&&!isWorked));comic?.setAttribute('aria-pressed',String(isComic));worked.setAttribute('aria-pressed',String(isWorked));workedMode.panel.hidden=!isWorked;
   if(comicPanel)comicPanel.hidden=!isComic;
-  content.hidden=isComic;if(isComic)content.classList.add('lv-comic-mode-content-hidden');else content.classList.remove('lv-comic-mode-content-hidden');
+  content.hidden=isComic||isWorked;if(isComic||isWorked)content.classList.add('lv-comic-mode-content-hidden');else content.classList.remove('lv-comic-mode-content-hidden');
   if(on){layout.hidden=false;content.classList.add('p27-ip-active');render();modeStatus.textContent='Learn in short steps, apply the physics, and check your mastery. Progress is saved on this device.'}
-  else{restore();layout.hidden=true;content.classList.remove('p27-ip-active');modeStatus.textContent=isComic?'Study the illustrated summary and visual models. Switch back any time to continue your saved lesson.':'Read the original complete lesson, including explanations, diagrams, practice questions and worked solutions.'}
-  if(remember&&!assessment)save('lv-physics-view-mode',isComic?'comic':on?'interactive':'textbook');
+  else{restore();layout.hidden=true;content.classList.remove('p27-ip-active');modeStatus.textContent=isWorked?'Learn through distinct question types and detailed model solutions.':isComic?'Study the illustrated summary and visual models. Switch back any time to continue your saved lesson.':'Read the original complete lesson, including explanations, diagrams, practice questions and worked solutions.'}
+  if(isWorked)workedMode.open();if(remember&&!assessment)save('lv-physics-view-mode',isWorked?'worked':isComic?'comic':on?'interactive':'textbook');
  }
  api.showTextbook=()=>{if(page.contains(toolbar))setMode(false,false)};
- try{const preference=stored('lv-physics-view-mode','interactive');setMode(assessment?false:preference==='comic'&&comic?'comic':preference!=='textbook',false)}catch(e){restore();content.hidden=false;content.classList.remove('p27-ip-active','lv-comic-mode-content-hidden');if(comicPanel)comicPanel.hidden=false;layout.remove();toolbar.remove();return false}
+ try{const preference=stored('lv-physics-view-mode','interactive');setMode(assessment?false:preference==='worked'?'worked':preference==='comic'&&comic?'comic':preference!=='textbook',false)}catch(e){restore();content.hidden=false;content.classList.remove('p27-ip-active','lv-comic-mode-content-hidden');if(comicPanel)comicPanel.hidden=false;layout.remove();toolbar.remove();workedMode.panel.remove();return false}
  return true;
 }
 })();
