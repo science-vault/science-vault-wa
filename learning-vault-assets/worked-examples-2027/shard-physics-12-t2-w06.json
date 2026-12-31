@@ -1,0 +1,898 @@
+{
+  "Physics ATAR|12|y12-t2-w06-l1": [
+    {
+      "type": "Short response – definition",
+      "title": "Distinguish force and acceleration in circular motion",
+      "question": "A cyclist follows a horizontal circular track at constant speed. Is the net force zero? Explain.",
+      "steps": [
+        {
+          "explanation": "Velocity includes magnitude and direction. Even with constant speed, direction changes continuously.",
+          "equation": null
+        },
+        {
+          "explanation": "Changing velocity means acceleration towards the centre.",
+          "equation": "a_c = v² / r"
+        },
+        {
+          "explanation": "Newton's second law requires an inward resultant force; road contact forces provide the inward component in this example.",
+          "equation": null
+        }
+      ],
+      "answer": "Net force is nonzero and points towards the centre.",
+      "check": "Uniform circular motion does not mean zero acceleration."
+    },
+    {
+      "type": "Short response – diagram",
+      "title": "Identify the perpendicular moment arm",
+      "question": "A force F acts at a distance r from a pivot at angle θ to the line from pivot to application point. Describe how to construct the moment arm.",
+      "steps": [
+        {
+          "explanation": "Draw the radius vector from pivot to application point and extend the force's line of action.",
+          "equation": null
+        },
+        {
+          "explanation": "Drop a perpendicular from the pivot to the force's line of action. Its length is the perpendicular moment arm, r sinθ.",
+          "equation": null
+        },
+        {
+          "explanation": "Multiply force by perpendicular distance; rotation direction gives sign.",
+          "equation": "τ = Fr sinθ"
+        }
+      ],
+      "answer": "Moment arm is the shortest distance from pivot to the force line, r sinθ.",
+      "check": "If the line of action passes through pivot, torque is zero."
+    },
+    {
+      "type": "Short response – proportionality",
+      "title": "Predict the effect of doubling speed and halving radius",
+      "question": "A moving object's circular speed doubles while its radius halves. Its mass remains constant. Find the factor change in centripetal acceleration and force.",
+      "steps": [
+        {
+          "explanation": "Start from the relation a_c=v²/r. Squaring doubled speed gives factor four; halving denominator gives factor two.",
+          "equation": "a_new/a_old = (2v)²/r_new × r/v² = 4 × 2 = 8"
+        },
+        {
+          "explanation": "Force is mass times inward acceleration, so with constant mass it changes by the same factor.",
+          "equation": null
+        }
+      ],
+      "answer": "Both acceleration and force increase by factor eight.",
+      "check": "Direction remains inward at the given position."
+    },
+    {
+      "type": "Short response – interpretation",
+      "title": "Describe the velocity-time graphs of an ideal projectile",
+      "question": "A projectile launched upward at an angle lands at its original height. Sketch/describe v_x and v_y versus time, treating up and forward as positive.",
+      "steps": [
+        {
+          "explanation": "No horizontal force in the ideal model means a_x=0. Horizontal velocity is a horizontal line at u cosθ.",
+          "equation": null
+        },
+        {
+          "explanation": "Vertical acceleration is constant −g, so v_y graph is a descending straight line with intercept u sinθ and gradient −g.",
+          "equation": null
+        },
+        {
+          "explanation": "At apex vertical velocity crosses zero. At same-height landing it reaches −u sinθ; the horizontal velocity remains unchanged.",
+          "equation": null
+        }
+      ],
+      "answer": "Horizontal velocity constant; vertical velocity decreases linearly through zero and becomes negative.",
+      "check": "Apex is not a point of zero total velocity unless launch was exactly vertical."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Short responses on forces and motion",
+      "question": "Answer three independent short-response items. Use right and up as positive where relevant.",
+      "steps": [
+        {
+          "explanation": "(a) Zero resultant force means zero centre-of-mass acceleration, but a nonzero resultant torque causes angular acceleration. Static equilibrium requires both sums zero.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Inward centripetal acceleration.",
+          "equation": "a_c = 6.00² / 0.800 = 45.0 m/s²"
+        },
+        {
+          "explanation": "Net inward force.",
+          "equation": "F_c = 0.450 × 45.0 = 20.25 N"
+        },
+        {
+          "explanation": "(c) At apex v_y=0 instantaneously; v_x=8.00 m/s still. Acceleration remains g downward because gravity acts throughout.",
+          "equation": null
+        }
+      ],
+      "answer": "a_c=45.0 m/s²; F_c=20.3 N inward; apex v_y=0 and acceleration downward.",
+      "check": "Zero vertical speed is not zero acceleration.",
+      "parts": [
+        {
+          "prompt": "A resting ladder has zero net force but nonzero net torque about its foot. Explain why it cannot remain static.",
+          "marks": 2
+        },
+        {
+          "prompt": "A 0.450 kg object moves at 6.00 m/s in a circle radius 0.800 m. Find inward acceleration and force.",
+          "marks": 3
+        },
+        {
+          "prompt": "A ball at the top of its nonvertical projectile trajectory has horizontal speed 8.00 m/s. State vertical speed and acceleration and explain.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One rotational acceleration point; one requirement of zero net torque."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One acceleration method/result; one force method; one force result."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One zero vertical velocity; one gravity downward; one nonzero total velocity or distinction."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Short responses on gravity and relativity",
+      "question": "Answer the following original independent items.",
+      "steps": [
+        {
+          "explanation": "(a) Inverse-square relation.",
+          "equation": "g_5R/g_R = (R / 5R)² = 1/25"
+        },
+        {
+          "explanation": "(b) Find Lorentz factor.",
+          "equation": "γ = 1 / √(1 − 0.800²) = 1.66667"
+        },
+        {
+          "explanation": "Lab coordinate time is larger.",
+          "equation": "Δt = 1.66667 × 9.00 = 15.0 s"
+        },
+        {
+          "explanation": "(c) Proper length is measured in rest frame. The lab measures moving endpoints simultaneously according to lab clocks. Different simultaneity conventions produce the contracted longitudinal separation, not physical crushing.",
+          "equation": null
+        }
+      ],
+      "answer": "Field=1/25 of surface; lab interval=15.0 s; frame-dependent length is not damage.",
+      "check": "Field fraction and gamma have no units.",
+      "parts": [
+        {
+          "prompt": "At distance 5R from a planet's centre, find g relative to surface field at R.",
+          "marks": 2
+        },
+        {
+          "prompt": "A clock moving at 0.800c measures 9.00 s proper time. Find laboratory interval.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why a moving spacecraft's measured longitudinal length differs from its proper length without implying damage.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One inverse-square relation; one factor."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One gamma; one dilation formula; one result."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One rest length; one simultaneous lab endpoints; one no-deformation point."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Short response – experimental evidence",
+      "question": "An ideal high-speed particle has mean proper lifetime 1.50 μs and moves at 0.950c. A detector test compares relativistic and nonrelativistic predictions.",
+      "steps": [
+        {
+          "explanation": "(a) Use Lorentz factor.",
+          "equation": "γ = 1 / √(1 − 0.950²) = 3.20256; τ_lab = 3.20256 × 1.50 = 4.80384 μs"
+        },
+        {
+          "explanation": "(b) Time dilation increases mean laboratory lifetime; more particles survive an identical travel time than a no-dilation model would predict. Compare with measured uncertainties.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Use comparable calibrated detectors and the same selected particle speed range (or account for measured energy distribution), maintaining consistent geometry.",
+          "equation": null
+        }
+      ],
+      "answer": "γ=3.20; lab mean lifetime=4.80 μs; more survival supports dilation under controlled conditions.",
+      "check": "Mean lifetime is statistical.",
+      "parts": [
+        {
+          "prompt": "Calculate gamma and lab mean lifetime.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain in two sentences what increased particle survival would support.",
+          "marks": 2
+        },
+        {
+          "prompt": "Suggest two experimental controls.",
+          "marks": 2
+        }
+      ],
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One gamma method; one gamma; one lifetime."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One longer laboratory lifetime; one comparison with no-dilation prediction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One detector/calibration control; one energy/path length/other relevant control."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w06-l2": [
+    {
+      "type": "Formula selection – multistep",
+      "title": "Solve a simultaneous force and torque problem",
+      "question": "A 2.50 m uniform beam weighs 225 N and rests on end supports. A 375 N load is at x=2.00 m from left support. Find reactions.",
+      "steps": [
+        {
+          "explanation": "Choose left support as pivot. Beam weight acts at 1.25 m, load at 2.00 m.",
+          "equation": null
+        },
+        {
+          "explanation": "Balance clockwise and anticlockwise moments.",
+          "equation": "R_R × 2.50 = 225 × 1.25 + 375 × 2.00; R_R = 412.5 N"
+        },
+        {
+          "explanation": "Use vertical force balance.",
+          "equation": "R_L = 225 + 375 − 412.5 = 187.5 N"
+        }
+      ],
+      "answer": "Right 413 N up; left 188 N up to three significant figures.",
+      "check": "Unrounded reactions sum to 600 N; right support is closer to large load."
+    },
+    {
+      "type": "Multistep – circular motion",
+      "title": "Infer turn radius from maximum friction",
+      "question": "A test cart moves at 12.0 m/s on a flat circular path. The maximum available static friction is 180 N and mass is 60.0 kg. Find minimum radius for no slipping in ideal steady turn.",
+      "steps": [
+        {
+          "explanation": "Required inward force is mv²/r; at limiting condition it equals maximum friction.",
+          "equation": null
+        },
+        {
+          "explanation": "Rearrange for radius.",
+          "equation": "r_min = 60.0 × 12.0² / 180 = 48.0 m"
+        }
+      ],
+      "answer": "Minimum radius 48.0 m.",
+      "check": "A smaller radius needs more inward force than available."
+    },
+    {
+      "type": "Multistep – projectile",
+      "title": "Determine initial speed from horizontal range and angle",
+      "question": "A projectile lands at launch elevation after travelling 32.0 m horizontally, launched at 40.0° above level ground. Model g=9.81 m/s² and no drag. Find initial speed.",
+      "steps": [
+        {
+          "explanation": "Identical launch and landing heights make the standard range relation applicable.",
+          "equation": "R = u² sin(2θ) / g"
+        },
+        {
+          "explanation": "Rearrange for speed.",
+          "equation": "u = √(Rg / sin(2θ)) = √(32.0 × 9.81 / sin(80.0°)) = 17.854 m/s"
+        }
+      ],
+      "answer": "17.9 m/s.",
+      "check": "The equal-height assumption is essential; if elevations differ solve vertical time directly."
+    },
+    {
+      "type": "Multistep – gravity",
+      "title": "Estimate two satellite orbital periods from planet mass",
+      "question": "A spherical planet mass 6.00×10²⁴ kg hosts two circular satellites at radii 7.00×10⁶ m and 1.40×10⁷ m. G=6.67×10⁻¹¹ N m²/kg². Find first period and second using ratio.",
+      "steps": [
+        {
+          "explanation": "Equate gravity and centripetal force then use circumference over speed.",
+          "equation": "v = √(GM/r); T = 2πr/v = 2π√(r³/(GM))"
+        },
+        {
+          "explanation": "Compute inner period.",
+          "equation": "T_1 = 2π√((7.00 × 10⁶)³ / (6.67 × 10⁻¹¹ × 6.00 × 10²⁴)) = 5816.8 s"
+        },
+        {
+          "explanation": "Radius doubles, period increases by 2√2.",
+          "equation": "T_2 = 2√2 × 5816.8 = 16452 s"
+        }
+      ],
+      "answer": "Inner about 5.82×10³ s (96.9 min); outer 1.65×10⁴ s (274 min).",
+      "check": "Period ratio 2.83 is greater than radius ratio."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Resolve an asymmetric support equilibrium",
+      "question": "A uniform bridge model is 3.60 m long and weighs 900 N. It rests on supports at x=0.400 m and x=3.20 m. A 600 N load is at x=2.70 m from left end.",
+      "steps": [
+        {
+          "explanation": "(a) Subtract x_left=0.400 m from each position. Beam centre x=1.80 m gives 1.40 m; load 2.30 m; right reaction 2.80 m.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Balance moments.",
+          "equation": "R_R × 2.80 = 900 × 1.40 + 600 × 2.30; R_R = 942.857 N"
+        },
+        {
+          "explanation": "Balance upward and downward forces.",
+          "equation": "R_L = 900 + 600 − 942.857 = 557.143 N"
+        },
+        {
+          "explanation": "(c) Moving load left reduces clockwise moment by 600 × 0.700=420 N m. Required right support moment decreases by same amount.",
+          "equation": "ΔR_R = −420 / 2.80 = −150 N"
+        }
+      ],
+      "answer": "Arms 1.40 m, 2.30 m, 2.80 m; R_R=943 N up; R_L=557 N up; right reaction decreases 150 N.",
+      "check": "Total reaction stays 1500 N; left increases by 150 N.",
+      "parts": [
+        {
+          "prompt": "Find moment arms of the beam weight, load and right reaction about left support.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate both vertical reactions.",
+          "marks": 4
+        },
+        {
+          "prompt": "If the load moves left by 0.700 m, calculate the change in right reaction without solving the entire initial problem again.",
+          "marks": 3
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One each correct distance."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One moment equation; one right reaction; one force equation; one left reaction."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One torque change; one relation to support span; one signed change."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Calculate orbit and component motion",
+      "question": "A 350 kg satellite orbits a body of mass 4.00×10²⁴ kg at radius 8.00×10⁶ m. At one instant its position is directly east of the body's centre and velocity points north on a page. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "(a) Force points west toward centre at the stated position.",
+          "equation": "F = 6.67 × 10⁻¹¹ × 4.00 × 10²⁴ × 350 / (8.00 × 10⁶)² = 1459.06 N"
+        },
+        {
+          "explanation": "(b) Use gravity as centripetal force.",
+          "equation": "v = √(6.67 × 10⁻¹¹ × 4.00 × 10²⁴ / (8.00 × 10⁶)) = 5774.95 m/s"
+        },
+        {
+          "explanation": "Find period.",
+          "equation": "T = 2π × 8.00 × 10⁶ / 5774.95 = 8704.06 s = 2.418 h"
+        },
+        {
+          "explanation": "(c) After quarter anticlockwise orbit it is north of the centre, moving west tangent to its path. Speed unchanged; velocity direction rotates.",
+          "equation": null
+        }
+      ],
+      "answer": "F=1.46×10³ N west; v=5.77 km/s; T=2.42 h; quarter-orbit velocity west.",
+      "check": "The acceleration always points centreward, not along tangent.",
+      "parts": [
+        {
+          "prompt": "Calculate gravitational force and direction.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate orbital speed and period.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain the change in velocity vector after a quarter orbit assuming anticlockwise motion.",
+          "marks": 2
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One formula; one result; one west/inward direction."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One speed method/value; one period method; conversion or value."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One velocity direction after quarter; one constant speed/change direction explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Combine projectile components and a relativistic frame problem",
+      "question": "Two independent investigations: A launches a small ball at 24.0 m/s, 25.0° above horizontal on level ground, g=9.81 m/s². B measures a uniformly moving clock at 0.800c.",
+      "steps": [
+        {
+          "explanation": "(a) Resolve velocity.",
+          "equation": "u_y = 24.0 sin(25.0°) = 10.1428 m/s; u_x = 24.0 cos(25.0°) = 21.7514 m/s"
+        },
+        {
+          "explanation": "Same-level flight.",
+          "equation": "t = 2 × 10.1428 / 9.81 = 2.06785 s; R = 21.7514 × 2.06785 = 44.979 m"
+        },
+        {
+          "explanation": "(b) At apex vertical velocity zero.",
+          "equation": "h = 10.1428² / (2 × 9.81) = 5.2434 m"
+        },
+        {
+          "explanation": "(c) Clock's proper ticks occur at one place in its rest frame; lab uses coordinate interval.",
+          "equation": "γ = 1.66667; Δt = 1.66667 × 12.0 = 20.0 ns"
+        }
+      ],
+      "answer": "A: t=2.07 s, R=45.0 m, rise=5.24 m. B: 20.0 ns in lab.",
+      "check": "The two investigations use independent models; no relativistic correction is needed for the low-speed ball.",
+      "parts": [
+        {
+          "prompt": "For A determine flight time and range ignoring drag.",
+          "marks": 4
+        },
+        {
+          "prompt": "Determine maximum rise above launch height.",
+          "marks": 2
+        },
+        {
+          "prompt": "For B the clock records 12.0 ns proper time. Find lab time and explain which clock reading is proper.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One vertical component; one time; one horizontal component; one range."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One vertical relation; one height."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One gamma/dilation relation; one value; one same-location explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w06-l3": [
+    {
+      "type": "Experimental design",
+      "title": "Test the relationship between centripetal force and speed",
+      "question": "Design an investigation using a rotating mass at fixed radius. Explain what to change, measure, control and graph to test the circular-motion model.",
+      "steps": [
+        {
+          "explanation": "Independent variable: tangential speed, adjusted over a suitable range. Dependent variable: inward resultant force measured by a calibrated force sensor aligned radially.",
+          "equation": null
+        },
+        {
+          "explanation": "Control rotating mass and radius; work in a horizontal steady circular configuration and account for bearing friction and sensor geometry. Measure period over several revolutions to reduce timing uncertainty.",
+          "equation": "v = 2πr / T"
+        },
+        {
+          "explanation": "Calculate v² for each run. Repeat at each speed; report average and uncertainty.",
+          "equation": null
+        },
+        {
+          "explanation": "Plot F against v². Expect approximately straight line through origin with slope m/r.",
+          "equation": "F = (m/r)v²"
+        },
+        {
+          "explanation": "Compare fitted slope and intercept with predictions using uncertainties. A systematic nonzero intercept might reflect sensor zero offset or unmodelled force.",
+          "equation": null
+        }
+      ],
+      "answer": "A controlled F-versus-v² plot tests proportionality and gives mass/radius as gradient.",
+      "check": "Maintain safe apparatus design, secure rotating components and teacher-approved speed limits."
+    },
+    {
+      "type": "Extended explanation",
+      "title": "Compare apparent weightlessness and relativity's equivalence principle",
+      "question": "Discuss why people in a satellite feel weightless even though the gravitational field is nonzero, then link to the equivalence principle and its limits.",
+      "steps": [
+        {
+          "explanation": "Newtonian description: gravitational force supplies centripetal acceleration for circular satellite motion. It is not zero.",
+          "equation": "GM / r² = v² / r"
+        },
+        {
+          "explanation": "Astronaut, spacecraft and unsecured objects experience nearly the same free-fall acceleration. Floor normal force is approximately zero, so a scale reads nearly zero.",
+          "equation": null
+        },
+        {
+          "explanation": "General relativity describes freely falling objects as following geodesics in curved spacetime. In a sufficiently small free-fall lab, local nongravitational experiments obey special relativity.",
+          "equation": null
+        },
+        {
+          "explanation": "The approximation is local. Tidal effects arise because gravity varies between separated points, and thruster firing or contact forces can produce apparent weight.",
+          "equation": null
+        }
+      ],
+      "answer": "Apparent weightlessness reflects absence of support force, not absence of gravity; local free fall is approximately inertial.",
+      "check": "An answer should link Newtonian explanation, observation, GR principle and limitation."
+    },
+    {
+      "type": "Data evaluation",
+      "title": "Determine whether torque data support equilibrium",
+      "question": "A beam balanced on a pivot has known 3.00 N weight 0.400 m to right. On left, measured force 2.50±0.05 N at 0.480±0.005 m. The right moment is treated as exact in this comparison. Evaluate equilibrium including approximate worst-case uncertainty.",
+      "steps": [
+        {
+          "explanation": "Compute magnitudes. Downward forces on opposite sides produce opposite torques.",
+          "equation": "τ_right = 3.00 × 0.400 = 1.20 N m; τ_left = 2.50 × 0.480 = 1.20 N m"
+        },
+        {
+          "explanation": "For small independent bounded uncertainties, a conservative first-order estimate of the product uncertainty adds relative uncertainties.",
+          "equation": "Δτ/τ ≈ 0.05/2.50 + 0.005/0.480 = 0.0304"
+        },
+        {
+          "explanation": "Calculate absolute uncertainty.",
+          "equation": "Δτ_left ≈ 1.20 × 0.0304 = 0.0365 N m"
+        },
+        {
+          "explanation": "Right torque lies inside the left interval; rotational equilibrium is consistent with the measured data. Also check total forces and that the beam is stationary.",
+          "equation": null
+        }
+      ],
+      "answer": "Left moment 1.20±0.04 N m approximately; right 1.20 N m, consistent with torque balance.",
+      "check": "Uncertainty model is a first-order conservative estimate, not a full statistical analysis."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Investigate projectile motion experimentally",
+      "question": "A student uses an identical launcher horizontally from heights 0.50, 1.00, 1.50 and 2.00 m. Horizontal ranges measured are 1.02, 1.43, 1.76 and 2.03 m. g=9.81 m/s², neglect drag.",
+      "steps": [
+        {
+          "explanation": "(a) Horizontal launch: R=ut, with downwards vertical fall h=½gt². Eliminate t.",
+          "equation": "R² = u²t² = (2u²/g)h"
+        },
+        {
+          "explanation": "Plot R² versus h. The expected gradient is 2u²/g and intercept is zero.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Square first and last ranges.",
+          "equation": "R_1² = 1.02² = 1.0404 m²; R_4² = 2.03² = 4.1209 m²"
+        },
+        {
+          "explanation": "Calculate endpoint gradient.",
+          "equation": "gradient = (4.1209 − 1.0404) / (2.00 − 0.50) = 2.05367 m"
+        },
+        {
+          "explanation": "Rearrange for u.",
+          "equation": "u = √(gradient × g/2) = √(2.05367 × 9.81/2) = 3.17384 m/s"
+        },
+        {
+          "explanation": "(c) Keep initial speed and angle fixed; use same projectile and landing surface. Repeat launches per height, measure to projectile's first impact, add uncertainty bars and fit all data rather than only two points.",
+          "equation": null
+        },
+        {
+          "explanation": "(d) A nonzero intercept could arise from an offset in height or range zero, or nonhorizontal launch. Check reference points and launcher level; compare intercept with uncertainty.",
+          "equation": null
+        }
+      ],
+      "answer": "Linear model R²=(2u²/g)h; gradient≈2.05 m; speed≈3.17 m/s.",
+      "check": "Slope unit metres gives speed squared when multiplied by g.",
+      "parts": [
+        {
+          "prompt": "Derive a linear relationship between squared range and launch height.",
+          "marks": 4
+        },
+        {
+          "prompt": "Use first and fourth data to estimate gradient and launch speed.",
+          "marks": 4
+        },
+        {
+          "prompt": "Describe two controls and two improvements to reliability or validity.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain what a nonzero fitted intercept might indicate.",
+          "marks": 2
+        }
+      ],
+      "marks": 14,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One horizontal relation; one vertical relation; eliminate time; identify linear gradient."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One squared range calculation; one gradient; one rearranged speed equation; one value."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One per valid distinct control; one per valid distinct improvement."
+        },
+        {
+          "part": "d",
+          "marks": 2,
+          "criteria": "One physically plausible systematic cause; one appropriate checking action."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Explain a design change in a crane model",
+      "question": "A uniform horizontal crane beam 4.00 m long weighs 600 N; a 1000 N load hangs 3.00 m from wall hinge. A supporting cable attaches 4.00 m from hinge and angles upward towards wall. Compare cable angles 25.0° and 50.0°.",
+      "steps": [
+        {
+          "explanation": "(a) Beam weight acts 2.00 m from hinge, load 3.00 m, cable 4.00 m. Cable pulls towards wall and upwards. Choose hinge to eliminate unknown reactions.",
+          "equation": null
+        },
+        {
+          "explanation": "Balance moments.",
+          "equation": "T_y × 4.00 = 600 × 2.00 + 1000 × 3.00; T_y = 1050 N"
+        },
+        {
+          "explanation": "(b) Use T_y=T sinθ.",
+          "equation": "T_25 = 1050 / sin(25.0°) = 2484.51 N; T_50 = 1050 / sin(50.0°) = 1370.68 N"
+        },
+        {
+          "explanation": "The steeper cable produces the same vertical component with lower tension.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Horizontal cable component equals required opposite hinge horizontal reaction.",
+          "equation": "H_x = T_y / tanθ"
+        },
+        {
+          "explanation": "Since tanθ increases with θ, horizontal hinge demand falls as angle rises. Real design must also consider material strength, hinge anchorage, dynamic loads and appropriate engineering safety factors; this ideal exercise is not a design approval.",
+          "equation": null
+        }
+      ],
+      "answer": "Cable vertical component 1050 N; tension 2.48 kN at 25°, 1.37 kN at 50°; steeper angle reduces horizontal load.",
+      "check": "Changing angle does not change required upward moment for the same attachment point and loads.",
+      "parts": [
+        {
+          "prompt": "Construct the moment equation and calculate required upward cable component.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate tension at each angle and compare.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain how changing angle affects horizontal hinge force and identify one other design limitation.",
+          "marks": 3
+        }
+      ],
+      "marks": 11,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One free body description; one beam centre; one torque relation; one vertical component."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One formula; one 25° value; one 50° value; one comparison."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One component principle; one correct trend; one meaningful limitation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two orbit models using observational evidence",
+      "question": "Four simulated circular orbits about the same planet have pairs (r in 10⁶ m, T in hours): (4.00,1.40), (6.00,2.57), (8.00,3.96), (10.0,5.54). G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "(a) Gravity supplies centripetal force.",
+          "equation": "GMm / r² = mv² / r"
+        },
+        {
+          "explanation": "Substitute circular speed in terms of period, cancel satellite mass, rearrange.",
+          "equation": "T² = (4π² / (GM))r³"
+        },
+        {
+          "explanation": "T² versus r³ should be linear through origin; slope equals 4π²/(GM).",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Use r in m, T in s.",
+          "equation": "T_2 = 2.57 × 3600 = 9252 s; T_4 = 5.54 × 3600 = 19944 s"
+        },
+        {
+          "explanation": "Rearrange for mass and substitute each pair.",
+          "equation": "M_2 = 4π² × (6.00 × 10⁶)³ / (6.67 × 10⁻¹¹ × 9252²) = 1.49354 × 10²⁴ kg"
+        },
+        {
+          "explanation": "Calculate fourth point.",
+          "equation": "M_4 = 4π² × (1.00 × 10⁷)³ / (6.67 × 10⁻¹¹ × 19944²) = 1.488 × 10²⁴ kg"
+        },
+        {
+          "explanation": "(c) Both independent values are close (about 1.49×10²⁴ kg), supporting the same central mass circular model. Rounding may account for differences; assess uncertainty. Real orbits may be elliptical, perturbed by other masses or affected by drag/non-spherical fields.",
+          "equation": null
+        }
+      ],
+      "answer": "T²∝r³; mass estimates approximately 1.49×10²⁴ kg each.",
+      "check": "The law is for a common central mass; do not mix unrelated planetary systems.",
+      "parts": [
+        {
+          "prompt": "State and derive the expected relationship between T² and r³.",
+          "marks": 4
+        },
+        {
+          "prompt": "Using second and fourth entries, estimate planet mass separately and compare.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why consistency supports the model and identify two real-world limitations.",
+          "marks": 3
+        }
+      ],
+      "marks": 11,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One gravity/centripetal equality; one v=2πr/T; one rearrangement; one linear implication."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One consistent unit conversion; one mass equation; one each numeric mass."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One mass agreement statement; two valid model limitations."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse evidence for special and general relativity",
+      "question": "A hypothetical experiment has two separate observations: (i) mean lab lifetime of particles of speed 0.980c is reported 10.8±0.5 μs; rest lifetime is 2.20 μs. (ii) a stationary high clock gains 30.0 μs/day relative to a ground reference; an orbiting clock's supplied kinematic contribution is −6.00 μs/day.",
+      "steps": [
+        {
+          "explanation": "(a) Compute Lorentz factor.",
+          "equation": "γ = 1 / √(1 − 0.980²) = 5.02519"
+        },
+        {
+          "explanation": "Multiply proper mean lifetime.",
+          "equation": "τ_lab = 5.02519 × 2.20 = 11.0554 μs"
+        },
+        {
+          "explanation": "(b) Measurement range 10.3–11.3 μs includes the predicted 11.0554 μs. It is consistent with time dilation. In the particle frame travel distance of lab markers along motion is contracted; proper lifetime remains unchanged, giving equivalent passage and survival predictions.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Combine clock contributions.",
+          "equation": "Δt = +30.0 − 6.00 = +24.0 μs/day"
+        },
+        {
+          "explanation": "Convert to equivalent light-travel distance.",
+          "equation": "|Δr| = 3.00 × 10⁸ × 24.0 × 10⁻⁶ = 7.20 × 10³ m"
+        },
+        {
+          "explanation": "(d) First illustrates the kinematic effect under special relativity; high stationary clock's rate difference illustrates gravitational time dilation under general relativity. Observations support the relevant predictions under stated models and uncertainties; they are not proof of every prediction.",
+          "equation": null
+        }
+      ],
+      "answer": "Predicted 11.1 μs, consistent with reported interval; net +24.0 μs/day, equivalent range 7.20 km.",
+      "check": "The two experiments are independent; avoid applying the first experiment's gamma to the second.",
+      "parts": [
+        {
+          "prompt": "Predict lab lifetime for observation (i).",
+          "marks": 3
+        },
+        {
+          "prompt": "Evaluate agreement with measurement and explain the muon-frame description.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate orbiting clock net daily offset and equivalent range offset after one day.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how each observation supports a different aspect of relativity without claiming it proves the entire theory.",
+          "marks": 3
+        }
+      ],
+      "marks": 13,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One gamma; one lifetime expression; one numeric value."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One uncertainty range comparison; one conclusion; one contracted length statement; one consistency statement."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One signed offset; one conversion/relation; one distance."
+        },
+        {
+          "part": "d",
+          "marks": 3,
+          "criteria": "One kinematic time dilation explanation; one gravitational rate explanation; one qualified evidence statement."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w06-l4": [
+    {
+      "type": "Assessment preparation",
+      "title": "Prepare for the Semester 1 examination",
+      "question": "This is a preparation guide for the scheduled supervised examination, not an examination answer key.",
+      "steps": [
+        {
+          "explanation": "Review Unit 3: equilibrium, circular motion, projectile motion, gravitational fields and orbits, special and general relativity. Start by listing relevant conditions, equations and SI units for each family.",
+          "equation": null
+        },
+        {
+          "explanation": "Work the original short-response, problem-solving and extended-response examples in the preceding three lessons. Cover the worked solution, attempt the question independently, then compare reasoning, values, marks and units.",
+          "equation": null
+        },
+        {
+          "explanation": "For each calculation, sketch or identify the reference frame, convert data, choose a formula, rearrange symbolically, substitute, keep unrounded intermediate values and check significant figures and direction.",
+          "equation": null
+        },
+        {
+          "explanation": "For extended responses, define the principle, connect it to the stated data or observation, state the conclusion and acknowledge limitations. Practise under the permitted conditions and time limit your teacher supplies.",
+          "equation": null
+        },
+        {
+          "explanation": "Review your own errors by category (concept, formula, algebra, units, reading the question or communication). Redo a comparable independent question later before checking its solution.",
+          "equation": null
+        }
+      ],
+      "answer": "Prepared when you can independently solve unfamiliar Unit 3 questions and explain your reasoning under teacher-approved conditions.",
+      "check": "Use only materials authorised by the school during the supervised exam; no actual exam content is provided here."
+    }
+  ]
+}
