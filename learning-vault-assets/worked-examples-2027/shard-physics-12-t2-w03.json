@@ -1,0 +1,870 @@
+{
+  "Physics ATAR|12|y12-t2-w03-l1": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Identify the direction of length contraction",
+      "question": "A spacecraft has a rest length of 24.0 m along its direction of travel and a rest width of 8.00 m. Explain how Earth measures its dimensions while it moves at 0.800c.",
+      "steps": [
+        {
+          "explanation": "The proper length is measured in the object's own rest frame, with its endpoints at rest.",
+          "equation": null
+        },
+        {
+          "explanation": "In Earth's frame, locate both spacecraft endpoints simultaneously using Earth clocks. Only the dimension parallel to relative velocity contracts.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate Lorentz factor.",
+          "equation": "γ = 1 / √(1 − 0.800²) = 1.667"
+        },
+        {
+          "explanation": "Divide parallel length by gamma; transverse dimension remains the same.",
+          "equation": "L = L_0 / γ = 24.0 / 1.667 = 14.4 m"
+        }
+      ],
+      "answer": "Earth measures 14.4 m long, 8.00 m wide.",
+      "check": "Length contraction is a frame-dependent measurement, not structural compression."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Measure a high-speed train",
+      "question": "A train has proper length 120 m and passes a platform at 0.600c. Calculate its length in the platform's frame.",
+      "steps": [
+        {
+          "explanation": "The train length at rest is the proper length.",
+          "equation": null
+        },
+        {
+          "explanation": "Find gamma.",
+          "equation": "γ = 1 / √(1 − 0.600²) = 1.25"
+        },
+        {
+          "explanation": "Use length contraction.",
+          "equation": "L = 120 / 1.25 = 96.0 m"
+        }
+      ],
+      "answer": "96.0 m.",
+      "check": "A moving object's longitudinal measured length is less than its proper length."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Determine proper length from observed length",
+      "question": "A spacecraft travelling at 0.800c is measured simultaneously in the laboratory as 18.0 m. Find its proper length.",
+      "steps": [
+        {
+          "explanation": "The measured 18.0 m is contracted; find gamma.",
+          "equation": "γ = 1 / √(1 − 0.800²) = 1.667"
+        },
+        {
+          "explanation": "Rearrange; multiply, do not divide.",
+          "equation": "L_0 = γL = 1.667 × 18.0 = 30.0 m"
+        }
+      ],
+      "answer": "30.0 m.",
+      "check": "Proper length is longer than contracted length."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find speed for a given contraction",
+      "question": "A probe's proper length is 40.0 m. Laboratory measurements give 20.0 m. Determine its speed.",
+      "steps": [
+        {
+          "explanation": "Determine gamma from the length ratio.",
+          "equation": "γ = L_0 / L = 40.0 / 20.0 = 2.00"
+        },
+        {
+          "explanation": "Use Lorentz factor rearrangement.",
+          "equation": "v/c = √(1 − 1/γ²) = √(1 − 1/4) = 0.866"
+        },
+        {
+          "explanation": "Convert speed to SI units.",
+          "equation": "v = 0.866 × 3.00 × 10⁸ = 2.60 × 10⁸ m/s"
+        }
+      ],
+      "answer": "0.866c or 2.60 × 10⁸ m/s.",
+      "check": "Speed is below c and gamma exceeds one."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Interpret a contracted-length graph",
+      "question": "A graph of measured length L against 1/γ for a rod is a straight line through the origin with slope 15.0 m. Explain the slope and predict length at γ=2.50.",
+      "steps": [
+        {
+          "explanation": "Write the relation in the form y = mx.",
+          "equation": "L = L_0(1/γ)"
+        },
+        {
+          "explanation": "The slope equals the proper length, 15.0 m; the zero intercept is the limiting mathematical behaviour as speed approaches c.",
+          "equation": null
+        },
+        {
+          "explanation": "At gamma 2.50 calculate length.",
+          "equation": "L = 15.0 / 2.50 = 6.00 m"
+        }
+      ],
+      "answer": "Slope = proper length 15.0 m; prediction 6.00 m.",
+      "check": "A material rod cannot attain exactly c."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine the dimensions of a moving probe",
+      "question": "A rectangular probe has rest dimensions 15.0 m along the flight direction by 4.00 m across. It travels at 0.960c relative to a laboratory.",
+      "steps": [
+        {
+          "explanation": "(a) Find gamma.",
+          "equation": "γ = 1 / √(1 − 0.960²) = 3.57143"
+        },
+        {
+          "explanation": "(b) Contract the parallel length only.",
+          "equation": "L = 15.0 / 3.57143 = 4.20 m"
+        },
+        {
+          "explanation": "Width stays 4.00 m because it is perpendicular to motion.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Use simultaneous readings in the laboratory frame from synchronised clocks to determine front and back positions. Their difference gives lab length. The probe remains 15.0 m long in its own frame; this is not deformation.",
+          "equation": null
+        }
+      ],
+      "answer": "γ=3.57; lab length 4.20 m, width 4.00 m.",
+      "check": "Both lengths have units of metres; transverse dimension unchanged.",
+      "parts": [
+        {
+          "prompt": "Calculate Lorentz factor.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate measured length and width.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how laboratory observers should measure endpoints and distinguish contraction from damage.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One formula; one value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One contraction relation; one length; one unchanged width."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One simultaneity point; one laboratory frame point; one physical distinction."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Infer speed and test another length prediction",
+      "question": "A laboratory measures a passing rod as 12.0 m. Its proper length is 20.0 m. It passes a stationary calibration bar whose proper length is 50.0 m.",
+      "steps": [
+        {
+          "explanation": "(a) Infer gamma.",
+          "equation": "γ = 20.0 / 12.0 = 1.6667"
+        },
+        {
+          "explanation": "Rearrange Lorentz factor.",
+          "equation": "v/c = √(1 − 1/1.6667²) = 0.800"
+        },
+        {
+          "explanation": "(b) In the rod frame the bar is moving; 50.0 m is its proper length.",
+          "equation": "L = 50.0 / 1.6667 = 30.0 m"
+        },
+        {
+          "explanation": "(c) Each observer measures the other object's endpoints at the same time in their own frame. Those simultaneity conditions select different endpoint events; reciprocity does not imply contradiction.",
+          "equation": null
+        }
+      ],
+      "answer": "v=0.800c; bar length in rod frame = 30.0 m.",
+      "check": "No absolute frame is required.",
+      "parts": [
+        {
+          "prompt": "Calculate speed as fraction of c.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine the calibration bar length measured in the rod rest frame.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why reciprocal length measurements are consistent.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One gamma; one rearrangement; one speed."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One proper length; one contraction relation; one result."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One separate simultaneous endpoint pair; one frame-dependent simultaneity point."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w03-l2": [
+    {
+      "type": "Frame identification",
+      "title": "Identify the proper length of a tunnel",
+      "question": "A spacecraft moves past a tunnel fixed to Earth. The tunnel's entrance and exit are 2.40 km apart on Earth. Explain which frame measures proper tunnel length.",
+      "steps": [
+        {
+          "explanation": "The tunnel endpoints are fixed in Earth's rest frame.",
+          "equation": null
+        },
+        {
+          "explanation": "The tunnel's proper length is their separation as measured on Earth.",
+          "equation": null
+        },
+        {
+          "explanation": "A co-moving spacecraft observer measures both tunnel endpoints simultaneously in the spacecraft frame, where the tunnel moves. The tunnel is shorter in that frame.",
+          "equation": null
+        }
+      ],
+      "answer": "Proper tunnel length = 2.40 km in the Earth frame.",
+      "check": "Proper length is associated with the object's endpoints, not which observer feels stationary."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Compare atmospheric thickness in two frames",
+      "question": "The atmosphere is modelled as 6.00 km thick in Earth's rest frame. A particle moves vertically downward at 0.980c. Find the thickness in the particle frame.",
+      "steps": [
+        {
+          "explanation": "Earth measures the proper atmospheric thickness.",
+          "equation": null
+        },
+        {
+          "explanation": "Find gamma.",
+          "equation": "γ = 1 / √(1 − 0.980²) = 5.02519"
+        },
+        {
+          "explanation": "The moving atmosphere is contracted in the particle rest frame.",
+          "equation": "L = 6.00 / 5.02519 = 1.194 km"
+        }
+      ],
+      "answer": "1.19 km.",
+      "check": "Thickness is along the relative motion."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Calculate the same travel event from both frames",
+      "question": "A spacecraft passes two markers 1800 m apart in Earth's frame at 0.800c. Calculate Earth elapsed time and spacecraft elapsed time, then verify using contracted length.",
+      "steps": [
+        {
+          "explanation": "For Earth the marker spacing is proper. Compute coordinate travel time.",
+          "equation": "Δt = 1800 / (0.800 × 3.00 × 10⁸) = 7.50 μs"
+        },
+        {
+          "explanation": "The spacecraft's own clock is present at both passage events. Its interval is proper.",
+          "equation": "γ = 1.6667; Δτ = 7.50 / 1.6667 = 4.50 μs"
+        },
+        {
+          "explanation": "In spacecraft frame marker spacing contracts.",
+          "equation": "L = 1800 / 1.6667 = 1080 m"
+        },
+        {
+          "explanation": "The moving markers pass the ship at 0.800c.",
+          "equation": "Δτ = 1080 / (0.800 × 3.00 × 10⁸) = 4.50 μs"
+        }
+      ],
+      "answer": "Earth time 7.50 μs; spacecraft proper time 4.50 μs.",
+      "check": "Both frame descriptions predict the same passage events."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Correct a comparison of a stationary and moving ruler",
+      "question": "A student says a 1.00 m ruler tied to a spacecraft stays 1.00 m for everyone because the ruler has not been crushed. Evaluate the statement.",
+      "steps": [
+        {
+          "explanation": "The ruler has proper length 1.00 m in the spacecraft frame.",
+          "equation": null
+        },
+        {
+          "explanation": "External inertial observers measuring its endpoints simultaneously in their own frame find a contracted length along the motion.",
+          "equation": null
+        },
+        {
+          "explanation": "No internal force or compression is required; the measurement depends on the frame's simultaneous endpoint positions.",
+          "equation": null
+        }
+      ],
+      "answer": "It is 1.00 m only in its rest frame, or for motion perpendicular to its length; longitudinal lab length is smaller.",
+      "check": "Do not confuse physical damage with relativistic measurement."
+    },
+    {
+      "type": "Qualitative reasoning",
+      "title": "Explain the spaceship and hangar paradox",
+      "question": "A fast ship is longer at rest than a hangar at rest, yet in the hangar frame it can fit momentarily. Explain how the ship frame can describe the same event without contradiction.",
+      "steps": [
+        {
+          "explanation": "In the hangar frame the moving spacecraft is contracted. Both boundary crossings can allow it to be inside at a particular hangar time.",
+          "equation": null
+        },
+        {
+          "explanation": "In the ship frame, the moving hangar is shorter still, but events simultaneous in the hangar frame need not occur simultaneously in the ship frame.",
+          "equation": null
+        },
+        {
+          "explanation": "There is agreement over each individual entrance or exit event. Different simultaneity slices explain different descriptions; no collision or impossibility follows merely from length ratios.",
+          "equation": null
+        }
+      ],
+      "answer": "Relativity of simultaneity resolves the apparent paradox.",
+      "check": "Distinguish simultaneous observations from individual events."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare station separation and travel times",
+      "question": "Two stations are separated by 9.00 km in their common rest frame. A capsule passes both at constant speed 0.600c.",
+      "steps": [
+        {
+          "explanation": "(a) Gamma is 1.25; stations have proper separation 9.00 km.",
+          "equation": "L = 9.00 / 1.25 = 7.20 km"
+        },
+        {
+          "explanation": "(b) Convert distance to metres and use d/v in station frame.",
+          "equation": "Δt = 9000 / (0.600 × 3.00 × 10⁸) = 50.0 μs"
+        },
+        {
+          "explanation": "Use contracted spacing in capsule frame.",
+          "equation": "Δτ = 7200 / (0.600 × 3.00 × 10⁸) = 40.0 μs"
+        },
+        {
+          "explanation": "(c) Both passage events happen at the capsule position in its rest frame, so a single onboard clock measures proper time.",
+          "equation": null
+        }
+      ],
+      "answer": "Capsule spacing 7.20 km; station time 50.0 μs; capsule time 40.0 μs.",
+      "check": "50.0/40.0 equals gamma.",
+      "parts": [
+        {
+          "prompt": "Find the station spacing in capsule frame.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate travel time in each frame.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain which time is proper and why.",
+          "marks": 2
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One stationary proper length; one gamma; one contracted length."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One Earth formula and value; one capsule formula and value."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One same-position statement; one single-clock explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Cross-check a measured passage duration",
+      "question": "A rod of proper length 72.0 m moves along its length past a stationary small detector at 0.800c.",
+      "steps": [
+        {
+          "explanation": "(a) Rod has proper length 72.0 m; gamma 1.6667.",
+          "equation": "L = 72.0 / 1.6667 = 43.2 m"
+        },
+        {
+          "explanation": "(b) Both endpoint passages happen at detector location in detector frame.",
+          "equation": "Δτ = 43.2 / (0.800 × 3.00 × 10⁸) = 0.180 μs"
+        },
+        {
+          "explanation": "(c) In rod frame detector moves from front to back across full proper rod length.",
+          "equation": "Δt = 72.0 / (0.800 × 3.00 × 10⁸) = 0.300 μs"
+        },
+        {
+          "explanation": "Detector clock is present at both events, so detector interval is proper; rod-frame time is dilated.",
+          "equation": null
+        }
+      ],
+      "answer": "43.2 m; detector 0.180 μs; rod frame 0.300 μs.",
+      "check": "Ratio 0.300/0.180=1.667.",
+      "parts": [
+        {
+          "prompt": "Find rod length in detector frame.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine time from leading to trailing end crossing detector.",
+          "marks": 3
+        },
+        {
+          "prompt": "From rod frame find interval between crossing events and explain why detector time is proper.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One gamma formula; one gamma; one length."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One speed; one duration formula; one value."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One moving-detector distance; one rod-frame time; one proper-time explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w03-l3": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Explain the need for relativistic velocity addition",
+      "question": "A rocket moves at 0.8c relative to Earth and releases a drone at 0.7c relative to the rocket in the forward direction. Why is ordinary addition inappropriate?",
+      "steps": [
+        {
+          "explanation": "Galilean addition would predict 1.5c, conflicting with the invariant speed of light and the relativistic speed limit.",
+          "equation": null
+        },
+        {
+          "explanation": "The velocities are measured in different inertial frames. For collinear velocities use the relativistic transformation, with signed velocities and units consistent.",
+          "equation": "u = (u' + v) / (1 + u'v/c²)"
+        },
+        {
+          "explanation": "Use the dimensionless fractions of c to compute.",
+          "equation": "u/c = (0.7 + 0.8) / (1 + 0.7 × 0.8) = 0.9615"
+        }
+      ],
+      "answer": "Earth speed approximately 0.962c.",
+      "check": "It is below c even though the classical sum exceeds c."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Calculate forward launch speed",
+      "question": "A spacecraft travels at +0.60c relative to Earth and launches a probe at +0.50c relative to the spacecraft. Determine Earth velocity.",
+      "steps": [
+        {
+          "explanation": "Choose forward direction as positive; v=+0.60c and u'=+0.50c.",
+          "equation": null
+        },
+        {
+          "explanation": "Substitute into the relativistic addition formula, treating velocities as fractions of c.",
+          "equation": "u/c = (0.50 + 0.60) / (1 + 0.50 × 0.60) = 0.84615"
+        },
+        {
+          "explanation": "Convert to SI units.",
+          "equation": "u = 0.84615 × 3.00 × 10⁸ = 2.54 × 10⁸ m/s"
+        }
+      ],
+      "answer": "+0.846c or +2.54×10⁸ m/s.",
+      "check": "Both original velocities positive; answer is forward and less than c."
+    },
+    {
+      "type": "Signed velocities",
+      "title": "Calculate a backward launch",
+      "question": "A craft moves at +0.800c relative to Earth. It launches an object backward at −0.500c relative to the craft. Calculate Earth velocity.",
+      "steps": [
+        {
+          "explanation": "Keep signs from the chosen positive direction.",
+          "equation": null
+        },
+        {
+          "explanation": "Use the same collinear addition formula with negative u'.",
+          "equation": "u/c = (−0.500 + 0.800) / (1 − 0.500 × 0.800) = 0.300 / 0.600 = 0.500"
+        }
+      ],
+      "answer": "Earth observes +0.500c; the object still moves forward.",
+      "check": "Backward relative to craft does not necessarily mean backward relative to Earth."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find speed as measured on another spacecraft",
+      "question": "Earth measures a launch vehicle at +0.600c and a probe at +0.900c. What velocity does the vehicle measure for the probe?",
+      "steps": [
+        {
+          "explanation": "Transform Earth velocity to vehicle frame by subtracting the frame velocity relativistically.",
+          "equation": "u' = (u − v) / (1 − uv/c²)"
+        },
+        {
+          "explanation": "Substitute signed dimensionless speeds.",
+          "equation": "u'/c = (0.900 − 0.600) / (1 − 0.900 × 0.600) = 0.300 / 0.460 = 0.65217"
+        }
+      ],
+      "answer": "Probe moves forward at +0.652c relative to vehicle.",
+      "check": "Classical subtraction gives only 0.300c, which neglects relativistic effects."
+    },
+    {
+      "type": "Limiting case",
+      "title": "Show that light speed is invariant",
+      "question": "A moving laboratory sends light forwards at u'=c. Demonstrate that Earth measures c regardless of the laboratory speed v<c.",
+      "steps": [
+        {
+          "explanation": "Use velocity addition.",
+          "equation": "u = (c + v) / (1 + cv/c²)"
+        },
+        {
+          "explanation": "Simplify the denominator and cancel.",
+          "equation": "u = (c + v) / ((c + v)/c) = c"
+        }
+      ],
+      "answer": "u=c for every sublight laboratory speed.",
+      "check": "No inertial observer measures vacuum light speed above or below c."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse probes launched from a moving craft",
+      "question": "A craft travels at +0.750c in Earth's frame. It releases probe A forward at +0.600c and probe B backward at −0.900c in the craft frame.",
+      "steps": [
+        {
+          "explanation": "(a) For A both velocities are positive.",
+          "equation": "u_A/c = (0.600 + 0.750) / (1 + 0.600 × 0.750) = 1.350 / 1.450 = 0.93103"
+        },
+        {
+          "explanation": "(b) Use negative relative launch speed for B.",
+          "equation": "u_B/c = (−0.900 + 0.750) / (1 − 0.900 × 0.750) = −0.150 / 0.325 = −0.46154"
+        },
+        {
+          "explanation": "The negative sign means B moves opposite the original craft direction in Earth frame.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Classical addition predicts 1.35c for A, incompatible with the relativistic limit. Relativistic addition incorporates the transformation between inertial frames.",
+          "equation": null
+        }
+      ],
+      "answer": "A=+0.931c; B=−0.462c.",
+      "check": "Magnitudes are both below c.",
+      "parts": [
+        {
+          "prompt": "Calculate Earth velocity of A.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate Earth velocity of B and direction.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why classical velocity addition is unsuitable.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One formula; one signed substitution; one value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One denominator; one value; one direction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One unrealistic classical prediction; one invariant limit."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare velocities of oppositely travelling craft",
+      "question": "Earth observes craft P at +0.700c and craft Q at −0.800c.",
+      "steps": [
+        {
+          "explanation": "(a) Transform Q's Earth velocity to the frame moving with P.",
+          "equation": "u_Q'/c = (−0.800 − 0.700) / (1 − (−0.800)(0.700)) = −1.500 / 1.560 = −0.96154"
+        },
+        {
+          "explanation": "(b) By swapping velocities, the result has equal magnitude and opposite sign.",
+          "equation": "u_P'/c = (0.700 − (−0.800)) / (1 − (0.700)(−0.800)) = +0.96154"
+        },
+        {
+          "explanation": "(c) Earth can assign a coordinate separation rate of 1.50c to different objects moving apart. Neither craft measures the other at that speed. A local relative speed requires the Lorentz velocity transformation.",
+          "equation": null
+        }
+      ],
+      "answer": "Q relative to P = −0.962c; P relative to Q = +0.962c.",
+      "check": "Coordinate separation rate is not a signal or a material-object speed.",
+      "parts": [
+        {
+          "prompt": "Find Q's velocity relative to P.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find P's velocity relative to Q.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why the classical separation rate is not a measured relative speed between craft.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One inverse transformation; one signed numerator; one denominator; one result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One correct magnitude; one direction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One Earth coordinate-rate distinction; one relativistic frame point."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w03-l4": [
+    {
+      "type": "Conceptual explanation",
+      "title": "Describe gravity using spacetime curvature",
+      "question": "Explain how general relativity describes a planet orbiting a star, and distinguish it from special relativity.",
+      "steps": [
+        {
+          "explanation": "Mass-energy curves spacetime; in free fall a planet follows a geodesic through this curved spacetime.",
+          "equation": null
+        },
+        {
+          "explanation": "A geodesic is the locally straightest possible path, not necessarily a straight spatial line in a curved geometry.",
+          "equation": null
+        },
+        {
+          "explanation": "Special relativity describes inertial-frame measurements in flat spacetime; general relativity includes gravity through spacetime geometry and reduces locally to special relativity in a freely falling laboratory.",
+          "equation": null
+        },
+        {
+          "explanation": "Newtonian gravity remains an excellent weak-field, low-speed approximation.",
+          "equation": null
+        }
+      ],
+      "answer": "An orbit is free-fall motion in curved spacetime; general relativity extends relativity to gravitation.",
+      "check": "Do not interpret the illustrative rubber-sheet analogy as the literal cause of gravity."
+    },
+    {
+      "type": "Conceptual explanation",
+      "title": "Apply the equivalence principle",
+      "question": "An enclosed small laboratory floats in free fall near Earth. An identical laboratory floats far from massive bodies. Explain why their local experiments can give similar results.",
+      "steps": [
+        {
+          "explanation": "Both laboratories are locally inertial when freely falling and not significantly affected by tidal gradients.",
+          "equation": null
+        },
+        {
+          "explanation": "Objects released inside share free-fall acceleration with the near-Earth laboratory, so they appear weightless in it.",
+          "equation": null
+        },
+        {
+          "explanation": "In sufficiently small regions, local non-gravitational experiments obey special relativity; over larger distances tidal forces can distinguish curved from nearly flat spacetime.",
+          "equation": null
+        }
+      ],
+      "answer": "Local weightlessness is consistent with equivalence; tidal effects reveal nonuniform gravity.",
+      "check": "Free fall does not mean Earth's gravitational field has disappeared."
+    },
+    {
+      "type": "Conceptual comparison",
+      "title": "Compare satellite and surface clock rates",
+      "question": "An atomic clock is placed high above Earth while an identical one stays on Earth's surface. Explain gravitational time dilation and the additional effect if the high clock orbits.",
+      "steps": [
+        {
+          "explanation": "Compared using a common reference convention, clocks at higher gravitational potential tick faster due to gravitational time dilation.",
+          "equation": null
+        },
+        {
+          "explanation": "The orbiting clock moves relative to a relevant Earth-based reference frame; special relativistic kinematic time dilation tends to make it tick slower.",
+          "equation": null
+        },
+        {
+          "explanation": "The total offset depends on both effects. GPS satellite orbits have a net positive satellite clock-rate offset relative to the relevant ground-reference clock convention if uncompensated.",
+          "equation": null
+        }
+      ],
+      "answer": "Gravitational contribution speeds the high clock; kinematic contribution slows the moving clock.",
+      "check": "Do not assume gravitational and kinematic terms always cancel."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Calculate net GPS timing offset",
+      "question": "A simplified navigation satellite clock gains 45.7 μs/day from gravitational time dilation and loses 7.2 μs/day due to its motion. Find net uncorrected daily offset.",
+      "steps": [
+        {
+          "explanation": "Choose gains as positive and losses as negative.",
+          "equation": null
+        },
+        {
+          "explanation": "Add the signed clock changes.",
+          "equation": "Δt = +45.7 − 7.2 = +38.5 μs/day"
+        }
+      ],
+      "answer": "Satellite clock gains 38.5 μs/day.",
+      "check": "This is the simplified supplied offset, not an exact prediction for every satellite."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Estimate range error from timing drift",
+      "question": "An uncorrected satellite signal's timestamp is 20.0 μs out. Estimate the magnitude of its equivalent light-travel range error, c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "Convert the offset to seconds.",
+          "equation": "Δt = 20.0 × 10⁻⁶ s"
+        },
+        {
+          "explanation": "Light-travel range error scales with signal speed times timing error.",
+          "equation": "|Δr| = c|Δt| = 3.00 × 10⁸ × 20.0 × 10⁻⁶ = 6000 m"
+        }
+      ],
+      "answer": "6.00 km equivalent pseudorange error.",
+      "check": "A receiver location error also depends on satellite geometry and clock-estimation algorithms; do not equate these exactly."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate GPS timing drift",
+      "question": "A model supplies a gravitational contribution of +46.0 μs per day and kinematic contribution −7.00 μs per day for a satellite. Use c=3.00×10⁸ m/s. Assume no correction for two days.",
+      "steps": [
+        {
+          "explanation": "(a) The higher gravitational potential makes the satellite clock faster relative to ground; motion makes the clock slower. Both refer to the same timing convention.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Add the daily offsets.",
+          "equation": "Δt_day = 46.0 − 7.00 = +39.0 μs"
+        },
+        {
+          "explanation": "Multiply by two days.",
+          "equation": "Δt = 2 × 39.0 = +78.0 μs"
+        },
+        {
+          "explanation": "(c) Multiply magnitude by signal travel speed.",
+          "equation": "|Δr| = 3.00 × 10⁸ × 78.0 × 10⁻⁶ = 2.34 × 10⁴ m"
+        },
+        {
+          "explanation": "Satellite navigation uses precisely timed signals to estimate pseudoranges; clock corrections prevent accumulating errors.",
+          "equation": null
+        }
+      ],
+      "answer": "Net +78.0 μs; equivalent range offset 23.4 km.",
+      "check": "This model omits additional corrections and receiver geometry.",
+      "parts": [
+        {
+          "prompt": "Explain the signs of the contributions.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate net time offset after two days.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate equivalent signal range error and explain importance of corrections.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One weaker-field/higher-potential point; one motion effect; one relative-rate explanation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One signed addition; one daily offset; one two-day value."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One unit conversion; one distance; one navigation explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Use experimental evidence about clock rates",
+      "question": "In an idealised comparison over equal reference intervals, the high-position clock A gains 18 ns when stationary relative to Earth. Clock B at the same high position gains 11 ns when moving around a short controlled track. Motion is the only changed effect in this model.",
+      "steps": [
+        {
+          "explanation": "(a) B experiences the same +18 ns gravitational term, plus kinematic term.",
+          "equation": "Δt_kin = 11 − 18 = −7 ns"
+        },
+        {
+          "explanation": "(b) General relativity accounts for gravitational rate differences associated with potential. Special relativistic time dilation contributes the loss from relative motion; the combined comparison is modelled in a shared reference.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Synchronise and calibrate both clocks before trials, maintain matched potential, measure speeds and reference duration, repeat trials and compare with measurement uncertainty.",
+          "equation": null
+        }
+      ],
+      "answer": "Kinematic effect = −7 ns; results consistent with gravitational and kinematic time dilation.",
+      "check": "The model assumes acceleration and other environmental effects are controlled or negligible.",
+      "parts": [
+        {
+          "prompt": "Find kinematic contribution for B.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain which theory accounts for each effect.",
+          "marks": 4
+        },
+        {
+          "prompt": "Propose controls and a repeat measurement.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One signed difference; one numeric result."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One gravitational description; one GR identification; one kinematic description; one SR identification."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One clock calibration; one matched altitude or potential; one repeat/uncertainty point."
+        }
+      ]
+    }
+  ]
+}
