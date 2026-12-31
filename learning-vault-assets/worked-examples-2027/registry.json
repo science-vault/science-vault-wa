@@ -4198,5 +4198,941 @@
         }
       ]
     }
+  ],
+  "Physics ATAR|12|y12-t1-w05-l1": [
+    {
+      "type": "Diagram",
+      "title": "Represent forces on a cart on a level circular path",
+      "question": "A model cart follows a flat circular path at constant speed. Sketch the forces in a side-on radial cross-section.",
+      "steps": [
+        {
+          "explanation": "Draw weight vertically down, normal contact vertically up, and static friction horizontally towards the centre.",
+          "equation": null
+        },
+        {
+          "explanation": "The cart has no vertical acceleration so N balances mg.",
+          "equation": null
+        },
+        {
+          "explanation": "The radial resultant is the horizontal friction, not an extra force.",
+          "equation": "N = mg; f_s = mv² / r"
+        }
+      ],
+      "answer": "Three forces: weight, normal and inward static friction.",
+      "check": "Static friction opposes the tendency of the contact point to slip, not necessarily the cart's velocity."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find required friction and coefficient",
+      "question": "A 1.50 kg cart moves at 3.00 m/s around radius 2.00 m on a level model track. Determine the friction necessary and the minimum coefficient. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Find the required centripetal force.",
+          "equation": "f = mv² / r = 1.50 × 3.00² / 2.00 = 6.75 N"
+        },
+        {
+          "explanation": "The normal balances weight.",
+          "equation": "N = 1.50 × 9.80 = 14.7 N"
+        },
+        {
+          "explanation": "At the minimum coefficient, maximum static friction equals required friction.",
+          "equation": "μ_min = f / N = 6.75 / 14.7 = 0.459"
+        }
+      ],
+      "answer": "6.75 N inward; minimum coefficient 0.459.",
+      "check": "Static friction can be less than μ_sN when below the limiting speed."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find minimum radius from friction coefficient",
+      "question": "For a model moving at 4.00 m/s on a level circular surface with μ_s=0.400, determine the minimum radius for co-rotation without slipping. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Required inward force must not exceed maximum static friction.",
+          "equation": "mv² / r ≤ μ_smg"
+        },
+        {
+          "explanation": "Cancel mass and isolate the radius at the threshold.",
+          "equation": "r_min = v² / (μ_sg) = 4.00² / (0.400 × 9.80) = 4.082 m"
+        }
+      ],
+      "answer": "Minimum radius 4.08 m in this ideal model.",
+      "check": "Larger radius at fixed speed reduces required radial acceleration."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Explain effects of speed, mass and friction",
+      "question": "In the level-track model, compare the effects of doubling mass, doubling speed, and doubling the static friction coefficient.",
+      "steps": [
+        {
+          "explanation": "At given speed and radius, required radial force is proportional to mass, but available static friction is also proportional to mass. Their ratio is unchanged.",
+          "equation": null
+        },
+        {
+          "explanation": "Doubling speed quadruples required radial force.",
+          "equation": "F_2 / F_1 = (2v)² / v² = 4"
+        },
+        {
+          "explanation": "Maximum speed is proportional to square root of coefficient.",
+          "equation": "v_max = √(μ_sgr); v_max,2 / v_max,1 = √2"
+        }
+      ],
+      "answer": "Mass alone leaves limiting speed unchanged; double speed requires quadruple friction; doubling coefficient increases limit by √2.",
+      "check": "This model ignores real changes in tyre behaviour or surface conditions."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Infer coefficient from a limiting speed graph",
+      "question": "A set of ideal level-track tests gives a straight best-fit line of v_max² against radius with gradient 4.41 m/s². Find μ_s.",
+      "steps": [
+        {
+          "explanation": "Square the speed limit equation.",
+          "equation": "v_max² = μ_sgr"
+        },
+        {
+          "explanation": "The slope equals μ_sg, so divide by gravitational acceleration.",
+          "equation": "μ_s = 4.41 / 9.80 = 0.450"
+        }
+      ],
+      "answer": "Coefficient 0.450 (dimensionless).",
+      "check": "The graph must be of squared speed, not speed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two model track surfaces",
+      "question": "A 2.00 kg cart follows a 2.50 m horizontal circular path. Surfaces A and B have static friction coefficients 0.50 and 0.32. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) On level ground normal force balances the cart weight.",
+          "equation": "N = mg = 2.00 × 9.80 = 19.6 N"
+        },
+        {
+          "explanation": "Multiply by respective coefficients.",
+          "equation": "f_A,max = 0.50 × 19.6 = 9.80 N; f_B,max = 0.32 × 19.6 = 6.272 N"
+        },
+        {
+          "explanation": "(b) The limit occurs when radial demand reaches friction maximum.",
+          "equation": "v_max = √(μ_sgr)"
+        },
+        {
+          "explanation": "Compute each value.",
+          "equation": "v_A = √(0.50 × 9.80 × 2.50) = 3.50 m/s; v_B = √(0.32 × 9.80 × 2.50) = 2.80 m/s"
+        },
+        {
+          "explanation": "(c) Calculate required inward friction.",
+          "equation": "f_required = 2.00 × 3.10² / 2.50 = 7.688 N"
+        },
+        {
+          "explanation": "Surface A can supply it; surface B cannot.",
+          "equation": null
+        }
+      ],
+      "answer": "Normal 19.6 N; maxima 9.80 and 6.27 N; limits 3.50 and 2.80 m/s; at 3.10 m/s required 7.69 N, compatible with A only.",
+      "check": "The actual friction on A is 7.69 N, not its maximum.",
+      "parts": [
+        {
+          "prompt": "Calculate normal force and maximum friction for each surface.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find each ideal limiting tangential speed.",
+          "marks": 3
+        },
+        {
+          "prompt": "Compare available and required friction if speed is 3.10 m/s on both surfaces.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One normal; one per maximum."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One rearrangement; one per speed."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One required force; one per correct surface conclusion."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Speed and radius measurements on a horizontal model track",
+      "question": "A cart moves around a radius of 1.80 m in 3.00 s per revolution. Its mass is 1.10 kg. Surface friction coefficient is 0.60. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Calculate speed from circumference and period.",
+          "equation": "v = 2π(1.80) / 3.00 = 3.770 m/s"
+        },
+        {
+          "explanation": "Divide squared speed by radius.",
+          "equation": "a_c = 3.770² / 1.80 = 7.896 m/s²"
+        },
+        {
+          "explanation": "(b) Use radial requirement and normal force.",
+          "equation": "f = 1.10 × 7.896 = 8.686 N; N = 1.10 × 9.80 = 10.78 N"
+        },
+        {
+          "explanation": "Threshold coefficient is required force divided by normal.",
+          "equation": "μ_min = 8.686 / 10.78 = 0.806"
+        },
+        {
+          "explanation": "Given 0.60 is below minimum, so the specified motion is not possible without slipping in this model.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Required force and maximum available static friction both double, so their ratio and limiting condition remain unchanged.",
+          "equation": null
+        }
+      ],
+      "answer": "Speed 3.77 m/s; acceleration 7.90 m/s² inward; minimum μ=0.806; 0.60 insufficient. Doubling mass leaves feasibility unchanged.",
+      "check": "This is analysis of an ideal mathematical model, not real-world operational advice.",
+      "parts": [
+        {
+          "prompt": "Calculate tangential speed and radial acceleration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate minimum coefficient and decide whether the given coefficient is sufficient.",
+          "marks": 3
+        },
+        {
+          "prompt": "If the mass doubles with all other values unchanged, explain what happens to required force and limiting condition.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One speed formula, one speed, one acceleration."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One required force or a/g relation; one coefficient; one conclusion."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One required force doubles; one limit unchanged because both forces double."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w05-l2": [
+    {
+      "type": "Diagram",
+      "title": "Draw and resolve forces on a conical pendulum",
+      "question": "A bob revolves horizontally on a string angled θ to the vertical. Draw the two forces and label the components.",
+      "steps": [
+        {
+          "explanation": "Weight acts vertically downward from the bob; tension follows the string towards the suspension point.",
+          "equation": null
+        },
+        {
+          "explanation": "The vertical component of tension balances weight because the bob remains at the same height.",
+          "equation": "T cos θ = mg"
+        },
+        {
+          "explanation": "The horizontal component points toward the circular axis and provides radial acceleration.",
+          "equation": "T sin θ = mv² / r"
+        }
+      ],
+      "answer": "Weight down; tension inward/up; components T cosθ vertical and T sinθ radial.",
+      "check": "θ is measured from vertical, so cosine gives vertical component."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Find radius, speed and tension",
+      "question": "A 0.250 kg bob swings on a 1.20 m string at 40.0° to vertical. Find radius, speed and tension. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Use geometry for radius.",
+          "equation": "r = L sin θ = 1.20 sin 40° = 0.7713 m"
+        },
+        {
+          "explanation": "Vertical balance gives tension.",
+          "equation": "T = mg / cos θ = 0.250 × 9.80 / cos 40° = 3.198 N"
+        },
+        {
+          "explanation": "Divide radial by vertical force equations to eliminate tension and mass.",
+          "equation": "tan θ = v² / (rg)"
+        },
+        {
+          "explanation": "Solve for speed.",
+          "equation": "v = √(rg tan θ) = √(0.7713 × 9.80 × tan 40°) = 2.519 m/s"
+        }
+      ],
+      "answer": "Radius 0.771 m; tension 3.20 N; speed 2.52 m/s.",
+      "check": "Use string length to calculate horizontal radius rather than treating them as equal."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find angle, tension and string length",
+      "question": "A 0.180 kg bob moves at 2.80 m/s along radius 0.650 m. Determine string angle from vertical, tension, and length. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Use the ratio of radial and vertical balance equations.",
+          "equation": "tan θ = v² / (rg) = 2.80² / (0.650 × 9.80) = 1.231"
+        },
+        {
+          "explanation": "Apply inverse tangent.",
+          "equation": "θ = tan⁻¹(1.231) = 50.9°"
+        },
+        {
+          "explanation": "Solve for tension and length.",
+          "equation": "T = mg / cos θ = 0.180 × 9.80 / cos θ = 2.80 N; L = r / sin θ = 0.838 m"
+        }
+      ],
+      "answer": "Angle 50.9°; tension 2.80 N; string length 0.838 m.",
+      "check": "Tension exceeds weight because only its vertical component balances mg."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Derive and use rotation period",
+      "question": "A conical pendulum has string length 0.900 m and angle 30.0° to vertical. Derive a relation for its period and calculate it. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Use r=L sinθ and v=2πr/P, using P for period to distinguish from tension.",
+          "equation": null
+        },
+        {
+          "explanation": "Substitute into the force ratio.",
+          "equation": "tan θ = 4π²r / (gP²) = 4π²L sin θ / (gP²)"
+        },
+        {
+          "explanation": "Cancel sinθ and isolate period for nonzero θ.",
+          "equation": "P = 2π√(L cos θ / g)"
+        },
+        {
+          "explanation": "Insert the values.",
+          "equation": "P = 2π√(0.900 cos 30° / 9.80) = 1.772 s"
+        }
+      ],
+      "answer": "Period 1.77 s.",
+      "check": "The vertical length L cosθ, rather than horizontal radius, appears in the period formula."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Explain change in conical pendulum tension and period",
+      "question": "The same string and bob are modelled at two different cone angles. Explain what increases or decreases as angle from vertical increases.",
+      "steps": [
+        {
+          "explanation": "Radius L sinθ increases because the bob is farther from the vertical axis.",
+          "equation": null
+        },
+        {
+          "explanation": "Vertical balance gives tension inversely proportional to cosine; since cosine decreases, tension increases.",
+          "equation": "T = mg / cos θ"
+        },
+        {
+          "explanation": "For fixed string length, period falls because L cosθ becomes smaller.",
+          "equation": "P = 2π√(L cos θ / g)"
+        }
+      ],
+      "answer": "Radius and tension increase, period decreases.",
+      "check": "This describes steady conical motion, not arbitrary transient swinging."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Conical pendulum with measured rotation period",
+      "question": "A 0.300 kg bob swings steadily with string length 1.50 m and angle 35.0° to vertical. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Radius is horizontal projection of string.",
+          "equation": "r = 1.50 sin 35° = 0.8604 m"
+        },
+        {
+          "explanation": "Weight acts down, tension points upward/inward along string.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Use vertical equilibrium.",
+          "equation": "T = 0.300 × 9.80 / cos 35° = 3.589 N"
+        },
+        {
+          "explanation": "Horizontal component yields centripetal acceleration.",
+          "equation": "a_c = g tan 35° = 6.862 m/s²"
+        },
+        {
+          "explanation": "(c) Derive speed and divide circumference by speed.",
+          "equation": "v = √(a_c r) = √(6.862 × 0.8604) = 2.430 m/s"
+        },
+        {
+          "explanation": "Calculate duration of one revolution.",
+          "equation": "P = 2π × 0.8604 / 2.430 = 2.225 s"
+        }
+      ],
+      "answer": "Radius 0.860 m; two forces as described; tension 3.59 N; radial acceleration 6.86 m/s²; speed 2.43 m/s; period 2.23 s.",
+      "check": "Use the vertical tension component for force balance, not the full tension.",
+      "parts": [
+        {
+          "prompt": "Calculate the circular radius and draw or describe forces.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find tension and radial acceleration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate tangential speed and period.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One radius; one for each correctly named force and direction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One equation; one tension; one acceleration."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One speed relationship; one speed; one period."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Infer cone angle from the measured period",
+      "question": "A lab analysis of a bob on a 1.00 m string gives period 1.80 s in steady conical motion. Mass is 0.200 kg, g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Rearrange the period equation.",
+          "equation": "cos θ = gP² / (4π²L) = 9.80 × 1.80² / (4π² × 1.00) = 0.8043"
+        },
+        {
+          "explanation": "Take inverse cosine.",
+          "equation": "θ = cos⁻¹(0.8043) = 36.5°"
+        },
+        {
+          "explanation": "(b) Use horizontal projection, then circumference divided by period.",
+          "equation": "r = 1.00 sin θ = 0.594 m; v = 2π × 0.594 / 1.80 = 2.07 m/s"
+        },
+        {
+          "explanation": "(c) Vertical tension component equals weight.",
+          "equation": "T = 0.200 × 9.80 / 0.8043 = 2.437 N"
+        },
+        {
+          "explanation": "Only the vertical component balances weight; a horizontal component is also required.",
+          "equation": null
+        }
+      ],
+      "answer": "Angle 36.5°; radius 0.594 m; speed 2.07 m/s; tension 2.44 N.",
+      "check": "If calculated cosine were above 1, given conditions would not fit the steady conical model.",
+      "parts": [
+        {
+          "prompt": "Use the conical model to determine the string angle to vertical.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the radius and tangential speed.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find tension and explain why it is larger than weight.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One model equation; one substitution; one angle."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One radius; one speed relationship; one speed."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One tension; one explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w05-l3": [
+    {
+      "type": "Diagram",
+      "title": "Resolve normal force on a frictionless bank",
+      "question": "A model vehicle follows a horizontal circular path on a frictionless banked track with outside edge higher. Draw cross-section forces and resolve.",
+      "steps": [
+        {
+          "explanation": "The weight points vertically down. The normal force is perpendicular to the inclined surface, tilted inward by the bank angle θ from vertical.",
+          "equation": null
+        },
+        {
+          "explanation": "Vertical acceleration is zero, so the upward component balances weight.",
+          "equation": "N cos θ = mg"
+        },
+        {
+          "explanation": "The inward horizontal component creates the radial resultant.",
+          "equation": "N sin θ = mv² / r"
+        }
+      ],
+      "answer": "Weight down and normal up/inward. Normal components N cosθ upward and N sinθ inward.",
+      "check": "Normal is not equal to weight when the surface is banked."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Calculate ideal design speed and normal reaction",
+      "question": "A 1.80 kg model follows a frictionless bank of radius 3.00 m and angle 25.0°. Find speed and normal force. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "Divide radial by vertical force equations to eliminate N and m.",
+          "equation": "tan θ = v² / (rg)"
+        },
+        {
+          "explanation": "Find the positive speed.",
+          "equation": "v = √(rg tan θ) = √(3.00 × 9.80 × tan 25°) = 3.703 m/s"
+        },
+        {
+          "explanation": "Find total normal force from vertical component.",
+          "equation": "N = mg / cos θ = 1.80 × 9.80 / cos 25° = 19.46 N"
+        }
+      ],
+      "answer": "Speed 3.70 m/s; normal 19.5 N.",
+      "check": "The design speed is the ideal no-friction speed, not a realistic safety guarantee."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Find bank angle and turn radius",
+      "question": "(i) A model moves at 4.20 m/s on a 3.50 m radius track. Find frictionless bank angle. (ii) A level-turning model aircraft at 20.0 m/s banks 35.0°. Find radius. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "For (i) substitute into the force-component ratio.",
+          "equation": "tan θ = 4.20² / (3.50 × 9.80) = 0.5143"
+        },
+        {
+          "explanation": "Apply inverse tangent.",
+          "equation": "θ = tan⁻¹(0.5143) = 27.2°"
+        },
+        {
+          "explanation": "For (ii) isolate radius using the same ratio, as the tilted lift plays the role of normal force.",
+          "equation": "r = v² / (g tan θ) = 20.0² / (9.80 tan 35°) = 58.29 m"
+        }
+      ],
+      "answer": "Bank angle 27.2°; aircraft turn radius 58.3 m.",
+      "check": "These results assume ideal horizontal circular motion and zero vertical acceleration."
+    },
+    {
+      "type": "Conceptual explanation",
+      "title": "Predict friction direction below and above design speed",
+      "question": "A banked track is inclined upward toward the outside. Explain the direction of static friction for a model vehicle moving slower or faster than the ideal frictionless speed.",
+      "steps": [
+        {
+          "explanation": "At the ideal speed the inward component of normal force is just sufficient with no friction.",
+          "equation": null
+        },
+        {
+          "explanation": "At a lower speed, the vehicle tends to move down the bank toward the inside. Static friction opposes that tendency, acting up the bank (outward).",
+          "equation": null
+        },
+        {
+          "explanation": "At a higher speed, it tends to move up the bank toward the outside. Static friction then acts down the bank (inward).",
+          "equation": null
+        },
+        {
+          "explanation": "The normal may also change with friction because the friction force has a vertical component.",
+          "equation": null
+        }
+      ],
+      "answer": "Below design speed: friction up/outward; above: down/inward; at ideal speed: no friction required.",
+      "check": "These directions describe a radial cross-section and idealised model, not real vehicle operation."
+    },
+    {
+      "type": "Compare/justify",
+      "title": "Lift and load factor in a level turn",
+      "question": "An ideal model aircraft of weight 120 N banks 40.0° while maintaining height. Determine lift and the ratio lift to weight.",
+      "steps": [
+        {
+          "explanation": "Tilted lift has an upward component; level flight requires that component to equal weight.",
+          "equation": "L cos θ = W"
+        },
+        {
+          "explanation": "Rearrange and divide by weight.",
+          "equation": "L = 120 / cos 40° = 156.6 N; L / W = 1 / cos 40° = 1.305"
+        },
+        {
+          "explanation": "The horizontal component supplies radial force; the whole lift vector is larger than weight.",
+          "equation": null
+        }
+      ],
+      "answer": "Lift 157 N, ratio 1.31.",
+      "check": "A level turn requires more total lift than unbanked straight-and-level motion in the ideal model."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Frictionless banked-track model design",
+      "question": "A 2.40 kg model cart on a frictionless bank turns at speed 5.00 m/s on a 4.00 m radius. Use g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Weight is down; normal points up and toward the centre. Vertical force balance and radial second law give the equations.",
+          "equation": "N cos θ = mg; N sin θ = mv² / r"
+        },
+        {
+          "explanation": "(b) Divide equations to cancel N and mass.",
+          "equation": "tan θ = v² / (rg) = 5.00² / (4.00 × 9.80) = 0.6378"
+        },
+        {
+          "explanation": "Take inverse tangent.",
+          "equation": "θ = tan⁻¹(0.6378) = 32.5°"
+        },
+        {
+          "explanation": "(c) Find magnitude from vertical balance.",
+          "equation": "N = 2.40 × 9.80 / cos θ = 27.90 N"
+        },
+        {
+          "explanation": "Find horizontal component independently using radial requirement.",
+          "equation": "N_x = 2.40 × 5.00² / 4.00 = 15.0 N"
+        }
+      ],
+      "answer": "Bank angle 32.5°; normal 27.9 N; inward horizontal component 15.0 N.",
+      "check": "The normal exceeds weight, yet its vertical component exactly balances weight.",
+      "parts": [
+        {
+          "prompt": "Describe the force diagram and write radial and vertical balance equations.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find required bank angle.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find normal force and its horizontal component.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for force directions; one per correct equation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One ratio; one substitution; one angle."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One normal equation; one normal; one horizontal component."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two ideal aircraft bank angles",
+      "question": "An ideal model aircraft of mass 8.00 kg maintains constant speed 18.0 m/s and level circular flight. Compare 20.0° and 40.0° banks. Treat lift as the only force other than weight in the radial–vertical plane. g=9.80 m/s².",
+      "steps": [
+        {
+          "explanation": "(a) Equal vertical component at both angles.",
+          "equation": "L = mg / cos θ"
+        },
+        {
+          "explanation": "Compute lifts.",
+          "equation": "L_20 = 8.00 × 9.80 / cos 20° = 83.43 N; L_40 = 8.00 × 9.80 / cos 40° = 102.35 N"
+        },
+        {
+          "explanation": "(b) The inward component divided by weight gives tangent; solve for turn radius.",
+          "equation": "r = v² / (g tan θ)"
+        },
+        {
+          "explanation": "Insert speed and angles.",
+          "equation": "r_20 = 18.0² / (9.80 tan 20°) = 90.84 m; r_40 = 18.0² / (9.80 tan 40°) = 39.40 m"
+        },
+        {
+          "explanation": "(c) Steeper banking requires larger total lift to preserve the vertical component; the larger horizontal component provides greater radial acceleration, hence smaller radius at fixed speed.",
+          "equation": null
+        }
+      ],
+      "answer": "Lifts 83.4 N and 102 N; radii 90.8 m and 39.4 m; steeper bank gives smaller radius and larger lift.",
+      "check": "This is a simplified force model, not aviation procedure.",
+      "parts": [
+        {
+          "prompt": "Calculate the lift for each angle.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate turning radius for each angle.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain the relation between bank angle, lift and radius.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One lift equation; one each lift."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One radius equation; one each radius."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One lift explanation; one radius explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t1-w05-l4": [
+    {
+      "type": "Experimental reasoning",
+      "title": "Plan a valid circular motion investigation",
+      "question": "Describe how to test the effect of speed on radial force while keeping mass and radius fixed, using teacher-supervised apparatus.",
+      "steps": [
+        {
+          "explanation": "Identify independent variable as speed and dependent as radial force. Fix rotating mass and radius. Use the teacher's approved setup and supervision.",
+          "equation": null
+        },
+        {
+          "explanation": "Collect steady repeated measurements of radial force and time over a known number of revolutions. Calculate period and speed.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate squared speed then plot F against v² with best-fit line and uncertainty bars as appropriate.",
+          "equation": null
+        },
+        {
+          "explanation": "The predicted slope is m/r, so compare fitted and theoretical gradients.",
+          "equation": "F = (m / r)v²"
+        }
+      ],
+      "answer": "Vary speed, control m and r, collect repeats, plot F versus v², compare slope with m/r.",
+      "check": "Changing radius or mass simultaneously confounds the relationship."
+    },
+    {
+      "type": "Direct calculation",
+      "title": "Process raw revolutions and timing data",
+      "question": "A supervised experiment records 12 revolutions in 15.0 s at radius 0.40 m. Calculate period, speed and squared speed.",
+      "steps": [
+        {
+          "explanation": "Divide elapsed time by revolution count.",
+          "equation": "P = 15.0 / 12 = 1.25 s"
+        },
+        {
+          "explanation": "Use circumference and period.",
+          "equation": "v = 2π × 0.40 / 1.25 = 2.011 m/s"
+        },
+        {
+          "explanation": "Square the speed for model comparison.",
+          "equation": "v² = 2.011² = 4.043 m²/s²"
+        }
+      ],
+      "answer": "P=1.25 s, v≈2.0 m/s, v²≈4.0 m²/s².",
+      "check": "Do not square the total time or use diameter in circumference."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Extract rotating mass from a force–speed graph",
+      "question": "A best-fit radial-force versus squared-speed graph has gradient 0.750 kg/m. Radius is 0.320 m. Find the inferred mass.",
+      "steps": [
+        {
+          "explanation": "The model is a straight line in squared speed with slope equal to mass divided by radius.",
+          "equation": "F = (m / r)v²"
+        },
+        {
+          "explanation": "Multiply gradient by fixed radius.",
+          "equation": "m = slope × r = 0.750 × 0.320 = 0.240 kg"
+        }
+      ],
+      "answer": "Rotating mass 0.240 kg.",
+      "check": "Slope units N/(m²/s²) simplify to kg/m."
+    },
+    {
+      "type": "Uncertainty",
+      "title": "Estimate speed uncertainty from repeat timing",
+      "question": "An experiment uses r=(0.500 ± 0.005) m and a 10-revolution time (12.50 ± 0.20) s. Estimate the largest fractional uncertainty using the sum of relative uncertainties.",
+      "steps": [
+        {
+          "explanation": "Use v=2πrn/t, with counted n exact.",
+          "equation": null
+        },
+        {
+          "explanation": "Calculate relative radius and timing uncertainties.",
+          "equation": "%Δr = 0.005 / 0.500 × 100 = 1.0%; %Δt = 0.20 / 12.50 × 100 = 1.6%"
+        },
+        {
+          "explanation": "For products and quotients in this conservative approximation, add percentage uncertainties.",
+          "equation": "%Δv ≈ 1.0% + 1.6% = 2.6%"
+        },
+        {
+          "explanation": "Compute speed and absolute uncertainty.",
+          "equation": "v = 2π × 0.500 × 10 / 12.50 = 2.513 m/s; Δv ≈ 0.026 × 2.513 = 0.065 m/s"
+        }
+      ],
+      "answer": "v≈(2.51 ± 0.07) m/s; squared speed relative uncertainty ≈5.2%.",
+      "check": "Report the uncertainty convention used; the sum rule is a conservative approximation."
+    },
+    {
+      "type": "Experimental reasoning",
+      "title": "Identify systematic and random errors",
+      "question": "A force sensor shows a nonzero reading with no load. Revolution timings vary between repeats. Classify the issues and suggest improvements.",
+      "steps": [
+        {
+          "explanation": "A persistent unloaded force reading is a systematic zero error; it shifts force readings in the same direction.",
+          "equation": null
+        },
+        {
+          "explanation": "Re-zero the sensor before measurement and check calibration; repeating alone does not remove zero bias.",
+          "equation": null
+        },
+        {
+          "explanation": "Trial-to-trial timing scatter is random uncertainty. Time more revolutions, repeat and average or use teacher-approved automated timing.",
+          "equation": null
+        },
+        {
+          "explanation": "Check radius remains constant and document unusual observations.",
+          "equation": null
+        }
+      ],
+      "answer": "Zero offset systematic; timing scatter random; correct calibration and improve repeat timing.",
+      "check": "More repeats improve precision, not necessarily accuracy."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate force versus speed squared dataset",
+      "question": "In a separate original practice experiment, a 0.240 kg rotating mass moves at fixed radius 0.400 m. A fitted line passes through (2.0 m²/s², 1.25 N) and (8.0 m²/s², 4.85 N).",
+      "steps": [
+        {
+          "explanation": "(a) Compute force rise over squared-speed run.",
+          "equation": "slope = (4.85 − 1.25) / (8.0 − 2.0) = 0.600 kg/m"
+        },
+        {
+          "explanation": "Use the line equation to find intercept.",
+          "equation": "b = 1.25 − 0.600 × 2.0 = 0.050 N"
+        },
+        {
+          "explanation": "(b) The model predicts slope m/r.",
+          "equation": "slope_theory = 0.240 / 0.400 = 0.600 kg/m"
+        },
+        {
+          "explanation": "The nominal gradients agree; compare with uncertainties before concluding compatibility.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) A nonzero positive intercept could result from force sensor zero offset. Check unloaded reading and re-zero, then repeat as instructed by teacher.",
+          "equation": null
+        }
+      ],
+      "answer": "Measured slope 0.600 kg/m; intercept 0.050 N; theoretical slope 0.600 kg/m; possible zero offset.",
+      "check": "Matching nominal slopes does not establish absence of measurement error.",
+      "parts": [
+        {
+          "prompt": "Find the measured slope and intercept.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate theoretical slope and compare it with measured value.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain the nonzero intercept and propose an improvement.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One rise/run; one slope with units; one intercept."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One model; one predicted slope; one comparison."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One plausible cause; one suitable improvement."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare experiments at two radii",
+      "question": "Two separate teacher-supervised practice datasets use the same rotating mass 0.180 kg. The first radius is 0.300 m, the second 0.600 m. Fitted F-versus-v² gradients are 0.62 and 0.29 kg/m.",
+      "steps": [
+        {
+          "explanation": "(a) Use slope=m/r for each fixed radius.",
+          "equation": "slope_1 = 0.180 / 0.300 = 0.600 kg/m; slope_2 = 0.180 / 0.600 = 0.300 kg/m"
+        },
+        {
+          "explanation": "(b) Compare absolute measured–theory difference with theory.",
+          "equation": "%diff_1 = |0.62 − 0.60| / 0.60 × 100 = 3.33%"
+        },
+        {
+          "explanation": "Repeat for the larger radius.",
+          "equation": "%diff_2 = |0.29 − 0.30| / 0.30 × 100 = 3.33%"
+        },
+        {
+          "explanation": "(c) Doubling radius at fixed mass should halve gradient. The measured slope decreases approximately by half. Fit uncertainty intervals and examine intercepts, repeat consistency and radius control before inferring agreement.",
+          "equation": null
+        }
+      ],
+      "answer": "Theoretical 0.600 and 0.300 kg/m; differences both 3.33%; observed trend consistent with inverse radius.",
+      "check": "The data support the predicted trend, but uncertainty is needed to judge quantitative compatibility.",
+      "parts": [
+        {
+          "prompt": "Predict the theoretical gradients.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find percentage differences relative to model gradients.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain whether the trends support the model, and describe additional evidence needed.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One per theoretical slope."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One method; one per percentage."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One predicted trend; one observed comparison; one further evidence."
+        }
+      ]
+    }
   ]
 }
