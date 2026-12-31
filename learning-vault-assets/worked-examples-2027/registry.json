@@ -183,6 +183,136 @@
       ],
       "answer": "Remove the force acting on Earth. Keep weight acting on the crate.",
       "check": "Two balanced forces on the same object, such as weight and normal, are not a third-law pair."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Trolley pulled by an angled rope",
+      "question": "A 16.0 kg crate is pulled across a horizontal floor by a 90.0 N rope at 28.0° above horizontal. Kinetic friction is 24.0 N. The crate remains in contact with the floor. Take g = 9.80 m/s².",
+      "parts": [
+        {
+          "prompt": "Describe a labelled free-body diagram, including all external forces.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate the normal reaction from the floor.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the horizontal acceleration and its direction.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Isolate the crate. Draw weight vertically down, normal force vertically up, tension along the rope up and right at 28.0°, and friction horizontally left. Do not add an acceleration or net-force arrow as an external force.",
+          "equation": null
+        },
+        {
+          "explanation": "Part (b): Calculate the downward weight.",
+          "equation": "W = mg = 16.0 × 9.80 = 156.8 N"
+        },
+        {
+          "explanation": "Resolve the upward component of tension using sine, since the angle is measured from horizontal.",
+          "equation": "T_y = 90.0 sin(28.0°) = 42.25 N"
+        },
+        {
+          "explanation": "There is no vertical acceleration; therefore the resultant vertical force is zero. Solve for the normal force.",
+          "equation": "N = 156.8 − 42.25 = 114.55 N"
+        },
+        {
+          "explanation": "Part (c): Resolve the horizontal component of tension using cosine.",
+          "equation": "T_x = 90.0 cos(28.0°) = 79.47 N"
+        },
+        {
+          "explanation": "Choose right as positive, subtract friction, then apply Newton's second law.",
+          "equation": "ΣF_x = 79.47 − 24.0 = 55.47 N"
+        },
+        {
+          "explanation": "Divide the net horizontal force by the mass.",
+          "equation": "a_x = 55.47 / 16.0 = 3.47 m/s²"
+        }
+      ],
+      "answer": "(a) Four labelled forces as described. (b) 115 N upward. (c) 3.47 m/s² to the right.",
+      "check": "The normal is less than the weight because the rope has an upward component. Friction acts opposite sliding.",
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One mark for correct weight and normal arrows; one for correct angled tension and opposing friction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One mark for weight; one for upward component and vertical balance; one for reaction with units."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One mark for horizontal component; one for net force; one for correct acceleration and direction."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Lift acceleration and apparent weight",
+      "question": "A 62.0 kg passenger stands on a force-measuring platform in a lift. At one instant the platform reading is 760 N. At another instant the lift moves upward at constant speed. Use g = 9.80 m/s².",
+      "parts": [
+        {
+          "prompt": "Identify the two external forces on the passenger and their directions.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find the acceleration when the reading is 760 N.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the platform reading when the lift moves upward at constant speed and explain.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): The platform exerts an upward normal contact force, and Earth exerts downward weight. The reading is the normal force.",
+          "equation": null
+        },
+        {
+          "explanation": "Part (b): Let upward be positive and calculate weight.",
+          "equation": "W = 62.0 × 9.80 = 607.6 N"
+        },
+        {
+          "explanation": "The resultant force is upward because the normal exceeds weight.",
+          "equation": "ΣF_y = 760 − 607.6 = 152.4 N"
+        },
+        {
+          "explanation": "Divide the resultant force by passenger mass.",
+          "equation": "a_y = 152.4 / 62.0 = 2.46 m/s²"
+        },
+        {
+          "explanation": "Part (c): Constant upward velocity means acceleration is zero. Thus the normal balances weight.",
+          "equation": "N = mg = 607.6 N"
+        }
+      ],
+      "answer": "(a) Normal up and weight down. (b) 2.46 m/s² upward. (c) 608 N.",
+      "check": "Direction of motion and direction of acceleration may differ. A reading larger than weight tells us the acceleration is upward, not necessarily the velocity.",
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One mark per correctly identified force with direction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One mark for weight; one for resultant; one for acceleration and direction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for zero acceleration reasoning; one for correct normal force."
+        }
+      ]
     }
   ],
   "Physics ATAR|12|y12-t1-w01-l2": [
@@ -311,6 +441,120 @@
       ],
       "answer": "Use sin θ when θ is the angle between r and F.",
       "check": "If an angle is measured from the perpendicular instead, cosine may be appropriate."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare different ways of turning a gate",
+      "question": "A gate rotates about a vertical hinge. A student applies a horizontal 48.0 N force at a point 0.95 m from the hinge; the angle between the position vector and force is 37.0°. The force tends to turn the gate anticlockwise.",
+      "parts": [
+        {
+          "prompt": "Calculate the perpendicular moment arm.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate the torque about the hinge.",
+          "marks": 2
+        },
+        {
+          "prompt": "At a point 0.65 m from the hinge, find the perpendicular force required to produce the same torque; explain why a perpendicular force is most effective.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): The moment arm is the perpendicular distance from the pivot to the force's line of action. Use the sine of the included angle.",
+          "equation": "d_perp = 0.95 sin(37.0°) = 0.572 m"
+        },
+        {
+          "explanation": "Part (b): The product of force and perpendicular moment arm gives the torque. Its stated direction is anticlockwise.",
+          "equation": "τ = 48.0 × 0.572 = 27.44 N·m"
+        },
+        {
+          "explanation": "Part (c): At the new point the force is perpendicular, so its moment arm equals 0.65 m. Set the torque equal to the unrounded previous result.",
+          "equation": "F = 27.44 / 0.65 = 42.2 N"
+        },
+        {
+          "explanation": "For a fixed distance and force, the torque depends on the sine of the angle. Sine reaches its greatest value, one, at 90°, so a perpendicular force gives maximum torque.",
+          "equation": null
+        }
+      ],
+      "answer": "(a) 0.572 m. (b) 27.4 N·m anticlockwise. (c) 42.2 N perpendicular; maximum leverage at 90°.",
+      "check": "Use the angle between the position vector and force, not its complement.",
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for correct trig relationship; one for moment arm."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One for torque calculation; one for correct magnitude, unit and direction."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for torque equivalence; one for force; one for sine-based explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare force pairs on a control wheel",
+      "question": "Two equal 35 N tangential forces act in opposite directions at diametrically opposite points on a circular wheel of diameter 0.64 m. The pair tends to rotate the wheel clockwise.",
+      "parts": [
+        {
+          "prompt": "Calculate the resultant force and explain whether the wheel is in rotational equilibrium.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate the resultant moment about the wheel centre.",
+          "marks": 3
+        },
+        {
+          "prompt": "A single tangential force is applied at the rim to oppose the couple. Find its magnitude and direction.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Equal opposite forces cancel, but they are not collinear. Each produces clockwise torque, so the wheel is not in rotational equilibrium.",
+          "equation": "ΣF = 0 N"
+        },
+        {
+          "explanation": "Part (b): Each force has a perpendicular moment arm equal to wheel radius.",
+          "equation": "r = 0.64 / 2 = 0.32 m"
+        },
+        {
+          "explanation": "Both individual moments are clockwise, so add magnitudes.",
+          "equation": "Στ = 35 × 0.32 + 35 × 0.32 = 22.4 N·m"
+        },
+        {
+          "explanation": "Part (c): An opposing force must create an anticlockwise torque of equal magnitude. Its moment arm equals the radius.",
+          "equation": "F = 22.4 / 0.32 = 70 N"
+        }
+      ],
+      "answer": "(a) 0 N resultant; not rotational equilibrium. (b) 22.4 N·m clockwise. (c) 70 N tangential in the anticlockwise turning sense.",
+      "check": "The final single force cancels the torque but alters the net external force; it does not automatically restore all equilibrium conditions.",
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for zero resultant force; one for nonzero rotational effect explanation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for radius; one for adding same-sense moments; one for correct torque and direction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for required opposing moment; one for force and turning direction."
+        }
+      ]
     }
   ],
   "Physics ATAR|12|y12-t1-w01-l3": [
@@ -443,6 +687,140 @@
       ],
       "answer": "0.75 m to the right.",
       "check": "This moment calculation assumes the beam's own weight has negligible torque about the pivot."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Three forces on a lever",
+      "question": "A horizontal lever is pivoted at its centre. Force A is 45.0 N vertically down at 0.42 m left of the pivot. Force B is 65.0 N vertically down 0.30 m right of the pivot. Force C is adjustable and acts upward 0.55 m right of the pivot.",
+      "parts": [
+        {
+          "prompt": "With force C absent, calculate the signed net torque, taking anticlockwise as positive.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the upward force C needed to balance all moments.",
+          "marks": 3
+        },
+        {
+          "prompt": "If force C is instead angled 50.0° above the rightward horizontal, calculate the force magnitude needed.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Left downward and right downward forces create opposite moments. Use a positive sign for anticlockwise torque.",
+          "equation": "τ_A = +45.0 × 0.42 = +18.9 N·m"
+        },
+        {
+          "explanation": "Calculate force B's clockwise moment.",
+          "equation": "τ_B = −65.0 × 0.30 = −19.5 N·m"
+        },
+        {
+          "explanation": "Add signed moments.",
+          "equation": "Στ = 18.9 − 19.5 = −0.60 N·m"
+        },
+        {
+          "explanation": "Part (b): An upward force to the right produces an anticlockwise torque. Set the net moment to zero.",
+          "equation": "0.55 F_C = 0.60"
+        },
+        {
+          "explanation": "Rearrange to find the perpendicular force.",
+          "equation": "F_C = 0.60 / 0.55 = 1.09 N"
+        },
+        {
+          "explanation": "Part (c): Only the vertical component of the angled force produces a moment because the position vector is horizontal.",
+          "equation": "0.55 F_C sin(50.0°) = 0.60"
+        },
+        {
+          "explanation": "Divide by the full coefficient.",
+          "equation": "F_C = 0.60 / (0.55 sin(50.0°)) = 1.42 N"
+        }
+      ],
+      "answer": "(a) −0.60 N·m, clockwise. (b) 1.09 N upward. (c) 1.42 N at 50°.",
+      "check": "The moments of two large opposing forces may nearly cancel. Keep their signs and do not round early.",
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for each correctly signed moment; one for correct resultant."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for opposite direction; one for torque relationship; one for force."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for sine component; one for force magnitude."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine the force angle from required torque",
+      "question": "A mechanical lever is 0.80 m long. A 70.0 N force produces a torque of 36.0 N·m about its pivot. The included angle is acute.",
+      "parts": [
+        {
+          "prompt": "Calculate the angle between the lever and force.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the maximum torque possible using the same force and lever.",
+          "marks": 2
+        },
+        {
+          "prompt": "If the force application point moves to 0.40 m from the pivot, determine whether the same target torque is achievable and justify.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Torque depends on the perpendicular component of force. Write the angle-dependent relationship.",
+          "equation": "τ = rF sin(θ)"
+        },
+        {
+          "explanation": "Isolate sine by dividing by rF.",
+          "equation": "sin(θ) = 36.0 / (0.80 × 70.0) = 0.64286"
+        },
+        {
+          "explanation": "Use inverse sine in degree mode and choose the acute solution.",
+          "equation": "θ = 40.0°"
+        },
+        {
+          "explanation": "Part (b): Maximum torque occurs when the included angle is 90°.",
+          "equation": "τ_max = 0.80 × 70.0 = 56.0 N·m"
+        },
+        {
+          "explanation": "Part (c): At the shorter distance even the perpendicular force supplies only the following maximum moment.",
+          "equation": "τ_max = 0.40 × 70.0 = 28.0 N·m"
+        },
+        {
+          "explanation": "The required 36.0 N·m exceeds 28.0 N·m; no angle can produce it with the specified force.",
+          "equation": null
+        }
+      ],
+      "answer": "(a) 40.0°. (b) 56.0 N·m. (c) Not achievable: maximum 28.0 N·m.",
+      "check": "A calculated sine greater than one means the stated force/distance cannot achieve the target torque.",
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for correct formula; one for rearranging; one for angle."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One for perpendicular condition; one for maximum torque."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for maximum at shorter radius; one for justified conclusion."
+        }
+      ]
     }
   ],
   "Physics ATAR|12|y12-t1-w01-l4": [
@@ -575,6 +953,132 @@
       ],
       "answer": "The wider, lower-centre-of-mass object is generally more stable against tipping.",
       "check": "Stability also depends on direction of the disturbance and whether sliding occurs."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Combined centre of mass and stability",
+      "question": "A uniform 1.20 m plank of mass 6.00 kg supports a 2.00 kg load at x = 0.20 m and a 4.00 kg load at x = 1.10 m. All positions are measured from the left end.",
+      "parts": [
+        {
+          "prompt": "Find the combined centre of mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find the reaction if the system is balanced on a single narrow support directly below the centre of mass. Take g = 9.80 m/s².",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain what happens if the support is moved to x = 0.45 m.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Treat the uniform plank's mass as concentrated at its midpoint, x = 0.60 m. Compute each mass-position product.",
+          "equation": "Σmx = 6.00 × 0.60 + 2.00 × 0.20 + 4.00 × 1.10 = 8.40 kg·m"
+        },
+        {
+          "explanation": "Find total mass.",
+          "equation": "Σm = 6.00 + 2.00 + 4.00 = 12.00 kg"
+        },
+        {
+          "explanation": "Take the mass-weighted average.",
+          "equation": "x_cm = 8.40 / 12.00 = 0.700 m"
+        },
+        {
+          "explanation": "Part (b): The reaction equals the total weight because the system is vertically balanced.",
+          "equation": "R = 12.00 × 9.80 = 117.6 N"
+        },
+        {
+          "explanation": "Part (c): The weight's line of action lies 0.25 m right of the shifted pivot, so it produces clockwise torque. With no other balancing support, the plank tips to the right.",
+          "equation": null
+        }
+      ],
+      "answer": "(a) 0.700 m from left. (b) 118 N upward. (c) Clockwise tipping about the moved support.",
+      "check": "Centre of mass depends on mass distribution; it need not lie at the geometric midpoint.",
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for plank centre position; one for mass-weighted sum; one for combined centre."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One for total weight relationship; one for force with units/direction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for centre of mass being right of support; one for clockwise turning/tipping."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Critical tilt of a loaded crate",
+      "question": "A rigid crate has a base width of 0.60 m and an effective centre of mass 0.75 m vertically above the centre of its base. The crate is tilted slowly about one lower edge without slipping.",
+      "parts": [
+        {
+          "prompt": "State the condition for the crate to be at the verge of tipping.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine the angle of tilt from its upright position at this point.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how lowering the centre of mass to 0.45 m changes stability.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): At the critical tilt, the vertical line through the centre of mass passes directly through the lower edge acting as pivot; gravitational torque about that edge is zero.",
+          "equation": null
+        },
+        {
+          "explanation": "Part (b): The centre of mass starts 0.30 m horizontally from the edge (half the base width), and 0.75 m above it. At the critical orientation the line joining edge and centre of mass is vertical. The initial right triangle gives the tangent.",
+          "equation": "tan(θ) = 0.30 / 0.75 = 0.40"
+        },
+        {
+          "explanation": "Use inverse tangent in degree mode.",
+          "equation": "θ = 21.8°"
+        },
+        {
+          "explanation": "Part (c): Recalculate the critical angle at the lower centre of mass.",
+          "equation": "tan(θ) = 0.30 / 0.45 = 0.667"
+        },
+        {
+          "explanation": "Apply inverse tangent.",
+          "equation": "θ = 33.7°"
+        },
+        {
+          "explanation": "A larger tilt is now needed for weight's line to cross outside the pivot, so the crate is more resistant to overturning.",
+          "equation": null
+        }
+      ],
+      "answer": "(a) Weight's line passes through pivot. (b) 21.8°. (c) Critical tilt increases to 33.7°; greater stability.",
+      "check": "Assume no sliding and a rigid crate. Use half-width, not the full width, as the initial distance from pivot.",
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for vertical line of action; one for its passing through pivot."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for half-width; one for correct tangent; one for angle."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for new tilt or correct directional comparison; one for justified explanation."
+        }
+      ]
     }
   ],
   "Physics ATAR|12|y12-t1-w02-l1": [
@@ -719,6 +1223,128 @@
       ],
       "answer": "B = 120 N up; A would need 30 N down. Without an anchor the beam tips about B.",
       "check": "A negative calculated support force must be checked against what its actual support can do."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate all equilibrium conditions",
+      "question": "A rigid rectangular sign is motionless. It experiences a 150 N upward support force at x = 0.20 m, a 150 N downward weight at x = 0.80 m, and no other forces. Coordinates are measured horizontally from the left edge.",
+      "parts": [
+        {
+          "prompt": "Calculate the vertical resultant force.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate the resultant moment about the left edge, taking anticlockwise positive.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the stated motionless arrangement cannot persist without an extra action, and describe the action needed.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Upward force is positive and downward is negative.",
+          "equation": "ΣF_y = 150 − 150 = 0 N"
+        },
+        {
+          "explanation": "Part (b): The upward support to the right of the reference produces anticlockwise moment; downward weight produces clockwise moment.",
+          "equation": "τ_support = +150 × 0.20 = +30 N·m"
+        },
+        {
+          "explanation": "The weight moment is negative.",
+          "equation": "τ_weight = −150 × 0.80 = −120 N·m"
+        },
+        {
+          "explanation": "Sum signed moments.",
+          "equation": "Στ = 30 − 120 = −90 N·m"
+        },
+        {
+          "explanation": "Part (c): Translational equilibrium holds but rotational equilibrium fails. An additional anticlockwise couple of 90 N·m would restore moment balance without changing net force.",
+          "equation": null
+        }
+      ],
+      "answer": "(a) 0 N. (b) −90 N·m (clockwise). (c) The existing arrangement cannot remain static; supply an anticlockwise couple of 90 N·m.",
+      "check": "A zero resultant force does not prevent rotation if the force lines are separated.",
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for subtraction with signs; one for zero resultant."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One per correct signed moment; one for resultant torque."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for identifying missing rotational equilibrium; one for correct balancing couple."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Constrained beam with a horizontal force",
+      "question": "A 3.0 m uniform horizontal beam weighing 180 N is supported by a pin at A (left) and a roller at B (right). A 240 N vertical load acts 2.0 m from A. An additional horizontal force of 75 N to the right acts along the beam at its height.",
+      "parts": [
+        {
+          "prompt": "Determine the horizontal reaction at A and justify why B has no horizontal reaction.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate the upward reaction at B.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the vertical reaction at A.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): A frictionless roller on a horizontal surface supplies only vertical normal force. Therefore the pin must balance the applied rightward force.",
+          "equation": "R_Ax = −75 N"
+        },
+        {
+          "explanation": "Part (b): Take moments about the pin. The horizontal 75 N force acts along the beam through A, so has zero moment about A. Beam weight acts at its midpoint (1.5 m).",
+          "equation": "3.0 R_B = 180 × 1.5 + 240 × 2.0"
+        },
+        {
+          "explanation": "Evaluate and divide by support spacing.",
+          "equation": "R_B = (270 + 480) / 3.0 = 250 N"
+        },
+        {
+          "explanation": "Part (c): Vertical reactions balance total weight.",
+          "equation": "R_Ay + 250 = 180 + 240"
+        },
+        {
+          "explanation": "Solve for the remaining upward reaction.",
+          "equation": "R_Ay = 420 − 250 = 170 N"
+        }
+      ],
+      "answer": "(a) A: 75 N left. (b) B: 250 N up. (c) A: 170 N up.",
+      "check": "All three equilibrium equations must hold. The horizontal reaction and vertical reaction act at the same pin but are separate components.",
+      "marks": 7,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for roller reaction model; one for leftward A reaction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for midpoint; one for correct moment equation; one for B reaction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for vertical balance; one for vertical reaction at A."
+        }
+      ]
     }
   ],
   "Physics ATAR|12|y12-t1-w02-l2": [
@@ -863,6 +1489,136 @@
       ],
       "answer": "Tension 120 N; pivot reaction 104 N right and 150 N up.",
       "check": "Use only the perpendicular component for torque, but both components for force balance."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Seesaw with a mass located off centre",
+      "question": "A uniform 4.80 m beam has mass 16.0 kg and pivots 2.00 m from the left end. A 45.0 kg child sits at the left end. A 60.0 kg child sits to the right of the pivot.",
+      "parts": [
+        {
+          "prompt": "Determine the distance of the 60.0 kg child from the pivot when the beam is balanced.",
+          "marks": 4
+        },
+        {
+          "prompt": "Calculate the vertical pivot reaction (g = 9.80 m/s²).",
+          "marks": 2
+        },
+        {
+          "prompt": "If the 60.0 kg child moves another 0.25 m right, determine the resultant torque direction and magnitude.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): The beam centre is x = 2.40 m, so its own weight acts 0.40 m right of pivot. Left child's weight creates anticlockwise moment. Beam and right child create clockwise moments.",
+          "equation": null
+        },
+        {
+          "explanation": "Set moment magnitudes equal and cancel the common factor g.",
+          "equation": "45.0 × 2.00 = 16.0 × 0.40 + 60.0 × d"
+        },
+        {
+          "explanation": "Subtract the beam contribution and divide by right child's mass.",
+          "equation": "d = (90.0 − 6.40) / 60.0 = 1.393 m"
+        },
+        {
+          "explanation": "Part (b): The support needs to carry both children and the beam.",
+          "equation": "R = (45.0 + 60.0 + 16.0) × 9.80 = 1185.8 N"
+        },
+        {
+          "explanation": "Part (c): Before the move the resultant moment was zero. The only change is the extra moment caused by the 60 kg child moving 0.25 m right.",
+          "equation": "Δτ = 60.0 × 9.80 × 0.25 = 147 N·m"
+        },
+        {
+          "explanation": "A downward force right of the pivot turns clockwise.",
+          "equation": null
+        }
+      ],
+      "answer": "(a) 1.39 m right of pivot. (b) 1.19 × 10³ N upward. (c) 147 N·m clockwise.",
+      "check": "Include beam weight in the off-centre moment equation; movement of a balanced load changes torque even if all forces remain unchanged.",
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One for beam midpoint/0.40 m arm; one for opposing moments; one for including beam term; one for position."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One for total mass/force balance; one for reaction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for using the additional 0.25 m arm; one for torque and direction."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Movable fulcrum and balancing a new load",
+      "question": "A uniform 3.60 m plank has mass 12.0 kg. A 24.0 kg load is at x = 0.40 m, and an 18.0 kg load is at x = 3.00 m. All positions are measured from the left end.",
+      "parts": [
+        {
+          "prompt": "Find the support location that balances the assembly.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine the support force using g = 9.80 m/s².",
+          "marks": 2
+        },
+        {
+          "prompt": "Keeping the support in its original position, a 6.00 kg mass is added at x = 3.60 m. Determine the extra counterbalancing mass at x = 0.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Treat the plank as a mass at x = 1.80 m. Find the sum of mass-position products.",
+          "equation": "Σmx = 12.0 × 1.80 + 24.0 × 0.40 + 18.0 × 3.00 = 85.2 kg·m"
+        },
+        {
+          "explanation": "Divide by the combined mass.",
+          "equation": "x_p = 85.2 / 54.0 = 1.578 m"
+        },
+        {
+          "explanation": "Part (b): The reaction equals the total weight.",
+          "equation": "R = 54.0 × 9.80 = 529.2 N"
+        },
+        {
+          "explanation": "Part (c): The original loads already balance. The new mass on the right creates clockwise torque at distance 3.60 − 1.578 = 2.022 m. The counterweight at x = 0 has arm 1.578 m.",
+          "equation": null
+        },
+        {
+          "explanation": "Equate new opposing moments and cancel g.",
+          "equation": "m × 1.578 = 6.00 × 2.022"
+        },
+        {
+          "explanation": "Solve using the unrounded pivot position.",
+          "equation": "m = (6.00 × 2.022) / 1.578 = 7.69 kg"
+        }
+      ],
+      "answer": "(a) 1.58 m from the left end. (b) 529 N upward. (c) 7.69 kg.",
+      "check": "In part (c), do not re-solve the original three balanced masses. Only the new moments need to cancel.",
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for beam midpoint; one for mass-weighted sum; one for pivot."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One for total mass and g; one for reaction with units."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for both moment arms; one for balancing equation; one for mass."
+        }
+      ]
     }
   ],
   "Physics ATAR|12|y12-t1-w02-l3": [
@@ -1044,6 +1800,144 @@
       ],
       "answer": "Gradient 150 N/m; A = 300 N, B = 600 N upward.",
       "check": "At x = 0, A takes all load; at x = 6 m, B takes all load."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Bridge with a moving trolley",
+      "question": "A uniform 7.00 m bridge deck weighs 1400 N and is supported at A and B. A 2100 N trolley moves along the deck; x is distance from A.",
+      "parts": [
+        {
+          "prompt": "Derive an expression for the reaction at B in terms of x.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate both reactions when x = 5.00 m.",
+          "marks": 2
+        },
+        {
+          "prompt": "Describe the R_B versus x graph and determine the location where support reactions are equal.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Take moments about A. The deck weight acts at its midpoint 3.50 m. The trolley weight acts at x.",
+          "equation": "7.00 R_B = 1400 × 3.50 + 2100x"
+        },
+        {
+          "explanation": "Divide through by the bridge span.",
+          "equation": "R_B = 700 + 300x"
+        },
+        {
+          "explanation": "Part (b): Substitute x = 5.00 m.",
+          "equation": "R_B = 700 + 300 × 5.00 = 2200 N"
+        },
+        {
+          "explanation": "Vertical balance gives the other reaction.",
+          "equation": "R_A = 1400 + 2100 − 2200 = 1300 N"
+        },
+        {
+          "explanation": "Part (c): The graph is a straight line with gradient 300 N/m and vertical intercept 700 N.",
+          "equation": null
+        },
+        {
+          "explanation": "Equal reactions each carry half the total weight.",
+          "equation": "R_A = R_B = 3500 / 2 = 1750 N"
+        },
+        {
+          "explanation": "Solve for x using the derived relationship.",
+          "equation": "x = (1750 − 700) / 300 = 3.50 m"
+        }
+      ],
+      "answer": "(a) R_B = 700 + 300x, in N for x in m. (b) A = 1300 N; B = 2200 N upward. (c) Gradient 300 N/m, intercept 700 N; equal at 3.50 m.",
+      "check": "Unlike a light beam, the graph has a nonzero intercept because the beam itself has weight.",
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for midpoint; one for moment equation; one for correct linear form."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One per correct reaction."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for straight-line gradient; one for intercept; one for equal-reaction location."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Fixed cantilever versus pin-and-cable design",
+      "question": "A uniform 2.80 m beam weighs 350 N and holds a downward 500 N load at 2.20 m from a wall. First it is modelled as a fixed cantilever. Then the fixed joint is replaced by an ideal pin and a cable attached to the beam tip at 42.0° above horizontal.",
+      "parts": [
+        {
+          "prompt": "For the cantilever, calculate the vertical wall reaction and reaction moment.",
+          "marks": 3
+        },
+        {
+          "prompt": "For the pin-and-cable model, calculate the cable tension.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine the horizontal and vertical components of the pin reaction.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): The beam weight acts at 1.40 m. Vertical equilibrium gives the wall force.",
+          "equation": "R_y = 350 + 500 = 850 N"
+        },
+        {
+          "explanation": "Calculate total clockwise moments of the two loads; wall supplies the opposite moment.",
+          "equation": "M_wall = 350 × 1.40 + 500 × 2.20 = 1590 N·m"
+        },
+        {
+          "explanation": "Part (b): The pin does not supply its own moment; the cable's upward component must give 1590 N·m anticlockwise.",
+          "equation": "2.80 T sin(42.0°) = 1590"
+        },
+        {
+          "explanation": "Divide by the full coefficient.",
+          "equation": "T = 1590 / (2.80 sin(42.0°)) = 848.65 N"
+        },
+        {
+          "explanation": "Part (c): The cable pulls horizontally towards the wall. The pin pushes right by the magnitude of that component.",
+          "equation": "R_x = 848.65 cos(42.0°) = 630.67 N"
+        },
+        {
+          "explanation": "The upward cable component is obtained from the moment equation.",
+          "equation": "T_y = 1590 / 2.80 = 567.9 N"
+        },
+        {
+          "explanation": "Balance total vertical load.",
+          "equation": "R_y = 850 − 567.9 = 282.1 N"
+        }
+      ],
+      "answer": "(a) 850 N upward, 1590 N·m anticlockwise. (b) 849 N. (c) 631 N right and 282 N up.",
+      "check": "The ideal pin model has no reaction moment; the cable changes how the support forces are distributed.",
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for vertical reaction; one for midpoint/moment equation; one for reaction moment with direction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for choosing pivot; one for perpendicular cable component; one for tension."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One for horizontal component; one for vertical cable component; one for vertical pin reaction."
+        }
+      ]
     }
   ],
   "Physics ATAR|12|y12-t1-w02-l4": [
@@ -1225,6 +2119,140 @@
       ],
       "answer": "259 N, 500 N and 866 N respectively; an increasing sine relationship.",
       "check": "This ideal classroom calculation is not a recommendation for actual installations."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Asymmetric suspended sign",
+      "question": "A 720 N sign is suspended by two cables meeting at one knot. The left cable runs upwards at 35.0° above the leftward horizontal and the right cable at 55.0° above the rightward horizontal.",
+      "parts": [
+        {
+          "prompt": "Describe the free-body diagram for the knot.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine the tension in each cable using force components.",
+          "marks": 4
+        },
+        {
+          "prompt": "Verify numerically that the vertical components balance the sign's weight.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Draw left tension up-left, right tension up-right, and 720 N vertically down. Since the knot is stationary, vector sum of forces is zero.",
+          "equation": null
+        },
+        {
+          "explanation": "Part (b): Take right and up positive. Balance horizontal components.",
+          "equation": "T_L cos(35.0°) = T_R cos(55.0°)"
+        },
+        {
+          "explanation": "Write vertical equilibrium.",
+          "equation": "T_L sin(35.0°) + T_R sin(55.0°) = 720"
+        },
+        {
+          "explanation": "Substitute T_R from horizontal balance and simplify using the sine addition identity.",
+          "equation": "T_L = (720 cos(55.0°)) / sin(90.0°) = 413.0 N"
+        },
+        {
+          "explanation": "Find right tension using the corresponding expression or substituting into horizontal balance.",
+          "equation": "T_R = (720 cos(35.0°)) / sin(90.0°) = 589.8 N"
+        },
+        {
+          "explanation": "Part (c): Compute the upward contribution of each cable.",
+          "equation": "T_Ly = 413.0 sin(35.0°) = 236.9 N"
+        },
+        {
+          "explanation": "Compute the right component using unrounded tension.",
+          "equation": "T_Ry = 589.8 sin(55.0°) = 483.1 N"
+        },
+        {
+          "explanation": "Add vertical components.",
+          "equation": "ΣF_up = 236.9 + 483.1 = 720.0 N"
+        }
+      ],
+      "answer": "(a) Two angled tension arrows and vertical weight. (b) Left 413 N, right 590 N. (c) Components approximately 237 N and 483 N, totaling 720 N.",
+      "check": "Symmetry cannot be assumed for unequal angles. Horizontal components must cancel and vertical components must support the load.",
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One for both cable directions; one for weight."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One each for horizontal and vertical equations; one for each correct tension."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for both vertical components; one for verified total."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Change in tension when suspension geometry changes",
+      "question": "A 540 N lamp hangs from a symmetric pair of cables. Each cable initially makes an angle of 50.0° above horizontal. The anchors are then moved so each cable makes an angle of 25.0° above horizontal, while the lamp's weight is unchanged.",
+      "parts": [
+        {
+          "prompt": "Calculate the initial tension in each cable.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the new tension and percentage increase.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain the physical reason why the tension changes and what happens to the ideal tension as angle approaches zero.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "Part (a): Equal cable angles mean equal tensions and the horizontal components cancel. Sum upward components.",
+          "equation": "2T sin(50.0°) = 540"
+        },
+        {
+          "explanation": "Isolate each cable tension.",
+          "equation": "T_initial = 540 / (2 sin(50.0°)) = 352.46 N"
+        },
+        {
+          "explanation": "Part (b): Repeat with the new angle, retaining unrounded values.",
+          "equation": "T_new = 540 / (2 sin(25.0°)) = 638.9 N"
+        },
+        {
+          "explanation": "Calculate percentage increase using the initial tension as denominator.",
+          "equation": "percent = (638.9 − 352.46) / 352.46 × 100 ≈ 81.3%"
+        },
+        {
+          "explanation": "Part (c): A shallower cable has a smaller vertical component per unit of tension. To support the same weight, the full tension increases. As the angle approaches zero, sine approaches zero, so the ideal calculated tension grows without bound.",
+          "equation": null
+        }
+      ],
+      "answer": "(a) 352 N (3 significant figures). (b) 639 N, approximately 81.3% increase. (c) Shallower cables require larger tension; ideal tension grows without bound as angle approaches zero.",
+      "check": "The ideal limiting behaviour is not a real-world installation recommendation; the cables or anchors may fail long before this limit.",
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One for symmetry; one for vertical force equation; one for tension."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One for new relationship; one for new tension; one for percentage increase."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One for component explanation; one for limiting sine reasoning."
+        }
+      ]
     }
   ]
 }

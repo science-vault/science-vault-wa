@@ -52,7 +52,17 @@ function makeWorkedPanel({course,year,id,title,assessment,original}){
    for(const step of item.steps||[]){const li=workedNode('li'),explanation=workedNode('p','',step.explanation);li.append(explanation);if(step.equation)li.append(workedEquation(step.equation));steps.append(li)}
    const final=workedNode('div','lv-we-answer');final.append(workedNode('strong','','Final answer'),workedNode('p','',item.answer));
    const check=workedNode('div','lv-we-check');check.append(workedNode('strong','','Check your understanding / avoid this error'),workedNode('p','',item.check));
-   detail.append(sum,steps,final,check);article.append(type,name,question,detail);list.append(article)
+   detail.append(sum,steps,final,check);article.append(type,name,question);
+   if(Number.isInteger(item.marks)&&item.marks>0&&Array.isArray(item.parts)&&item.parts.length){
+    type.textContent=item.type+' · '+item.marks+' marks';
+    const parts=workedNode('ol','lv-we-parts');parts.setAttribute('type','a');
+    for(const part of item.parts){const li=workedNode('li','',part.prompt+' ('+part.marks+(part.marks===1?' mark)':' marks)'));parts.append(li)}
+    article.append(parts);
+    if(Array.isArray(item.marking)&&item.marking.length){const guide=workedNode('section','lv-we-existing lv-we-marking'),heading=workedNode('h4','','Suggested marking key · '+item.marks+' marks'),ul=workedNode('ul');
+     for(const row of item.marking){ul.append(workedNode('li','','('+row.part+') '+row.marks+(row.marks===1?' mark: ':' marks: ')+row.criteria))}
+     guide.append(heading,ul);detail.append(guide)}
+   }
+   article.append(detail);list.append(article)
   }};
   select.addEventListener('change',draw);draw();renderExisting()
  }
