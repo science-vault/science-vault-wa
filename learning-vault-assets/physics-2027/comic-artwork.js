@@ -28,6 +28,62 @@ window.PhysicsComicArtwork2027={
     "alt": "A student and teacher tip a block. Its weight acts vertically through its centre of mass; it returns towards its base when the line is inside the pivot and tips when the line crosses outside.",
     "sha256": "8ca1e43078a5ba2364a9d4fe515a53bd20484471fd897b8899c646e041f89d4f"
   },
+  "y12-t1-w02-l1": {
+    "file": "y12-t1-w02-l1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A stationary beam has two 50 N upward reactions and a 100 N downward weight. A second bar has equal opposite forces at opposite ends and a clockwise turning effect. Static equilibrium requires rest, zero net force and zero net torque.",
+    "sha256": "7822f544587eae8153bd4561ed63ceaaf4dc5a8f7bae054da4bf450f007ca0ac"
+  },
+  "y12-t1-w02-l2": {
+    "file": "y12-t1-w02-l2.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Two children balance a seesaw; the heavier child sits closer to the pivot. Ignoring beam weight, 100 N at 2.0 m balances 200 N at 1.0 m; each torque is 200 N m in opposite directions and the upward pivot reaction is 300 N.",
+    "sha256": "81c8837d7fcbf519e7716e514439d8d8020bc243677a259be90e7db9b9dd5c2a"
+  },
+  "y12-t1-w02-l3": {
+    "file": "y12-t1-w02-l3.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A bridge and a fixed balcony illustrate support models. An off-centre load on a simply supported beam produces a larger reaction at the nearer support. For a cantilever extending right with downward loads, the wall supplies an upward reaction and an anticlockwise reaction moment.",
+    "sha256": "340d4a56a1f523bde63b21228f464cea4bd661548b06b8f09526772462c52f58"
+  },
+  "y12-t1-w02-l4": {
+    "file": "y12-t1-w02-l4.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A sign hangs from two cables. Tensions point up along the cables, weight down; horizontal components cancel and 2T sin θ equals W for a symmetric suspension with θ measured from horizontal. Shallower cables require greater tension.",
+    "sha256": "f674617bcf936939823b5b6852defc5e3b7fcbfb0082916c93dd0b900f39da5a"
+  },
+  "y12-t1-w03-l1": {
+    "file": "y12-t1-w03-l1.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A uniform ladder leans upward to the right against a smooth wall. Wall normal points left, floor normal up, floor friction right and weight down at the midpoint. Taking moments about the base eliminates both floor forces.",
+    "sha256": "7a3ab5da12595be42258949807a170a0ea7b73f648a78ab32656e77d23754c69"
+  },
+  "y12-t1-w03-l2": {
+    "file": "y12-t1-w03-l2.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A student times repeated complete oscillations of a small-angle pendulum. Measure length from pivot to bob centre and divide elapsed time by swing count. Plot period squared versus length; the gradient is 4π²/g.",
+    "sha256": "64d9193c782e8428789dbf8fb0722bccfc7af99fd17d810cb8799b302d9c8851"
+  },
+  "y12-t1-w03-l3": {
+    "file": "y12-t1-w03-l3.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "Four illustrated assessment preparation panels show a blank table with units, independently practised generic graphing, uncertainty and assumptions, and teacher-issued task instructions. Preparation only; no assessed dataset or answers.",
+    "sha256": "81a94a67e4c36e7b679f4b42a314336bef360762c7e4c124f7800bd41a99eef7"
+  },
+  "y12-t1-w03-l4": {
+    "file": "y12-t1-w03-l4.webp",
+    "width": 1122,
+    "height": 1402,
+    "alt": "A student isolates a loaded bridge and draws a free-body diagram with upward support reactions and downward beam weight and load. Choose the left support as pivot, apply zero net torque, then zero net force, and check directions, units and reasonableness.",
+    "sha256": "6f6a113362f57f03b41d93047d6a0ba849ef3c3786c70a387def522434526b9e"
+  },
   "y12-t1-w09-l1": {
     "file": "y12-t1-w09-l1.webp",
     "width": 1122,
