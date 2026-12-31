@@ -1,0 +1,794 @@
+{
+  "Physics ATAR|12|y12-t2-w04-l1": [
+    {
+      "type": "Formula selection",
+      "title": "Choose radius, not altitude",
+      "question": "A planet has radius 4.00×10⁶ m and mass 3.00×10²⁴ kg. Find gravitational field strength 1000 km above its surface. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "Gravity depends on separation from planet centre, so convert altitude to metres and add the planet radius.",
+          "equation": "r = 4.00 × 10⁶ + 1.00 × 10⁶ = 5.00 × 10⁶ m"
+        },
+        {
+          "explanation": "Choose the inverse-square field model for a spherical planet.",
+          "equation": "g = GM / r²"
+        },
+        {
+          "explanation": "Substitute and calculate before rounding.",
+          "equation": "g = (6.67 × 10⁻¹¹ × 3.00 × 10²⁴) / (5.00 × 10⁶)² = 8.004 N/kg"
+        }
+      ],
+      "answer": "8.00 N/kg towards the planet centre.",
+      "check": "The surface value is 12.5 N/kg, so the smaller value at altitude is sensible."
+    },
+    {
+      "type": "Proportional reasoning",
+      "title": "Compare gravity and circular orbital time",
+      "question": "Satellite A is in a circular orbit of radius r about a planet. Satellite B orbits at radius 4r. Without knowing the planet mass, find ratios g_B/g_A, v_B/v_A and T_B/T_A.",
+      "steps": [
+        {
+          "explanation": "Compare inverse-square field strengths.",
+          "equation": "g_B/g_A = (r / 4r)² = 1/16"
+        },
+        {
+          "explanation": "Circular orbital speed follows from gravity supplying centripetal acceleration.",
+          "equation": "v = √(GM / r); v_B/v_A = √(r / 4r) = 1/2"
+        },
+        {
+          "explanation": "For a circular orbit period equals circumference divided by speed.",
+          "equation": "T = 2πr / v; T_B/T_A = 4 / (1/2) = 8"
+        }
+      ],
+      "answer": "B has 1/16 the field, 1/2 the speed and 8 times the period.",
+      "check": "A larger orbit has weaker gravitational acceleration and slower orbital speed."
+    },
+    {
+      "type": "Multistep calculation",
+      "title": "Find clock difference and equivalent range offset",
+      "question": "An idealised timing system has an orbital clock with +31.0 μs/day gravitational correction and −4.50 μs/day kinematic correction before compensation. Find its offset after 3 days and equivalent signal range offset. c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "Use the signed rate contributions; positive means the clock runs ahead.",
+          "equation": "Δt_day = +31.0 − 4.50 = +26.5 μs/day"
+        },
+        {
+          "explanation": "Multiply by the elapsed reference time.",
+          "equation": "Δt = 3 × 26.5 = +79.5 μs"
+        },
+        {
+          "explanation": "Convert microseconds into seconds, then multiply by propagation speed.",
+          "equation": "|Δr| = 3.00 × 10⁸ × 79.5 × 10⁻⁶ = 2.385 × 10⁴ m"
+        }
+      ],
+      "answer": "Clock ahead by 79.5 μs; equivalent range error 23.9 km.",
+      "check": "Pseudorange error is not necessarily the final receiver position error."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Infer planet mass from orbital observations",
+      "question": "A research satellite moves at 4.20 km/s in a circular orbit of radius 8.00×10⁶ m. Determine the planet mass. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "Gravity is the resultant inward force; satellite mass cancels.",
+          "equation": "GMm / r² = mv² / r"
+        },
+        {
+          "explanation": "Rearrange for the unknown central mass.",
+          "equation": "M = v²r / G"
+        },
+        {
+          "explanation": "Convert kilometres per second and substitute.",
+          "equation": "M = (4.20 × 10³)² × 8.00 × 10⁶ / (6.67 × 10⁻¹¹) = 2.116 × 10²⁴ kg"
+        }
+      ],
+      "answer": "2.12×10²⁴ kg.",
+      "check": "Mass is positive, independent of satellite mass."
+    },
+    {
+      "type": "Combined frame reasoning",
+      "title": "Compare travel times between station markers",
+      "question": "Two fixed Earth markers lie 1.44 km apart. A particle travels past them at 0.800c. Find Earth time and proper time, and verify using length contraction.",
+      "steps": [
+        {
+          "explanation": "Markers are stationary in Earth frame, so spacing there is proper length.",
+          "equation": "Δt = 1440 / (0.800 × 3.00 × 10⁸) = 6.00 μs"
+        },
+        {
+          "explanation": "A clock travelling with the particle measures both passage events at the same rest-frame position.",
+          "equation": "γ = 1 / √(1 − 0.800²) = 1.6667; Δτ = 6.00 / 1.6667 = 3.60 μs"
+        },
+        {
+          "explanation": "In particle frame moving marker separation contracts.",
+          "equation": "L = 1440 / 1.6667 = 864 m"
+        },
+        {
+          "explanation": "Compute passage time in this frame.",
+          "equation": "Δτ = 864 / (0.800 × 3.00 × 10⁸) = 3.60 μs"
+        }
+      ],
+      "answer": "Earth time 6.00 μs; proper time 3.60 μs.",
+      "check": "Both methods must give the same proper interval."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse a low planetary orbit",
+      "question": "An unmanned satellite of mass 250 kg moves in circular orbit around a spherical planet of mass 5.20×10²⁴ kg and radius 6.00×10⁶ m, at altitude 800 km. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "(a) Convert altitude and calculate radius from centre.",
+          "equation": "r = 6.00 × 10⁶ + 8.00 × 10⁵ = 6.80 × 10⁶ m"
+        },
+        {
+          "explanation": "Calculate field.",
+          "equation": "g = (6.67 × 10⁻¹¹ × 5.20 × 10²⁴) / (6.80 × 10⁶)² = 7.50087 N/kg"
+        },
+        {
+          "explanation": "(b) Force is the product of mass and local field.",
+          "equation": "F = 250 × 7.50087 = 1875.22 N"
+        },
+        {
+          "explanation": "Equate centripetal acceleration to gravitational acceleration.",
+          "equation": "v = √(gr) = √(7.50087 × 6.80 × 10⁶) = 7141.84 m/s"
+        },
+        {
+          "explanation": "(c) Divide orbital circumference by speed.",
+          "equation": "T = 2π × 6.80 × 10⁶ / 7141.84 = 5982 s = 99.7 min"
+        },
+        {
+          "explanation": "The satellite is continuously falling towards the planet under gravity; its tangential velocity allows it to follow a curved orbit.",
+          "equation": null
+        }
+      ],
+      "answer": "r=6.80×10⁶ m; g=7.50 N/kg; F=1.88×10³ N inward; v=7.14 km/s; T=99.7 min.",
+      "check": "Check v²/r gives approximately 7.50 m/s².",
+      "parts": [
+        {
+          "prompt": "Calculate orbital radius and gravitational field strength.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find gravitational force and orbital speed.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find orbital period in minutes and explain why a satellite in orbit is in free fall.",
+          "marks": 3
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One radius conversion; one field formula; one value."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "One force formula and value; one orbital speed formula and value."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One period calculation; one minutes conversion; one free-fall explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpret two relativistic clock observations",
+      "question": "A laboratory measures a stable clock moving at 0.900c. It records 4.00 μs of proper elapsed time. A separate gravitational timing experiment supplies a stationary clock-rate gain of +12.0 μs over the same reference day at a higher gravitational potential.",
+      "steps": [
+        {
+          "explanation": "(a) Use the speed fraction directly.",
+          "equation": "γ = 1 / √(1 − 0.900²) = 2.29416"
+        },
+        {
+          "explanation": "The lab assigns a larger coordinate interval to the same two events.",
+          "equation": "Δt = γΔτ = 2.29416 × 4.00 = 9.1766 μs"
+        },
+        {
+          "explanation": "(b) Both ticks happen at a fixed position in the clock rest frame, where one clock registers both events.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Add the two contributions for the separate experiment.",
+          "equation": "Δt_net = +12.0 − 3.00 = +9.00 μs/day"
+        },
+        {
+          "explanation": "Higher potential speeds the clock relative to the reference; motion produces a kinematic slowing.",
+          "equation": null
+        }
+      ],
+      "answer": "γ=2.29; lab interval=9.18 μs; separate net offset=+9.00 μs/day.",
+      "check": "The proper-time experiment and timing-rate experiment are different comparisons.",
+      "parts": [
+        {
+          "prompt": "Calculate gamma and the lab interval corresponding to the 4.00 μs proper interval.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why the proper interval is associated with the moving clock.",
+          "marks": 2
+        },
+        {
+          "prompt": "In the separate gravitational experiment, if a moving high clock has a kinematic rate contribution of −3.00 μs/day, find its daily net offset and explain the signs.",
+          "marks": 4
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One gamma method; one gamma; one time relation; one result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "One same-place event statement; one single-clock statement."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "One signed total; one result; one gravitational effect; one kinematic effect."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w04-l2": [
+    {
+      "type": "Compare and contrast",
+      "title": "Distinguish the two postulates of special relativity",
+      "question": "A student states that special relativity means all measurements are identical for all observers. Correct this statement using the two postulates.",
+      "steps": [
+        {
+          "explanation": "The first postulate says the laws of physics have the same form in every inertial reference frame.",
+          "equation": null
+        },
+        {
+          "explanation": "The second says the speed of light in vacuum has the same value for all inertial observers, independently of the motion of the emitting source.",
+          "equation": null
+        },
+        {
+          "explanation": "Measurements of time intervals, longitudinal lengths and simultaneity may differ between frames. These differences are linked by Lorentz transformations, not arbitrary disagreement.",
+          "equation": null
+        }
+      ],
+      "answer": "Laws and vacuum light speed are invariant; not all measured quantities are invariant.",
+      "check": "Always identify the inertial frames before comparing measurements."
+    },
+    {
+      "type": "Explain a thought experiment",
+      "title": "Explain why simultaneous flashes can differ between frames",
+      "question": "Two flashes occur at the front and rear of a moving train, simultaneously in the platform frame. In which circumstances may they not be simultaneous in the train frame?",
+      "steps": [
+        {
+          "explanation": "The flashes happen at different positions along the direction of relative motion.",
+          "equation": null
+        },
+        {
+          "explanation": "Each frame uses clocks synchronised in that frame; the definition of synchronised distant clocks involves the invariant light speed.",
+          "equation": null
+        },
+        {
+          "explanation": "The Lorentz transformation of coordinate time depends on both time and position, so two spatially separated events simultaneous in the platform frame need not be simultaneous in the moving train frame.",
+          "equation": null
+        },
+        {
+          "explanation": "The observers agree that each flash occurred, but assign different event times; arrival time alone is not the definition of simultaneity.",
+          "equation": null
+        }
+      ],
+      "answer": "The moving train frame generally assigns different times to those spatially separated flashes.",
+      "check": "Same-location events are not examples of this simultaneity disagreement."
+    },
+    {
+      "type": "Explain evidence",
+      "title": "Use muon observations as evidence for relativity",
+      "question": "Explain why detecting fast cosmic-ray muons near ground supports relativistic time dilation. Include both Earth and muon frames.",
+      "steps": [
+        {
+          "explanation": "Muon mean lifetime is measured in the muon rest frame; a nonrelativistic calculation would predict a typical travel distance too short for the observed population.",
+          "equation": null
+        },
+        {
+          "explanation": "Earth frame: moving muons have a longer mean lifetime by Lorentz factor, so they can travel further before decaying.",
+          "equation": null
+        },
+        {
+          "explanation": "Muon frame: the proper lifetime stays unchanged, but Earth's atmospheric depth along the motion is length-contracted.",
+          "equation": null
+        },
+        {
+          "explanation": "Both predict the same survival probability for identical events; increased survival relative to a no-dilation model provides evidence. Account for detector efficiency and initial energy distribution.",
+          "equation": null
+        }
+      ],
+      "answer": "Longer Earth-frame lifetime and shorter muon-frame atmosphere explain the same survival observations.",
+      "check": "Mean lifetime is statistical, not a precise deadline for each muon."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Explain why orbiting astronauts feel weightless",
+      "question": "A student says astronauts in low Earth orbit float because gravity is zero. Write a clear correction.",
+      "steps": [
+        {
+          "explanation": "Earth's gravitational field remains substantial at typical low-orbit radii.",
+          "equation": null
+        },
+        {
+          "explanation": "Gravity is the inward force producing centripetal acceleration; both spacecraft and astronaut are freely falling with approximately the same acceleration.",
+          "equation": null
+        },
+        {
+          "explanation": "A scale measures support force, not gravitational force directly. In ideal free fall its reading is nearly zero because the astronaut is not supported by the floor.",
+          "equation": null
+        }
+      ],
+      "answer": "Apparent weightlessness arises from free fall, not absence of gravity.",
+      "check": "Tidal effects and manoeuvres can cause small nonzero apparent forces."
+    },
+    {
+      "type": "Extended explanation",
+      "title": "Explain gravitational and kinematic clock corrections",
+      "question": "Explain why orbiting navigation satellites need relativity corrections and what would happen if they were omitted.",
+      "steps": [
+        {
+          "explanation": "The motion of the satellite causes kinematic time dilation: its clock tends to tick more slowly relative to the adopted reference.",
+          "equation": null
+        },
+        {
+          "explanation": "Higher gravitational potential produces faster clock rates compared with clocks lower in the same gravitational field.",
+          "equation": null
+        },
+        {
+          "explanation": "The combined rate offset need not cancel. Navigation uses time-stamped radio signals to infer light-travel pseudoranges.",
+          "equation": null
+        },
+        {
+          "explanation": "Even a tiny timing offset corresponds to a large distance offset because the propagation speed is close to c. Clock corrections and reference-frame conventions are required for reliable positioning.",
+          "equation": null
+        }
+      ],
+      "answer": "Both relativistic effects alter clock comparisons; correcting the combined offset prevents large accumulating timing-related range errors.",
+      "check": "Avoid claiming satellite clocks always slow due to motion alone."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate claims about a passing spacecraft",
+      "question": "A spacecraft passes Earth at 0.950c. A student says: (i) the spacecraft clock is damaged because its ticks are slow; (ii) its length is permanently smaller; (iii) light emitted forwards travels faster than c.",
+      "steps": [
+        {
+          "explanation": "(a) One spacecraft clock registers its rest-frame ticks (proper time). Earth assigns a longer interval between the same ticks because relative motion changes their coordinate description; the clock works normally.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) Proper length is rest-frame endpoint separation. Earth measures the moving endpoints at the same Earth time; the longitudinal length differs, without permanent deformation in the rest frame.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) The speed of light in vacuum is invariant in all inertial frames, regardless of source or observer motion. Ordinary Galilean velocity addition is not applicable.",
+          "equation": null
+        }
+      ],
+      "answer": "All three claims are incorrect: relativistic measurement differences are expected; vacuum light speed remains c.",
+      "check": "Use frame labels, not vague phrases like 'time stops'.",
+      "parts": [
+        {
+          "prompt": "Explain why statement (i) is incorrect using proper time.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why statement (ii) is incorrect using proper length and simultaneity.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why statement (iii) is incorrect and state the relevant postulate.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One same-location proper clock point; one lab coordinate time point; one no-malfunction point."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One proper length point; one simultaneous endpoints in Earth frame point; one no-deformation point."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One invariant vacuum speed; one independence of source/observer motion."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two descriptions of falling laboratories",
+      "question": "Two sealed laboratories are shown: A is supported at rest on Earth's surface; B is freely falling in a small region near Earth. Both have a spring balance and a small test mass.",
+      "steps": [
+        {
+          "explanation": "(a) A's balance must support the test mass against gravity, giving nonzero apparent weight. B and test mass share the free-fall acceleration and ideal balance reading is zero.",
+          "equation": null
+        },
+        {
+          "explanation": "(b) In a sufficiently small free-falling lab, local non-gravitational experiments obey special relativity; nearby unsupported objects share the fall. This approximation neglects tidal differences.",
+          "equation": null
+        },
+        {
+          "explanation": "(c) Two freely released masses separated by enough distance experience slightly different gravitational accelerations due to field gradients; relative motion between them reveals spacetime curvature.",
+          "equation": null
+        }
+      ],
+      "answer": "A reads nonzero; B reads approximately zero. Tidal effects distinguish extended experiments near Earth.",
+      "check": "Weightlessness and zero gravitational field are not identical.",
+      "parts": [
+        {
+          "prompt": "State what each balance reads qualitatively and explain.",
+          "marks": 3
+        },
+        {
+          "prompt": "Apply the equivalence principle to laboratory B.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how a sufficiently large experiment could distinguish free fall near Earth from inertial motion in empty flat space.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "One nonzero A reading; one zero B reading; one support-force explanation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One local inertial/free-fall statement; one shared acceleration statement; one tidal qualification."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One nonuniform field point; one relative acceleration of separated test masses."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w04-l3": [
+    {
+      "type": "Diagnostic – formula selection",
+      "title": "Sort quantities by frame",
+      "question": "For four measurements, identify the proper quantity: Earth's diameter measured on Earth; a moving spacecraft's length measured by Earth; elapsed time measured on a particle from creation to decay; two distant Earth flashes timed using synchronised Earth clocks.",
+      "steps": [
+        {
+          "explanation": "Earth diameter as a rest-frame object dimension is proper length.",
+          "equation": null
+        },
+        {
+          "explanation": "Earth-frame spacecraft length is contracted if motion is along that length; spacecraft rest length is proper length.",
+          "equation": null
+        },
+        {
+          "explanation": "Particle rest clock measures elapsed proper time because both events occur at its location in that frame.",
+          "equation": null
+        },
+        {
+          "explanation": "Distant Earth flashes occur at different positions; the Earth coordinate interval is not generally a proper time. If the events are spacelike-separated no inertial clock can be present at both.",
+          "equation": null
+        }
+      ],
+      "answer": "Proper quantities: Earth rest diameter and particle rest lifetime. Moving-object length is contracted; distant-flash interval is coordinate time.",
+      "check": "Proper length requires a rest-frame object; proper time requires a single clock at both events."
+    },
+    {
+      "type": "Graph/data analysis",
+      "title": "Infer planet mass from inverse-square data",
+      "question": "A plot of gravitational field strength g versus inverse radius squared 1/r² is linear through the origin. Gradient 3.20×10¹⁴ m³/s². Determine planet mass. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "Rewrite inverse-square field model as a straight-line equation.",
+          "equation": "g = (GM)(1/r²)"
+        },
+        {
+          "explanation": "Slope has units (m/s²)/(m⁻²)=m³/s² and equals GM.",
+          "equation": null
+        },
+        {
+          "explanation": "Divide the gradient by G.",
+          "equation": "M = 3.20 × 10¹⁴ / (6.67 × 10⁻¹¹) = 4.7976 × 10²⁴ kg"
+        }
+      ],
+      "answer": "Planet mass 4.80×10²⁴ kg.",
+      "check": "The gradient is not the mass itself; G is required."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Correct an inverse-square ratio",
+      "question": "A satellite's orbit changes from radius 2R to 3R. A student says new gravity is 2/3 of its initial value and orbital speed increases. Correct both claims.",
+      "steps": [
+        {
+          "explanation": "Use orbital radius from centre, not height; gravity scales with inverse radius squared.",
+          "equation": "g_new/g_old = (2R / 3R)² = 4/9"
+        },
+        {
+          "explanation": "For circular orbits speed scales with inverse square root of radius.",
+          "equation": "v_new/v_old = √(2R / 3R) = 0.8165"
+        },
+        {
+          "explanation": "The new circular orbit's speed is lower, though an orbit-changing manoeuvre may require acceleration at an earlier point.",
+          "equation": null
+        }
+      ],
+      "answer": "New field = 4/9 of original; new circular speed = 0.816 of original.",
+      "check": "Do not confuse the final circular orbit with an instantaneous transfer manoeuvre."
+    },
+    {
+      "type": "Rearranging",
+      "title": "Determine speed from time-dilation observation",
+      "question": "A certain process has proper interval 40.0 ns; lab observers measure 100 ns between the same events. Find speed.",
+      "steps": [
+        {
+          "explanation": "Find gamma by taking the ratio of laboratory to proper interval.",
+          "equation": "γ = 100 / 40.0 = 2.50"
+        },
+        {
+          "explanation": "Rearrange the Lorentz factor.",
+          "equation": "v/c = √(1 − 1/γ²) = √(1 − 1/2.50²) = 0.916515"
+        },
+        {
+          "explanation": "Convert to SI speed if required.",
+          "equation": "v = 0.916515 × 3.00 × 10⁸ = 2.75 × 10⁸ m/s"
+        }
+      ],
+      "answer": "0.917c, or 2.75×10⁸ m/s.",
+      "check": "Gamma must be at least one and material speed below c."
+    },
+    {
+      "type": "Data interpretation and explanation",
+      "title": "Interpret model comparisons for a decay experiment",
+      "question": "A simplified experiment detects 520 muons at a lower station. Predictions: no time dilation 75±8; time dilation 505±25. Measurement 520±23. Which model is better supported?",
+      "steps": [
+        {
+          "explanation": "Compare observed interval with each predicted interval. Observed range 497–543; no-dilation range 67–83; time-dilation range 480–530.",
+          "equation": null
+        },
+        {
+          "explanation": "The observed range overlaps the relativistic prediction, but is far above the no-dilation prediction.",
+          "equation": null
+        },
+        {
+          "explanation": "State a qualified conclusion: this dataset supports relativistic time dilation in the supplied model. The uncertainties and assumptions about energy distribution, detectors and other losses still matter.",
+          "equation": null
+        }
+      ],
+      "answer": "The time-dilation model better agrees with the data; it is supported, not proven in isolation.",
+      "check": "A single comparison does not establish all model assumptions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Use orbit observations to infer planet properties",
+      "question": "A satellite completes a circular orbit of radius 1.20×10⁷ m in 4.00 h. G=6.67×10⁻¹¹ N m²/kg².",
+      "steps": [
+        {
+          "explanation": "(a) Convert the period into seconds.",
+          "equation": "T = 4.00 × 3600 = 14400 s"
+        },
+        {
+          "explanation": "Use circumference divided by time.",
+          "equation": "v = 2π × 1.20 × 10⁷ / 14400 = 5235.99 m/s"
+        },
+        {
+          "explanation": "Calculate centripetal acceleration.",
+          "equation": "a = v² / r = (5235.99)² / (1.20 × 10⁷) = 2.28463 m/s²"
+        },
+        {
+          "explanation": "(b) Gravity supplies acceleration. Solve a=GM/r² for M.",
+          "equation": "M = ar² / G = 2.28463 × (1.20 × 10⁷)² / (6.67 × 10⁻¹¹) = 4.932 × 10²⁴ kg"
+        },
+        {
+          "explanation": "(c) The same central mass implies T proportional to r to the power 3/2.",
+          "equation": "T_new = 4.00 × 2√2 = 11.3 h"
+        }
+      ],
+      "answer": "v=5.24 km/s; a=2.28 m/s² inward; M=4.93×10²⁴ kg; new T=11.3 h.",
+      "check": "A higher circular orbit has a longer period.",
+      "parts": [
+        {
+          "prompt": "Find speed and centripetal acceleration.",
+          "marks": 4
+        },
+        {
+          "prompt": "Determine central planet mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Another circular satellite orbits at twice this radius. Determine its orbital period.",
+          "marks": 2
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One time conversion; one speed; one acceleration method; one acceleration."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One gravitational equality; one rearrangement; one mass."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "One power relation; one value."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Relativistic transit and frame comparison",
+      "question": "An experimental spacecraft crosses two fixed stations separated by 2.40×10³ m in the Earth frame. Its constant speed is 0.600c. c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Earth distance and speed are in the same frame.",
+          "equation": "Δt = 2400 / (0.600 × 3.00 × 10⁸) = 13.3333 μs"
+        },
+        {
+          "explanation": "(b) Find gamma and divide the Earth interval.",
+          "equation": "γ = 1 / √(1 − 0.600²) = 1.25; Δτ = 13.3333 / 1.25 = 10.6667 μs"
+        },
+        {
+          "explanation": "(c) Contract the separation of stations in the spacecraft frame.",
+          "equation": "L = 2400 / 1.25 = 1920 m"
+        },
+        {
+          "explanation": "The stations move at 0.600c relative to the craft.",
+          "equation": "Δτ = 1920 / (1.80 × 10⁸) = 10.6667 μs"
+        },
+        {
+          "explanation": "(d) Stations are at rest on Earth, so their spacing there is proper length. The two passage events occur at one position in the spacecraft frame, so spacecraft time is proper.",
+          "equation": null
+        }
+      ],
+      "answer": "Earth 13.3 μs; γ=1.25; proper time 10.7 μs; contracted station spacing 1.92 km.",
+      "check": "The two independent calculations of proper time agree.",
+      "parts": [
+        {
+          "prompt": "Calculate the Earth-frame travel time.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine Lorentz factor and proper travel time.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find station spacing in the spacecraft frame and use it to verify the proper time.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the station spacing and travel time have different proper frames.",
+          "marks": 2
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "One speed/unit conversion and equation; one value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One gamma; one proper-time equation; one value."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One contraction result; one d/v calculation; one consistency statement."
+        },
+        {
+          "part": "d",
+          "marks": 2,
+          "criteria": "One stations rest-frame point; one spacecraft clock point."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Analyse gravity and clock timing on a planet",
+      "question": "A planet has mass 4.80×10²⁴ kg. A circular satellite at radius 9.00×10⁶ m has supplied gravitational clock contribution +22.0 μs/day and kinematic contribution −5.50 μs/day. G=6.67×10⁻¹¹ N m²/kg², c=3.00×10⁸ m/s.",
+      "steps": [
+        {
+          "explanation": "(a) Apply spherical gravity model.",
+          "equation": "g = (6.67 × 10⁻¹¹ × 4.80 × 10²⁴) / (9.00 × 10⁶)² = 3.95259 m/s²"
+        },
+        {
+          "explanation": "Gravity supplies centripetal acceleration.",
+          "equation": "v = √(gr) = √(3.95259 × 9.00 × 10⁶) = 5964.34 m/s"
+        },
+        {
+          "explanation": "(b) Add signed clock contributions.",
+          "equation": "Δt_day = 22.0 − 5.50 = +16.5 μs/day; Δt = 2 × 16.5 = +33.0 μs"
+        },
+        {
+          "explanation": "(c) Convert offset to an equivalent range.",
+          "equation": "|Δr| = 3.00 × 10⁸ × 33.0 × 10⁻⁶ = 9.90 × 10³ m"
+        },
+        {
+          "explanation": "Higher gravitational potential tends to make clock faster than a lower reference clock; relative motion makes the kinematic rate contribution negative.",
+          "equation": null
+        }
+      ],
+      "answer": "g=3.95 m/s² inward; v=5.96 km/s; net +33.0 μs; equivalent range 9.90 km.",
+      "check": "The supplied clock contributions are used as given, not derived from the Newtonian orbital model.",
+      "parts": [
+        {
+          "prompt": "Calculate satellite gravitational acceleration and orbital speed.",
+          "marks": 4
+        },
+        {
+          "prompt": "Determine net clock offset after two days.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate equivalent one-way signal distance offset and explain why these clock effects have different signs.",
+          "marks": 3
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "One field formula and value; one speed method and value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "One signed addition; one daily offset; one two-day result."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "One range offset with units; one gravitational explanation; one kinematic explanation."
+        }
+      ]
+    }
+  ],
+  "Physics ATAR|12|y12-t2-w04-l4": [
+    {
+      "type": "Assessment preparation",
+      "title": "Prepare for Test 2 without accessing test answers",
+      "question": "Use this preparation checklist before the supervised Gravity and Relativity test. No actual test questions or marking key are provided here.",
+      "steps": [
+        {
+          "explanation": "Recall the definitions of gravitational field strength, gravitational force, orbital radius, proper time, proper length and inertial frame. Practise identifying which frame and which separation a question describes.",
+          "equation": null
+        },
+        {
+          "explanation": "Practise rearranging gravitational field, circular-orbit and Lorentz-factor relations. Check units, especially km to m, hours to seconds and μs to seconds.",
+          "equation": null
+        },
+        {
+          "explanation": "In a written explanation, state the physical principle, apply it to the situation and state the resulting observation. Explain clock rates and endpoint measurements with frame labels.",
+          "equation": null
+        },
+        {
+          "explanation": "Use original independent fully worked exam-style questions in the preceding three lesson collections for self-study. Attempt them unaided first, then review working and marking criteria. Follow your teacher's assessment conditions during the actual test.",
+          "equation": null
+        }
+      ],
+      "answer": "Ready when you can solve unfamiliar data independently, show relevant equations and explain your result with frame-aware reasoning.",
+      "check": "During the supervised test use only permitted materials. This collection does not disclose assessed answers."
+    }
+  ]
+}
