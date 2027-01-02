@@ -1,0 +1,1094 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w03-l1": [
+    {
+      "type": "Balance reaction",
+      "title": "Aluminium oxide",
+      "question": "Balance Al + O₂ → Al₂O₃.",
+      "steps": [
+        {
+          "explanation": "LCM oxygen atoms 2 and 3 is 6. Use 3 O₂ and 2 Al₂O₃; gives 4 Al atoms."
+        }
+      ],
+      "answer": "4Al + 3O₂ → 2Al₂O₃.",
+      "check": "Atoms on each side: Al 4, O 6."
+    },
+    {
+      "type": "Mass-to-mass",
+      "title": "Magnesium oxide",
+      "question": "3.00 g Mg burns completely; Mg=24.31, MgO=40.31 g mol⁻¹. Find product mass.",
+      "steps": [
+        {
+          "explanation": "Balanced equation.",
+          "equation": "2Mg+O_2→2MgO"
+        },
+        {
+          "explanation": "Convert Mg mass to moles; coefficient ratio 1:1.",
+          "equation": "n_Mg=3.00 / 24.31=0.123406; n_MgO=n_Mg"
+        },
+        {
+          "explanation": "Convert product moles to mass.",
+          "equation": "m=0.123406×40.31=4.9745 g"
+        }
+      ],
+      "answer": "4.97 g MgO.",
+      "check": "Product mass greater than Mg because oxygen added.",
+      "solutionDiagrams": [
+        {
+          "title": "Mass-to-mass pathway",
+          "alt": "Four labelled boxes connected by arrows: reactant mass, reactant moles, product moles, product mass.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                10,
+                85
+              ],
+              "size": [
+                115,
+                80
+              ],
+              "c": "field",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                140,
+                85
+              ],
+              "size": [
+                115,
+                80
+              ],
+              "c": "field",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                270,
+                85
+              ],
+              "size": [
+                115,
+                80
+              ],
+              "c": "field",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                400,
+                85
+              ],
+              "size": [
+                110,
+                80
+              ],
+              "c": "field",
+              "fill": "paper"
+            },
+            {
+              "t": "text",
+              "at": [
+                67,
+                111
+              ],
+              "text": "reactant",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                67,
+                137
+              ],
+              "text": "mass (g)",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                197,
+                111
+              ],
+              "text": "reactant",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                197,
+                137
+              ],
+              "text": "amount (mol)",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                327,
+                111
+              ],
+              "text": "product",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                327,
+                137
+              ],
+              "text": "amount (mol)",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                455,
+                111
+              ],
+              "text": "product",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                455,
+                137
+              ],
+              "text": "mass (g)",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                125,
+                125
+              ],
+              "b": [
+                140,
+                125
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                255,
+                125
+              ],
+              "b": [
+                270,
+                125
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                385,
+                125
+              ],
+              "b": [
+                400,
+                125
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                130,
+                185
+              ],
+              "text": "÷ M",
+              "c": "dimension",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                185
+              ],
+              "text": "mole ratio",
+              "c": "dimension",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                185
+              ],
+              "text": "× M",
+              "c": "dimension",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Reverse mass calculation",
+      "title": "Calcium carbonate decomposition",
+      "question": "Find starting CaCO₃ to make 2.80 g CaO; M(CaO)=56.08, M(CaCO₃)=100.09.",
+      "steps": [
+        {
+          "explanation": "Balanced reaction.",
+          "equation": "CaCO_3→CaO+CO_2"
+        },
+        {
+          "explanation": "Find CaO moles; 1:1 ratio.",
+          "equation": "n=2.80 / 56.08=0.0499287"
+        },
+        {
+          "explanation": "Find starting mass.",
+          "equation": "m=0.0499287×100.09=4.9974"
+        }
+      ],
+      "answer": "5.00 g CaCO₃.",
+      "check": "Initial mass greater because CO₂ released."
+    },
+    {
+      "type": "Read nonunity ratio",
+      "title": "Hydrogen formation",
+      "question": "0.300 mol Al reacts with excess acid: 2Al + 6H⁺ → 2Al³⁺ + 3H₂. Find H₂ moles.",
+      "steps": [
+        {
+          "explanation": "Use ratio of coefficients, 3/2.",
+          "equation": "n_H2=0.300×(3 / 2)=0.450"
+        }
+      ],
+      "answer": "0.450 mol H₂.",
+      "check": "Coefficients are mole ratios, not mass ratios."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Iron oxide reduction",
+      "question": "Fe₂O₃ + 3CO → 2Fe + 3CO₂. Use M(Fe₂O₃)=159.70, M(Fe)=55.85.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate moles in 15.97 g Fe₂O₃.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find theoretical mass of iron with excess CO.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert.",
+          "equation": "n=15.97 / 159.70=0.1000"
+        },
+        {
+          "explanation": "(b) Use ratio 2 Fe / 1 Fe₂O₃.",
+          "equation": "n_Fe=0.1000×2=0.2000"
+        },
+        {
+          "explanation": "Convert.",
+          "equation": "m=0.2000×55.85=11.17 g"
+        }
+      ],
+      "answer": "(a) 0.1000 mol. (b) 11.17 g.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 method; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 ratio; 1 moles; 1 mass."
+        }
+      ],
+      "check": "Theoretical yield assumes completion."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mass of required reactant",
+      "question": "2H₂ + O₂ → 2H₂O. How much oxygen is required to react completely with 5.00 g H₂? M(H₂)=2.016, M(O₂)=32.00.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find hydrogen amount.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine oxygen amount and mass.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide mass by M.",
+          "equation": "n_H2=5.00 / 2.016=2.48016"
+        },
+        {
+          "explanation": "(b) Coefficient ratio 1:2.",
+          "equation": "n_O2=2.48016 / 2=1.24008"
+        },
+        {
+          "explanation": "Convert to mass.",
+          "equation": "m_O2=1.24008×32.00=39.6825"
+        }
+      ],
+      "answer": "(a) 2.48 mol. (b) 1.24 mol and 39.7 g O₂.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 substitution; 1 moles."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 ratio; 1 amount; 1 mass."
+        }
+      ],
+      "check": "Mass not exactly same as hydrogen; O₂ molar mass differs."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w03-l2": [
+    {
+      "type": "Conservation",
+      "title": "Closed vessel mass",
+      "question": "12.0 g of reactants react in sealed container. What total mass of products plus excess reactants remains?",
+      "steps": [
+        {
+          "explanation": "Chemical reactions rearrange atoms without changing their number."
+        },
+        {
+          "explanation": "No material crosses closed system boundary."
+        }
+      ],
+      "answer": "12.0 g total.",
+      "check": "Mass of products alone may be lower if excess remains."
+    },
+    {
+      "type": "Gas loss",
+      "title": "Carbonate reaction",
+      "question": "A beaker and reactants weigh 145.20 g before reaction, 143.44 g afterwards. Estimate escaped gas mass, assuming no other loss.",
+      "steps": [
+        {
+          "explanation": "Subtract final from initial.",
+          "equation": "m_gas=145.20−143.44=1.76 g"
+        }
+      ],
+      "answer": "1.76 g gas.",
+      "check": "Open system loses matter, not conservation failure."
+    },
+    {
+      "type": "Significant figures",
+      "title": "Mole calculation",
+      "question": "Calculate n for 2.50 g NaCl, M=58.44 g mol⁻¹.",
+      "steps": [
+        {
+          "explanation": "Calculate without premature rounding.",
+          "equation": "n=2.50 / 58.44=0.0427789"
+        },
+        {
+          "explanation": "Input mass has 3 significant figures."
+        }
+      ],
+      "answer": "0.0428 mol.",
+      "check": "Retain guard digits until final result."
+    },
+    {
+      "type": "Reasonableness",
+      "title": "Product heavier than metal",
+      "question": "Why can MgO mass exceed starting Mg mass?",
+      "steps": [
+        {
+          "explanation": "Oxygen from surroundings joins Mg in the compound; weighing only metal initially excludes atmospheric oxygen."
+        },
+        {
+          "explanation": "System mass conserved if consumed oxygen included."
+        }
+      ],
+      "answer": "Product contains added oxygen.",
+      "check": "No atoms created."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Carbonate stoichiometry",
+      "question": "CaCO₃ → CaO + CO₂. A 10.00 g pure sample gives 5.61 g CaO after complete decomposition; assume only CO₂ lost.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate mass of released CO₂.",
+          "marks": 2
+        },
+        {
+          "prompt": "Use M(CaCO₃)=100.09 and M(CO₂)=44.01 to estimate theoretical CO₂ mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Compare actual and theoretical.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Conservation: difference between initial and solid product masses.",
+          "equation": "m_CO2=10.00−5.61=4.39 g"
+        },
+        {
+          "explanation": "(b) Convert calcium carbonate then 1:1.",
+          "equation": "n=10.00 / 100.09=0.099910"
+        },
+        {
+          "explanation": "Convert gas to mass.",
+          "equation": "m=0.099910×44.01=4.3970 g"
+        },
+        {
+          "explanation": "(c) Difference 0.007 g, very close relative to measurement precision."
+        }
+      ],
+      "answer": "(a) 4.39 g. (b) 4.397 g (about 4.40 g). (c) Close agreement.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 difference; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 amount; 1 ratio; 1 theoretical mass."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 comparison."
+        }
+      ],
+      "check": "Do not assume all deviations are chemical loss."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Open-system evidence",
+      "question": "A 4.00 g magnesium sample is burned and collected oxide mass is 6.58 g.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate experimental oxygen mass gained.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate expected MgO mass using Mg=24.31, MgO=40.31.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest one cause of a lower recovered mass.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract initial metal mass.",
+          "equation": "m_O=6.58−4.00=2.58 g"
+        },
+        {
+          "explanation": "(b) Convert Mg to amount, Mg:MgO=1:1.",
+          "equation": "n_Mg=4.00 / 24.31=0.16454"
+        },
+        {
+          "explanation": "Calculate MgO mass.",
+          "equation": "m=0.16454×40.31=6.633"
+        },
+        {
+          "explanation": "(c) Product may escape as fine powder or oxidation may be incomplete."
+        }
+      ],
+      "answer": "(a) 2.58 g. (b) 6.63 g. (c) Product loss or incomplete reaction.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 subtraction; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 amount; 1 ratio; 1 mass."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 valid cause."
+        }
+      ],
+      "check": "Product mass greater than metal is consistent with oxygen uptake."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w03-l3": [
+    {
+      "type": "Nonunity stoichiometry",
+      "title": "Aluminium reacts with oxygen",
+      "question": "Calculate moles O₂ required for 0.240 mol Al.",
+      "steps": [
+        {
+          "explanation": "Balance equation.",
+          "equation": "4Al+3O_2→2Al_2O_3"
+        },
+        {
+          "explanation": "Apply coefficient ratio.",
+          "equation": "n_O2=0.240×(3 / 4)=0.180"
+        }
+      ],
+      "answer": "0.180 mol O₂.",
+      "check": "Three O₂ per four Al."
+    },
+    {
+      "type": "Mass and ratio",
+      "title": "Ammonia synthesis",
+      "question": "N₂ +3H₂→2NH₃. With 7.00 g N₂ and excess H₂, find ammonia mass. M(N₂)=28.02; M(NH₃)=17.03.",
+      "steps": [
+        {
+          "explanation": "Convert N₂ mass.",
+          "equation": "n=7.00 / 28.02=0.24982"
+        },
+        {
+          "explanation": "Use coefficient 2:1.",
+          "equation": "n_NH3=2×0.24982=0.49964"
+        },
+        {
+          "explanation": "Convert to mass.",
+          "equation": "m=0.49964×17.03=8.509"
+        }
+      ],
+      "answer": "8.51 g theoretical NH₃.",
+      "check": "Actual equilibrium yield may be lower."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Unbalanced equation",
+      "question": "Why is using H₂+O₂→H₂O to predict required oxygen wrong?",
+      "steps": [
+        {
+          "explanation": "Hydrogen balances but oxygen does not. Correct coefficients are 2:1:2."
+        },
+        {
+          "explanation": "Using unbalanced 1:1 ratio overestimates oxygen by factor two."
+        }
+      ],
+      "answer": "2H₂+O₂→2H₂O.",
+      "check": "Check elemental atom counts first."
+    },
+    {
+      "type": "Assumption",
+      "title": "Excess second reagent",
+      "question": "A calculation uses 0.25 mol Mg to predict H₂ in acid. What must be true?",
+      "steps": [
+        {
+          "explanation": "Mg+2H⁺→Mg²⁺+H₂. Acid must provide at least 0.50 mol H⁺."
+        },
+        {
+          "explanation": "If not, acid limits reaction extent and target yield is smaller."
+        }
+      ],
+      "answer": "Sufficient acid and assumed completion.",
+      "check": "Specify excess reagent."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Aluminium oxide synthesis",
+      "question": "4Al + 3O₂ → 2Al₂O₃. M(Al)=26.98; M(Al₂O₃)=101.96. 5.40 g Al is fully consumed.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate oxygen amount needed.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate Al₂O₃ mass.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert Al mass.",
+          "equation": "n_Al=5.40 / 26.98=0.20015"
+        },
+        {
+          "explanation": "Apply 3/4 ratio.",
+          "equation": "n_O2=0.20015×0.75=0.15011"
+        },
+        {
+          "explanation": "(b) Use coefficient ratio 2/4.",
+          "equation": "n_product=0.20015×0.5=0.100075"
+        },
+        {
+          "explanation": "Multiply by M.",
+          "equation": "m=0.100075×101.96=10.204"
+        }
+      ],
+      "answer": "(a) 0.150 mol. (b) 10.2 g.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 moles Al; 1 ratio; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 ratio; 1 amount; 1 mass."
+        }
+      ],
+      "check": "Mass gained is oxygen."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Find required reagent",
+      "question": "2Na + Cl₂ → 2NaCl. Need theoretical 11.688 g NaCl. M(NaCl)=58.44, M(Na)=22.99, M(Cl₂)=70.90.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find required amount and mass Na.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find chlorine mass.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert product.",
+          "equation": "n_NaCl=11.688 / 58.44=0.2000"
+        },
+        {
+          "explanation": "Ratio Na:NaCl 1:1; calculate Na mass.",
+          "equation": "m_Na=0.2000×22.99=4.598 g"
+        },
+        {
+          "explanation": "(b) Ratio Cl₂:NaCl 1:2.",
+          "equation": "n_Cl2=0.2000 / 2=0.1000"
+        },
+        {
+          "explanation": "Convert to mass.",
+          "equation": "m_Cl2=0.1000×70.90=7.090 g"
+        }
+      ],
+      "answer": "(a) 0.2000 mol; 4.598 g Na. (b) 7.090 g Cl₂.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 product moles; 1 ratio; 1 mass."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 ratio; 1 moles; 1 mass."
+        }
+      ],
+      "check": "4.598+7.090=11.688 g, ignoring rounding."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w03-l4": [
+    {
+      "type": "Limiting reagent from moles",
+      "title": "Hydrogen and oxygen",
+      "question": "2H₂+O₂→2H₂O. 0.60 mol H₂ and 0.40 mol O₂. Identify limiting reagent.",
+      "steps": [
+        {
+          "explanation": "Compare n divided by coefficient.",
+          "equation": "H_2:0.60 / 2=0.30; O_2:0.40 / 1=0.40"
+        },
+        {
+          "explanation": "Smaller reaction extent is 0.30."
+        }
+      ],
+      "answer": "H₂ limiting.",
+      "check": "Raw smaller amount O₂ is not necessarily limiting."
+    },
+    {
+      "type": "Find excess",
+      "title": "Water reaction",
+      "question": "For 0.60 mol H₂ and 0.40 mol O₂ find oxygen remaining.",
+      "steps": [
+        {
+          "explanation": "H₂ limits at extent 0.30 mol reaction. O₂ used=1×0.30 mol."
+        },
+        {
+          "explanation": "Subtract.",
+          "equation": "n_left=0.40−0.30=0.10 mol"
+        }
+      ],
+      "answer": "0.10 mol O₂.",
+      "check": "Remaining amount nonnegative."
+    },
+    {
+      "type": "Limiting from masses",
+      "title": "Magnesium and oxygen",
+      "question": "2Mg+O₂→2MgO. 4.86 g Mg and 1.60 g O₂. M(Mg)=24.31, M(O₂)=32.00.",
+      "steps": [
+        {
+          "explanation": "Convert each.",
+          "equation": "n_Mg=4.86 / 24.31=0.19992; n_O2=1.60 / 32.00=0.0500"
+        },
+        {
+          "explanation": "Divide by coefficients.",
+          "equation": "Mg:0.19992 / 2=0.09996; O_2:0.0500 / 1=0.0500"
+        }
+      ],
+      "answer": "O₂ limiting.",
+      "check": "O₂ is limiting based on extent, not smaller mass."
+    },
+    {
+      "type": "Product from limiting reactant",
+      "title": "Ammonia",
+      "question": "N₂+3H₂→2NH₃. 0.100 mol N₂ and 0.200 mol H₂. Find theoretical NH₃.",
+      "steps": [
+        {
+          "explanation": "Compare extent 0.100 and 0.200/3=0.066667. H₂ limits."
+        },
+        {
+          "explanation": "Apply product coefficient.",
+          "equation": "n_NH3=2×0.066667=0.1333"
+        }
+      ],
+      "answer": "0.133 mol NH₃.",
+      "check": "Actual equilibrium reaction may not go to completion."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Iron and sulfur",
+      "question": "Fe + S → FeS. 5.585 g Fe and 2.405 g S. M(Fe)=55.85, M(S)=32.06, M(FeS)=87.91.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Identify limiting reactant.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate theoretical FeS mass and iron left.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert each mass to moles.",
+          "equation": "n_Fe=5.585 / 55.85=0.1000; n_S=2.405 / 32.06=0.07502"
+        },
+        {
+          "explanation": "Both coefficients 1; sulfur smaller."
+        },
+        {
+          "explanation": "(b) FeS formed equals sulfur amount.",
+          "equation": "m_FeS=0.07502×87.91=6.595"
+        },
+        {
+          "explanation": "Remaining Fe.",
+          "equation": "m_Feleft=(0.1000−0.07502)×55.85=1.395"
+        }
+      ],
+      "answer": "(a) S limiting. (b) 6.595 g FeS; 1.395 g Fe left.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each amount; 1 identification."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 product ratio; 1 product mass; 1 remaining amount; 1 remaining mass."
+        }
+      ],
+      "check": "Check total ≈7.990 g."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Excess and extent",
+      "question": "2Al + 3Cl₂ → 2AlCl₃. Initial 0.300 mol Al and 0.300 mol Cl₂.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify limiting reagent using extent.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find product moles and unreacted aluminium.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide each by coefficient.",
+          "equation": "Al:0.300 / 2=0.150; Cl_2:0.300 / 3=0.100"
+        },
+        {
+          "explanation": "(b) Extent 0.100, product coefficient 2.",
+          "equation": "n_AlCl3=2×0.100=0.200"
+        },
+        {
+          "explanation": "Al consumed is 0.200.",
+          "equation": "n_Al,left=0.300−0.200=0.100"
+        }
+      ],
+      "answer": "(a) Cl₂ limiting. (b) 0.200 mol AlCl₃ and 0.100 mol Al remaining.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each extent; 1 choice."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 product ratio; 1 product; 1 excess remaining."
+        }
+      ],
+      "check": "Limiting reactant fully consumed in theoretical model.",
+      "questionDiagram": {
+        "title": "Mass-to-mass pathway",
+        "alt": "Four labelled boxes connected by arrows: reactant mass, reactant moles, product moles, product mass.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "rect",
+            "at": [
+              10,
+              85
+            ],
+            "size": [
+              115,
+              80
+            ],
+            "c": "field",
+            "fill": "paper"
+          },
+          {
+            "t": "rect",
+            "at": [
+              140,
+              85
+            ],
+            "size": [
+              115,
+              80
+            ],
+            "c": "field",
+            "fill": "paper"
+          },
+          {
+            "t": "rect",
+            "at": [
+              270,
+              85
+            ],
+            "size": [
+              115,
+              80
+            ],
+            "c": "field",
+            "fill": "paper"
+          },
+          {
+            "t": "rect",
+            "at": [
+              400,
+              85
+            ],
+            "size": [
+              110,
+              80
+            ],
+            "c": "field",
+            "fill": "paper"
+          },
+          {
+            "t": "text",
+            "at": [
+              67,
+              111
+            ],
+            "text": "reactant",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              67,
+              137
+            ],
+            "text": "mass (g)",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              197,
+              111
+            ],
+            "text": "reactant",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              197,
+              137
+            ],
+            "text": "amount (mol)",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              327,
+              111
+            ],
+            "text": "product",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              327,
+              137
+            ],
+            "text": "amount (mol)",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              455,
+              111
+            ],
+            "text": "product",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              455,
+              137
+            ],
+            "text": "mass (g)",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              125,
+              125
+            ],
+            "b": [
+              140,
+              125
+            ],
+            "c": "field"
+          },
+          {
+            "t": "arrow",
+            "a": [
+              255,
+              125
+            ],
+            "b": [
+              270,
+              125
+            ],
+            "c": "field"
+          },
+          {
+            "t": "arrow",
+            "a": [
+              385,
+              125
+            ],
+            "b": [
+              400,
+              125
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              130,
+              185
+            ],
+            "text": "÷ M",
+            "c": "dimension",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              260,
+              185
+            ],
+            "text": "mole ratio",
+            "c": "dimension",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              390,
+              185
+            ],
+            "text": "× M",
+            "c": "dimension",
+            "align": "center",
+            "font": 14
+          }
+        ]
+      }
+    }
+  ]
+}
