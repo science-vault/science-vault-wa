@@ -68,6 +68,19 @@ function workedDiagram(spec,heading){
  fig.append(caption,canvas);if(spec.note){const desc=workedNode('p','',spec.note);Object.assign(desc.style,{margin:'8px 0 0',fontSize:'0.82rem',color:'#475569'});fig.append(desc)}
  return fig
 }
+function workedReferenceImage(spec){
+ if(!spec||typeof spec.alt!=='string'||spec.alt.length<11||!spec.title||!spec.author||!spec.license)return null;
+ const safeUrl=(raw,image=false)=>{try{const url=new URL(raw);if(url.protocol!=='https:')return null;if(image&&!['upload.wikimedia.org','thumb.wikimedia.org','openstax.org','assets.openstax.org','cdn.openstax.org'].includes(url.hostname))return null;return url.href}catch(e){return null}};
+ const src=safeUrl(spec.src,true),source=safeUrl(spec.source),license=safeUrl(spec.licenseUrl);if(!src||!source||!license)return null;
+ const figure=workedNode('figure','lv-we-diagram lv-we-reference-image'),caption=workedNode('figcaption','',spec.title),img=workedNode('img'),credit=workedNode('p',''),sourceLink=workedNode('a','','Original source'),licenseLink=workedNode('a','',spec.license);
+ Object.assign(figure.style,{margin:'14px 0',padding:'12px',border:'1px solid #cbd5e1',borderRadius:'12px',background:'#fff',color:'#172554',maxWidth:'100%',boxSizing:'border-box'});
+ Object.assign(caption.style,{fontWeight:'700',fontSize:'0.95rem',marginBottom:'8px'});
+ img.alt=spec.alt;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';Object.assign(img.style,{display:'block',width:'100%',maxWidth:'720px',maxHeight:'680px',objectFit:'contain',height:'auto',margin:'0 auto'});
+ const fallback=workedNode('p','','Image unavailable here. Open the original source below.');fallback.hidden=true;img.addEventListener('error',()=>{img.hidden=true;img.style.display='none';fallback.hidden=false});
+ for(const [link,url] of [[sourceLink,source],[licenseLink,license]]){link.href=url;link.target='_blank';link.rel='noopener noreferrer'}
+ credit.append(document.createTextNode(spec.author+' · '),sourceLink,document.createTextNode(' · '),licenseLink);if(spec.note)credit.append(document.createTextNode(' · '+spec.note));Object.assign(credit.style,{fontSize:'0.82rem',margin:'8px 0 0',color:'#475569'});
+ figure.append(caption,img,fallback,credit);img.src=src;return figure
+}
 async function workedDiagramOverlay(key,items){
  try{
   const manifest=await workedFile('diagram-index.json'),file=manifest[key];
@@ -106,7 +119,17 @@ function makeWorkedPanel({course,year,id,title,assessment,original}){
    for(const step of item.steps||[]){const li=workedNode('li'),explanation=workedNode('p','',step.explanation);li.append(explanation);if(step.equation)li.append(workedEquation(step.equation));const stepDiagram=workedDiagram(step.diagram,step.diagram?.title||'Solution diagram');if(stepDiagram)li.append(stepDiagram);steps.append(li)}
    const final=workedNode('div','lv-we-answer');final.append(workedNode('strong','','Final answer'),workedNode('p','',item.answer));
    const check=workedNode('div','lv-we-check');check.append(workedNode('strong','','Check your understanding / avoid this error'),workedNode('p','',item.check));
-   detail.append(sum);for(const spec of item.solutionDiagrams||[]){const diagram=workedDiagram(spec,spec.title||'Solution diagram');if(diagram)detail.append(diagram)}detail.append(steps,final,check);article.append(type,name,question);const questionDiagram=workedDiagram(item.questionDiagram,'Question diagram');if(questionDiagram)article.append(questionDiagram);
+   detail.append(sum);
+   if(course==='Human Biology ATAR'&&item.type==='Exam-style question'&&Array.isArray(item.parts)){
+    const technique=workedNode('section','lv-we-existing lv-we-marking'),heading=workedNode('h4','','How to earn the marks'),ul=workedNode('ul');
+    for(const [j,part] of item.parts.entries()){
+     const command=(part.prompt||'').match(/^\s*(identify|name|state|give|list|outline|describe|explain|compare|contrast|calculate|determine|interpret|analyse|analyze|evaluate|justify|predict|suggest|distinguish|discuss|label|draw)/i)?.[1]?.toLowerCase();
+     const instructions={identify:'Name the exact requested structure, process or result.',name:'Use the specific biological term.',state:'Give the requested fact directly.',give:'Provide the requested number of valid points.',list:'Give separate relevant points.',outline:'Give the main steps or features in order.',describe:'State the observed features or sequence; use directional change and data where supplied.',explain:'Link cause, biological mechanism and consequence explicitly.',compare:'Give matched similarities/differences for both items, not separate unrelated descriptions.',contrast:'Use paired differences addressing the same feature.',calculate:'Show the equation or relationship, substitution and result with units.',determine:'Use the information supplied; show reasoning or calculation.',interpret:'Use specific evidence and state the biological implication.',analyse:'Identify the pattern, cite data and explain what it supports.',analyze:'Identify the pattern, cite data and explain what it supports.',evaluate:'Make a supported judgement using evidence and a specific limitation.',justify:'State the decision and link it to evidence or mechanism.',predict:'Give the direction or expected outcome and explain why if requested.',suggest:'Propose an appropriate mechanism, improvement or method linked to the scenario.',distinguish:'State the defining difference between both terms.',discuss:'Develop relevant evidence and reasoning on the requested issue.',label:'Use clear biological labels and point to the intended structure.',draw:'Construct the requested model with accurate structures, labels and arrows.'};
+     const hint=item.examTechnique?.[j]||instructions[command]||'Address every element of the prompt using the relevant biological terms and evidence.';
+     ul.append(workedNode('li','','('+String.fromCharCode(97+j)+') '+part.marks+(part.marks===1?' mark: ':' marks: ')+hint))
+    }technique.append(heading,ul);detail.append(technique)
+   }
+   for(const spec of item.solutionDiagrams||[]){const diagram=workedDiagram(spec,spec.title||'Solution diagram');if(diagram)detail.append(diagram)}detail.append(steps,final,check);for(const spec of item.solutionImages||[]){const fig=workedReferenceImage(spec);if(fig)detail.append(fig)}article.append(type,name,question);const questionDiagram=workedDiagram(item.questionDiagram,'Question diagram');if(questionDiagram)article.append(questionDiagram);for(const spec of item.questionImages||[]){const fig=workedReferenceImage(spec);if(fig)article.append(fig)}
    if(Number.isInteger(item.marks)&&item.marks>0&&Array.isArray(item.parts)&&item.parts.length){
     type.textContent=item.type+' · '+item.marks+' marks';
     const parts=workedNode('ol','lv-we-parts');parts.setAttribute('type','a');

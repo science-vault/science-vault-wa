@@ -268,6 +268,18 @@
             }
           ]
         }
+      ],
+      "solutionImages": [
+        {
+          "title": "Thermoregulatory responses",
+          "alt": "Diagram of physiological heat-loss and heat-conservation responses.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/515_Thermoregulation.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:515_Thermoregulation.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
       ]
     },
     {
@@ -578,6 +590,469 @@
         }
       ],
       "check": "Negative does not mean harmful; the term describes direction."
+    },
+    {
+      "type": "Evaluate an explanation",
+      "title": "Temperature model critique",
+      "question": "A student explains homeostasis: 'The body notices heat and keeps temperature constant by sweating.' Identify three weaknesses and produce a precise answer.",
+      "steps": [
+        {
+          "explanation": "Name the controlled variable and the starting direction: core temperature rises."
+        },
+        {
+          "explanation": "Name the receptor and control centre: thermoreceptors detect the disturbance; hypothalamus coordinates responses."
+        },
+        {
+          "explanation": "Name the effector and mechanism: sweat glands produce sweat; evaporation increases heat loss and lowers temperature towards the regulated range. As the deviation falls, the drive decreases."
+        }
+      ],
+      "answer": "When core temperature rises, thermoreceptors detect the change and the hypothalamus stimulates sweating. Evaporation increases heat loss, opposing the rise; as temperature returns towards its regulated range, sweating drive decreases.",
+      "check": "Avoid vague 'body notices'; include detector, coordinator, mechanism and feedback.",
+      "solutionImages": [
+        {
+          "title": "Negative feedback loop",
+          "alt": "Illustrated endocrine negative-feedback mechanism.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/cf/1805_Negative_Feedback_Loop.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1805_Negative_Feedback_Loop.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Compare heat transfer",
+      "title": "Evaporation versus secretion",
+      "question": "Two model subjects secrete equal sweat volumes; all sweat evaporates in A but little evaporates in B. Which has the stronger evaporative heat loss and why?",
+      "steps": [
+        {
+          "explanation": "Evaporation transfers heat energy from skin into the liquid that becomes vapour."
+        },
+        {
+          "explanation": "A loses more heat by evaporation because more secreted water changes phase; in B, retained liquid or drips contribute less evaporative cooling."
+        },
+        {
+          "explanation": "Other heat-transfer pathways may also differ, so the result is specifically about evaporative loss."
+        }
+      ],
+      "answer": "A has stronger evaporative heat loss.",
+      "check": "Do not equate sweat production with evaporation.",
+      "solutionDiagrams": [
+        {
+          "title": "Evaporation comparison",
+          "alt": "Equal sweat production but more vapour leaves surface A than surface B",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                125,
+                30
+              ],
+              "text": "A: substantial evaporation",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                30
+              ],
+              "text": "B: little evaporation",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "line",
+              "a": [
+                25,
+                165
+              ],
+              "b": [
+                235,
+                165
+              ],
+              "c": "dimension",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                285,
+                165
+              ],
+              "b": [
+                495,
+                165
+              ],
+              "c": "dimension",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                65,
+                142
+              ],
+              "r": 8,
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                115,
+                142
+              ],
+              "r": 8,
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                165,
+                142
+              ],
+              "r": 8,
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                325,
+                142
+              ],
+              "r": 8,
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                375,
+                142
+              ],
+              "r": 8,
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                425,
+                142
+              ],
+              "r": 8,
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                65,
+                130
+              ],
+              "b": [
+                65,
+                73
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                115,
+                130
+              ],
+              "b": [
+                115,
+                73
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                165,
+                130
+              ],
+              "b": [
+                165,
+                73
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                375,
+                130
+              ],
+              "b": [
+                375,
+                92
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "text",
+              "at": [
+                125,
+                193
+              ],
+              "text": "Skin surface",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                193
+              ],
+              "text": "Skin surface",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                125,
+                228
+              ],
+              "text": "More heat transferred",
+              "c": "motion",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                228
+              ],
+              "text": "Less evaporative loss",
+              "c": "force",
+              "align": "center",
+              "font": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Seven-mark integrated homeostasis response",
+      "question": "A runner's internal temperature rises above the usual range during exercise and recovers during rest in a cool environment.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Define homeostasis in this context.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the negative-feedback response following the rise.",
+          "marks": 5
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Homeostasis is dynamic regulation of the internal environment. Internal temperature is maintained within a workable range despite disturbances such as exercise."
+        },
+        {
+          "explanation": "(b) Thermoreceptors detect increased core temperature. The hypothalamus processes this input. It stimulates sweat glands and increases skin blood flow. Evaporation and heat transfer from the skin increase heat loss and core temperature falls. The reduced temperature deviation diminishes stimulation of heat-loss effectors."
+        }
+      ],
+      "answer": "(a) Maintenance of a relatively stable internal temperature within a regulated range despite change. (b) High temperature → detection → coordination → heat-loss responses → fall towards range with reduced drive.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 stable internal environment; 1 dynamic range despite disturbance."
+        },
+        {
+          "part": "b",
+          "marks": 5,
+          "criteria": "1 thermoreceptors; 1 hypothalamus; 1 effector response; 1 mechanism lowers temperature; 1 weakening stimulus."
+        }
+      ],
+      "check": "For five marks give a connected causal chain, not a list of organs."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reading and critiquing an evidence graph",
+      "question": "Fictional groups A and B have the same initial temperature of 37.8 °C after activity. At 10 min, A is 37.0 °C and B is 37.5 °C.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Describe the difference using numerical evidence.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest one physiological explanation and one alternative environmental explanation.",
+          "marks": 3
+        },
+        {
+          "prompt": "State a controlled variable needed to test the physiological explanation.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both groups fell. A fell 0.8 °C; B fell 0.3 °C. A therefore recovered by 0.5 °C more over the same interval."
+        },
+        {
+          "explanation": "(b) A may have had greater evaporative heat loss because more sweat evaporated. Lower humidity or greater air movement could improve evaporation without a difference in gland activity."
+        },
+        {
+          "explanation": "(c) Keep humidity, ambient temperature or airflow the same."
+        }
+      ],
+      "answer": "(a) A recovers more: 0.8 °C versus 0.3 °C, a 0.5 °C difference. (b) Greater evaporation, possibly due to physiological or environmental differences. (c) One valid environmental control.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 common trend; 1 both quantified changes; 1 compared difference."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 mechanism; 1 valid environmental variable; 1 link to evaporation."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 control."
+        }
+      ],
+      "check": "A descriptive answer cites values; an explanation links cause, mechanism and effect.",
+      "questionDiagram": {
+        "title": "Temperature decrease over 10 min",
+        "alt": "Bars show A: 0.8 Decrease (°C); B: 0.3 Decrease (°C)",
+        "w": 520,
+        "h": 260,
+        "note": "Bars are proportional to the stated data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              495,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              55,
+              34
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              130,
+              18
+            ],
+            "text": "Decrease (°C)",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "rect",
+            "at": [
+              143,
+              81
+            ],
+            "size": [
+              44,
+              124
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              165,
+              69
+            ],
+            "text": "0.8",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              165,
+              222
+            ],
+            "text": "A",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              363,
+              158.5
+            ],
+            "size": [
+              44,
+              46.5
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              146.5
+            ],
+            "text": "0.3",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              222
+            ],
+            "text": "B",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w01-l2": [
@@ -633,7 +1108,29 @@
         }
       ],
       "answer": "Thyroid, adrenals, pancreas (plus parathyroids on the thyroid's posterior surface).",
-      "check": "Distinguish secretion location from target location."
+      "check": "Distinguish secretion location from target location.",
+      "solutionImages": [
+        {
+          "title": "Anatomy of the endocrine system",
+          "alt": "Labelled endocrine organs in human anatomy.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/15/1801_The_Endocrine_System.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1801_The_Endocrine_System.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Parathyroid gland anatomy",
+          "alt": "Posterior thyroid surface and parathyroid gland positions.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/1814_The_Parathyroid_Glands.jpg/960px-1814_The_Parathyroid_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1814_The_Parathyroid_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     },
     {
       "type": "Correct a causal model",
@@ -1012,6 +1509,472 @@
           }
         ]
       }
+    },
+    {
+      "type": "Interpret anatomical relationships",
+      "title": "Thyroid versus parathyroid",
+      "question": "The thyroid is visible from anterior neck; tiny glands are on its posterior surface. Identify both, then explain why they cannot be treated as the same gland.",
+      "steps": [
+        {
+          "explanation": "The larger gland is thyroid and small posterior glands are parathyroids."
+        },
+        {
+          "explanation": "Thyroid follicular cells release thyroid hormones affecting metabolism; parathyroids release PTH affecting calcium balance."
+        },
+        {
+          "explanation": "Different cell populations, secretions and targets explain distinct functions despite shared location."
+        }
+      ],
+      "answer": "Thyroid and parathyroids are distinct endocrine glands.",
+      "check": "Do not call PTH a thyroid follicular hormone."
+    },
+    {
+      "type": "Construct feedback diagram",
+      "title": "Two disturbances, opposite outcomes",
+      "question": "Sketch a paired model showing what happens following increased and decreased internal temperature.",
+      "steps": [
+        {
+          "explanation": "For high temperature, start with a positive deviation and show receptors and hypothalamus activating heat loss."
+        },
+        {
+          "explanation": "For low temperature, start with a negative deviation and show receptors and hypothalamus promoting heat production/conservation."
+        },
+        {
+          "explanation": "Both arrows return temperature towards the range; show the response diminishing."
+        }
+      ],
+      "answer": "Two opposing corrective loops around a regulated range.",
+      "check": "Label direction on both pathways.",
+      "solutionDiagrams": [
+        {
+          "title": "Opposing thermoregulatory responses",
+          "alt": "Temperature above range promotes heat loss, below range promotes heat production and conservation",
+          "w": 520,
+          "h": 260,
+          "note": "Thermoreceptors detect each disturbance before hypothalamic coordination.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                20,
+                28
+              ],
+              "size": [
+                135,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                87.5,
+                47
+              ],
+              "text": "Temperature",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                87.5,
+                65
+              ],
+              "text": "above range",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                192,
+                28
+              ],
+              "size": [
+                135,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                259.5,
+                47
+              ],
+              "text": "Hypothalamus",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                259.5,
+                65
+              ],
+              "text": "coordinates",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                365,
+                28
+              ],
+              "size": [
+                135,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                432.5,
+                56
+              ],
+              "text": "Heat loss ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                155,
+                56
+              ],
+              "b": [
+                192,
+                56
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                327,
+                56
+              ],
+              "b": [
+                365,
+                56
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                433,
+                84
+              ],
+              "b": [
+                433,
+                113
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                177,
+                113
+              ],
+              "size": [
+                166,
+                39
+              ],
+              "c": "motion",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                132.5
+              ],
+              "text": "Regulated range",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                433,
+                113
+              ],
+              "b": [
+                343,
+                132
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "rect",
+              "at": [
+                20,
+                183
+              ],
+              "size": [
+                135,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                87.5,
+                202
+              ],
+              "text": "Temperature",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                87.5,
+                220
+              ],
+              "text": "below range",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                192,
+                183
+              ],
+              "size": [
+                135,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                259.5,
+                202
+              ],
+              "text": "Hypothalamus",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                259.5,
+                220
+              ],
+              "text": "coordinates",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                365,
+                183
+              ],
+              "size": [
+                135,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                432.5,
+                202
+              ],
+              "text": "Heat loss ↓",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                432.5,
+                220
+              ],
+              "text": "heat production ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                155,
+                211
+              ],
+              "b": [
+                192,
+                211
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                327,
+                211
+              ],
+              "b": [
+                365,
+                211
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                433,
+                183
+              ],
+              "b": [
+                433,
+                151
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                433,
+                151
+              ],
+              "b": [
+                343,
+                132
+              ],
+              "c": "motion"
+            }
+          ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Thermoregulatory responses",
+          "alt": "Diagram of physiological heat-loss and heat-conservation responses.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d5/515_Thermoregulation.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:515_Thermoregulation.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Label and explain an endocrine organ",
+      "question": "Study the labelled locations in this fictional anatomical model: X anterior neck; Y adrenal region above kidneys; Z posterior neck surface of X.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Identify X, Y and Z.",
+          "marks": 3
+        },
+        {
+          "prompt": "Give one hormone from each and explain one target effect.",
+          "marks": 6
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) X thyroid, Y adrenal gland, Z parathyroid glands."
+        },
+        {
+          "explanation": "(b) X secretes thyroid hormone, influencing tissue metabolism. Y medulla releases adrenaline, increasing cardiac activity or fuel mobilisation. Z releases PTH, increasing calcium conservation by kidneys or bone mobilisation."
+        }
+      ],
+      "answer": "(a) X thyroid; Y adrenal gland; Z parathyroids. (b) Hormone plus specific response for each gland.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 6,
+          "criteria": "1 each hormone; 1 each effect."
+        }
+      ],
+      "check": "Pair each identification with its own hormone and action; do not mix gland and target."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate a feedback diagram",
+      "question": "An arrow sequence reads: cold stimulus → sweat glands → increased heat loss → lower temperature → more sweating.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Identify two biological errors.",
+          "marks": 2
+        },
+        {
+          "prompt": "Replace it with a correct four-stage negative-feedback explanation.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why negative feedback is defined by direction rather than whether a response is beneficial.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Sweating-driven heat loss reinforces cooling rather than correcting it. The sequence omits thermoreceptors/hypothalamic coordination."
+        },
+        {
+          "explanation": "(b) Falling core temperature is detected by thermoreceptors; hypothalamus coordinates increased shivering and skin vasoconstriction; heat production increases and heat loss decreases; temperature rises towards range, reducing the cold stimulus."
+        },
+        {
+          "explanation": "(c) The term negative denotes opposition to the original deviation."
+        }
+      ],
+      "answer": "(a) Wrong corrective direction; missing detection/coordination. (b) Detection, control centre, correct effectors and opposing response with reduced drive. (c) It describes an opposing directional effect.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 receptor; 1 centre; 1 mechanism; 1 feedback."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 precise definition."
+        }
+      ],
+      "check": "Explicitly compare the initial and corrective directions."
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w01-l3": [
@@ -1217,6 +2180,18 @@
               "font": 14
             }
           ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
         }
       ]
     },
@@ -1524,6 +2499,342 @@
         }
       ],
       "check": "A gland is not synonymous with any one hormone."
+    },
+    {
+      "type": "Read a cell-transport model",
+      "title": "Endocrine secretion into capillaries",
+      "question": "A schematic shows two gland cell types: C releases molecules into a capillary, D into a tube leading to the digestive lumen. Identify the secretion type and give an example.",
+      "steps": [
+        {
+          "explanation": "Capillary delivery from C is endocrine; hormone diffuses into tissue fluid and blood."
+        },
+        {
+          "explanation": "Duct delivery from D is exocrine; enzymes released into ducts reach digestive lumen."
+        },
+        {
+          "explanation": "Pancreatic beta cells and acinar cells illustrate both routes."
+        }
+      ],
+      "answer": "C endocrine (insulin); D exocrine (digestive enzymes).",
+      "check": "Explain by destination of secretion, not by the shape of the gland.",
+      "solutionDiagrams": [
+        {
+          "title": "Two secretory routes",
+          "alt": "Endocrine cells release hormone into blood, exocrine cells release digestive secretion into a duct",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                20,
+                39
+              ],
+              "size": [
+                170,
+                75
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                67.5
+              ],
+              "text": "Beta cells",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                85.5
+              ],
+              "text": "Hormone",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                190,
+                78
+              ],
+              "b": [
+                272,
+                78
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                272,
+                39
+              ],
+              "size": [
+                220,
+                75
+              ],
+              "c": "force",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                382,
+                67.5
+              ],
+              "text": "Capillary / blood",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                382,
+                85.5
+              ],
+              "text": "Distant targets",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                20,
+                149
+              ],
+              "size": [
+                170,
+                75
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                177.5
+              ],
+              "text": "Acinar cells",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                195.5
+              ],
+              "text": "Enzymes",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                190,
+                187
+              ],
+              "b": [
+                272,
+                187
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                272,
+                149
+              ],
+              "size": [
+                220,
+                75
+              ],
+              "c": "dimension",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                382,
+                177.5
+              ],
+              "text": "Duct",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                382,
+                195.5
+              ],
+              "text": "Intestinal lumen",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Evaluate evidence of specificity",
+      "title": "Same hormone, different effects",
+      "question": "A hormone activates glucose uptake in one cell and changes gene expression in another. Explain how both can be target cells.",
+      "steps": [
+        {
+          "explanation": "Each cell may have a compatible receptor for the hormone, even if receptor subtype and downstream pathways differ."
+        },
+        {
+          "explanation": "Intracellular signalling proteins and genes differ by tissue."
+        },
+        {
+          "explanation": "Thus binding of the same signal can produce cell-specific physiological effects."
+        }
+      ],
+      "answer": "Both may be targets; the intracellular response depends on cell type.",
+      "check": "Do not require all targets to show identical responses."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Endocrine signal investigation",
+      "question": "A student applies a hormone to cultured cells, then adds a receptor antagonist in matched cultures. Control response is 40 units; antagonist response is 10.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate the percentage reduction.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the findings in terms of target-cell specificity.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest two controls that strengthen validity.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Compare decrease to control.",
+          "equation": "(40−10) / 40×100=75%"
+        },
+        {
+          "explanation": "(b) The hormone normally binds compatible receptors on/in target cells. The antagonist reduces receptor activation and downstream signalling, so the measured cellular response declines."
+        },
+        {
+          "explanation": "(c) Use matched cell type/count, identical hormone concentration and exposure time; compare a vehicle-only treatment."
+        }
+      ],
+      "answer": "(a) 75%. (b) Binding, altered receptor activation and reduced response. (c) Any two justified controls.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 correct expression; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "A reduction in response supports receptor involvement; it does not prove the only possible pathway."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Source-to-target extended response",
+      "question": "Explain a named endocrine example to a student who believes hormones travel in ducts to a single organ.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Use insulin to distinguish source, chemical signal and transport route.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain selective response in target tissues and give one response.",
+          "marks": 3
+        },
+        {
+          "prompt": "Compare endocrine secretion with an exocrine pancreatic secretion.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Pancreatic beta cells release insulin into tissue fluid then blood; insulin is the signal, not the pancreatic tissue."
+        },
+        {
+          "explanation": "(b) Blood distributes insulin widely, but responsive muscle/adipose cells possess insulin receptors. Receptor signalling increases glucose transporter insertion and uptake."
+        },
+        {
+          "explanation": "(c) Insulin reaches targets through blood; digestive enzyme secretions travel through ducts to intestinal lumen."
+        }
+      ],
+      "answer": "(a) Beta cells; insulin; bloodstream. (b) Wide transport, compatible receptor, uptake mechanism. (c) Blood versus ducts/digestive lumen.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each route."
+        }
+      ],
+      "check": "Use a concrete named example; describe travel and reception separately.",
+      "solutionImages": [
+        {
+          "title": "Anatomy of the endocrine system",
+          "alt": "Labelled endocrine organs in human anatomy.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/15/1801_The_Endocrine_System.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1801_The_Endocrine_System.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w01-l4": [
@@ -1795,6 +3106,18 @@
             }
           ]
         }
+      ],
+      "solutionImages": [
+        {
+          "title": "Water-soluble hormone signalling",
+          "alt": "Membrane receptor and intracellular second-messenger signalling diagram.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/1804_Binding_of_Water-Soluble_Hormones.jpg/960px-1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
       ]
     },
     {
@@ -1938,6 +3261,528 @@
         }
       ],
       "check": "Do not treat the stipulated model as measured molecular stoichiometry."
+    },
+    {
+      "type": "Draw a receptor model",
+      "title": "Specific binding sites",
+      "question": "Draw or describe two differently shaped receptors and a hormone that binds only to one.",
+      "steps": [
+        {
+          "explanation": "Choose a simple molecule shape representing the hormone and a compatible receptor binding site."
+        },
+        {
+          "explanation": "Position receptor at the cell surface for a water-soluble hormone; show binding outside the cell and signal transduction inside."
+        },
+        {
+          "explanation": "For the incompatible receptor show no binding and therefore no receptor-specific response."
+        }
+      ],
+      "answer": "A labelled model shows complementary binding and intracellular signalling only in the matching cell.",
+      "check": "A receptor is not merely an open membrane pore.",
+      "solutionDiagrams": [
+        {
+          "title": "Specific surface recognition",
+          "alt": "Hormone shape fits receptor X at the outer membrane; incompatible receptor Y does not bind",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                125,
+                25
+              ],
+              "text": "Cell X",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                25
+              ],
+              "text": "Cell Y",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "line",
+              "a": [
+                20,
+                116
+              ],
+              "b": [
+                250,
+                116
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                270,
+                116
+              ],
+              "b": [
+                500,
+                116
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  109,
+                  51
+                ],
+                [
+                  141,
+                  51
+                ],
+                [
+                  125,
+                  75
+                ]
+              ],
+              "c": "force",
+              "close": true,
+              "fill": "force"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  109,
+                  111
+                ],
+                [
+                  109,
+                  88
+                ],
+                [
+                  125,
+                  104
+                ],
+                [
+                  141,
+                  88
+                ],
+                [
+                  141,
+                  111
+                ]
+              ],
+              "c": "field",
+              "close": false
+            },
+            {
+              "t": "arrow",
+              "a": [
+                125,
+                75
+              ],
+              "b": [
+                125,
+                87
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                125,
+                127
+              ],
+              "b": [
+                125,
+                193
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "text",
+              "at": [
+                125,
+                218
+              ],
+              "text": "Signal activated",
+              "c": "motion",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  378,
+                  51
+                ],
+                [
+                  410,
+                  51
+                ],
+                [
+                  394,
+                  75
+                ]
+              ],
+              "c": "force",
+              "close": true,
+              "fill": "force"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  378,
+                  111
+                ],
+                [
+                  378,
+                  87
+                ],
+                [
+                  410,
+                  87
+                ],
+                [
+                  410,
+                  111
+                ]
+              ],
+              "c": "field",
+              "close": false
+            },
+            {
+              "t": "text",
+              "at": [
+                394,
+                140
+              ],
+              "text": "No matching binding",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                394,
+                218
+              ],
+              "text": "No direct signal",
+              "c": "force",
+              "align": "center",
+              "font": 15
+            }
+          ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Water-soluble hormone signalling",
+          "alt": "Membrane receptor and intracellular second-messenger signalling diagram.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/1804_Binding_of_Water-Soluble_Hormones.jpg/960px-1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Interpret dose-response data",
+      "title": "Saturation in a model",
+      "question": "Increasing hormone concentrations 1, 2, 4, 8 units give responses 9, 16, 24, 25 units. Explain why the effect begins to plateau.",
+      "steps": [
+        {
+          "explanation": "At low concentration more hormone can occupy available receptors, increasing activation."
+        },
+        {
+          "explanation": "At high concentrations receptors or downstream enzymes can become limiting; additional hormone then has little effect."
+        },
+        {
+          "explanation": "The increase from 4 to 8 adds only one response unit, supporting a plateau."
+        }
+      ],
+      "answer": "The model is consistent with receptor or downstream saturation.",
+      "check": "A plateau does not prove exactly which component is limiting."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Signal transduction diagram",
+      "question": "Sequence X: extracellular hormone → receptor → intracellular messenger M → enzyme response. A blocked receptor decreases measured response.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Identify M's role and one example.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how amplification occurs in a cascade.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict the consequence of receptor blockade and explain.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) M is a second messenger relaying signals within a cell; cAMP is one possible example."
+        },
+        {
+          "explanation": "(b) One activated receptor can increase production of many messenger molecules; many enzymes can be activated; each enzyme can act on multiple substrates."
+        },
+        {
+          "explanation": "(c) Reduced binding/activation produces less messenger generation and enzyme activity, decreasing the response."
+        }
+      ],
+      "answer": "(a) Intracellular second messenger, e.g. cAMP. (b) One initial signal alters many downstream molecules. (c) Reduced intracellular signalling and response.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each level."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 blocked step; 1 downstream consequence."
+        }
+      ],
+      "check": "Use a named messenger where requested but avoid claiming all pathways use it.",
+      "questionDiagram": {
+        "title": "Simplified signal sequence",
+        "alt": "Extracellular hormone then Receptor then M then Enzyme response",
+        "w": 520,
+        "h": 260,
+        "note": "Arrows indicate the direction of the pathway.",
+        "elements": [
+          {
+            "t": "rect",
+            "at": [
+              20,
+              78
+            ],
+            "size": [
+              102,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              71,
+              114
+            ],
+            "text": "Extracellular",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              71,
+              132
+            ],
+            "text": "hormone",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              122,
+              123
+            ],
+            "b": [
+              140,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              140,
+              78
+            ],
+            "size": [
+              102,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              191,
+              123
+            ],
+            "text": "Receptor",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              242,
+              123
+            ],
+            "b": [
+              260,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              260,
+              78
+            ],
+            "size": [
+              102,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              311,
+              123
+            ],
+            "text": "M",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              362,
+              123
+            ],
+            "b": [
+              380,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              380,
+              78
+            ],
+            "size": [
+              102,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              431,
+              114
+            ],
+            "text": "Enzyme",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              431,
+              132
+            ],
+            "text": "response",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpreting receptor sensitivity",
+      "question": "Control cells have 50 receptors and response 20 units. A selected cell sample has 100 receptors and response 25 units at the same hormone concentration.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate percent increases in receptor count and response.",
+          "marks": 4
+        },
+        {
+          "prompt": "Evaluate the claim that response is directly proportional to receptor count.",
+          "marks": 2
+        },
+        {
+          "prompt": "Suggest one mechanistic reason for the result.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Receptor count change.",
+          "equation": "(100−50) / 50×100=100%"
+        },
+        {
+          "explanation": "Response change.",
+          "equation": "(25−20) / 20×100=25%"
+        },
+        {
+          "explanation": "(b) A doubling of receptor count would imply doubling response if directly proportional; response rises by only 25%."
+        },
+        {
+          "explanation": "(c) Downstream enzymes, receptor occupancy or signal-pathway saturation may limit the maximum response."
+        }
+      ],
+      "answer": "(a) 100% receptor increase; 25% response increase. (b) The observations reject exact proportionality. (c) One relevant limiting factor.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 formula/substitution and 1 result for each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 numerical contrast; 1 judgement."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 mechanism."
+        }
+      ],
+      "check": "For evaluate, give the judgment and numerical evidence."
     }
   ]
 }

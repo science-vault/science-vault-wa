@@ -250,6 +250,28 @@
             }
           ]
         }
+      ],
+      "solutionImages": [
+        {
+          "title": "Water-soluble hormone signalling",
+          "alt": "Membrane receptor and intracellular second-messenger signalling diagram.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/1804_Binding_of_Water-Soluble_Hormones.jpg/960px-1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Lipid-soluble hormone signalling",
+          "alt": "Steroid hormone entry and intracellular receptor-mediated gene expression.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/1803_Binding_of_Lipid-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1803_Binding_of_Lipid-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
       ]
     },
     {
@@ -405,6 +427,352 @@
         }
       ],
       "check": "A reduction in response is only interpretable if the inhibitor is selective and cells remain viable."
+    },
+    {
+      "type": "Interpret a membrane diagram",
+      "title": "Where must receptors be?",
+      "question": "If a hormone cannot cross the membrane, which side must its first binding site be accessible from? Explain the relationship to the response.",
+      "steps": [
+        {
+          "explanation": "The aqueous signal remains outside the phospholipid bilayer."
+        },
+        {
+          "explanation": "A membrane receptor has an externally accessible binding region and a signalling component connected to intracellular machinery."
+        },
+        {
+          "explanation": "Receptor activation permits a cellular response without the hormone itself entering."
+        }
+      ],
+      "answer": "Accessible extracellular binding region coupled to intracellular signalling.",
+      "check": "Do not draw a peptide hormone crossing directly through the lipid core."
+    },
+    {
+      "type": "Explain membrane permeability",
+      "title": "Hydrophilic versus lipophilic",
+      "question": "Explain why a steroid can cross the lipid bilayer more readily than a typical peptide hormone.",
+      "steps": [
+        {
+          "explanation": "The membrane's interior contains hydrophobic fatty-acid tails."
+        },
+        {
+          "explanation": "Steroid hormones are lipid-soluble, allowing movement through the lipid region. Large hydrophilic peptides cannot readily pass through it."
+        },
+        {
+          "explanation": "Peptide hormones therefore use surface receptors; steroids may bind intracellular receptors."
+        }
+      ],
+      "answer": "Different solubility leads to different signalling entry mechanisms.",
+      "check": "Some hormones require membrane transporters; avoid generalising all lipid-soluble signals as unrestricted diffusion."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Extended mechanism comparison",
+      "question": "Hormone S enters a target and alters synthesis of a protein; hormone W remains outside but modifies an existing enzyme.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Compare the two signalling mechanisms in a six-mark response.",
+          "marks": 6
+        },
+        {
+          "prompt": "Explain one reason the S response may have longer onset time.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) W binds a cell-surface receptor and stimulates intracellular signalling, often through second messengers; these change existing protein activity. S crosses the membrane, binds an intracellular receptor and alters transcription, leading to altered mRNA and protein synthesis."
+        },
+        {
+          "explanation": "(b) Altered gene transcription and translation take time before enough new protein accumulates to produce the measured effect."
+        }
+      ],
+      "answer": "(a) W: membrane receptor, messenger cascade, existing protein; S: entry, internal receptor, gene expression. (b) New RNA and protein take time to accumulate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 6,
+          "criteria": "1 W receptor; 1 signalling; 1 existing protein; 1 S entry; 1 S receptor; 1 transcription/protein."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 new gene expression; 1 delayed effect."
+        }
+      ],
+      "check": "Organise compare responses as explicitly paired contrasts.",
+      "solutionImages": [
+        {
+          "title": "Water-soluble hormone signalling",
+          "alt": "Membrane receptor and intracellular second-messenger signalling diagram.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/1804_Binding_of_Water-Soluble_Hormones.jpg/960px-1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Lipid-soluble hormone signalling",
+          "alt": "Steroid hormone entry and intracellular receptor-mediated gene expression.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/1803_Binding_of_Lipid-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1803_Binding_of_Lipid-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Time-response experimental inference",
+      "question": "A synthetic dataset records percentage response at 1 min and 60 min: hormone X 55%, 60%; hormone Y 3%, 75%. Assume identical cells and measurement scale.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Describe the response pattern for hormone X and Y using data.",
+          "marks": 3
+        },
+        {
+          "prompt": "Propose likely signalling pathways and justify using timing.",
+          "marks": 4
+        },
+        {
+          "prompt": "State one experiment that could test the proposed mechanism.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) At 1 minute X has a much higher response (55% versus 3%). By 60 minutes Y reaches 75%, exceeding X's 60%. X acts sooner; Y develops a delayed larger response."
+        },
+        {
+          "explanation": "(b) X may change existing enzymes through membrane signalling and may act rapidly. Y may regulate gene transcription and protein synthesis; the additional steps plausibly delay the effect."
+        },
+        {
+          "explanation": "(c) For example, selectively inhibit transcription or locate the hormone's receptor."
+        }
+      ],
+      "answer": "(a) X rapid (55% at 1 min); Y delayed (75% at 60 min). (b) X existing-protein signalling; Y gene expression, with justification. (c) Appropriate receptor/pathway test.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 early comparison; 1 late comparison; 1 stated pattern."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each mechanism and 1 each timing link."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 valid test."
+        }
+      ],
+      "check": "Timing supports a hypothesis but cannot prove hormone class.",
+      "questionDiagram": {
+        "title": "Response at two times",
+        "alt": "Hormone X responses are 55 percent at 1 minute and 60 at 60 minutes; hormone Y 3 and 75 percent",
+        "w": 520,
+        "h": 260,
+        "note": "Two time points; joining lines are visual guides, not continuous measurements.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              58,
+              205
+            ],
+            "b": [
+              485,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              58,
+              205
+            ],
+            "b": [
+              58,
+              35
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              265,
+              245
+            ],
+            "text": "Time (min)",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              113,
+              18
+            ],
+            "text": "Response (%)",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              35,
+              205
+            ],
+            "text": "0",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              35,
+              127
+            ],
+            "text": "50",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              35,
+              49
+            ],
+            "text": "100",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "line",
+            "a": [
+              85,
+              119
+            ],
+            "b": [
+              450,
+              111
+            ],
+            "c": "field",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              85,
+              200
+            ],
+            "b": [
+              450,
+              88
+            ],
+            "c": "force",
+            "dash": false
+          },
+          {
+            "t": "circle",
+            "at": [
+              85,
+              119
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              450,
+              111
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              85,
+              200
+            ],
+            "r": 4,
+            "c": "force",
+            "fill": "force"
+          },
+          {
+            "t": "circle",
+            "at": [
+              450,
+              88
+            ],
+            "r": 4,
+            "c": "force",
+            "fill": "force"
+          },
+          {
+            "t": "text",
+            "at": [
+              85,
+              222
+            ],
+            "text": "1",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              450,
+              222
+            ],
+            "text": "60",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              295,
+              100
+            ],
+            "text": "X",
+            "c": "field",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              295,
+              158
+            ],
+            "text": "Y",
+            "c": "force",
+            "align": "center",
+            "font": 15
+          }
+        ]
+      }
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w02-l2": [
@@ -442,7 +810,29 @@
         }
       ],
       "answer": "Cortisol → intracellular receptor → transcription → translation.",
-      "check": "The receptor complex influences gene expression; cortisol does not itself make protein."
+      "check": "The receptor complex influences gene expression; cortisol does not itself make protein.",
+      "solutionImages": [
+        {
+          "title": "Lipid-soluble hormone signalling",
+          "alt": "Steroid hormone entry and intracellular receptor-mediated gene expression.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/1803_Binding_of_Lipid-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1803_Binding_of_Lipid-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Water-soluble hormone signalling",
+          "alt": "Membrane receptor and intracellular second-messenger signalling diagram.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/1804_Binding_of_Water-Soluble_Hormones.jpg/960px-1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1804_Binding_of_Water-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     },
     {
       "type": "Identify the messenger",
@@ -579,6 +969,154 @@
         }
       ],
       "check": "The prediction assumes the blocker is selective."
+    },
+    {
+      "type": "Classify based on mechanism",
+      "title": "Two amino-acid-derived signals",
+      "question": "Given signal A binds an adrenergic membrane receptor, while B binds a nuclear thyroid-hormone receptor, classify each despite their shared precursor class.",
+      "steps": [
+        {
+          "explanation": "Receptor location suggests different mechanisms. A is consistent with adrenaline, a catecholamine acting via membrane receptors."
+        },
+        {
+          "explanation": "B is consistent with thyroid hormone acting primarily via nuclear receptors after entering the cell."
+        },
+        {
+          "explanation": "A shared amino-acid origin does not imply identical solubility or signal transduction."
+        }
+      ],
+      "answer": "A adrenaline-type signalling; B thyroid hormone-type signalling.",
+      "check": "Give pathway evidence, not only the precursor name."
+    },
+    {
+      "type": "Repair a pathway model",
+      "title": "Primary and secondary messenger",
+      "question": "Correct this sequence: gland → cAMP in blood → membrane receptor → insulin in cytoplasm.",
+      "steps": [
+        {
+          "explanation": "The endocrine gland secretes a primary hormone to blood, not intracellular cAMP as the signal in this model."
+        },
+        {
+          "explanation": "A suitable membrane-receptor hormone can trigger cAMP formation inside target cells."
+        },
+        {
+          "explanation": "Insulin typically initiates a receptor tyrosine kinase signalling pathway; it is not the cAMP product."
+        }
+      ],
+      "answer": "Gland → hormone in blood → membrane receptor → intracellular second messenger/pathway → response.",
+      "check": "Use a valid named example: adrenaline can use cAMP at certain adrenergic receptors; insulin uses its own pathway."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Qualifying a comparison",
+      "question": "A student writes, 'All amine hormones use membrane receptors, and all peptide hormones use cAMP.' Evaluate both claims.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Explain why the first claim is incorrect, giving two contrasting examples.",
+          "marks": 3
+        },
+        {
+          "prompt": "Correct the second claim with one example.",
+          "marks": 3
+        },
+        {
+          "prompt": "Distinguish a first messenger from a second messenger.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Adrenaline is an amine acting through membrane receptors, whereas thyroid hormones are amino-acid-derived but act mainly through nuclear receptors. Therefore the precursor does not determine receptor location."
+        },
+        {
+          "explanation": "(b) Peptides generally bind surface receptors, but different receptors use different intracellular mechanisms. Insulin binds a receptor tyrosine kinase rather than relying primarily on cAMP."
+        },
+        {
+          "explanation": "(c) First messenger is the extracellular hormone; second messenger is produced/released inside the target cell to relay the receptor signal."
+        }
+      ],
+      "answer": "(a) Adrenaline surface versus thyroid nuclear; generalisation false. (b) Surface receptor does not uniquely imply cAMP; insulin pathway differs. (c) External signal versus intracellular relay.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 adrenaline; 1 thyroid; 1 reasoned judgement."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 peptide surface action; 1 variable pathways; 1 insulin example."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Full-credit correction requires named counterexamples rather than simply saying both statements are wrong."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mechanism-specific inhibition",
+      "question": "An experimental inhibitor selectively prevents steroid receptor binding to DNA. Another inhibitor prevents surface receptor activation. Cultures are stimulated with cortisol or adrenaline.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Predict which inhibitor directly reduces the delayed cortisol gene-expression effect, and why.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict which inhibitor directly reduces an adrenaline membrane response and explain.",
+          "marks": 3
+        },
+        {
+          "prompt": "Identify a control to ensure an inhibitor did not simply kill cells.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Cortisol binds an intracellular receptor that influences gene transcription. Blocking receptor–DNA-mediated action reduces transcript changes and subsequent protein production."
+        },
+        {
+          "explanation": "(b) Adrenaline binds an adrenergic receptor at the surface. Blocking activation reduces intracellular signal transduction and target activity."
+        },
+        {
+          "explanation": "(c) Measure viability in matched inhibitor-treated and vehicle-control cultures."
+        }
+      ],
+      "answer": "(a) Steroid receptor–DNA inhibitor; reduced transcription and protein effects. (b) Surface-receptor inhibitor; reduced downstream response. (c) Cell viability control.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 inhibitor; 1 transcription; 1 protein consequence."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 inhibitor; 1 receptor; 1 response."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 valid control."
+        }
+      ],
+      "check": "The hypothetical inhibitor selectivity is given; do not infer clinical effects.",
+      "solutionImages": [
+        {
+          "title": "Lipid-soluble hormone signalling",
+          "alt": "Steroid hormone entry and intracellular receptor-mediated gene expression.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/a9/1803_Binding_of_Lipid-Soluble_Hormones.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1803_Binding_of_Lipid-Soluble_Hormones.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w02-l3": [
@@ -803,6 +1341,18 @@
             }
           ]
         }
+      ],
+      "solutionImages": [
+        {
+          "title": "Anterior pituitary and portal system",
+          "alt": "Anatomy of neurosecretory cells, portal vasculature and anterior pituitary.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/1808_The_Anterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1808_The_Anterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
       ]
     },
     {
@@ -938,6 +1488,411 @@
         }
       ],
       "check": "Endocrine control mechanisms vary between glands."
+    },
+    {
+      "type": "Infer direction of signal transmission",
+      "title": "Hypothalamus–portal–pituitary",
+      "question": "In an anatomical preparation, tracer introduced into the hypothalamic capillary plexus rapidly reaches anterior pituitary cells. Explain why this finding supports portal delivery.",
+      "steps": [
+        {
+          "explanation": "Portal vessels connect two capillary beds: hypothalamic and anterior pituitary."
+        },
+        {
+          "explanation": "Tracer movement between these compartments supports a vascular route allowing direct hypothalamic signal delivery."
+        },
+        {
+          "explanation": "It does not demonstrate that the actual tracer acts as a releasing hormone."
+        }
+      ],
+      "answer": "Data support a portal vascular connection.",
+      "check": "A transport tracer is evidence of route, not hormone function."
+    },
+    {
+      "type": "Compare direct and indirect regulation",
+      "title": "Glucose and thyroid regulation",
+      "question": "Contrast pancreatic beta-cell detection of blood glucose with thyroid-axis regulation.",
+      "steps": [
+        {
+          "explanation": "Beta cells respond directly to circulating glucose and secrete insulin."
+        },
+        {
+          "explanation": "The thyroid receives endocrine stimulation by TSH, which follows hypothalamic TRH release to anterior pituitary via portal vessels."
+        },
+        {
+          "explanation": "Both can operate under feedback, but the detector and relay mechanisms differ."
+        }
+      ],
+      "answer": "Beta cells are directly stimulated by blood glucose; thyroid is controlled via a hormone relay.",
+      "check": "Do not call every endocrine axis a hypothalamic-pituitary axis.",
+      "solutionDiagrams": [
+        {
+          "title": "Two control routes",
+          "alt": "Glucose directly stimulates pancreatic beta cells; hypothalamic TRH travels through portal blood to anterior pituitary TSH and thyroid",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                20,
+                36
+              ],
+              "size": [
+                140,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                90,
+                65
+              ],
+              "text": "Blood glucose ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                160,
+                65
+              ],
+              "b": [
+                190,
+                65
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                190,
+                36
+              ],
+              "size": [
+                140,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                65
+              ],
+              "text": "Beta cells",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                330,
+                65
+              ],
+              "b": [
+                360,
+                65
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                360,
+                36
+              ],
+              "size": [
+                140,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                430,
+                65
+              ],
+              "text": "Insulin ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                20,
+                145
+              ],
+              "size": [
+                140,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                90,
+                165
+              ],
+              "text": "Hypothalamus",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                90,
+                183
+              ],
+              "text": "TRH",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                160,
+                174
+              ],
+              "b": [
+                190,
+                174
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                190,
+                145
+              ],
+              "size": [
+                140,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                165
+              ],
+              "text": "Anterior pituitary",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                183
+              ],
+              "text": "TSH",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                330,
+                174
+              ],
+              "b": [
+                360,
+                174
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                360,
+                145
+              ],
+              "size": [
+                140,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                430,
+                165
+              ],
+              "text": "Thyroid",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                430,
+                183
+              ],
+              "text": "Hormone ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                126
+              ],
+              "text": "Different initiating pathways",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Explaining neuroendocrine integration",
+      "question": "A stimulus is detected by the nervous system and changes release of a target-gland hormone through the anterior pituitary.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Explain the role of hypothalamus as an integrating centre.",
+          "marks": 3
+        },
+        {
+          "prompt": "Trace the TRH–TSH pathway, including transport routes.",
+          "marks": 4
+        },
+        {
+          "prompt": "Evaluate the phrase 'pituitary is always the master gland'.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) It receives internal/external information, processes this input and adjusts neurosecretory releasing/inhibiting signals."
+        },
+        {
+          "explanation": "(b) TRH is secreted into hypothalamic capillaries, passes through portal vessels to anterior pituitary, stimulates TSH secretion into systemic blood, and TSH binds thyroid targets."
+        },
+        {
+          "explanation": "(c) Pituitary is regulated by hypothalamus and target-hormone feedback; not all glands require pituitary drive."
+        }
+      ],
+      "answer": "(a) Detection input, coordination, altered endocrine signal. (b) Hypothalamic release → portal delivery → anterior TSH → thyroid. (c) It is a key relay, not universal independent controller.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 upstream feedback/control; 1 exception."
+        }
+      ],
+      "check": "Include portal versus systemic circulation in your account.",
+      "solutionImages": [
+        {
+          "title": "Hypothalamus and pituitary",
+          "alt": "Location and anatomical relationship of hypothalamus and both pituitary lobes.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/1c/1806_The_Hypothalamus-Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1806_The_Hypothalamus-Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Anterior pituitary and portal system",
+          "alt": "Anatomy of neurosecretory cells, portal vasculature and anterior pituitary.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/1808_The_Anterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1808_The_Anterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Loss of an upstream signal",
+      "question": "A hypothetical model displays low TRH and low TSH despite viable target gland cells. Direct addition of TRH restores TSH output.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify the most likely interrupted link in the model and justify.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict effect on thyroid output before direct TRH addition and explain.",
+          "marks": 2
+        },
+        {
+          "prompt": "Suggest a further measurement to distinguish deficient production from deficient delivery.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) TRH availability or delivery is deficient; pituitary cells still respond when exposed directly to TRH."
+        },
+        {
+          "explanation": "(b) Low TSH means reduced thyroid stimulation, so thyroid hormone output may fall."
+        },
+        {
+          "explanation": "(c) Measure TRH in the hypothalamus and anterior portal blood. Normal hypothalamic production but deficient pituitary delivery supports a transfer problem."
+        }
+      ],
+      "answer": "(a) Deficient upstream TRH signal/delivery rather than complete pituitary failure. (b) Reduced thyroid hormone output. (c) TRH at source and destination.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 inference; 1 evidence."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 TSH drive; 1 predicted effect."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 suitable measurement; 1 interpretation."
+        }
+      ],
+      "check": "Do not overstate identification of the exact defect without comparing source and delivery."
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w02-l4": [
@@ -1153,6 +2108,28 @@
               "font": 15
             }
           ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Anterior pituitary and portal system",
+          "alt": "Anatomy of neurosecretory cells, portal vasculature and anterior pituitary.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/1808_The_Anterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1808_The_Anterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Posterior pituitary",
+          "alt": "Hypothalamic neurosecretory axons and posterior pituitary hormone release.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/7/70/1807_The_Posterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1807_The_Posterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
         }
       ]
     },
@@ -1458,6 +2435,162 @@
         }
       ],
       "check": "Labelling follows hormone movement, not movement of entire neurons."
+    },
+    {
+      "type": "Read a neural-versus-vascular diagram",
+      "title": "Two routes to one organ",
+      "question": "Explain how hormone carrying axons and portal vessels differ in their route and signal delivery.",
+      "steps": [
+        {
+          "explanation": "Axonal transport moves ADH/oxytocin-containing vesicles from hypothalamic cell bodies into posterior terminals."
+        },
+        {
+          "explanation": "Portal vessels carry soluble hypothalamic releasing/inhibiting hormones to anterior endocrine cells."
+        },
+        {
+          "explanation": "Posterior release uses neural activity; anterior output changes in response to blood-borne regulators."
+        }
+      ],
+      "answer": "Axon terminal release versus vascular control of local endocrine secretion.",
+      "check": "ADH is not synthesised by anterior or posterior pituitary endocrine cells."
+    },
+    {
+      "type": "Explain coexisting stores",
+      "title": "Posterior terminal hormone persists briefly",
+      "question": "In a model where new ADH synthesis is stopped, why might measurable ADH release continue briefly?",
+      "steps": [
+        {
+          "explanation": "ADH normally travels in vesicles from hypothalamic cell bodies to terminals."
+        },
+        {
+          "explanation": "Existing posterior stores may still be releasable when electrical activity reaches terminals."
+        },
+        {
+          "explanation": "Once stores are exhausted, continued release is reduced without replenishment."
+        }
+      ],
+      "answer": "Pre-existing vesicle stores allow temporary release.",
+      "check": "Synthesis, storage and release are temporally distinct."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare pituitary mechanisms in writing",
+      "question": "A question asks for a six-mark comparison of anterior- and posterior-pituitary hormone regulation.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Write a model comparison for six marks.",
+          "marks": 6
+        },
+        {
+          "prompt": "Give one body target for each named example.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Anterior pituitary is connected to hypothalamus via a portal vascular system. Releasing/inhibiting hormones arrive in portal blood and regulate synthesis/secretion by anterior endocrine cells, such as TRH stimulating TSH. Posterior pituitary is connected by hypothalamic neuron axons. ADH/oxytocin are synthesised in hypothalamus, moved to posterior terminals and released into blood following neural activity."
+        },
+        {
+          "explanation": "(b) TSH stimulates thyroid cells; ADH acts on renal collecting ducts."
+        }
+      ],
+      "answer": "(a) Anterior vascular regulatory link, anterior synthesis and secretion; posterior neural connection, hypothalamic synthesis and terminal release. (b) TSH–thyroid; ADH–kidney collecting duct.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 6,
+          "criteria": "1 portal system; 1 regulating hormones; 1 anterior synthesis/example; 1 axons; 1 hypothalamic synthesis; 1 posterior release."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Using matched categories—connection, synthesis and release—helps secure all comparison marks.",
+      "solutionImages": [
+        {
+          "title": "Hypothalamus and pituitary",
+          "alt": "Location and anatomical relationship of hypothalamus and both pituitary lobes.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/1c/1806_The_Hypothalamus-Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1806_The_Hypothalamus-Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Anterior pituitary and portal system",
+          "alt": "Anatomy of neurosecretory cells, portal vasculature and anterior pituitary.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/1808_The_Anterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1808_The_Anterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Posterior pituitary",
+          "alt": "Hypothalamic neurosecretory axons and posterior pituitary hormone release.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/7/70/1807_The_Posterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1807_The_Posterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Tracing a labelled hormone",
+      "question": "A tracer specifically labels new oxytocin in neuron cell bodies. Radioactivity is later detected at posterior pituitary terminals, then in general circulation.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Explain the findings in order.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why the tracer does not support synthesis in the posterior pituitary.",
+          "marks": 2
+        },
+        {
+          "prompt": "Suggest a way to test axonal transport in this model.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Oxytocin is synthesised in hypothalamic neurosecretory cells; secretory vesicles move down axons; posterior terminals store hormone; neuronal activity triggers exocytosis into blood."
+        },
+        {
+          "explanation": "(b) The label first appears where oxytocin is synthesised in the hypothalamus and travels along axons before appearing in posterior terminals."
+        },
+        {
+          "explanation": "(c) Use a controlled selective transport disruption and compare labelled hormone appearance in posterior terminals."
+        }
+      ],
+      "answer": "(a) Synthesis → axonal transport → terminal storage → release. (b) Transported labelled hormone, not local manufacture. (c) Matched intervention and terminal measurement.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 order evidence; 1 inference."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 appropriate design."
+        }
+      ],
+      "check": "Tracer data distinguish transport and release from synthesis."
     }
   ]
 }
