@@ -1,0 +1,847 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w04-l1": [
+    {
+      "type": "Extent comparison",
+      "title": "Ammonia synthesis",
+      "question": "N₂+3H₂→2NH₃. Initial 0.45 mol N₂ and 0.90 mol H₂. Determine extent and limiting reagent.",
+      "steps": [
+        {
+          "explanation": "Compare each amount divided by coefficient.",
+          "equation": "N_2:0.45 / 1=0.45; H_2:0.90 / 3=0.30"
+        },
+        {
+          "explanation": "Smaller is hydrogen."
+        }
+      ],
+      "answer": "Maximum theoretical extent 0.30 mol; H₂ limiting.",
+      "check": "This is stoichiometric maximum, not equilibrium prediction."
+    },
+    {
+      "type": "Excess leftover",
+      "title": "Ammonia amounts",
+      "question": "For same 0.45 mol N₂ and 0.90 mol H₂, find N₂ remaining after theoretical completion.",
+      "steps": [
+        {
+          "explanation": "H₂ limits, reaction extent 0.30. N₂ coefficient 1."
+        },
+        {
+          "explanation": "Subtract consumed N₂.",
+          "equation": "n_left=0.45−0.30=0.15 mol"
+        }
+      ],
+      "answer": "0.15 mol N₂.",
+      "check": "At theoretical completion no H₂ remains."
+    },
+    {
+      "type": "Theoretical vs actual",
+      "title": "Equilibrium yield",
+      "question": "Explain why 0.60 mol NH₃ theoretical does not guarantee 0.60 mol isolated.",
+      "steps": [
+        {
+          "explanation": "The theoretical yield assumes limiting reagent entirely follows specified reaction."
+        },
+        {
+          "explanation": "A reversible process may stop at an equilibrium with reactants remaining; losses or side reactions can reduce isolated yield."
+        }
+      ],
+      "answer": "Actual yield can be smaller.",
+      "check": "Catalyst improves rate but not equilibrium position."
+    },
+    {
+      "type": "Percent yield",
+      "title": "Actual product 9.0 g",
+      "question": "Theoretical product 12.0 g, isolated dry product 9.0 g. Calculate percentage yield.",
+      "steps": [
+        {
+          "explanation": "Compare actual mass to theoretical mass.",
+          "equation": "%yield=9.0 / 12.0×100=75%"
+        }
+      ],
+      "answer": "75%.",
+      "check": "An isolated yield above 100% suggests impurities or measurement problems."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reaction extent",
+      "question": "2CO + O₂ → 2CO₂. Start with 0.500 mol CO, 0.180 mol oxygen.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Determine limiting reactant.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find CO₂ product and CO excess.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Compare n/coefficient.",
+          "equation": "CO:0.500 / 2=0.250; O_2:0.180 / 1=0.180"
+        },
+        {
+          "explanation": "O₂ sets smaller extent."
+        },
+        {
+          "explanation": "(b) Product amount 2×0.180=0.360 mol."
+        },
+        {
+          "explanation": "CO consumed also 0.360 mol.",
+          "equation": "n_CO,left=0.500−0.360=0.140"
+        }
+      ],
+      "answer": "(a) O₂. (b) 0.360 mol CO₂; 0.140 mol CO left.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each comparison; 1 choice."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 extent/product; 1 consumption; 1 excess."
+        }
+      ],
+      "check": "Total atoms conserved."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Yield limitation",
+      "question": "Theoretical ammonia yield is 0.400 mol. At equilibrium there is 0.260 mol ammonia, then 0.230 mol is isolated.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate equilibrium yield relative to theory.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate isolated yield and explain difference.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide equilibrium amount by theory.",
+          "equation": "%yield_eq=0.260 / 0.400×100=65.0%"
+        },
+        {
+          "explanation": "(b) % isolated uses theoretical denominator.",
+          "equation": "%yield=0.230 / 0.400×100=57.5%"
+        },
+        {
+          "explanation": "Some equilibrium product lost during separation/handling."
+        }
+      ],
+      "answer": "(a) 65.0%. (b) 57.5%; isolation loss in addition to equilibrium limitation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 ratio; 1 answer; 1 explanation."
+        }
+      ],
+      "check": "Do not compare isolated to equilibrium as theoretical yield."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w04-l2": [
+    {
+      "type": "Leftover mass",
+      "title": "Magnesium oxygen",
+      "question": "2Mg+O₂→2MgO. Initial 0.25 mol Mg and 0.20 mol O₂. Find excess O₂.",
+      "steps": [
+        {
+          "explanation": "Extents Mg=0.125, O₂=0.20; Mg limiting."
+        },
+        {
+          "explanation": "O₂ consumed 0.125 mol.",
+          "equation": "n_left=0.20−0.125=0.075 mol"
+        }
+      ],
+      "answer": "0.075 mol O₂.",
+      "check": "No Mg left at completion."
+    },
+    {
+      "type": "Check mass balance",
+      "title": "Iron sulfide",
+      "question": "React 0.200 mol Fe and 0.100 mol S to form FeS. M: Fe 55.85, S 32.06, FeS 87.91.",
+      "steps": [
+        {
+          "explanation": "S limiting; product 0.100 mol and Fe leftover 0.100 mol."
+        },
+        {
+          "explanation": "Mass check.",
+          "equation": "m_initial=0.200×55.85+0.100×32.06=14.376 g; m_final=0.100×87.91+0.100×55.85=14.376 g"
+        }
+      ],
+      "answer": "Mass conserved, 14.376 g.",
+      "check": "Include unreacted iron."
+    },
+    {
+      "type": "Reverse requirement",
+      "title": "Required excess",
+      "question": "For 0.40 mol H₂, what minimum O₂ amount and mass required (M=32.00)?",
+      "steps": [
+        {
+          "explanation": "2H₂ + O₂ → 2H₂O. Need 1 O₂ per 2 H₂.",
+          "equation": "n_O2=0.40 / 2=0.20 mol"
+        },
+        {
+          "explanation": "Convert.",
+          "equation": "m=0.20×32.00=6.4 g"
+        }
+      ],
+      "answer": "0.20 mol; 6.4 g O₂.",
+      "check": "Any more O₂ is excess in theoretical model."
+    },
+    {
+      "type": "Observation and limits",
+      "title": "Solid left in flask",
+      "question": "A reaction produces gas and leaves a visible solid; does solid prove it is limiting reagent?",
+      "steps": [
+        {
+          "explanation": "Limiting reagent is consumed under complete reaction; leftover reagent is normally excess."
+        },
+        {
+          "explanation": "Residual solid may also be product or unreactive impurity; identify it separately."
+        }
+      ],
+      "answer": "No; measure or identify solid.",
+      "check": "Do not infer chemical identity from appearance alone."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Displacement",
+      "question": "Zn + Cu²⁺ → Zn²⁺ + Cu. Initial 0.150 mol Zn and 0.100 mol Cu²⁺. M(Cu)=63.55, M(Zn)=65.38.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Determine limiting reagent and copper mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate remaining zinc mass.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) 1:1 ratio, Cu²⁺ limits.",
+          "equation": "n_Cu=0.100; m_Cu=0.100×63.55=6.355 g"
+        },
+        {
+          "explanation": "(b) Subtract consumed from initial.",
+          "equation": "n_Znleft=0.150−0.100=0.050 mol"
+        },
+        {
+          "explanation": "Convert.",
+          "equation": "m=0.050×65.38=3.269 g"
+        }
+      ],
+      "answer": "(a) Cu²⁺ limits; 6.36 g Cu. (b) 3.27 g Zn.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 choice; 1 product amount; 1 mass."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 consumed quantity; 1 left; 1 mass."
+        }
+      ],
+      "check": "Charge and atom conservation in ionic equation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mass balance check",
+      "question": "2H₂+O₂→2H₂O. Start 4.032 g H₂ and 48.00 g O₂; M(H₂)=2.016, M(O₂)=32.00, M(H₂O)=18.016.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Determine limiting reactant.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate product mass and excess oxygen; show conservation.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert.",
+          "equation": "n_H2=4.032 / 2.016=2.000; n_O2=48.00 / 32.00=1.500"
+        },
+        {
+          "explanation": "Extents 1.000 and 1.500; H₂ limiting."
+        },
+        {
+          "explanation": "(b) Water forms 2.000 mol.",
+          "equation": "m_H2O=2×18.016=36.032 g"
+        },
+        {
+          "explanation": "O₂ left 0.500 mol.",
+          "equation": "m_O2left=0.500×32.00=16.00 g"
+        },
+        {
+          "explanation": "Mass totals.",
+          "equation": "36.032+16.00=52.032 g=4.032+48.00"
+        }
+      ],
+      "answer": "(a) H₂ limiting. (b) 36.03 g water, 16.00 g O₂; mass conserved.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each moles; 1 comparison."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each mass; 1 leftover amount; 1 conservation."
+        }
+      ],
+      "check": "Use consistent precision in final mass totals."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w04-l3": [
+    {
+      "type": "System sign",
+      "title": "Exothermic dissolution",
+      "question": "A salt dissolves and solution temperature rises. Assign reaction/system heat change.",
+      "steps": [
+        {
+          "explanation": "System is dissolving process; surroundings include solution measured by thermometer."
+        },
+        {
+          "explanation": "Temperature rise means surroundings gain heat; process releases energy."
+        }
+      ],
+      "answer": "q_system < 0; exothermic.",
+      "check": "For constant pressure heat corresponds to enthalpy; specify model."
+    },
+    {
+      "type": "Endothermic",
+      "title": "Cold pack",
+      "question": "A process cools its surroundings. Explain sign of ΔH.",
+      "steps": [
+        {
+          "explanation": "Surroundings lose heat; process absorbs energy."
+        }
+      ],
+      "answer": "ΔH positive (endothermic).",
+      "check": "A temperature drop observed outside process is evidence."
+    },
+    {
+      "type": "Bond breaking/forming",
+      "title": "Compare energy terms",
+      "question": "Breaking reactant bonds requires 950 kJ; forming product bonds releases 1100 kJ per reaction as written.",
+      "steps": [
+        {
+          "explanation": "Breaking adds positive energy; formation releases energy.",
+          "equation": "ΔH≈950−1100=−150 kJ"
+        }
+      ],
+      "answer": "−150 kJ, exothermic.",
+      "check": "Net balance, not breaking alone."
+    },
+    {
+      "type": "Energy profile",
+      "title": "Read exothermic diagram",
+      "question": "Reactants at 100 kJ, products at 30 kJ, peak at 180 kJ. Calculate ΔH and forward activation energy.",
+      "steps": [
+        {
+          "explanation": "Subtract reactant level.",
+          "equation": "ΔH=30−100=−70 kJ"
+        },
+        {
+          "explanation": "Peak minus reactants.",
+          "equation": "E_a=180−100=80 kJ"
+        }
+      ],
+      "answer": "ΔH=−70 kJ; Ea=80 kJ.",
+      "check": "Activation energy is barrier, distinct from reaction enthalpy.",
+      "solutionDiagrams": [
+        {
+          "title": "Exothermic energy profile",
+          "alt": "Reactants 100 kJ, peak 180 kJ, products 30 kJ. Energy drops overall.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                55,
+                220
+              ],
+              "b": [
+                485,
+                220
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                55,
+                220
+              ],
+              "b": [
+                55,
+                20
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  75,
+                  130
+                ],
+                [
+                  150,
+                  130
+                ],
+                [
+                  200,
+                  90
+                ],
+                [
+                  260,
+                  50
+                ],
+                [
+                  310,
+                  85
+                ],
+                [
+                  365,
+                  195
+                ],
+                [
+                  470,
+                  195
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                110,
+                115
+              ],
+              "text": "100 kJ",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                32
+              ],
+              "text": "180 kJ",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                177
+              ],
+              "text": "30 kJ",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                244
+              ],
+              "text": "reaction progress",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "System and surroundings",
+      "question": "A reaction under constant pressure transfers 25.0 kJ to surroundings.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State q for system and surroundings.",
+          "marks": 2
+        },
+        {
+          "prompt": "Classify process and explain bond energetics.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Surroundings gain +25.0; energy conservation means system loses −25.0."
+        },
+        {
+          "explanation": "(b) Exothermic. Energy released in forming product bonds exceeds energy absorbed breaking reactant bonds."
+        }
+      ],
+      "answer": "(a) q_sys=−25.0 kJ; q_surr=+25.0 kJ. (b) Exothermic; formation release greater.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each sign and magnitude."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 classification; 1 breaking absorption; 1 formation release comparison."
+        }
+      ],
+      "check": "Signs specify chosen system."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Bond-energy estimate",
+      "question": "For a gas-phase reaction, total energies of bonds broken=450 kJ mol⁻¹, bonds formed=520 kJ mol⁻¹.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Calculate estimated ΔH.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain limitation of using average bond energies.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Break minus form.",
+          "equation": "ΔH≈450−520=−70 kJ mol⁻¹"
+        },
+        {
+          "explanation": "(b) Bond energies vary with molecular environment; tabulated averages give approximate gas-phase values."
+        }
+      ],
+      "answer": "(a) −70 kJ mol⁻¹. (b) Approximate, environment-dependent.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 expression; 1 magnitude/sign."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 averages; 1 limitation."
+        }
+      ],
+      "check": "Do not equate activation energy to ΔH."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w04-l4": [
+    {
+      "type": "Scale enthalpy",
+      "title": "Combust methane",
+      "question": "CH₄+2O₂→CO₂+2H₂O, ΔH=−890 kJ per mol reaction. Heat for 0.250 mol methane.",
+      "steps": [
+        {
+          "explanation": "Coefficient methane=1; multiply enthalpy by moles burned.",
+          "equation": "q=0.250×(−890)=−222.5 kJ"
+        }
+      ],
+      "answer": "−223 kJ (≈223 kJ released).",
+      "check": "Reaction releases heat, sign negative."
+    },
+    {
+      "type": "Reverse thermochemical reaction",
+      "title": "Water formation",
+      "question": "2H₂+O₂→2H₂O, ΔH=−572 kJ. Give ΔH for H₂O→H₂+½O₂.",
+      "steps": [
+        {
+          "explanation": "Reverse changes sign; halve coefficients and enthalpy.",
+          "equation": "ΔH_reverse=+572 / 2=+286 kJ"
+        }
+      ],
+      "answer": "+286 kJ per reaction.",
+      "check": "Enthalpy scales with chemical amount."
+    },
+    {
+      "type": "Find mass from energy",
+      "title": "Methane release",
+      "question": "How much CH₄ releases 445 kJ if ΔHcomb=−890 kJ mol⁻¹, M=16.04?",
+      "steps": [
+        {
+          "explanation": "Use magnitude of released energy.",
+          "equation": "n=445 / 890=0.500 mol"
+        },
+        {
+          "explanation": "Mass.",
+          "equation": "m=0.500×16.04=8.02 g"
+        }
+      ],
+      "answer": "8.02 g.",
+      "check": "Report positive mass; q_system negative."
+    },
+    {
+      "type": "Read energy diagram",
+      "title": "Endothermic profile",
+      "question": "Reactants 40, products 85, peak 120 kJ. Calculate ΔH, forward and reverse Ea.",
+      "steps": [
+        {
+          "explanation": "Use difference products minus reactants.",
+          "equation": "ΔH=85−40=+45 kJ"
+        },
+        {
+          "explanation": "Subtract endpoints from peak.",
+          "equation": "E_a,f=120−40=80; E_a,r=120−85=35 kJ"
+        }
+      ],
+      "answer": "+45 kJ; 80 kJ forward; 35 kJ reverse.",
+      "check": "Forward minus reverse barrier=ΔH.",
+      "solutionDiagrams": [
+        {
+          "title": "Endothermic energy profile",
+          "alt": "Energy level reactants 40 kJ, peak 120 kJ, products 85 kJ.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                55,
+                220
+              ],
+              "b": [
+                485,
+                220
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                55,
+                220
+              ],
+              "b": [
+                55,
+                20
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  75,
+                  160
+                ],
+                [
+                  150,
+                  160
+                ],
+                [
+                  210,
+                  95
+                ],
+                [
+                  270,
+                  40
+                ],
+                [
+                  330,
+                  75
+                ],
+                [
+                  385,
+                  92
+                ],
+                [
+                  470,
+                  92
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                110,
+                144
+              ],
+              "text": "40 kJ",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                25
+              ],
+              "text": "120 kJ",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                425,
+                75
+              ],
+              "text": "85 kJ",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                245
+              ],
+              "text": "reaction progress",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Thermochemical scaling",
+      "question": "2CO + O₂ → 2CO₂, ΔH=−566 kJ for equation.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate ΔH per mol CO.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate heat released for 0.600 mol CO.",
+          "marks": 2
+        },
+        {
+          "prompt": "State ΔH for reverse equation as written.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide by coefficient CO=2.",
+          "equation": "ΔH_m=−566 / 2=−283 kJ mol⁻¹"
+        },
+        {
+          "explanation": "(b) Multiply molar enthalpy by amount.",
+          "equation": "q=0.600×(−283)=−169.8 kJ"
+        },
+        {
+          "explanation": "(c) Reverse sign, retain magnitude."
+        }
+      ],
+      "answer": "(a) −283 kJ mol⁻¹ CO. (b) 170 kJ released; q≈−170 kJ. (c) +566 kJ.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 scaling; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 method; 1 result."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 sign and magnitude."
+        }
+      ],
+      "check": "Per reaction and per mol CO are different bases."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Profile interpretation",
+      "question": "An energy diagram gives reactants 60, peak 150 and products 20 kJ mol⁻¹ relative energy.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate forward activation energy.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate ΔH and classify.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate reverse activation energy.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Peak minus reactant.",
+          "equation": "E_a=150−60=90 kJ mol⁻¹"
+        },
+        {
+          "explanation": "(b) Products minus reactants.",
+          "equation": "ΔH=20−60=−40 kJ mol⁻¹"
+        },
+        {
+          "explanation": "(c) Peak minus products.",
+          "equation": "E_a,r=150−20=130 kJ mol⁻¹"
+        }
+      ],
+      "answer": "(a) 90 kJ mol⁻¹. (b) −40 kJ mol⁻¹, exothermic. (c) 130 kJ mol⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 subtraction; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 value; 1 classification."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 subtraction; 1 value."
+        }
+      ],
+      "check": "Ea(reverse)−Ea(forward)=40 kJ mol⁻¹."
+    }
+  ]
+}
