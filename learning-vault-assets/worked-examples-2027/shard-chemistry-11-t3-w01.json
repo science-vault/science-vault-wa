@@ -1,0 +1,852 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w01-l1": [
+    {
+      "type": "Identify phases",
+      "title": "Thin-layer chromatography",
+      "question": "Identify stationary and mobile phase for silica TLC with ethanol-water solvent.",
+      "steps": [
+        {
+          "explanation": "Silica remains on plate and adsorbs substances. Liquid solvent travels by capillary action."
+        }
+      ],
+      "answer": "Stationary silica; mobile solvent.",
+      "check": "Solvent does not chemically react in ideal separation."
+    },
+    {
+      "type": "Explain separation",
+      "title": "Dye mixture",
+      "question": "Why do two dissolved dyes move different distances on the same TLC plate?",
+      "steps": [
+        {
+          "explanation": "Each dye partitions/adsorbs differently. Stronger attraction to stationary phase slows average travel; greater affinity for moving solvent increases travel."
+        }
+      ],
+      "answer": "Different relative interactions with two phases.",
+      "check": "Cannot predict solely from mass."
+    },
+    {
+      "type": "Procedure error",
+      "title": "Origin submerged",
+      "question": "Why keep sample spot above level of mobile phase in chamber?",
+      "steps": [
+        {
+          "explanation": "Submerged origin allows sample to dissolve into solvent reservoir rather than move with advancing front."
+        }
+      ],
+      "answer": "Place solvent below baseline.",
+      "check": "Mark baseline using pencil rather than soluble ink.",
+      "solutionDiagrams": [
+        {
+          "title": "TLC setup",
+          "alt": "TLC plate inside covered jar with solvent level below pencil baseline and spots above solvent.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                130,
+                25
+              ],
+              "size": [
+                260,
+                210
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                145,
+                188
+              ],
+              "size": [
+                230,
+                33
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                195,
+                45
+              ],
+              "size": [
+                130,
+                166
+              ],
+              "c": "ink",
+              "fill": "paper"
+            },
+            {
+              "t": "line",
+              "a": [
+                200,
+                169
+              ],
+              "b": [
+                320,
+                169
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                169
+              ],
+              "r": 6,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "line",
+              "a": [
+                145,
+                188
+              ],
+              "b": [
+                375,
+                188
+              ],
+              "c": "field",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                153
+              ],
+              "text": "origin",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                210
+              ],
+              "text": "solvent",
+              "c": "field",
+              "align": "center",
+              "font": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Choose phase",
+      "title": "Two spots poorly separated",
+      "question": "How could changing solvent help?",
+      "steps": [
+        {
+          "explanation": "Changing solvent composition alters relative solubility/adsorption competition of each dye."
+        },
+        {
+          "explanation": "Test solvent systems and compare resolution, holding other conditions constant."
+        }
+      ],
+      "answer": "Choose system that separates spots.",
+      "check": "Changing solvent moves both spots; match reference conditions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Chromatography setup",
+      "question": "A mixture of coloured dyes is spotted on silica TLC plate.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify stationary and mobile phases and role.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why spots move different distances.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Silica stationary retains solutes to differing degrees; solvent mobile transports solutes through plate."
+        },
+        {
+          "explanation": "(b) Different relative affinities for silica and solvent give different average migration speeds."
+        }
+      ],
+      "answer": "(a) Silica and solvent. (b) Different phase interactions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each identity; 1 each role."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 stationary affinity; 1 mobile affinity."
+        }
+      ],
+      "check": "Distance reflects both phases."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Procedure design",
+      "question": "A student spots mixture with ink baseline and places origin under solvent.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Explain two errors.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why mark solvent front immediately.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Ink can dissolve and create extra spots; submerged sample can wash into reservoir."
+        },
+        {
+          "explanation": "(b) Solvent evaporates after removal, making actual front difficult to identify; mark for distance/reference."
+        }
+      ],
+      "answer": "(a) Use pencil and keep origin above solvent. (b) Prevents uncertain front measurement.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each error consequence; 1 each correction."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 evaporation; 1 accurate measurement."
+        }
+      ],
+      "check": "Handle TLC phase and detection method appropriately."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w01-l2": [
+    {
+      "type": "Calculate Rf",
+      "title": "TLC spot",
+      "question": "Spot travels 28 mm; solvent travels 70 mm. Calculate Rf.",
+      "steps": [
+        {
+          "explanation": "Measure both from origin.",
+          "equation": "R_f=28 / 70=0.40"
+        }
+      ],
+      "answer": "0.40.",
+      "check": "Unitless and between zero and one."
+    },
+    {
+      "type": "Reverse Rf",
+      "title": "Find spot distance",
+      "question": "Rf=0.65 and front distance=8.0 cm. Find migration.",
+      "steps": [
+        {
+          "explanation": "Rearrange.",
+          "equation": "d_spot=R_f d_front=0.65×8.0=5.2 cm"
+        }
+      ],
+      "answer": "5.2 cm.",
+      "check": "Spot below solvent front."
+    },
+    {
+      "type": "Find solvent distance",
+      "title": "Missing front",
+      "question": "A spot travels 42 mm and Rf=0.60. Calculate front distance.",
+      "steps": [
+        {
+          "explanation": "Rearrange.",
+          "equation": "d_front=d_spot / R_f=42 / 0.60=70 mm"
+        }
+      ],
+      "answer": "70 mm.",
+      "check": "Front longer than spot."
+    },
+    {
+      "type": "Find incorrect Rf",
+      "title": "Mixed units",
+      "question": "Spot 35 mm, solvent front 7.0 cm. Student reports Rf=5.0. Correct.",
+      "steps": [
+        {
+          "explanation": "Convert 7.0 cm to 70 mm.",
+          "equation": "R_f=35 / 70=0.50"
+        }
+      ],
+      "answer": "0.50.",
+      "check": "Rf >1 flags measurement/unit mistake."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reading plate",
+      "question": "A TLC plate solvent front travels 8.0 cm; spots in lane A move 2.0 cm and 6.0 cm.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate Rf values.",
+          "marks": 4
+        },
+        {
+          "prompt": "State evidence for mixture.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) First spot.",
+          "equation": "R_f1=2.0 / 8.0=0.25"
+        },
+        {
+          "explanation": "Second spot.",
+          "equation": "R_f2=6.0 / 8.0=0.75"
+        },
+        {
+          "explanation": "(b) Two separate spots indicate at least two detected components under these conditions."
+        }
+      ],
+      "answer": "(a) 0.25 and 0.75. (b) At least two components.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 method and 1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 spots; 1 inference."
+        }
+      ],
+      "check": "Two compounds could co-migrate.",
+      "questionDiagram": {
+        "title": "Two TLC spots",
+        "alt": "Chromatography plate with baseline and solvent front; spots at specified relative positions.",
+        "w": 520,
+        "h": 260,
+        "note": "Spot centres used for distance measurement.",
+        "elements": [
+          {
+            "t": "rect",
+            "at": [
+              80,
+              25
+            ],
+            "size": [
+              360,
+              200
+            ],
+            "c": "object",
+            "fill": "paper"
+          },
+          {
+            "t": "line",
+            "a": [
+              95,
+              205
+            ],
+            "b": [
+              425,
+              205
+            ],
+            "c": "dimension",
+            "dash": true
+          },
+          {
+            "t": "line",
+            "a": [
+              95,
+              45
+            ],
+            "b": [
+              425,
+              45
+            ],
+            "c": "field",
+            "dash": true
+          },
+          {
+            "t": "text",
+            "at": [
+              260,
+              36
+            ],
+            "text": "solvent front",
+            "c": "field",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              260,
+              220
+            ],
+            "text": "origin",
+            "c": "dimension",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "circle",
+            "at": [
+              260,
+              165
+            ],
+            "r": 7,
+            "c": "force",
+            "fill": "force"
+          },
+          {
+            "t": "circle",
+            "at": [
+              260,
+              85
+            ],
+            "r": 7,
+            "c": "force",
+            "fill": "force"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reference comparison",
+      "question": "A reference Rf=0.40. A sample spot moves 2.8 cm on a plate whose solvent front travels 7.0 cm.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate sample Rf.",
+          "marks": 2
+        },
+        {
+          "prompt": "Interpret and propose confirmation.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide both distances.",
+          "equation": "R_f=2.8 / 7.0=0.40"
+        },
+        {
+          "explanation": "(b) Same Rf under identical conditions is consistent with reference. Other substances may share Rf; repeat using another solvent or analytical technique."
+        }
+      ],
+      "answer": "(a) 0.40. (b) Possible match, not proof.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 match; 1 limitation; 1 confirmatory method."
+        }
+      ],
+      "check": "Rf comparisons require same phases/conditions."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w01-l3": [
+    {
+      "type": "Mixture identification",
+      "title": "Three spots in unknown",
+      "question": "A TLC lane has three separated spots. What can one conclude?",
+      "steps": [
+        {
+          "explanation": "Each visible resolved spot corresponds to at least one migrating component."
+        },
+        {
+          "explanation": "Some compounds may co-migrate or not be detected."
+        }
+      ],
+      "answer": "At least three detected components.",
+      "check": "Exactly three is not guaranteed."
+    },
+    {
+      "type": "Reference match",
+      "title": "Compare Rf values",
+      "question": "Reference Rf=0.52; unknown has spots 0.18 and 0.52 under identical conditions. Interpret.",
+      "steps": [
+        {
+          "explanation": "One unknown spot co-migrates with reference and another does not."
+        }
+      ],
+      "answer": "Unknown likely mixture and may contain reference component.",
+      "check": "Matching Rf alone not unique proof."
+    },
+    {
+      "type": "Purity limitation",
+      "title": "Single spot",
+      "question": "A purified product displays one TLC spot. Evaluate claim of pure compound.",
+      "steps": [
+        {
+          "explanation": "Single observed spot is compatible with purity but detection and resolution are limited."
+        },
+        {
+          "explanation": "Co-migrating impurities or undetected substances possible."
+        }
+      ],
+      "answer": "Evidence consistent, not proof.",
+      "check": "Try different phase/technique."
+    },
+    {
+      "type": "Phase choice",
+      "title": "Silica strongly retains one dye",
+      "question": "A polar dye remains near origin in less polar solvent on silica. Explain changing solvent effect.",
+      "steps": [
+        {
+          "explanation": "Strong interaction with polar stationary phase reduces migration. A stronger eluent may compete and help move dye."
+        }
+      ],
+      "answer": "Adjust mobile phase, test empirically.",
+      "check": "Both phases control Rf."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mixture and reference plate",
+      "question": "Reference lanes R and S each one spot at Rf 0.30 and 0.70. Unknown lane U has spots at 0.30,0.50,0.70.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Interpret U relative to references.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why identities remain tentative.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Three spots indicate ≥3 detected components. R and S have matching positions in U."
+        },
+        {
+          "explanation": "(b) Different substances can share Rf and co-migrate; confirm with another solvent/method."
+        }
+      ],
+      "answer": "(a) May contain R and S plus at least one other component. (b) Matching not unique.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 mixture; 1 R match; 1 S match."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 limitation; 1 confirm."
+        }
+      ],
+      "check": "Only compare under identical conditions.",
+      "questionDiagram": {
+        "title": "Reference lanes R, U, S",
+        "alt": "Chromatography plate with baseline and solvent front; spots at specified relative positions.",
+        "w": 520,
+        "h": 260,
+        "note": "Spot centres used for distance measurement.",
+        "elements": [
+          {
+            "t": "rect",
+            "at": [
+              80,
+              25
+            ],
+            "size": [
+              360,
+              200
+            ],
+            "c": "object",
+            "fill": "paper"
+          },
+          {
+            "t": "line",
+            "a": [
+              95,
+              205
+            ],
+            "b": [
+              425,
+              205
+            ],
+            "c": "dimension",
+            "dash": true
+          },
+          {
+            "t": "line",
+            "a": [
+              95,
+              45
+            ],
+            "b": [
+              425,
+              45
+            ],
+            "c": "field",
+            "dash": true
+          },
+          {
+            "t": "text",
+            "at": [
+              260,
+              36
+            ],
+            "text": "solvent front",
+            "c": "field",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              260,
+              220
+            ],
+            "text": "origin",
+            "c": "dimension",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "circle",
+            "at": [
+              145,
+              157
+            ],
+            "r": 7,
+            "c": "force",
+            "fill": "force"
+          },
+          {
+            "t": "circle",
+            "at": [
+              260,
+              157
+            ],
+            "r": 7,
+            "c": "force",
+            "fill": "force"
+          },
+          {
+            "t": "circle",
+            "at": [
+              260,
+              125
+            ],
+            "r": 7,
+            "c": "force",
+            "fill": "force"
+          },
+          {
+            "t": "circle",
+            "at": [
+              260,
+              93
+            ],
+            "r": 7,
+            "c": "force",
+            "fill": "force"
+          },
+          {
+            "t": "circle",
+            "at": [
+              375,
+              93
+            ],
+            "r": 7,
+            "c": "force",
+            "fill": "force"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Assess purity",
+      "question": "Product lane gives one spot in solvent 1 but two spots after developing separately in solvent 2.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Explain likely reason for discrepancy.",
+          "marks": 2
+        },
+        {
+          "prompt": "Judge purity claim.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Two compounds may co-migrate in solvent 1; changing phase interactions resolves them in solvent 2."
+        },
+        {
+          "explanation": "(b) Two spots in solvent 2 indicate at least two detected components, contradicting pure-single-component interpretation."
+        }
+      ],
+      "answer": "(a) Different resolution due to solvent. (b) Product not supported as pure.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 co-migration; 1 separation change."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 evidence; 1 conclusion."
+        }
+      ],
+      "check": "No change in compound identity need occur."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w01-l4": [
+    {
+      "type": "Predict retention",
+      "title": "Stationary affinity",
+      "question": "Dye A more strongly adsorbed to stationary phase than B, similar solvent affinity. Compare Rf.",
+      "steps": [
+        {
+          "explanation": "A spends more time adsorbed and less time moving with solvent."
+        }
+      ],
+      "answer": "A lower Rf.",
+      "check": "Assumes comparable conditions and mobile phase affinity."
+    },
+    {
+      "type": "Mobile phase effect",
+      "title": "Solvent competition",
+      "question": "Explain why stronger eluent tends to increase Rf for retained substances on silica.",
+      "steps": [
+        {
+          "explanation": "Solvent competes for polar silica sites and can stabilise solute in mobile phase."
+        },
+        {
+          "explanation": "Less relative retention permits more travel."
+        }
+      ],
+      "answer": "Often greater Rf.",
+      "check": "Exact changes depend on solute and solvent."
+    },
+    {
+      "type": "Resolution choice",
+      "title": "Two solvents",
+      "question": "Solvent A gives Rf 0.45,0.47; B gives 0.25,0.65. Which separates better?",
+      "steps": [
+        {
+          "explanation": "Compare difference.",
+          "equation": "ΔR_f,A=0.02; ΔR_f,B=0.40"
+        }
+      ],
+      "answer": "B better separation on equal plate length.",
+      "check": "Spot width matters too."
+    },
+    {
+      "type": "Transferability",
+      "title": "Reference from another lab",
+      "question": "Why must Rf reference be run with same conditions?",
+      "steps": [
+        {
+          "explanation": "Composition of both phases, temperature, chamber saturation and plate type influence migration."
+        }
+      ],
+      "answer": "Different conditions undermine numerical comparison.",
+      "check": "Co-run standard preferred."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Choose solvent",
+      "question": "Solvent front 10.0 cm. Solvent 1 spots at 3.0,3.5 cm; solvent 2 at 2.0,7.0 cm.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate Rf values for both.",
+          "marks": 4
+        },
+        {
+          "prompt": "Recommend solvent and justify.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Ratios solvent 1.",
+          "equation": "R_f=3.0 / 10.0=0.30; 3.5 / 10.0=0.35"
+        },
+        {
+          "explanation": "Ratios solvent 2.",
+          "equation": "R_f=2.0 / 10.0=0.20; 7.0 / 10.0=0.70"
+        },
+        {
+          "explanation": "(b) Solvent 2 produces larger separation 0.50 vs 0.05; more likely resolvable distinct spots."
+        }
+      ],
+      "answer": "(a) 0.30,0.35; 0.20,0.70. (b) Solvent 2.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 choice; 1 separation."
+        }
+      ],
+      "check": "Use same sample load and plate for fair comparison."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Retention reasoning",
+      "question": "On silica in a fixed mobile phase, X moves further than Y.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain in terms of relative phase interactions.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why this alone cannot establish X is less polar in every system.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) X spends a larger fraction in moving phase, because relative attraction to stationary phase is weaker or solvent preference stronger."
+        },
+        {
+          "explanation": "(b) Different stationary/mobile phases can reverse or change interaction strengths and retention."
+        }
+      ],
+      "answer": "(a) X less relatively retained. (b) Polarity inference depends on system.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 both phases; 1 direction; 1 migration link."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 different phases; 1 non-universal conclusion."
+        }
+      ],
+      "check": "Avoid treating Rf as inherent molecular constant."
+    }
+  ]
+}

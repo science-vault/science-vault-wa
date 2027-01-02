@@ -1,0 +1,1028 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w02-l1": [
+    {
+      "type": "Measure from origin",
+      "title": "Rf distances",
+      "question": "Baseline at ruler 15 mm, spot centre 50 mm, front 85 mm. Calculate Rf.",
+      "steps": [
+        {
+          "explanation": "Subtract baseline from both.",
+          "equation": "d_spot=50−15=35 mm; d_front=85−15=70 mm"
+        },
+        {
+          "explanation": "Ratio.",
+          "equation": "R_f=35 / 70=0.50"
+        }
+      ],
+      "answer": "0.50.",
+      "check": "Do not divide raw ruler marks."
+    },
+    {
+      "type": "Spotted centre",
+      "title": "Diffuse spot",
+      "question": "Spot spans 30–38 mm from origin. Front moves 80 mm. Estimate Rf from centre.",
+      "steps": [
+        {
+          "explanation": "Use midpoint of spot.",
+          "equation": "d≈(30+38) / 2=34 mm"
+        },
+        {
+          "explanation": "Ratio.",
+          "equation": "R_f≈34 / 80=0.425"
+        }
+      ],
+      "answer": "Approximately 0.43.",
+      "check": "Broad spot reduces precision."
+    },
+    {
+      "type": "Reference identity",
+      "title": "Two matches",
+      "question": "Unknown and reference both Rf=0.65 on one plate. What can confirm?",
+      "steps": [
+        {
+          "explanation": "Co-migration supports a possible match, not unique identification."
+        },
+        {
+          "explanation": "Use different solvent system or orthogonal analytical method."
+        }
+      ],
+      "answer": "Tentative identity only.",
+      "check": "Same conditions essential."
+    },
+    {
+      "type": "Measure uncertainty",
+      "title": "Rf range",
+      "question": "Spot distance 3.0±0.1 cm, solvent distance treated exact 6.0 cm. Estimate Rf uncertainty.",
+      "steps": [
+        {
+          "explanation": "Divide value and distance uncertainty by front.",
+          "equation": "R_f=3.0 / 6.0=0.50; ΔR_f=0.1 / 6.0≈0.017"
+        }
+      ],
+      "answer": "0.50±0.02 approximately.",
+      "check": "Front uncertainty ignored."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ruler offset",
+      "question": "Origin 1.0 cm, reference spot 4.2 cm, sample spot 4.1 cm, front 9.0 cm.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate both Rf values.",
+          "marks": 4
+        },
+        {
+          "prompt": "Evaluate identity claim given measurement resolution.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract same origin, solvent distance 8.0.",
+          "equation": "R_ref=(4.2−1.0) / (9.0−1.0)=0.40"
+        },
+        {
+          "explanation": "Sample.",
+          "equation": "R_sample=(4.1−1.0) / 8.0=0.3875"
+        },
+        {
+          "explanation": "(b) Values close; consider uncertainty and spot width. May match within error; further separation evidence needed."
+        }
+      ],
+      "answer": "(a) 0.40 and 0.39. (b) Possible, not conclusive.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each corrected distances; 1 each answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 uncertainty; 1 tentative conclusion."
+        }
+      ],
+      "check": "Measure centre not spot edge."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Same Rf issue",
+      "question": "An unknown and X both Rf 0.55 in solvent A. In solvent B unknown Rf 0.30, X 0.65.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Interpret match in A.",
+          "marks": 2
+        },
+        {
+          "prompt": "Interpret new evidence in B.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Co-migration supports possible identity but different compound can have same Rf."
+        },
+        {
+          "explanation": "(b) Under identical B conditions, substantial differing Rf suggests distinct components."
+        }
+      ],
+      "answer": "(a) Possible match only. (b) Not supported as same identity.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 similarity; 1 limitation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 contrast; 1 conclusion."
+        }
+      ],
+      "check": "Control experimental differences before ruling out."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w02-l2": [
+    {
+      "type": "Gas chromatography principle",
+      "title": "GC phases",
+      "question": "Identify mobile and stationary phases.",
+      "steps": [
+        {
+          "explanation": "Carrier gas moves vaporised analyte through column. Stationary phase in column interacts differently with compounds."
+        }
+      ],
+      "answer": "Gas mobile; column stationary phase.",
+      "check": "Not same as liquid TLC solvent."
+    },
+    {
+      "type": "Retention time",
+      "title": "Interpret chromatogram",
+      "question": "A peak occurs at 3.2 min. Explain what it measures.",
+      "steps": [
+        {
+          "explanation": "Time from sample introduction to detector peak; depends on volatility and interactions with stationary phase and conditions."
+        }
+      ],
+      "answer": "Retention time 3.2 min.",
+      "check": "Not Rf, has units time.",
+      "solutionDiagrams": [
+        {
+          "title": "Chromatogram",
+          "alt": "Detector response versus time with three resolved peaks at 1.5, 3.2 and 5.0 minutes.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                485,
+                210
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                65,
+                30
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  65,
+                  205
+                ],
+                [
+                  130,
+                  205
+                ],
+                [
+                  155,
+                  180
+                ],
+                [
+                  170,
+                  100
+                ],
+                [
+                  185,
+                  180
+                ],
+                [
+                  205,
+                  205
+                ],
+                [
+                  245,
+                  205
+                ],
+                [
+                  270,
+                  160
+                ],
+                [
+                  285,
+                  50
+                ],
+                [
+                  300,
+                  160
+                ],
+                [
+                  325,
+                  205
+                ],
+                [
+                  370,
+                  205
+                ],
+                [
+                  395,
+                  170
+                ],
+                [
+                  410,
+                  130
+                ],
+                [
+                  425,
+                  170
+                ],
+                [
+                  445,
+                  205
+                ],
+                [
+                  485,
+                  205
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                170,
+                225
+              ],
+              "text": "1.5",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                285,
+                225
+              ],
+              "text": "3.2",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                225
+              ],
+              "text": "5.0",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                245
+              ],
+              "text": "retention time / min",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                145,
+                18
+              ],
+              "text": "detector response",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "GC suitability",
+      "title": "Volatility and thermal stability",
+      "question": "Why is GC best suited to volatile thermally stable substances?",
+      "steps": [
+        {
+          "explanation": "Sample must vaporise without significant decomposition to travel with carrier gas."
+        }
+      ],
+      "answer": "Volatile and stable under conditions.",
+      "check": "HPLC may suit less volatile labile compounds."
+    },
+    {
+      "type": "HPLC distinction",
+      "title": "Liquid mobile phase",
+      "question": "Explain how HPLC differs from GC.",
+      "steps": [
+        {
+          "explanation": "HPLC uses pressurised liquid mobile phase through packed column; suitable for many dissolved nonvolatile substances."
+        },
+        {
+          "explanation": "GC uses gas mobile phase and vaporised sample."
+        }
+      ],
+      "answer": "Liquid high-pressure vs gas.",
+      "check": "Both depend on differential retention."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "GC peaks",
+      "question": "Chromatogram of a liquid organic mixture shows peaks at 1.5,3.2,5.0 min.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State what each peak suggests.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how a standard aids identification and one limitation.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Resolved signals indicate at least three detected components; retention times reflect elution under method conditions."
+        },
+        {
+          "explanation": "(b) Run standard using same conditions; matching retention supports identity; co-elution means another compound may have same retention."
+        }
+      ],
+      "answer": "(a) At least three detected components. (b) Compare standard, tentative identification.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 peak count; 1 retention meaning."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 method; 1 match; 1 limitation."
+        }
+      ],
+      "check": "Detector response and retention time are different measurements.",
+      "questionDiagram": {
+        "title": "Chromatogram",
+        "alt": "Detector response versus time with three resolved peaks at 1.5, 3.2 and 5.0 minutes.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              65,
+              210
+            ],
+            "b": [
+              485,
+              210
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              210
+            ],
+            "b": [
+              65,
+              30
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                65,
+                205
+              ],
+              [
+                130,
+                205
+              ],
+              [
+                155,
+                180
+              ],
+              [
+                170,
+                100
+              ],
+              [
+                185,
+                180
+              ],
+              [
+                205,
+                205
+              ],
+              [
+                245,
+                205
+              ],
+              [
+                270,
+                160
+              ],
+              [
+                285,
+                50
+              ],
+              [
+                300,
+                160
+              ],
+              [
+                325,
+                205
+              ],
+              [
+                370,
+                205
+              ],
+              [
+                395,
+                170
+              ],
+              [
+                410,
+                130
+              ],
+              [
+                425,
+                170
+              ],
+              [
+                445,
+                205
+              ],
+              [
+                485,
+                205
+              ]
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              170,
+              225
+            ],
+            "text": "1.5",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              285,
+              225
+            ],
+            "text": "3.2",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              410,
+              225
+            ],
+            "text": "5.0",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              270,
+              245
+            ],
+            "text": "retention time / min",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              145,
+              18
+            ],
+            "text": "detector response",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Technique selection",
+      "question": "Sample A contains volatile stable solvents; sample B contains a nonvolatile dissolved dye that decomposes when heated.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Choose GC or HPLC for each and justify.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain common separation principle.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A GC because vaporises and survives column conditions; B HPLC because liquid mobile phase avoids needing vaporisation."
+        },
+        {
+          "explanation": "(b) Components interact differently with mobile and stationary phases, eluting at different times."
+        }
+      ],
+      "answer": "(a) A GC, B HPLC. (b) Differential phase interactions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each choice; 1 each reason."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 phases; 1 retention difference."
+        }
+      ],
+      "check": "Actual method choice depends on detector and chemistry."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w02-l3": [
+    {
+      "type": "HPLC operation",
+      "title": "Pressure-driven separation",
+      "question": "Why apply pressure in HPLC?",
+      "steps": [
+        {
+          "explanation": "Fine packed stationary phase creates resistance to liquid flow. Pump maintains controlled flow through column."
+        }
+      ],
+      "answer": "Pressure drives mobile liquid through column.",
+      "check": "Pressure not direct sole cause of separation."
+    },
+    {
+      "type": "Peak area quantity",
+      "title": "Linear response",
+      "question": "Standard concentration 2.0 mg/L peak area 400 units; same response through origin. Sample area 900. Find concentration.",
+      "steps": [
+        {
+          "explanation": "Use area proportional to concentration.",
+          "equation": "c_sample=2.0×(900 / 400)=4.5 mg L⁻¹"
+        }
+      ],
+      "answer": "4.5 mg L⁻¹.",
+      "check": "Assume same injection and detector response."
+    },
+    {
+      "type": "Retention match",
+      "title": "Two peaks",
+      "question": "Reference peak at 4.2 min; sample peaks 2.1 and 4.2 min. Interpret.",
+      "steps": [
+        {
+          "explanation": "One peak matches reference under same conditions, other indicates additional detected component."
+        }
+      ],
+      "answer": "Possible reference present plus other component.",
+      "check": "Co-elution possible."
+    },
+    {
+      "type": "Dilution correction",
+      "title": "HPLC diluted unknown",
+      "question": "Diluted sample concentration 1.20 mg/L, prepared 10.0 mL to 50.0 mL. Find original.",
+      "steps": [
+        {
+          "explanation": "Dilution factor 5.",
+          "equation": "c_original=1.20×50.0 / 10.0=6.00 mg L⁻¹"
+        }
+      ],
+      "answer": "6.00 mg L⁻¹.",
+      "check": "Multiply, do not divide."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Calibration line",
+      "question": "Detector area A=200c+10 for c in mg/L. Sample area 510.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find sample concentration.",
+          "marks": 3
+        },
+        {
+          "prompt": "If sample diluted fourfold, find original.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract background and divide by slope.",
+          "equation": "c=(510−10) / 200=2.50 mg L⁻¹"
+        },
+        {
+          "explanation": "(b) Apply factor.",
+          "equation": "c_original=2.50×4=10.0"
+        }
+      ],
+      "answer": "(a) 2.50 mg L⁻¹. (b) 10.0 mg L⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 subtract; 1 divide; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 factor; 1 result."
+        }
+      ],
+      "check": "Only valid within calibration range."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Chromatogram interpretation",
+      "question": "Peaks A=1.5 min area 200; B=3.2 min area 600; C=5.0 min area 100. Equal response factors assumed.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Find fractional area percentage B.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why area percent may not equal mass percent without equal response factors.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Total area=900.",
+          "equation": "%B=600 / 900×100=66.7%"
+        },
+        {
+          "explanation": "(b) Each compound detector signal per unit concentration/mass can differ; calibrated response needed."
+        }
+      ],
+      "answer": "(a) 66.7%. (b) Different detector sensitivity.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 total; 1 percentage."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 response difference; 1 correction requirement."
+        }
+      ],
+      "check": "Equal response assumption explicitly stated.",
+      "questionDiagram": {
+        "title": "Chromatogram",
+        "alt": "Detector response versus time with three resolved peaks at 1.5, 3.2 and 5.0 minutes.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              65,
+              210
+            ],
+            "b": [
+              485,
+              210
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              210
+            ],
+            "b": [
+              65,
+              30
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                65,
+                205
+              ],
+              [
+                130,
+                205
+              ],
+              [
+                155,
+                180
+              ],
+              [
+                170,
+                100
+              ],
+              [
+                185,
+                180
+              ],
+              [
+                205,
+                205
+              ],
+              [
+                245,
+                205
+              ],
+              [
+                270,
+                160
+              ],
+              [
+                285,
+                50
+              ],
+              [
+                300,
+                160
+              ],
+              [
+                325,
+                205
+              ],
+              [
+                370,
+                205
+              ],
+              [
+                395,
+                170
+              ],
+              [
+                410,
+                130
+              ],
+              [
+                425,
+                170
+              ],
+              [
+                445,
+                205
+              ],
+              [
+                485,
+                205
+              ]
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              170,
+              225
+            ],
+            "text": "1.5",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              285,
+              225
+            ],
+            "text": "3.2",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              410,
+              225
+            ],
+            "text": "5.0",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              270,
+              245
+            ],
+            "text": "retention time / min",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              145,
+              18
+            ],
+            "text": "detector response",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w02-l4": [
+    {
+      "type": "Choose analytical method",
+      "title": "Unknown nonvolatile solute",
+      "question": "Would GC or HPLC generally be more appropriate?",
+      "steps": [
+        {
+          "explanation": "Nonvolatile solute unsuitable for vaporisation without transformation. HPLC can transport in liquid phase."
+        }
+      ],
+      "answer": "HPLC.",
+      "check": "Actual solvent and detector suitability matter."
+    },
+    {
+      "type": "Identity and concentration",
+      "title": "Retention vs peak area",
+      "question": "Which measure supports identity; which supports quantity?",
+      "steps": [
+        {
+          "explanation": "Retention compared to standard under fixed method supports identity; peak area calibrated against known concentration supports amount."
+        }
+      ],
+      "answer": "Retention time → tentative identity; calibrated area → quantitative.",
+      "check": "Peak height can differ due to widths."
+    },
+    {
+      "type": "Cross-check",
+      "title": "HPLC and TLC",
+      "question": "Unknown matches reference in TLC but HPLC differs. Interpret.",
+      "steps": [
+        {
+          "explanation": "TLC matching not unique; HPLC may resolve differences. Ensure methods/conditions/reference correct."
+        }
+      ],
+      "answer": "Identity not confirmed; further evidence needed.",
+      "check": "Different retention systems can improve confidence."
+    },
+    {
+      "type": "Quantitative calibration",
+      "title": "Unknown larger than standards",
+      "question": "Area above maximum calibrated response. Best action?",
+      "steps": [
+        {
+          "explanation": "Dilute accurately to bring response into valid range; re-analyse and apply dilution factor."
+        }
+      ],
+      "answer": "Measure in-range dilution.",
+      "check": "Avoid extrapolation beyond checked linearity."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Select technique and evidence",
+      "question": "Mixture contains volatile solvents and an unknown dissolved nonvolatile dye.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Select appropriate techniques for two components.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain what standards provide.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) GC for volatile thermally stable solvents. HPLC for dissolved nonvolatile dye without need to vaporise."
+        },
+        {
+          "explanation": "(b) Known retention times for tentative identity and known concentration/area relation for quantitation."
+        }
+      ],
+      "answer": "(a) GC and HPLC respectively. (b) Identity and calibration reference.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each choice; 1 justification each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Standards need comparable matrix and conditions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two detector signals",
+      "question": "An HPLC peak matches reference at 5.0 min; calibration A=100c, unknown area 420.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Determine concentration.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why reported identity remains qualified and how to improve.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide response by slope.",
+          "equation": "c=420 / 100=4.20 mg L⁻¹"
+        },
+        {
+          "explanation": "(b) Matching retention alone may hide co-elution. Compare another column/phase or use independent spectral evidence."
+        }
+      ],
+      "answer": "(a) 4.20 mg L⁻¹. (b) Possible reference compound; confirm by orthogonal evidence.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 setup; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 match; 1 limitation; 1 confirmation."
+        }
+      ],
+      "check": "Calibration valid for correctly identified peak."
+    }
+  ]
+}
