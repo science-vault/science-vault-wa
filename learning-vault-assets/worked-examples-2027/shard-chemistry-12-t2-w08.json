@@ -1,1 +1,2630 @@
-{"Chemistry ATAR|12|chem-y12-t2-w08-l1":[{"type":"Recognise functional group","title":"Alcohol versus acid","question":"Classify CH₃CH₂OH and CH₃COOH.","steps":[{"explanation":"Find the oxygen-containing group in each structure."},{"explanation":"CH₃CH₂OH contains hydroxyl bonded to saturated carbon; CH₃COOH contains C=O and OH on the same carbon."}],"answer":"Ethanol is alcohol; ethanoic acid is carboxylic acid.","check":"An OH within COOH is not an alcohol functional group."},{"type":"Read condensed formula","title":"Count atoms in propanone","question":"Find molecular formula of CH₃COCH₃.","steps":[{"explanation":"Count three carbons: two methyl groups and central carbonyl carbon."},{"explanation":"Hydrogen count 3+0+3=6, oxygen count 1."}],"answer":"C₃H₆O.","check":"Carbonyl carbon has no H here.","solutionDiagrams":[{"title":"Carbonyl connectivity","alt":"Carbonyl connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[252,119],"b":[252,78],"c":"ink","dash":false},{"t":"line","a":[258,119],"b":[258,78],"c":"ink","dash":false},{"t":"line","a":[239,135],"b":[136,135],"c":"ink","dash":false},{"t":"line","a":[271,135],"b":[374,135],"c":"ink","dash":false},{"t":"text","at":[255,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[255,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[120,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[390,135],"text":"CH₃","c":"ink","align":"center","font":17}]}]},{"type":"Distinguish carbonyl types","title":"Aldehyde and ketone","question":"Classify CH₃CH₂CHO and CH₃COCH₃.","steps":[{"explanation":"In CHO, carbonyl carbon attaches to H and carbon chain; terminal aldehyde."},{"explanation":"In CO within carbon chain, carbonyl carbon attaches to two carbons; ketone."}],"answer":"Propanal and propanone.","check":"Look at groups bonded directly to carbonyl carbon.","solutionDiagrams":[{"title":"Carbonyl connectivity","alt":"Carbonyl connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[252,119],"b":[252,78],"c":"ink","dash":false},{"t":"line","a":[258,119],"b":[258,78],"c":"ink","dash":false},{"t":"line","a":[239,135],"b":[136,135],"c":"ink","dash":false},{"t":"line","a":[271,135],"b":[374,135],"c":"ink","dash":false},{"t":"text","at":[255,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[255,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[120,135],"text":"CH₃CH₂","c":"ink","align":"center","font":17},{"t":"text","at":[390,135],"text":"H","c":"ink","align":"center","font":17}]},{"title":"Carbonyl connectivity","alt":"Carbonyl connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[252,119],"b":[252,78],"c":"ink","dash":false},{"t":"line","a":[258,119],"b":[258,78],"c":"ink","dash":false},{"t":"line","a":[239,135],"b":[136,135],"c":"ink","dash":false},{"t":"line","a":[271,135],"b":[374,135],"c":"ink","dash":false},{"t":"text","at":[255,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[255,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[120,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[390,135],"text":"CH₃","c":"ink","align":"center","font":17}]}]},{"type":"Identify ester linkage","title":"Read CH₃COOCH₂CH₃","question":"Locate functional group and separate fragments.","steps":[{"explanation":"Central carbonyl is bonded to a second O attached to ethyl group."},{"explanation":"CH₃–C(=O)–O–CH₂CH₃"}],"answer":"Ester; ethyl ethanoate.","check":"Two oxygen atoms attached to same carbonyl arrangement, not acid.","solutionDiagrams":[{"title":"Ester connectivity","alt":"Ester connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[187,119],"b":[187,78],"c":"ink","dash":false},{"t":"line","a":[193,119],"b":[193,78],"c":"ink","dash":false},{"t":"line","a":[174,135],"b":[91,135],"c":"ink","dash":false},{"t":"line","a":[206,135],"b":[269,135],"c":"ink","dash":false},{"t":"line","a":[301,135],"b":[394,135],"c":"ink","dash":false},{"t":"text","at":[190,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[190,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[75,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[285,135],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[410,135],"text":"CH₂CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[255,213],"text":"–C(=O)–O– linkage","c":"field","align":"center","font":13}]}]},{"type":"Exam-style question","title":"Functional-group discrimination","question":"Four compounds A CH₃CH₂OH, B CH₃CHO, C CH₃COOH, D HCOOCH₃.","steps":[{"explanation":"A hydroxyl alcohol; B terminal carbonyl aldehyde; C carboxyl acid; D ester linkage."},{"explanation":"Count atoms from condensed groups.","equation":"A C₂H₆O; B C₂H₄O; C C₂H₄O₂; D C₂H₄O₂"},{"explanation":"C and D same formula but different bond connectivity."}],"answer":"A alcohol; B aldehyde; C acid; D ester; C and D structural isomers.","check":"Same molecular formula alone does not show same substance.","parts":[{"prompt":"Identify functional group in each.","marks":4},{"prompt":"Find molecular formula of each.","marks":4},{"prompt":"Identify a structural-isomer pair.","marks":2}],"marks":10,"marking":[{"part":"a","marks":4,"criteria":"1 each group."},{"part":"b","marks":4,"criteria":"1 each formula."},{"part":"c","marks":2,"criteria":"1 pair; 1 connectivity."}]},{"type":"Exam-style question","title":"Read displayed connectivity","question":"Consider P CH₃CH₂C(=O)NH₂ and Q CH₃CH₂NH₂.","steps":[{"explanation":"P carbonyl directly bonded to nitrogen: amide. Q amino group on saturated carbon: amine."},{"explanation":"P three C, seven H, one N, one O; Q two C, seven H and one N."},{"explanation":"P's nitrogen is attached to carbonyl carbon, changing functional class."}],"answer":"P propanamide C₃H₇NO; Q ethanamine C₂H₇N.","check":"Identify connectivity, not isolated atoms.","solutionDiagrams":[{"title":"Propanamide","alt":"Propanamide","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[217,119],"b":[217,78],"c":"ink","dash":false},{"t":"line","a":[223,119],"b":[223,78],"c":"ink","dash":false},{"t":"line","a":[204,135],"b":[106,135],"c":"ink","dash":false},{"t":"line","a":[236,135],"b":[349,135],"c":"ink","dash":false},{"t":"text","at":[220,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[220,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[90,135],"text":"CH₃CH₂","c":"ink","align":"center","font":17},{"t":"text","at":[365,135],"text":"NH₂","c":"ink","align":"center","font":17}]}],"parts":[{"prompt":"Name functional class of each.","marks":2},{"prompt":"Give molecular formula of P and Q.","marks":2},{"prompt":"Explain why P is not an amine even though it contains NH₂.","marks":2}],"marks":6,"marking":[{"part":"a","marks":2,"criteria":"1 each class."},{"part":"b","marks":2,"criteria":"1 each formula."},{"part":"c","marks":2,"criteria":"1 carbonyl adjacent N; 1 amide distinction."}]}],"Chemistry ATAR|12|chem-y12-t2-w08-l2":[{"type":"Name alcohol","title":"Number hydroxyl first","question":"Name CH₃CH(OH)CH₂CH₃.","steps":[{"explanation":"Longest chain contains four carbons (butan-)."},{"explanation":"Number from nearer OH end: carbon 2, not 3."},{"explanation":"Alcohol suffix -ol."}],"answer":"Butan-2-ol.","check":"OH locant lowest."},{"type":"Name alkene","title":"Number double bond","question":"Name CH₃CH₂CH=CHCH₃.","steps":[{"explanation":"Five-carbon chain, pent-."},{"explanation":"Number from right: double bond between carbon 2 and 3."}],"answer":"Pent-2-ene.","check":"Double bond locant lower number of the two atoms."},{"type":"Name carbonyls","title":"Aldehyde versus ketone","question":"Name CH₃CH₂CH₂CHO and CH₃COCH₂CH₃.","steps":[{"explanation":"Aldehyde carbon included in four-carbon chain, automatically C1."},{"explanation":"Ketone four-carbon chain, carbonyl at C2."}],"answer":"Butanal; butan-2-one.","check":"Do not assign aldehyde carbon as substituent."},{"type":"Name ester","title":"Identify alcohol/acid fragments","question":"Name CH₃CH₂COOCH₃.","steps":[{"explanation":"O-attached alkyl is CH₃ (methyl)."},{"explanation":"Acid-derived carbon chain includes carbonyl: CH₃CH₂CO–, three carbons."}],"answer":"Methyl propanoate.","check":"Alkyl first, acid-derived -oate second.","solutionDiagrams":[{"title":"Ester connectivity","alt":"Ester connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[187,119],"b":[187,78],"c":"ink","dash":false},{"t":"line","a":[193,119],"b":[193,78],"c":"ink","dash":false},{"t":"line","a":[174,135],"b":[91,135],"c":"ink","dash":false},{"t":"line","a":[206,135],"b":[269,135],"c":"ink","dash":false},{"t":"line","a":[301,135],"b":[394,135],"c":"ink","dash":false},{"t":"text","at":[190,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[190,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[75,135],"text":"CH₃CH₂","c":"ink","align":"center","font":17},{"t":"text","at":[285,135],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[410,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[255,213],"text":"–C(=O)–O– linkage","c":"field","align":"center","font":13}]}]},{"type":"Exam-style question","title":"Naming mixed structures","question":"A CH₃CH(OH)CH₃, B CH₂=CHCH₂CH₃, C CH₃CH₂COOH, D CH₃COOCH₂CH₃.","steps":[{"explanation":"A parent propan-, OH at 2 → propan-2-ol. B four carbons, double bond starts 1 → but-1-ene. C acid carbon counted, three → propanoic acid. D O-bound ethyl and ethanoate."},{"explanation":"Atom counts.","equation":"B C₄H₈; D C₄H₈O₂"},{"explanation":"The alcohol-derived O-bound CH₂CH₃ is ethyl; the acid-derived CH₃COO is ethanoate."}],"answer":"Names and formulas above.","check":"Check D's ester O-alkyl group, not longest overall chain.","parts":[{"prompt":"Name each compound.","marks":4},{"prompt":"Write molecular formula of B and D.","marks":2},{"prompt":"Explain why D's name starts with ethyl.","marks":2}],"marks":8,"marking":[{"part":"a","marks":4,"criteria":"1 each name."},{"part":"b","marks":2,"criteria":"1 each formula."},{"part":"c","marks":2,"criteria":"1 O-bound fragment; 1 naming convention."}]},{"type":"Exam-style question","title":"From names to structures","question":"Draw condensed structural formulae for pentan-2-one, pentanal and propyl methanoate.","steps":[{"explanation":"Pentan-2-one: five C, carbonyl C2.","equation":"CH₃COCH₂CH₂CH₃"},{"explanation":"Pentanal: terminal aldehyde C1.","equation":"CH₃CH₂CH₂CH₂CHO"},{"explanation":"Propyl methanoate: methanoate HCOO plus straight propyl.","equation":"HCOOCH₂CH₂CH₃"},{"explanation":"Ketone and aldehyde both C₅H₁₀O; ester C₄H₈O₂."},{"explanation":"Ketone carbonyl bonded to two C; aldehyde to H."}],"answer":"First two are functional-group isomers.","check":"Carbonyl included in parent count.","solutionDiagrams":[{"title":"Carbonyl connectivity","alt":"Carbonyl connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[252,119],"b":[252,78],"c":"ink","dash":false},{"t":"line","a":[258,119],"b":[258,78],"c":"ink","dash":false},{"t":"line","a":[239,135],"b":[136,135],"c":"ink","dash":false},{"t":"line","a":[271,135],"b":[374,135],"c":"ink","dash":false},{"t":"text","at":[255,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[255,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[120,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[390,135],"text":"CH₂CH₂CH₃","c":"ink","align":"center","font":17}]},{"title":"Carbonyl connectivity","alt":"Carbonyl connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[252,119],"b":[252,78],"c":"ink","dash":false},{"t":"line","a":[258,119],"b":[258,78],"c":"ink","dash":false},{"t":"line","a":[239,135],"b":[136,135],"c":"ink","dash":false},{"t":"line","a":[271,135],"b":[374,135],"c":"ink","dash":false},{"t":"text","at":[255,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[255,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[120,135],"text":"CH₃CH₂CH₂CH₂","c":"ink","align":"center","font":17},{"t":"text","at":[390,135],"text":"H","c":"ink","align":"center","font":17}]},{"title":"Ester connectivity","alt":"Ester connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[187,119],"b":[187,78],"c":"ink","dash":false},{"t":"line","a":[193,119],"b":[193,78],"c":"ink","dash":false},{"t":"line","a":[174,135],"b":[91,135],"c":"ink","dash":false},{"t":"line","a":[206,135],"b":[269,135],"c":"ink","dash":false},{"t":"line","a":[301,135],"b":[394,135],"c":"ink","dash":false},{"t":"text","at":[190,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[190,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[75,135],"text":"H","c":"ink","align":"center","font":17},{"t":"text","at":[285,135],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[410,135],"text":"CH₂CH₂CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[255,213],"text":"–C(=O)–O– linkage","c":"field","align":"center","font":13}]}],"parts":[{"prompt":"Write formulas.","marks":6},{"prompt":"Identify which have same molecular formula.","marks":2},{"prompt":"Explain why functional groups differ.","marks":2}],"marks":10,"marking":[{"part":"a","marks":6,"criteria":"2 each structure."},{"part":"b","marks":2,"criteria":"1 formula; 1 correct pair."},{"part":"c","marks":2,"criteria":"1 each carbonyl environment."}]}],"Chemistry ATAR|12|chem-y12-t2-w08-l3":[{"type":"Name primary amine","title":"CH₃CH₂CH₂NH₂","question":"Name this structure and identify group.","steps":[{"explanation":"Three carbon chain; amino group on carbon 1."},{"explanation":"Suffix -amine."}],"answer":"Propan-1-amine.","check":"N not part of carbon parent chain."},{"type":"Name amide","title":"CH₃CH₂CONH₂","question":"Name this compound.","steps":[{"explanation":"Count carbonyl carbon as C1: three carbons."},{"explanation":"Functional group is –CONH₂, suffix -amide."}],"answer":"Propanamide.","check":"Not propanamine.","solutionDiagrams":[{"title":"Propanamide","alt":"Propanamide","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[217,119],"b":[217,78],"c":"ink","dash":false},{"t":"line","a":[223,119],"b":[223,78],"c":"ink","dash":false},{"t":"line","a":[204,135],"b":[106,135],"c":"ink","dash":false},{"t":"line","a":[236,135],"b":[349,135],"c":"ink","dash":false},{"t":"text","at":[220,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[220,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[90,135],"text":"CH₃CH₂","c":"ink","align":"center","font":17},{"t":"text","at":[365,135],"text":"NH₂","c":"ink","align":"center","font":17}]}]},{"type":"N-substituted amide","title":"CH₃CONHCH₃","question":"Name and identify methyl substituent.","steps":[{"explanation":"Acid-derived CH₃CO gives ethanamide."},{"explanation":"Methyl group bonded to N, not parent carbon."}],"answer":"N-methylethanamide.","check":"N- locant distinguishes carbon-chain substitution.","solutionDiagrams":[{"title":"Amide connectivity","alt":"Amide connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[187,119],"b":[187,78],"c":"ink","dash":false},{"t":"line","a":[193,119],"b":[193,78],"c":"ink","dash":false},{"t":"line","a":[174,135],"b":[91,135],"c":"ink","dash":false},{"t":"line","a":[206,135],"b":[269,135],"c":"ink","dash":false},{"t":"line","a":[301,135],"b":[394,135],"c":"ink","dash":false},{"t":"text","at":[190,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[190,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[75,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[285,135],"text":"NH","c":"ink","align":"center","font":17},{"t":"text","at":[410,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[255,213],"text":"–C(=O)–N– linkage","c":"field","align":"center","font":13}]}]},{"type":"Differentiate amine and amide","title":"Why nitrogen context matters","question":"Compare CH₃NHCH₃ and CH₃CONHCH₃.","steps":[{"explanation":"First N attached to two methyl groups: secondary amine."},{"explanation":"Second N directly attached to carbonyl: secondary amide."}],"answer":"Dimethylamine and N-methylethanamide respectively.","check":"NH does not by itself identify an amine."},{"type":"Exam-style question","title":"Naming nitrogen compounds","question":"A CH₃CH(NH₂)CH₃, B HCONH₂, C CH₃CH₂CONHCH₃.","steps":[{"explanation":"A three-carbon chain, amino C2: propan-2-amine. B one-carbon amide: methanamide. C three-carbon amide with N-methyl: N-methylpropanamide."},{"explanation":"A amine; B and C amides because of C(=O)–N."},{"explanation":"Count C4, H9, N1, O1.","equation":"C₄H₉NO"},{"explanation":"Methyl bonded to N rather than carbon parent, hence N-methyl."}],"answer":"A propan-2-amine, B methanamide, C N-methylpropanamide, C₄H₉NO.","check":"Count all N-bound hydrogens.","parts":[{"prompt":"Name each.","marks":3},{"prompt":"Classify amine or amide.","marks":3},{"prompt":"Determine molecular formula of C and explain N-substitution.","marks":3}],"marks":9,"marking":[{"part":"a","marks":3,"criteria":"1 each name."},{"part":"b","marks":3,"criteria":"1 each class."},{"part":"c","marks":3,"criteria":"1 formula C/H; 1 N/O; 1 N-substitution."}]},{"type":"Exam-style question","title":"Construct and compare formulas","question":"Write structures for ethanamine and ethanamide; compare their functional groups.","steps":[{"explanation":"Ethanamine has two carbons and –NH₂.","equation":"CH₃CH₂NH₂"},{"explanation":"Ethanamide contains carbonyl bonded to NH₂.","equation":"CH₃CONH₂"},{"explanation":"Count atoms.","equation":"C₂H₇N; C₂H₅NO"},{"explanation":"Ethanamide N directly bonded to carbonyl C; ethanamine N to saturated C."}],"answer":"Two different compounds; not isomers because formulas differ.","check":"Do not add O to amine.","solutionDiagrams":[{"title":"Ethanamide","alt":"Ethanamide","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[217,119],"b":[217,78],"c":"ink","dash":false},{"t":"line","a":[223,119],"b":[223,78],"c":"ink","dash":false},{"t":"line","a":[204,135],"b":[106,135],"c":"ink","dash":false},{"t":"line","a":[236,135],"b":[349,135],"c":"ink","dash":false},{"t":"text","at":[220,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[220,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[90,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[365,135],"text":"NH₂","c":"ink","align":"center","font":17}]}],"parts":[{"prompt":"Draw condensed structures.","marks":2},{"prompt":"Calculate molecular formulas.","marks":2},{"prompt":"Explain difference in connectivity.","marks":2}],"marks":6,"marking":[{"part":"a","marks":2,"criteria":"1 each structure."},{"part":"b","marks":2,"criteria":"1 each formula."},{"part":"c","marks":2,"criteria":"1 each nitrogen environment."}]}],"Chemistry ATAR|12|chem-y12-t2-w08-l4":[{"type":"Distinguish connectivity","title":"Same formula different bond","question":"CH₃CH₂OH and CH₃OCH₃ have C₂H₆O. Why different?","steps":[{"explanation":"Alcohol has C–O–H; ether has C–O–C."},{"explanation":"Different connectivity produces different functional group and intermolecular interactions."}],"answer":"Structural isomers (ethanol and dimethyl ether).","check":"Molecular formula alone cannot distinguish."},{"type":"Choose parent and position","title":"Branched alcohol","question":"Name CH₃CH(CH₃)CH₂OH.","steps":[{"explanation":"Longest chain containing OH has three carbons."},{"explanation":"Number from OH end: C1 OH, methyl at C2."}],"answer":"2-methylpropan-1-ol.","check":"Longest parent must contain principal group."},{"type":"Convert representation","title":"From name to condensed and molecular formula","question":"Give structure and molecular formula of 3-methylbutan-2-one.","steps":[{"explanation":"Four-carbon chain; carbonyl C2; methyl at C3."},{"explanation":"Write connectivity.","equation":"CH₃COCH(CH₃)CH₃"},{"explanation":"Count atoms.","equation":"C₅H₁₀O"}],"answer":"CH₃COCH(CH₃)CH₃; C₅H₁₀O.","check":"C3 methine has one H, carbonyl C zero H.","solutionDiagrams":[{"title":"Carbonyl connectivity","alt":"Carbonyl connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[252,119],"b":[252,78],"c":"ink","dash":false},{"t":"line","a":[258,119],"b":[258,78],"c":"ink","dash":false},{"t":"line","a":[239,135],"b":[136,135],"c":"ink","dash":false},{"t":"line","a":[271,135],"b":[374,135],"c":"ink","dash":false},{"t":"text","at":[255,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[255,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[120,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[390,135],"text":"CH(CH₃)CH₃","c":"ink","align":"center","font":17}]}]},{"type":"Detect wrong ester name","title":"CH₃COOCH₂CH₂CH₃","question":"Student names it ethyl propanoate. Correct.","steps":[{"explanation":"O-linked group is propyl (3 C)."},{"explanation":"Acid fragment CH₃COO is ethanoate (2 C including carbonyl)."}],"answer":"Propyl ethanoate.","check":"Ethyl propanoate has different connectivity.","solutionDiagrams":[{"title":"Ester connectivity","alt":"Ester connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[187,119],"b":[187,78],"c":"ink","dash":false},{"t":"line","a":[193,119],"b":[193,78],"c":"ink","dash":false},{"t":"line","a":[174,135],"b":[91,135],"c":"ink","dash":false},{"t":"line","a":[206,135],"b":[269,135],"c":"ink","dash":false},{"t":"line","a":[301,135],"b":[394,135],"c":"ink","dash":false},{"t":"text","at":[190,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[190,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[75,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[285,135],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[410,135],"text":"CH₂CH₂CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[255,213],"text":"–C(=O)–O– linkage","c":"field","align":"center","font":13}]}]},{"type":"Exam-style question","title":"Interpret structural representations","question":"A CH₃CH₂CH(OH)CH₃, B (CH₃)₂CHCH₂OH.","steps":[{"explanation":"A butan-2-ol. B 2-methylpropan-1-ol."},{"explanation":"Both count four C, ten H, one O.","equation":"C₄H₁₀O"},{"explanation":"Different connectivity → structural isomers. A OH carbon bonded to two carbons (secondary); B OH carbon bonded to one (primary)."}],"answer":"A secondary; B primary; both C₄H₁₀O.","check":"Count C neighbours of OH-bearing carbon only.","parts":[{"prompt":"Name A and B.","marks":2},{"prompt":"Give formula of each and identify isomer relationship.","marks":3},{"prompt":"Explain which carbon carries OH in each and classify alcohol.","marks":3}],"marks":8,"marking":[{"part":"a","marks":2,"criteria":"1 each name."},{"part":"b","marks":3,"criteria":"1 each formula; 1 structural isomer."},{"part":"c","marks":3,"criteria":"1 A class; 1 B class; 1 neighbour explanation."}]},{"type":"Exam-style question","title":"Compare two ester structures","question":"P CH₃CH₂COOCH₂CH₃, Q CH₃COOCH₂CH₂CH₃.","steps":[{"explanation":"P ethyl propanoate, Q propyl ethanoate."},{"explanation":"Both five C, ten H, two O.","equation":"C₅H₁₀O₂"},{"explanation":"Cut ester between C(=O) and O: P propanoic acid + ethanol; Q ethanoic acid + propan-1-ol."}],"answer":"Structural isomers; precursor pairs above.","check":"Alcohol supplies the O-linked alkyl fragment.","solutionDiagrams":[{"title":"Ester connectivity","alt":"Ester connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[187,119],"b":[187,78],"c":"ink","dash":false},{"t":"line","a":[193,119],"b":[193,78],"c":"ink","dash":false},{"t":"line","a":[174,135],"b":[91,135],"c":"ink","dash":false},{"t":"line","a":[206,135],"b":[269,135],"c":"ink","dash":false},{"t":"line","a":[301,135],"b":[394,135],"c":"ink","dash":false},{"t":"text","at":[190,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[190,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[75,135],"text":"CH₃CH₂","c":"ink","align":"center","font":17},{"t":"text","at":[285,135],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[410,135],"text":"CH₂CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[255,213],"text":"–C(=O)–O– linkage","c":"field","align":"center","font":13}]},{"title":"Ester connectivity","alt":"Ester connectivity","w":520,"h":260,"note":"Condensed structural groups with bonds shown.","elements":[{"t":"line","a":[187,119],"b":[187,78],"c":"ink","dash":false},{"t":"line","a":[193,119],"b":[193,78],"c":"ink","dash":false},{"t":"line","a":[174,135],"b":[91,135],"c":"ink","dash":false},{"t":"line","a":[206,135],"b":[269,135],"c":"ink","dash":false},{"t":"line","a":[301,135],"b":[394,135],"c":"ink","dash":false},{"t":"text","at":[190,135],"text":"C","c":"ink","align":"center","font":17},{"t":"text","at":[190,62],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[75,135],"text":"CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[285,135],"text":"O","c":"ink","align":"center","font":17},{"t":"text","at":[410,135],"text":"CH₂CH₂CH₃","c":"ink","align":"center","font":17},{"t":"text","at":[255,213],"text":"–C(=O)–O– linkage","c":"field","align":"center","font":13}]}],"parts":[{"prompt":"Name P and Q.","marks":2},{"prompt":"Calculate molecular formula of both.","marks":2},{"prompt":"Show acid and alcohol source for each.","marks":4}],"marks":8,"marking":[{"part":"a","marks":2,"criteria":"1 each name."},{"part":"b","marks":2,"criteria":"1 each formula."},{"part":"c","marks":4,"criteria":"1 each acid and alcohol."}]}]}
+{
+  "Chemistry ATAR|12|chem-y12-t2-w08-l1": [
+    {
+      "type": "Recognise functional group",
+      "title": "Alcohol versus acid",
+      "question": "Classify CH₃CH₂OH and CH₃COOH.",
+      "steps": [
+        {
+          "explanation": "Find the oxygen-containing group in each structure."
+        },
+        {
+          "explanation": "CH₃CH₂OH contains hydroxyl bonded to saturated carbon; CH₃COOH contains C=O and OH on the same carbon."
+        }
+      ],
+      "answer": "Ethanol is alcohol; ethanoic acid is carboxylic acid.",
+      "check": "An OH within COOH is not an alcohol functional group."
+    },
+    {
+      "type": "Read condensed formula",
+      "title": "Count atoms in propanone",
+      "question": "Find molecular formula of CH₃COCH₃.",
+      "steps": [
+        {
+          "explanation": "Count three carbons: two methyl groups and central carbonyl carbon."
+        },
+        {
+          "explanation": "Hydrogen count 3+0+3=6, oxygen count 1."
+        }
+      ],
+      "answer": "C₃H₆O.",
+      "check": "Carbonyl carbon has no H here.",
+      "solutionDiagrams": [
+        {
+          "title": "Carbonyl connectivity",
+          "alt": "Carbonyl connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                252,
+                119
+              ],
+              "b": [
+                252,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                258,
+                119
+              ],
+              "b": [
+                258,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                239,
+                135
+              ],
+              "b": [
+                136,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                271,
+                135
+              ],
+              "b": [
+                374,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Distinguish carbonyl types",
+      "title": "Aldehyde and ketone",
+      "question": "Classify CH₃CH₂CHO and CH₃COCH₃.",
+      "steps": [
+        {
+          "explanation": "In CHO, carbonyl carbon attaches to H and carbon chain; terminal aldehyde."
+        },
+        {
+          "explanation": "In CO within carbon chain, carbonyl carbon attaches to two carbons; ketone."
+        }
+      ],
+      "answer": "Propanal and propanone.",
+      "check": "Look at groups bonded directly to carbonyl carbon.",
+      "solutionDiagrams": [
+        {
+          "title": "Carbonyl connectivity",
+          "alt": "Carbonyl connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                252,
+                119
+              ],
+              "b": [
+                252,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                258,
+                119
+              ],
+              "b": [
+                258,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                239,
+                135
+              ],
+              "b": [
+                136,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                271,
+                135
+              ],
+              "b": [
+                374,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                135
+              ],
+              "text": "CH₃CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                135
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        },
+        {
+          "title": "Carbonyl connectivity",
+          "alt": "Carbonyl connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                252,
+                119
+              ],
+              "b": [
+                252,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                258,
+                119
+              ],
+              "b": [
+                258,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                239,
+                135
+              ],
+              "b": [
+                136,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                271,
+                135
+              ],
+              "b": [
+                374,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Identify ester linkage",
+      "title": "Read CH₃COOCH₂CH₃",
+      "question": "Locate functional group and separate fragments.",
+      "steps": [
+        {
+          "explanation": "Central carbonyl is bonded to a second O attached to ethyl group."
+        },
+        {
+          "explanation": "CH₃–C(=O)–O–CH₂CH₃"
+        }
+      ],
+      "answer": "Ester; ethyl ethanoate.",
+      "check": "Two oxygen atoms attached to same carbonyl arrangement, not acid.",
+      "solutionDiagrams": [
+        {
+          "title": "Ester connectivity",
+          "alt": "Ester connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                187,
+                119
+              ],
+              "b": [
+                187,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                193,
+                119
+              ],
+              "b": [
+                193,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                174,
+                135
+              ],
+              "b": [
+                91,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                206,
+                135
+              ],
+              "b": [
+                269,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                301,
+                135
+              ],
+              "b": [
+                394,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                75,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                285,
+                135
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                135
+              ],
+              "text": "CH₂CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                213
+              ],
+              "text": "–C(=O)–O– linkage",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Functional-group discrimination",
+      "question": "Four compounds A CH₃CH₂OH, B CH₃CHO, C CH₃COOH, D HCOOCH₃.",
+      "steps": [
+        {
+          "explanation": "A hydroxyl alcohol; B terminal carbonyl aldehyde; C carboxyl acid; D ester linkage."
+        },
+        {
+          "explanation": "Count atoms from condensed groups.",
+          "equation": "A C₂H₆O; B C₂H₄O; C C₂H₄O₂; D C₂H₄O₂"
+        },
+        {
+          "explanation": "C and D same formula but different bond connectivity."
+        }
+      ],
+      "answer": "A alcohol; B aldehyde; C acid; D ester; C and D structural isomers.",
+      "check": "Same molecular formula alone does not show same substance.",
+      "parts": [
+        {
+          "prompt": "Identify functional group in each.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find molecular formula of each.",
+          "marks": 4
+        },
+        {
+          "prompt": "Identify a structural-isomer pair.",
+          "marks": 2
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each group."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each formula."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 pair; 1 connectivity."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Read displayed connectivity",
+      "question": "Consider P CH₃CH₂C(=O)NH₂ and Q CH₃CH₂NH₂.",
+      "steps": [
+        {
+          "explanation": "P carbonyl directly bonded to nitrogen: amide. Q amino group on saturated carbon: amine."
+        },
+        {
+          "explanation": "P three C, seven H, one N, one O; Q two C, seven H and one N."
+        },
+        {
+          "explanation": "P's nitrogen is attached to carbonyl carbon, changing functional class."
+        }
+      ],
+      "answer": "P propanamide C₃H₇NO; Q ethanamine C₂H₇N.",
+      "check": "Identify connectivity, not isolated atoms.",
+      "solutionDiagrams": [
+        {
+          "title": "Propanamide",
+          "alt": "Propanamide",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                217,
+                119
+              ],
+              "b": [
+                217,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                223,
+                119
+              ],
+              "b": [
+                223,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                204,
+                135
+              ],
+              "b": [
+                106,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                236,
+                135
+              ],
+              "b": [
+                349,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                220,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                220,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                90,
+                135
+              ],
+              "text": "CH₃CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                365,
+                135
+              ],
+              "text": "NH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "prompt": "Name functional class of each.",
+          "marks": 2
+        },
+        {
+          "prompt": "Give molecular formula of P and Q.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why P is not an amine even though it contains NH₂.",
+          "marks": 2
+        }
+      ],
+      "marks": 6,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each class."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each formula."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 carbonyl adjacent N; 1 amide distinction."
+        }
+      ]
+    }
+  ],
+  "Chemistry ATAR|12|chem-y12-t2-w08-l2": [
+    {
+      "type": "Name alcohol",
+      "title": "Number hydroxyl first",
+      "question": "Name CH₃CH(OH)CH₂CH₃.",
+      "steps": [
+        {
+          "explanation": "Longest chain contains four carbons (butan-)."
+        },
+        {
+          "explanation": "Number from nearer OH end: carbon 2, not 3."
+        },
+        {
+          "explanation": "Alcohol suffix -ol."
+        }
+      ],
+      "answer": "Butan-2-ol.",
+      "check": "OH locant lowest."
+    },
+    {
+      "type": "Name alkene",
+      "title": "Number double bond",
+      "question": "Name CH₃CH₂CH=CHCH₃.",
+      "steps": [
+        {
+          "explanation": "Five-carbon chain, pent-."
+        },
+        {
+          "explanation": "Number from right: double bond between carbon 2 and 3."
+        }
+      ],
+      "answer": "Pent-2-ene.",
+      "check": "Double bond locant lower number of the two atoms."
+    },
+    {
+      "type": "Name carbonyls",
+      "title": "Aldehyde versus ketone",
+      "question": "Name CH₃CH₂CH₂CHO and CH₃COCH₂CH₃.",
+      "steps": [
+        {
+          "explanation": "Aldehyde carbon included in four-carbon chain, automatically C1."
+        },
+        {
+          "explanation": "Ketone four-carbon chain, carbonyl at C2."
+        }
+      ],
+      "answer": "Butanal; butan-2-one.",
+      "check": "Do not assign aldehyde carbon as substituent."
+    },
+    {
+      "type": "Name ester",
+      "title": "Identify alcohol/acid fragments",
+      "question": "Name CH₃CH₂COOCH₃.",
+      "steps": [
+        {
+          "explanation": "O-attached alkyl is CH₃ (methyl)."
+        },
+        {
+          "explanation": "Acid-derived carbon chain includes carbonyl: CH₃CH₂CO–, three carbons."
+        }
+      ],
+      "answer": "Methyl propanoate.",
+      "check": "Alkyl first, acid-derived -oate second.",
+      "solutionDiagrams": [
+        {
+          "title": "Ester connectivity",
+          "alt": "Ester connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                187,
+                119
+              ],
+              "b": [
+                187,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                193,
+                119
+              ],
+              "b": [
+                193,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                174,
+                135
+              ],
+              "b": [
+                91,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                206,
+                135
+              ],
+              "b": [
+                269,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                301,
+                135
+              ],
+              "b": [
+                394,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                75,
+                135
+              ],
+              "text": "CH₃CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                285,
+                135
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                213
+              ],
+              "text": "–C(=O)–O– linkage",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Naming mixed structures",
+      "question": "A CH₃CH(OH)CH₃, B CH₂=CHCH₂CH₃, C CH₃CH₂COOH, D CH₃COOCH₂CH₃.",
+      "steps": [
+        {
+          "explanation": "A parent propan-, OH at 2 → propan-2-ol. B four carbons, double bond starts 1 → but-1-ene. C acid carbon counted, three → propanoic acid. D O-bound ethyl and ethanoate."
+        },
+        {
+          "explanation": "Atom counts.",
+          "equation": "B C₄H₈; D C₄H₈O₂"
+        },
+        {
+          "explanation": "The alcohol-derived O-bound CH₂CH₃ is ethyl; the acid-derived CH₃COO is ethanoate."
+        }
+      ],
+      "answer": "Names and formulas above.",
+      "check": "Check D's ester O-alkyl group, not longest overall chain.",
+      "parts": [
+        {
+          "prompt": "Name each compound.",
+          "marks": 4
+        },
+        {
+          "prompt": "Write molecular formula of B and D.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why D's name starts with ethyl.",
+          "marks": 2
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each name."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each formula."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 O-bound fragment; 1 naming convention."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "From names to structures",
+      "question": "Draw condensed structural formulae for pentan-2-one, pentanal and propyl methanoate.",
+      "steps": [
+        {
+          "explanation": "Pentan-2-one: five C, carbonyl C2.",
+          "equation": "CH₃COCH₂CH₂CH₃"
+        },
+        {
+          "explanation": "Pentanal: terminal aldehyde C1.",
+          "equation": "CH₃CH₂CH₂CH₂CHO"
+        },
+        {
+          "explanation": "Propyl methanoate: methanoate HCOO plus straight propyl.",
+          "equation": "HCOOCH₂CH₂CH₃"
+        },
+        {
+          "explanation": "Ketone and aldehyde both C₅H₁₀O; ester C₄H₈O₂."
+        },
+        {
+          "explanation": "Ketone carbonyl bonded to two C; aldehyde to H."
+        }
+      ],
+      "answer": "First two are functional-group isomers.",
+      "check": "Carbonyl included in parent count.",
+      "solutionDiagrams": [
+        {
+          "title": "Carbonyl connectivity",
+          "alt": "Carbonyl connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                252,
+                119
+              ],
+              "b": [
+                252,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                258,
+                119
+              ],
+              "b": [
+                258,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                239,
+                135
+              ],
+              "b": [
+                136,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                271,
+                135
+              ],
+              "b": [
+                374,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                135
+              ],
+              "text": "CH₂CH₂CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        },
+        {
+          "title": "Carbonyl connectivity",
+          "alt": "Carbonyl connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                252,
+                119
+              ],
+              "b": [
+                252,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                258,
+                119
+              ],
+              "b": [
+                258,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                239,
+                135
+              ],
+              "b": [
+                136,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                271,
+                135
+              ],
+              "b": [
+                374,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                135
+              ],
+              "text": "CH₃CH₂CH₂CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                135
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        },
+        {
+          "title": "Ester connectivity",
+          "alt": "Ester connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                187,
+                119
+              ],
+              "b": [
+                187,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                193,
+                119
+              ],
+              "b": [
+                193,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                174,
+                135
+              ],
+              "b": [
+                91,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                206,
+                135
+              ],
+              "b": [
+                269,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                301,
+                135
+              ],
+              "b": [
+                394,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                75,
+                135
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                285,
+                135
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                135
+              ],
+              "text": "CH₂CH₂CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                213
+              ],
+              "text": "–C(=O)–O– linkage",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "prompt": "Write formulas.",
+          "marks": 6
+        },
+        {
+          "prompt": "Identify which have same molecular formula.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why functional groups differ.",
+          "marks": 2
+        }
+      ],
+      "marks": 10,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 6,
+          "criteria": "2 each structure."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 formula; 1 correct pair."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each carbonyl environment."
+        }
+      ]
+    }
+  ],
+  "Chemistry ATAR|12|chem-y12-t2-w08-l3": [
+    {
+      "type": "Name primary amine",
+      "title": "CH₃CH₂CH₂NH₂",
+      "question": "Name this structure and identify group.",
+      "steps": [
+        {
+          "explanation": "Three carbon chain; amino group on carbon 1."
+        },
+        {
+          "explanation": "Suffix -amine."
+        }
+      ],
+      "answer": "Propan-1-amine.",
+      "check": "N not part of carbon parent chain."
+    },
+    {
+      "type": "Name amide",
+      "title": "CH₃CH₂CONH₂",
+      "question": "Name this compound.",
+      "steps": [
+        {
+          "explanation": "Count carbonyl carbon as C1: three carbons."
+        },
+        {
+          "explanation": "Functional group is –CONH₂, suffix -amide."
+        }
+      ],
+      "answer": "Propanamide.",
+      "check": "Not propanamine.",
+      "solutionDiagrams": [
+        {
+          "title": "Propanamide",
+          "alt": "Propanamide",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                217,
+                119
+              ],
+              "b": [
+                217,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                223,
+                119
+              ],
+              "b": [
+                223,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                204,
+                135
+              ],
+              "b": [
+                106,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                236,
+                135
+              ],
+              "b": [
+                349,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                220,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                220,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                90,
+                135
+              ],
+              "text": "CH₃CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                365,
+                135
+              ],
+              "text": "NH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "N-substituted amide",
+      "title": "CH₃CONHCH₃",
+      "question": "Name and identify methyl substituent.",
+      "steps": [
+        {
+          "explanation": "Acid-derived CH₃CO gives ethanamide."
+        },
+        {
+          "explanation": "Methyl group bonded to N, not parent carbon."
+        }
+      ],
+      "answer": "N-methylethanamide.",
+      "check": "N- locant distinguishes carbon-chain substitution.",
+      "solutionDiagrams": [
+        {
+          "title": "Amide connectivity",
+          "alt": "Amide connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                187,
+                119
+              ],
+              "b": [
+                187,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                193,
+                119
+              ],
+              "b": [
+                193,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                174,
+                135
+              ],
+              "b": [
+                91,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                206,
+                135
+              ],
+              "b": [
+                269,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                301,
+                135
+              ],
+              "b": [
+                394,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                75,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                285,
+                135
+              ],
+              "text": "NH",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                213
+              ],
+              "text": "–C(=O)–N– linkage",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Differentiate amine and amide",
+      "title": "Why nitrogen context matters",
+      "question": "Compare CH₃NHCH₃ and CH₃CONHCH₃.",
+      "steps": [
+        {
+          "explanation": "First N attached to two methyl groups: secondary amine."
+        },
+        {
+          "explanation": "Second N directly attached to carbonyl: secondary amide."
+        }
+      ],
+      "answer": "Dimethylamine and N-methylethanamide respectively.",
+      "check": "NH does not by itself identify an amine."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Naming nitrogen compounds",
+      "question": "A CH₃CH(NH₂)CH₃, B HCONH₂, C CH₃CH₂CONHCH₃.",
+      "steps": [
+        {
+          "explanation": "A three-carbon chain, amino C2: propan-2-amine. B one-carbon amide: methanamide. C three-carbon amide with N-methyl: N-methylpropanamide."
+        },
+        {
+          "explanation": "A amine; B and C amides because of C(=O)–N."
+        },
+        {
+          "explanation": "Count C4, H9, N1, O1.",
+          "equation": "C₄H₉NO"
+        },
+        {
+          "explanation": "Methyl bonded to N rather than carbon parent, hence N-methyl."
+        }
+      ],
+      "answer": "A propan-2-amine, B methanamide, C N-methylpropanamide, C₄H₉NO.",
+      "check": "Count all N-bound hydrogens.",
+      "parts": [
+        {
+          "prompt": "Name each.",
+          "marks": 3
+        },
+        {
+          "prompt": "Classify amine or amide.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine molecular formula of C and explain N-substitution.",
+          "marks": 3
+        }
+      ],
+      "marks": 9,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each name."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each class."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "1 formula C/H; 1 N/O; 1 N-substitution."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Construct and compare formulas",
+      "question": "Write structures for ethanamine and ethanamide; compare their functional groups.",
+      "steps": [
+        {
+          "explanation": "Ethanamine has two carbons and –NH₂.",
+          "equation": "CH₃CH₂NH₂"
+        },
+        {
+          "explanation": "Ethanamide contains carbonyl bonded to NH₂.",
+          "equation": "CH₃CONH₂"
+        },
+        {
+          "explanation": "Count atoms.",
+          "equation": "C₂H₇N; C₂H₅NO"
+        },
+        {
+          "explanation": "Ethanamide N directly bonded to carbonyl C; ethanamine N to saturated C."
+        }
+      ],
+      "answer": "Two different compounds; not isomers because formulas differ.",
+      "check": "Do not add O to amine.",
+      "solutionDiagrams": [
+        {
+          "title": "Ethanamide",
+          "alt": "Displayed structure of ethanamide: a carbonyl carbon double-bonded to oxygen and single-bonded to CH₃ and NH₂.",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                217,
+                119
+              ],
+              "b": [
+                217,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                223,
+                119
+              ],
+              "b": [
+                223,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                204,
+                135
+              ],
+              "b": [
+                106,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                236,
+                135
+              ],
+              "b": [
+                349,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                220,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                220,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                90,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                365,
+                135
+              ],
+              "text": "NH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "prompt": "Draw condensed structures.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate molecular formulas.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain difference in connectivity.",
+          "marks": 2
+        }
+      ],
+      "marks": 6,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each structure."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each formula."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each nitrogen environment."
+        }
+      ]
+    }
+  ],
+  "Chemistry ATAR|12|chem-y12-t2-w08-l4": [
+    {
+      "type": "Distinguish connectivity",
+      "title": "Same formula different bond",
+      "question": "CH₃CH₂OH and CH₃OCH₃ have C₂H₆O. Why different?",
+      "steps": [
+        {
+          "explanation": "Alcohol has C–O–H; ether has C–O–C."
+        },
+        {
+          "explanation": "Different connectivity produces different functional group and intermolecular interactions."
+        }
+      ],
+      "answer": "Structural isomers (ethanol and dimethyl ether).",
+      "check": "Molecular formula alone cannot distinguish."
+    },
+    {
+      "type": "Choose parent and position",
+      "title": "Branched alcohol",
+      "question": "Name CH₃CH(CH₃)CH₂OH.",
+      "steps": [
+        {
+          "explanation": "Longest chain containing OH has three carbons."
+        },
+        {
+          "explanation": "Number from OH end: C1 OH, methyl at C2."
+        }
+      ],
+      "answer": "2-methylpropan-1-ol.",
+      "check": "Longest parent must contain principal group."
+    },
+    {
+      "type": "Convert representation",
+      "title": "From name to condensed and molecular formula",
+      "question": "Give structure and molecular formula of 3-methylbutan-2-one.",
+      "steps": [
+        {
+          "explanation": "Four-carbon chain; carbonyl C2; methyl at C3."
+        },
+        {
+          "explanation": "Write connectivity.",
+          "equation": "CH₃COCH(CH₃)CH₃"
+        },
+        {
+          "explanation": "Count atoms.",
+          "equation": "C₅H₁₀O"
+        }
+      ],
+      "answer": "CH₃COCH(CH₃)CH₃; C₅H₁₀O.",
+      "check": "C3 methine has one H, carbonyl C zero H.",
+      "solutionDiagrams": [
+        {
+          "title": "Carbonyl connectivity",
+          "alt": "Carbonyl connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                252,
+                119
+              ],
+              "b": [
+                252,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                258,
+                119
+              ],
+              "b": [
+                258,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                239,
+                135
+              ],
+              "b": [
+                136,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                271,
+                135
+              ],
+              "b": [
+                374,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                135
+              ],
+              "text": "CH(CH₃)CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Detect wrong ester name",
+      "title": "CH₃COOCH₂CH₂CH₃",
+      "question": "Student names it ethyl propanoate. Correct.",
+      "steps": [
+        {
+          "explanation": "O-linked group is propyl (3 C)."
+        },
+        {
+          "explanation": "Acid fragment CH₃COO is ethanoate (2 C including carbonyl)."
+        }
+      ],
+      "answer": "Propyl ethanoate.",
+      "check": "Ethyl propanoate has different connectivity.",
+      "solutionDiagrams": [
+        {
+          "title": "Ester connectivity",
+          "alt": "Ester connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                187,
+                119
+              ],
+              "b": [
+                187,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                193,
+                119
+              ],
+              "b": [
+                193,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                174,
+                135
+              ],
+              "b": [
+                91,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                206,
+                135
+              ],
+              "b": [
+                269,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                301,
+                135
+              ],
+              "b": [
+                394,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                75,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                285,
+                135
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                135
+              ],
+              "text": "CH₂CH₂CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                213
+              ],
+              "text": "–C(=O)–O– linkage",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpret structural representations",
+      "question": "A CH₃CH₂CH(OH)CH₃, B (CH₃)₂CHCH₂OH.",
+      "steps": [
+        {
+          "explanation": "A butan-2-ol. B 2-methylpropan-1-ol."
+        },
+        {
+          "explanation": "Both count four C, ten H, one O.",
+          "equation": "C₄H₁₀O"
+        },
+        {
+          "explanation": "Different connectivity → structural isomers. A OH carbon bonded to two carbons (secondary); B OH carbon bonded to one (primary)."
+        }
+      ],
+      "answer": "A secondary; B primary; both C₄H₁₀O.",
+      "check": "Count C neighbours of OH-bearing carbon only.",
+      "parts": [
+        {
+          "prompt": "Name A and B.",
+          "marks": 2
+        },
+        {
+          "prompt": "Give formula of each and identify isomer relationship.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain which carbon carries OH in each and classify alcohol.",
+          "marks": 3
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each name."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each formula; 1 structural isomer."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "1 A class; 1 B class; 1 neighbour explanation."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two ester structures",
+      "question": "P CH₃CH₂COOCH₂CH₃, Q CH₃COOCH₂CH₂CH₃.",
+      "steps": [
+        {
+          "explanation": "P ethyl propanoate, Q propyl ethanoate."
+        },
+        {
+          "explanation": "Both five C, ten H, two O.",
+          "equation": "C₅H₁₀O₂"
+        },
+        {
+          "explanation": "Cut ester between C(=O) and O: P propanoic acid + ethanol; Q ethanoic acid + propan-1-ol."
+        }
+      ],
+      "answer": "Structural isomers; precursor pairs above.",
+      "check": "Alcohol supplies the O-linked alkyl fragment.",
+      "solutionDiagrams": [
+        {
+          "title": "Ester connectivity",
+          "alt": "Ester connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                187,
+                119
+              ],
+              "b": [
+                187,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                193,
+                119
+              ],
+              "b": [
+                193,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                174,
+                135
+              ],
+              "b": [
+                91,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                206,
+                135
+              ],
+              "b": [
+                269,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                301,
+                135
+              ],
+              "b": [
+                394,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                75,
+                135
+              ],
+              "text": "CH₃CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                285,
+                135
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                135
+              ],
+              "text": "CH₂CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                213
+              ],
+              "text": "–C(=O)–O– linkage",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        },
+        {
+          "title": "Ester connectivity",
+          "alt": "Ester connectivity",
+          "w": 520,
+          "h": 260,
+          "note": "Condensed structural groups with bonds shown.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                187,
+                119
+              ],
+              "b": [
+                187,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                193,
+                119
+              ],
+              "b": [
+                193,
+                78
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                174,
+                135
+              ],
+              "b": [
+                91,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                206,
+                135
+              ],
+              "b": [
+                269,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                301,
+                135
+              ],
+              "b": [
+                394,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                135
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                62
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                75,
+                135
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                285,
+                135
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                135
+              ],
+              "text": "CH₂CH₂CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                213
+              ],
+              "text": "–C(=O)–O– linkage",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "prompt": "Name P and Q.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate molecular formula of both.",
+          "marks": 2
+        },
+        {
+          "prompt": "Show acid and alcohol source for each.",
+          "marks": 4
+        }
+      ],
+      "marks": 8,
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each name."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each formula."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "1 each acid and alcohol."
+        }
+      ]
+    }
+  ]
+}
