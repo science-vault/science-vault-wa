@@ -1,0 +1,988 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w08-l1": [
+    {
+      "type": "General formula",
+      "title": "Alkane with six carbons",
+      "question": "Find molecular formula of a six-carbon acyclic saturated alkane.",
+      "steps": [
+        {
+          "explanation": "Use alkane homologous-series formula.",
+          "equation": "C_nH_(2n+2)"
+        },
+        {
+          "explanation": "Substitute n=6.",
+          "equation": "H=2×6+2=14"
+        }
+      ],
+      "answer": "C₆H₁₄ (hexane or a branched isomer).",
+      "check": "Formula alone does not specify connectivity."
+    },
+    {
+      "type": "Represent molecule",
+      "title": "Butane",
+      "question": "Write condensed structural formula and molecular formula of straight-chain butane.",
+      "steps": [
+        {
+          "explanation": "Connect four C atoms using single bonds; terminal C each has 3 H; internal C each has 2 H."
+        }
+      ],
+      "answer": "CH₃CH₂CH₂CH₃; C₄H₁₀.",
+      "check": "Every carbon has four bonds.",
+      "solutionDiagrams": [
+        {
+          "title": "Butane connectivity",
+          "alt": "A straight chain of four carbon groups with terminal CH3 and two internal CH2 groups.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                65,
+                125
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "line",
+              "a": [
+                92,
+                125
+              ],
+              "b": [
+                168,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                195,
+                125
+              ],
+              "text": "CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "line",
+              "a": [
+                222,
+                125
+              ],
+              "b": [
+                298,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                325,
+                125
+              ],
+              "text": "CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "line",
+              "a": [
+                352,
+                125
+              ],
+              "b": [
+                428,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                455,
+                125
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Identify homologous series",
+      "title": "C₃H₈ and C₄H₁₀",
+      "question": "Explain why these are consecutive homologues.",
+      "steps": [
+        {
+          "explanation": "Both follow C_nH_(2n+2), fully saturated acyclic alkanes."
+        },
+        {
+          "explanation": "Adjacent members differ by CH₂ yet have similar chemical properties."
+        }
+      ],
+      "answer": "Propane and butane are consecutive alkanes.",
+      "check": "Physical properties change gradually."
+    },
+    {
+      "type": "Reverse formula",
+      "title": "Hydrogen count 18",
+      "question": "An acyclic alkane has 18 H atoms. Find number of carbons.",
+      "steps": [
+        {
+          "explanation": "Rearrange H=2n+2.",
+          "equation": "n=(18−2) / 2=8"
+        }
+      ],
+      "answer": "C₈H₁₈.",
+      "check": "Check 2×8+2=18."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Hydrocarbon representation",
+      "question": "A saturated acyclic molecule contains five carbon atoms.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write molecular formula.",
+          "marks": 2
+        },
+        {
+          "prompt": "Give one straight and one branched condensed structural formula.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why same molecular formula does not imply same compound.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use alkane relationship.",
+          "equation": "H=2×5+2=12"
+        },
+        {
+          "explanation": "(b) Straight chain has five connected C; branched example has 4-carbon longest chain with methyl on C2."
+        },
+        {
+          "explanation": "(c) Different connectivity makes structural isomers with potentially different properties."
+        }
+      ],
+      "answer": "(a) C₅H₁₂. (b) CH₃CH₂CH₂CH₂CH₃ and CH₃CH(CH₃)CH₂CH₃. (c) Different bonding connectivity.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 relationship; 1 formula."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each formula."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 connectivity; 1 isomer concept."
+        }
+      ],
+      "check": "Every carbon satisfies valence four."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Recognise hydrocarbons",
+      "question": "A list contains C₂H₆, C₃H₆, C₄H₁₀ and CH₃OH.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Identify which formulas fit the acyclic alkane general formula.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why CH₃OH is not an alkane.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Check H=2n+2 and only C,H. C₂H₆ and C₄H₁₀ satisfy."
+        },
+        {
+          "explanation": "(b) Contains oxygen and a hydroxyl group. Alkane hydrocarbons contain C and H only with C–C single bonds."
+        }
+      ],
+      "answer": "(a) C₂H₆, C₄H₁₀. (b) Contains oxygen; not hydrocarbon.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 O/OH; 1 alkane definition."
+        }
+      ],
+      "check": "C₃H₆ may be an alkene or ring; formula alone insufficient."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w08-l2": [
+    {
+      "type": "Name straight chain",
+      "title": "CH₃(CH₂)₄CH₃",
+      "question": "Give IUPAC name.",
+      "steps": [
+        {
+          "explanation": "Count 1+4+1=6 carbon atoms in continuous chain. All single bonds indicate -ane."
+        }
+      ],
+      "answer": "Hexane.",
+      "check": "Subscript outside parentheses repeats CH₂ group."
+    },
+    {
+      "type": "Name branched alkane",
+      "title": "CH₃CH(CH₃)CH₂CH₃",
+      "question": "Find IUPAC name.",
+      "steps": [
+        {
+          "explanation": "Longest continuous chain is four C → butane. One methyl branch on C2 using smallest locant."
+        }
+      ],
+      "answer": "2-methylbutane.",
+      "check": "Not 3-methylbutane; number from nearer end.",
+      "solutionDiagrams": [
+        {
+          "title": "Branched chain",
+          "alt": "Four carbon main-chain groups with a methyl branch connected to the second carbon.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                70,
+                125
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                125
+              ],
+              "text": "CH",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                315,
+                125
+              ],
+              "text": "CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                450,
+                125
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                95,
+                125
+              ],
+              "b": [
+                170,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                211,
+                125
+              ],
+              "b": [
+                290,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                340,
+                125
+              ],
+              "b": [
+                425,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                190,
+                109
+              ],
+              "b": [
+                190,
+                65
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                46
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                189
+              ],
+              "text": "C2",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Draw from name",
+      "title": "3-methylhexane",
+      "question": "Construct condensed structural formula and molecular formula.",
+      "steps": [
+        {
+          "explanation": "Parent has six carbon atoms; methyl substituent at carbon 3 gives seven total carbons."
+        },
+        {
+          "explanation": "Saturated acyclic: H=2×7+2=16."
+        }
+      ],
+      "answer": "CH₃CH₂CH(CH₃)CH₂CH₂CH₃; C₇H₁₆.",
+      "check": "Longest chain is six."
+    },
+    {
+      "type": "Lowest locants",
+      "title": "Name 2,4 vs 3,5 substituents",
+      "question": "A hexane chain bears two methyl groups; numbering one way puts them at 2,4, other way 3,5. Which name?",
+      "steps": [
+        {
+          "explanation": "Compare ordered locant lists at first point of difference: 2 is lower than 3."
+        }
+      ],
+      "answer": "2,4-dimethylhexane.",
+      "check": "Do not choose alphabetical order of identical groups."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Name and interpret",
+      "question": "Structure CH₃CH₂CH(CH₃)CH(CH₃)CH₃.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Name the compound.",
+          "marks": 3
+        },
+        {
+          "prompt": "Give molecular formula.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Longest chain five carbons. Number from right, locants 2 and 3. Identical methyl branches use dimethyl."
+        },
+        {
+          "explanation": "(b) Total C=5+2=7; acyclic saturated formula.",
+          "equation": "H=2×7+2=16"
+        }
+      ],
+      "answer": "(a) 2,3-dimethylpentane. (b) C₇H₁₆.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 pentane; 1 correct locants; 1 dimethyl name."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 C count; 1 H count."
+        }
+      ],
+      "check": "Check numbering from both ends."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Correct a name",
+      "question": "A student names CH₃CH₂CH(CH₂CH₃)CH₃ as 3-ethylbutane.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify the correct longest parent chain.",
+          "marks": 2
+        },
+        {
+          "prompt": "Give correct name and molecular formula.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Trace from left terminal along CH₂, central CH, branch CH₂ and branch terminal; five consecutive carbon atoms."
+        },
+        {
+          "explanation": "(b) Remaining branch is methyl on C3. Six carbons total yields C₆H₁₄."
+        }
+      ],
+      "answer": "(a) Pentane. (b) 3-methylpentane, C₆H₁₄.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 tracing; 1 parent."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 substituent; 1 locant/name; 1 formula."
+        }
+      ],
+      "check": "Select longest parent before naming branches."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w08-l3": [
+    {
+      "type": "Connectivity",
+      "title": "Two C₄H₁₀ structures",
+      "question": "Write both structural isomers of C₄H₁₀.",
+      "steps": [
+        {
+          "explanation": "Build straight chain of four C. Alternative rearrangement has central carbon bonded to three methyl groups."
+        }
+      ],
+      "answer": "CH₃CH₂CH₂CH₃ and CH₃CH(CH₃)CH₃.",
+      "check": "Rotating or reversing chain does not produce new isomer."
+    },
+    {
+      "type": "Parent chain choice",
+      "title": "Avoid false ethyl branch",
+      "question": "Name CH₃CH(CH₂CH₃)CH₂CH₃.",
+      "steps": [
+        {
+          "explanation": "Trace from one ethyl end through central CH to the other ethyl end: five carbon chain. Remaining CH₃ branch at C3."
+        }
+      ],
+      "answer": "3-methylpentane.",
+      "check": "Not 2-ethylbutane."
+    },
+    {
+      "type": "Equivalent representations",
+      "title": "Compare reversed condensed structures",
+      "question": "Are CH₃CH₂CH(CH₃)CH₃ and CH₃CH(CH₃)CH₂CH₃ different?",
+      "steps": [
+        {
+          "explanation": "Reverse first chain; substituent moves from written position 3 to 2, with identical connectivity."
+        }
+      ],
+      "answer": "Same compound, 2-methylbutane.",
+      "check": "Numbering direction is not a structural difference."
+    },
+    {
+      "type": "Construct structure",
+      "title": "2,2-dimethylpropane",
+      "question": "Write condensed structural and molecular formula.",
+      "steps": [
+        {
+          "explanation": "Parent propane with both methyl groups at middle C2. Central carbon has four carbon bonds and no H."
+        },
+        {
+          "explanation": "Five total C; acyclic alkane H=12."
+        }
+      ],
+      "answer": "C(CH₃)₄; C₅H₁₂.",
+      "check": "Central carbon cannot carry fifth bond.",
+      "solutionDiagrams": [
+        {
+          "title": "Neopentane connectivity",
+          "alt": "A central carbon has four single bonds to four terminal methyl groups.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                125
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                33
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                222
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                110,
+                125
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                125
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                109
+              ],
+              "b": [
+                260,
+                50
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                141
+              ],
+              "b": [
+                260,
+                204
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                245,
+                125
+              ],
+              "b": [
+                137,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                276,
+                125
+              ],
+              "b": [
+                383,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Name a complex-looking chain",
+      "question": "CH₃CH₂CH(CH₂CH₃)CH₂CH₃ is an alkane.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Choose longest chain and name compound.",
+          "marks": 3
+        },
+        {
+          "prompt": "Determine molecular formula and explain bond count on central carbon.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Any two of three ethyl arms through central CH produce five carbon chain; remaining ethyl branch at carbon 3."
+        },
+        {
+          "explanation": "(b) Seven total carbons gives C₇H₁₆. Central CH bonds to three carbon atoms and one H."
+        }
+      ],
+      "answer": "(a) 3-ethylpentane. (b) C₇H₁₆; four bonds total.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 five-carbon chain; 1 ethyl; 1 locant."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 C count; 1 H formula; 1 valence."
+        }
+      ],
+      "check": "Longest chain is not sum of every carbon group."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Isomer check",
+      "question": "A and B have condensed formulae CH₃CH₂CH₂CH₂CH₃ and CH₃CH(CH₃)CH₂CH₃.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Name each and determine molecular formula.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why they are structural isomers.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A straight pentane. B four-carbon chain plus methyl on 2. Both five C and 12 H."
+        },
+        {
+          "explanation": "(b) Same molecular formula but different carbon connectivity and branching."
+        }
+      ],
+      "answer": "(a) Pentane; 2-methylbutane; C₅H₁₂. (b) Different connectivity at same formula.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each name; 1 common formula."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 formula identity; 1 different connections."
+        }
+      ],
+      "check": "Writing them in reverse does not create another isomer."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w08-l4": [
+    {
+      "type": "Alkene general formula",
+      "title": "Four carbons one double bond",
+      "question": "Find formula for an acyclic alkene containing four carbons and one C=C.",
+      "steps": [
+        {
+          "explanation": "For acyclic monoalkene, C_nH_2n.",
+          "equation": "n=4; H=2×4=8"
+        }
+      ],
+      "answer": "C₄H₈.",
+      "check": "Includes several connectivity isomers."
+    },
+    {
+      "type": "Name position isomer",
+      "title": "CH₂=CHCH₂CH₃",
+      "question": "Name this alkene and explain numbering.",
+      "steps": [
+        {
+          "explanation": "Longest chain with double bond has four carbons. Number from double-bond end, giving locant 1."
+        }
+      ],
+      "answer": "But-1-ene.",
+      "check": "Double bond receives lowest possible number.",
+      "solutionDiagrams": [
+        {
+          "title": "But-1-ene",
+          "alt": "Four carbon groups connected with a double bond between carbon 1 and 2.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                65,
+                120
+              ],
+              "text": "CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                185,
+                120
+              ],
+              "text": "CH",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                320,
+                120
+              ],
+              "text": "CH₂",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                450,
+                120
+              ],
+              "text": "CH₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                92,
+                114
+              ],
+              "b": [
+                162,
+                114
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                92,
+                126
+              ],
+              "b": [
+                162,
+                126
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                205,
+                120
+              ],
+              "b": [
+                292,
+                120
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                347,
+                120
+              ],
+              "b": [
+                423,
+                120
+              ],
+              "c": "ink",
+              "dash": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Construct positional isomer",
+      "title": "But-2-ene",
+      "question": "Draw condensed formula and compare with but-1-ene.",
+      "steps": [
+        {
+          "explanation": "Put C=C between middle carbons of four-carbon chain. Each middle C has one attached H."
+        }
+      ],
+      "answer": "CH₃CH=CHCH₃; same C₄H₈ formula.",
+      "check": "Different position of double bond gives structural isomer."
+    },
+    {
+      "type": "Identify branching",
+      "title": "Branched C₄H₈ monoalkene",
+      "question": "Construct branched acyclic monoalkene with four C.",
+      "steps": [
+        {
+          "explanation": "Longest double-bond chain has three C; put methyl branch on C2."
+        },
+        {
+          "explanation": "Central alkene C has two single bonds and one double bond."
+        }
+      ],
+      "answer": "CH₂=C(CH₃)₂; 2-methylprop-1-ene (2-methylpropene).",
+      "check": "No extra H on central carbon."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Isomer coverage",
+      "question": "Limit the set to acyclic C₄H₈ with one C=C; ignore geometric isomers.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "List all distinct condensed structures.",
+          "marks": 3
+        },
+        {
+          "prompt": "Name each.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Straight skeleton gives double bond at 1 or 2; reversed position 3 is equivalent to 1. Branched skeleton gives one unique terminal double bond."
+        },
+        {
+          "explanation": "(b) Choose longest chain containing C=C, number from nearer end."
+        }
+      ],
+      "answer": "(a) CH₂=CHCH₂CH₃; CH₃CH=CHCH₃; CH₂=C(CH₃)₂. (b) But-1-ene; but-2-ene; 2-methylpropene.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each structure."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each correct name."
+        }
+      ],
+      "check": "Cycloalkanes and E/Z distinctions excluded explicitly."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Bond and formula",
+      "question": "A 5-carbon unsaturated acyclic compound has one double bond.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find its molecular formula and compare with corresponding alkane.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write one positional isomer pair and name them.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Alkene C_nH_2n, alkane C_nH_(2n+2).",
+          "equation": "H_alkene=2×5=10; H_alkane=12"
+        },
+        {
+          "explanation": "(b) Linear pentene double bond positions 1 and 2 differ; positions 4 and 3 respectively duplicate by reversal."
+        }
+      ],
+      "answer": "(a) C₅H₁₀, alkane C₅H₁₂. (b) CH₂=CHCH₂CH₂CH₃ (pent-1-ene), CH₃CH=CHCH₂CH₃ (pent-2-ene).",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each formula."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each structure; 1 each name."
+        }
+      ],
+      "check": "Double bond location changes connectivity."
+    }
+  ]
+}

@@ -1,0 +1,689 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w09-l1": [
+    {
+      "type": "Formula",
+      "title": "Benzene molecular formula",
+      "question": "Explain why benzene has C₆H₆, not the cyclohexane formula.",
+      "steps": [
+        {
+          "explanation": "Benzene consists of a planar six-carbon ring. Each carbon bonds to two ring neighbours and one hydrogen with delocalised π bonding."
+        }
+      ],
+      "answer": "C₆H₆; cyclohexane is C₆H₁₂.",
+      "check": "The bonding models differ.",
+      "solutionDiagrams": [
+        {
+          "title": "Benzene delocalised model",
+          "alt": "Six-membered hexagon with inner circle representing delocalised pi electron density, each vertex a carbon bonded to hydrogen.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "path",
+              "points": [
+                [
+                  260,
+                  40
+                ],
+                [
+                  337,
+                  85
+                ],
+                [
+                  337,
+                  175
+                ],
+                [
+                  260,
+                  220
+                ],
+                [
+                  183,
+                  175
+                ],
+                [
+                  183,
+                  85
+                ]
+              ],
+              "close": true,
+              "c": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                130
+              ],
+              "r": 47,
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                130
+              ],
+              "text": "delocalised",
+              "c": "field",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                151
+              ],
+              "text": "π system",
+              "c": "field",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Bond length evidence",
+      "title": "Equal ring bonds",
+      "question": "Benzene C–C bonds have equal lengths intermediate between common single and double bonds. Interpret.",
+      "steps": [
+        {
+          "explanation": "Alternating localised single/double model predicts two lengths."
+        },
+        {
+          "explanation": "Delocalisation across six carbons explains equivalent intermediate bonds."
+        }
+      ],
+      "answer": "Evidence supports delocalised π system.",
+      "check": "Circle represents shared electron density, not literal orbit."
+    },
+    {
+      "type": "List isomers",
+      "title": "C₅H₁₂",
+      "question": "List all constitutional isomers of C₅H₁₂.",
+      "steps": [
+        {
+          "explanation": "Five-carbon unbranched chain gives pentane. Four-carbon longest chain gives 2-methylbutane. Three-carbon longest chain with two methyls on centre gives 2,2-dimethylpropane."
+        }
+      ],
+      "answer": "Pentane; 2-methylbutane; 2,2-dimethylpropane.",
+      "check": "Reversing chain gives same compound."
+    },
+    {
+      "type": "Reactivity comparison",
+      "title": "Benzene versus alkene",
+      "question": "Explain why benzene does not typically decolourise bromine water as an ordinary alkene does.",
+      "steps": [
+        {
+          "explanation": "A normal alkene undergoes electrophilic addition across localised double bond."
+        },
+        {
+          "explanation": "Benzene's stabilised delocalised ring is not an isolated alkene; addition would disrupt aromatic stabilisation."
+        }
+      ],
+      "answer": "Under ordinary alkene test conditions benzene is much less reactive.",
+      "check": "Benzene can undergo substitution under appropriate conditions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Benzene bonding evidence",
+      "question": "A student draws benzene as alternating localised single and double bonds.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why measured equal C–C bond lengths challenge the representation.",
+          "marks": 3
+        },
+        {
+          "prompt": "State molecular formula and number of ring carbon atoms.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Localised alternation predicts two bond lengths; actual bonds are equivalent and intermediate; delocalised π electrons over ring account for equivalence."
+        },
+        {
+          "explanation": "(b) Hexagonal ring contains six carbons; each carries one H."
+        }
+      ],
+      "answer": "(a) Delocalisation better represents evidence. (b) C₆H₆, six carbons.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 predicted alternation; 1 equal measured lengths; 1 delocalisation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 formula; 1 carbon count."
+        }
+      ],
+      "check": "Kekulé forms are useful representations but not independent alternating structures.",
+      "questionDiagram": {
+        "title": "Benzene delocalised model",
+        "alt": "Six-membered hexagon with inner circle representing delocalised pi electron density, each vertex a carbon bonded to hydrogen.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "path",
+            "points": [
+              [
+                260,
+                40
+              ],
+              [
+                337,
+                85
+              ],
+              [
+                337,
+                175
+              ],
+              [
+                260,
+                220
+              ],
+              [
+                183,
+                175
+              ],
+              [
+                183,
+                85
+              ]
+            ],
+            "close": true,
+            "c": "ink"
+          },
+          {
+            "t": "circle",
+            "at": [
+              260,
+              130
+            ],
+            "r": 47,
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              410,
+              130
+            ],
+            "text": "delocalised",
+            "c": "field",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              410,
+              151
+            ],
+            "text": "π system",
+            "c": "field",
+            "align": "center",
+            "font": 14
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Systematic isomer enumeration",
+      "question": "Consider saturated acyclic C₅H₁₂.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "List names of all constitutional isomers.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why 3-methylbutane is not a fourth isomer.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Consider longest chains of 5, 4 or 3 carbons; branches must not create longer chain."
+        },
+        {
+          "explanation": "(b) Reversing four-carbon chain changes locant 3 into 2; atoms are connected identically."
+        }
+      ],
+      "answer": "(a) Pentane, 2-methylbutane, 2,2-dimethylpropane. (b) Same as 2-methylbutane.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each name."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 reversal; 1 same connectivity."
+        }
+      ],
+      "check": "Complete enumeration excludes duplicate drawings."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w09-l2": [
+    {
+      "type": "Positional isomers",
+      "title": "Pent-1-ene and pent-2-ene",
+      "question": "Explain how these structures differ and why formula same.",
+      "steps": [
+        {
+          "explanation": "Both contain five carbon atoms and one double bond; C₅H₁₀."
+        },
+        {
+          "explanation": "Double bond at C1 vs C2 changes which carbons are joined by double bond."
+        }
+      ],
+      "answer": "Positional constitutional isomers.",
+      "check": "Reversal duplicates pent-4-ene with pent-1-ene."
+    },
+    {
+      "type": "Compare saturation",
+      "title": "Propane versus propene",
+      "question": "State difference in formula and carbon-carbon bonding.",
+      "steps": [
+        {
+          "explanation": "Propane has only C–C single bonds, C₃H₈. Propene contains one C=C, C₃H₆."
+        }
+      ],
+      "answer": "Propene has 2 fewer H for same carbon count.",
+      "check": "A double bond adds one extra bond between carbons and reduces hydrogen count."
+    },
+    {
+      "type": "Benzene model",
+      "title": "Aromatic versus alkene",
+      "question": "Why is benzene not best treated as cyclohexatriene with three ordinary independent double bonds?",
+      "steps": [
+        {
+          "explanation": "The six π electrons are delocalised; measured bonds equivalent."
+        },
+        {
+          "explanation": "A localized model misses ring stabilisation and explains reactivity poorly."
+        }
+      ],
+      "answer": "Delocalised aromatic ring.",
+      "check": "Alternating bond sketches are canonical representations, not separate alkenes."
+    },
+    {
+      "type": "Compare constitutional isomers",
+      "title": "Pentane and 2-methylbutane",
+      "question": "Which has more branching; how can branching change boiling point?",
+      "steps": [
+        {
+          "explanation": "2-methylbutane more compact than straight pentane; often less intermolecular surface contact and weaker total dispersion attraction."
+        }
+      ],
+      "answer": "2-methylbutane generally lower boiling point.",
+      "check": "Both have same molar mass so shape matters."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Bromine comparison",
+      "question": "Three liquid hydrocarbons are hexane, hex-1-ene and benzene. Under ordinary bromine water test without UV/catalyst.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Predict which rapidly decolourises bromine and explain bonding change.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why benzene behaves differently despite unsaturation.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Hex-1-ene has a localised C=C; bromine reacts by addition, converting double bond to single and consuming coloured bromine."
+        },
+        {
+          "explanation": "(b) Benzene has stabilised delocalised π system; ordinary addition would disrupt aromaticity."
+        }
+      ],
+      "answer": "(a) Hex-1-ene. (b) Does not undergo rapid ordinary alkene addition.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 correct substance; 1 C=C; 1 addition/consumption."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 delocalisation; 1 stability/model."
+        }
+      ],
+      "check": "Alkane bromination needs different activation conditions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Isomer and representation",
+      "question": "An acyclic hydrocarbon has C₄H₈; ignore geometric isomers.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write two straight-chain constitutional structures and names.",
+          "marks": 4
+        },
+        {
+          "prompt": "Give one branched example.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Double bond may be terminal or between two central carbons."
+        },
+        {
+          "explanation": "(b) Three-carbon chain containing double bond; methyl on C2."
+        }
+      ],
+      "answer": "(a) CH₂=CHCH₂CH₃ but-1-ene; CH₃CH=CHCH₃ but-2-ene. (b) CH₂=C(CH₃)₂, 2-methylpropene.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each formula; 1 each name."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 formula; 1 name."
+        }
+      ],
+      "check": "Position 3 in four-carbon chain duplicates position 1."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w09-l3": [
+    {
+      "type": "Dispersion forces",
+      "title": "Ethane versus hexane",
+      "question": "Explain boiling point difference.",
+      "steps": [
+        {
+          "explanation": "Hexane has more electrons and larger polarisable cloud; greater dispersion attractions and molecular contact."
+        },
+        {
+          "explanation": "More energy needed for separation into gas."
+        }
+      ],
+      "answer": "Hexane higher boiling point.",
+      "check": "Boiling does not break covalent C–C or C–H bonds."
+    },
+    {
+      "type": "Complete combustion",
+      "title": "Balance octane combustion",
+      "question": "Write balanced complete combustion of octane.",
+      "steps": [
+        {
+          "explanation": "Balance carbon and hydrogen first: eight CO₂ and nine H₂O per octane."
+        },
+        {
+          "explanation": "Products contain 25 oxygen atoms; this requires 12.5 O₂ per octane. Double all coefficients for integers.",
+          "equation": "2C_8H_18 + 25O_2 → 16CO_2 + 18H_2O"
+        }
+      ],
+      "answer": "2C₈H₁₈ + 25O₂ → 16CO₂ + 18H₂O.",
+      "check": "C 16, H 36, O 50 each side."
+    },
+    {
+      "type": "Incomplete combustion",
+      "title": "Carbon monoxide pathway",
+      "question": "Balance combustion of propane where carbon product is CO only.",
+      "steps": [
+        {
+          "explanation": "C₃H₈ gives 3CO and 4H₂O; oxygen atoms total 7 so 3.5 O₂. Double coefficients."
+        },
+        {
+          "explanation": "Balanced equation.",
+          "equation": "2C_3H_8 + 7O_2 → 6CO + 8H_2O"
+        }
+      ],
+      "answer": "2C₃H₈ + 7O₂ → 6CO + 8H₂O.",
+      "check": "Real incomplete combustion may give mixed products."
+    },
+    {
+      "type": "Branching and dispersion",
+      "title": "Compare pentane isomers",
+      "question": "Explain why 2,2-dimethylpropane boils at lower temperature than pentane.",
+      "steps": [
+        {
+          "explanation": "Both have identical formula and electron count, but compact branched molecules offer less effective contact than longer shape."
+        },
+        {
+          "explanation": "Weaker intermolecular dispersion attractions require less energy to separate."
+        }
+      ],
+      "answer": "2,2-dimethylpropane lower boiling point.",
+      "check": "Do not say it has fewer electrons."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Combustion comparison",
+      "question": "Butane burns in excess oxygen or restricted oxygen.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Balance complete combustion.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain two concerns if limited oxygen available.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Balance C and H first: 4CO₂ and 5H₂O; 13 oxygen atoms need 6.5O₂; double."
+        },
+        {
+          "explanation": "Equation.",
+          "equation": "2C_4H_10+13O_2→8CO_2+10H_2O"
+        },
+        {
+          "explanation": "(b) Incomplete combustion may form toxic CO and particulate soot; less energy may be released per amount of fuel fully converted."
+        }
+      ],
+      "answer": "(a) 2C₄H₁₀+13O₂→8CO₂+10H₂O. (b) CO and soot (or lower energy release).",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 carbon; 1 hydrogen; 1 oxygen/whole coefficients."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each valid concern."
+        }
+      ],
+      "check": "Combustion needs adequate oxygen for CO₂ and H₂O as main products."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Boiling data",
+      "question": "At 1 atm, propane boils near −42°C and hexane near 69°C.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain trend using molecule size and dispersion.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why this change is physical.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Hexane has larger, more polarisable electron cloud and more contact; stronger instantaneous-induced dipole attractions require greater energy to separate."
+        },
+        {
+          "explanation": "(b) Molecules separate but covalent structures remain; no new substances formed."
+        }
+      ],
+      "answer": "(a) Hexane higher due to stronger dispersion. (b) Intermolecular separation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 size/polarisability; 1 attraction; 1 energy."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 intermolecular; 1 molecular identity maintained."
+        }
+      ],
+      "check": "Both hydrocarbons experience dispersion forces."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w09-l4": [
+    {
+      "type": "Energy basis",
+      "title": "Compare specific fuel energy",
+      "question": "Fuel A releases 1200 kJ from 30.0 g; fuel B 900 kJ from 20.0 g. Compare energy per gram.",
+      "steps": [
+        {
+          "explanation": "Use released energy magnitude per fuel mass.",
+          "equation": "A=1200 / 30.0=40.0 kJ g⁻¹; B=900 / 20.0=45.0 kJ g⁻¹"
+        }
+      ],
+      "answer": "B higher energy per gram.",
+      "check": "Specify comparison basis; total sample energy differs."
+    },
+    {
+      "type": "CO₂ per unit energy",
+      "title": "Fuel comparison",
+      "question": "Fuel A emits 90 g CO₂ per 1.50 MJ, B emits 120 g per 2.50 MJ. Compare direct emissions intensity.",
+      "steps": [
+        {
+          "explanation": "Divide by energy supplied.",
+          "equation": "A=90 / 1.50=60 g MJ⁻¹; B=120 / 2.50=48 g MJ⁻¹"
+        }
+      ],
+      "answer": "B lower direct CO₂ per MJ.",
+      "check": "Does not include life-cycle emissions."
+    },
+    {
+      "type": "Explain volatility",
+      "title": "Fuel evaporation",
+      "question": "Why can lighter hydrocarbons be more volatile than longer chain hydrocarbons?",
+      "steps": [
+        {
+          "explanation": "Smaller, less polarisable molecules tend to have weaker dispersion forces."
+        },
+        {
+          "explanation": "At same temperature more readily escape liquid phase into vapour."
+        }
+      ],
+      "answer": "Generally lighter hydrocarbons have higher vapour pressure.",
+      "check": "Temperature and branching also affect volatility."
+    },
+    {
+      "type": "Evidence-based fuel choice",
+      "title": "Energy and safety trade-off",
+      "question": "Fuel X burns more cleanly but is stored under pressure. Is it automatically best?",
+      "steps": [
+        {
+          "explanation": "Compare energy per useful unit, pollutant and carbon emissions, storage infrastructure, cost and exposure risks."
+        },
+        {
+          "explanation": "Merit depends on intended use and evidence; one metric is insufficient."
+        }
+      ],
+      "answer": "No universal best fuel.",
+      "check": "Distinguish direct exhaust from full life-cycle impact."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Energy and carbon",
+      "question": "Fuel A releases 44 kJ g⁻¹ and emits 3.0 g CO₂ g⁻¹. Fuel B releases 30 kJ g⁻¹ and emits 1.8 g CO₂ g⁻¹.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate direct CO₂ emissions per MJ for each.",
+          "marks": 4
+        },
+        {
+          "prompt": "Select lower direct emission fuel and give limitation.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide emission per gram by energy per gram and multiply by 1000 kJ/MJ.",
+          "equation": "A=(3.0 / 44)×1000=68.18; B=(1.8 / 30)×1000=60.0"
+        },
+        {
+          "explanation": "(b) B emits less per energy unit, but lifecycle sources and conversion efficiency may alter comparison."
+        }
+      ],
+      "answer": "(a) A≈68 g MJ⁻¹; B=60 g MJ⁻¹. (b) B on direct CO₂ basis only.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 conversion/setup each; 1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 choice; 1 limitation."
+        }
+      ],
+      "check": "Compare common functional unit, not raw grams."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Fuel property data",
+      "question": "Three alkane fuels have increasing chain length: C₃H₈, C₆H₁₄ and C₁₀H₂₂.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Predict relative boiling points.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why higher boiling point alone does not make fuel more suitable.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Longer chain increases polarisability and contact, so dispersion attractions generally rise."
+        },
+        {
+          "explanation": "(b) Application depends on ignition/storage/transport properties, energy per mass and emissions; high boiling point can reduce volatility but may require heating for use."
+        }
+      ],
+      "answer": "(a) C₃H₈ < C₆H₁₄ < C₁₀H₂₂ (straight chains). (b) Need multiple relevant metrics.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 order; 1 explanation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 property trade-off; 1 energy/emissions; 1 context."
+        }
+      ],
+      "check": "Compare fuels under same conditions."
+    }
+  ]
+}

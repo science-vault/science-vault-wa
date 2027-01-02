@@ -1,0 +1,1086 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w07-l1": [
+    {
+      "type": "Charge balance",
+      "title": "Calcium phosphate",
+      "question": "Find compound formula for Ca²⁺ and PO₄³⁻.",
+      "steps": [
+        {
+          "explanation": "LCM of charge magnitudes is six.",
+          "equation": "3×(+2)+2×(−3)=0"
+        },
+        {
+          "explanation": "Write three Ca ions for two phosphate ions."
+        }
+      ],
+      "answer": "Ca₃(PO₄)₂.",
+      "check": "Preserve the PO₄ group."
+    },
+    {
+      "type": "Solids vs solutions",
+      "title": "Conductivity of potassium chloride",
+      "question": "Compare KCl solid and dissolved in water.",
+      "steps": [
+        {
+          "explanation": "Solid ions are fixed in lattice; no mobile charged species."
+        },
+        {
+          "explanation": "In aqueous solution separated K⁺ and Cl⁻ ions move under electric field."
+        }
+      ],
+      "answer": "Solution conducts; solid does not.",
+      "check": "Water itself does not explain high conductivity.",
+      "solutionDiagrams": [
+        {
+          "title": "Ionic charge carriers",
+          "alt": "Solid ionic lattice with alternating fixed ions compared with separated mobile ions in liquid.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                125,
+                27
+              ],
+              "text": "solid",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                27
+              ],
+              "text": "molten",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                65,
+                65
+              ],
+              "r": 18,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                65,
+                65
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                126,
+                65
+              ],
+              "r": 18,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                126,
+                65
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                187,
+                65
+              ],
+              "r": 18,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                187,
+                65
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                65,
+                121
+              ],
+              "r": 18,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                65,
+                121
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                126,
+                121
+              ],
+              "r": 18,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                126,
+                121
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                187,
+                121
+              ],
+              "r": 18,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                187,
+                121
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                65,
+                177
+              ],
+              "r": 18,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                65,
+                177
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                126,
+                177
+              ],
+              "r": 18,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                126,
+                177
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                187,
+                177
+              ],
+              "r": 18,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                187,
+                177
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "circle",
+              "at": [
+                340,
+                70
+              ],
+              "r": 17,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                340,
+                70
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "arrow",
+              "a": [
+                357,
+                70
+              ],
+              "b": [
+                379,
+                57
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "circle",
+              "at": [
+                421,
+                90
+              ],
+              "r": 17,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                421,
+                90
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "arrow",
+              "a": [
+                438,
+                90
+              ],
+              "b": [
+                460,
+                77
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "circle",
+              "at": [
+                325,
+                160
+              ],
+              "r": 17,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                325,
+                160
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "arrow",
+              "a": [
+                342,
+                160
+              ],
+              "b": [
+                364,
+                147
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "circle",
+              "at": [
+                452,
+                174
+              ],
+              "r": 17,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                452,
+                174
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "arrow",
+              "a": [
+                469,
+                174
+              ],
+              "b": [
+                491,
+                161
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "circle",
+              "at": [
+                395,
+                220
+              ],
+              "r": 17,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                395,
+                220
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "arrow",
+              "a": [
+                412,
+                220
+              ],
+              "b": [
+                434,
+                207
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "text",
+              "at": [
+                125,
+                246
+              ],
+              "text": "fixed ions",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Deformation comparison",
+      "title": "Why metal bends while salt cracks",
+      "question": "Compare structural response to shearing.",
+      "steps": [
+        {
+          "explanation": "Metal cores slide while delocalised electrons preserve attraction."
+        },
+        {
+          "explanation": "In ionic lattice, shift may align like charges, creating repulsion and cleavage."
+        }
+      ],
+      "answer": "Metal typically malleable; ionic solid brittle.",
+      "check": "Use particle reasoning, not simply strong vs weak."
+    },
+    {
+      "type": "Identify ionic compound",
+      "title": "Correct Na₂Cl₂",
+      "question": "A student writes Na₂Cl₂ for sodium chloride. Correct the formula.",
+      "steps": [
+        {
+          "explanation": "Charges +1 and −1 cancel in a 1:1 ratio. Empirical ionic formula uses simplest whole-number ratio."
+        }
+      ],
+      "answer": "NaCl.",
+      "check": "It describes ratio in lattice."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Formula and property",
+      "question": "A substance contains Mg²⁺ and NO₃⁻.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write formula and name.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain conductivity in solid versus solution.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Two nitrate ions balance one magnesium ion."
+        },
+        {
+          "explanation": "(b) Ions fixed in solid; after dissolving they are mobile and carry charge."
+        }
+      ],
+      "answer": "(a) Mg(NO₃)₂; magnesium nitrate. (b) Only solution conducts well.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 formula; 1 name."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 fixed ions; 1 mobile ions; 1 charge transport."
+        }
+      ],
+      "check": "Dissociation preserves ions, not molecules."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Different solids",
+      "question": "Three solids: A conducts as solid and bends; B is brittle and conducts molten; C melts at low temperature and does not conduct.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify most consistent bonding for A and B.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain C and the melting contrast.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A has mobile electrons and metallic behaviour. B has ions mobile on melting."
+        },
+        {
+          "explanation": "(b) C likely molecular; melting separates molecules through relatively weak intermolecular forces. B disrupts strong ionic lattice attractions."
+        }
+      ],
+      "answer": "(a) A metallic; B ionic. (b) C molecular; lower energy to disrupt intermolecular attractions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 identity; 1 molecular forces; 1 ionic contrast."
+        }
+      ],
+      "check": "Properties support classifications but exceptions exist."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w07-l2": [
+    {
+      "type": "Covalent molecule",
+      "title": "O₂ bonding",
+      "question": "Describe oxygen molecule's bond and lone pairs.",
+      "steps": [
+        {
+          "explanation": "Each O supplies six valence electrons; sharing two pairs gives double bond."
+        },
+        {
+          "explanation": "Each atom retains two lone pairs."
+        }
+      ],
+      "answer": "O=O with two lone pairs on each oxygen.",
+      "check": "Double bond contains four shared electrons.",
+      "solutionDiagrams": [
+        {
+          "title": "Oxygen double bond",
+          "alt": "Two O labels connected by two lines; each O has two pairs of nonbonding electrons.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                180,
+                132
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 34
+            },
+            {
+              "t": "text",
+              "at": [
+                340,
+                132
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 34
+            },
+            {
+              "t": "line",
+              "a": [
+                204,
+                126
+              ],
+              "b": [
+                316,
+                126
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                204,
+                140
+              ],
+              "b": [
+                316,
+                140
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                157,
+                82
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                170,
+                82
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                190,
+                82
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                203,
+                82
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                317,
+                82
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                330,
+                82
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                350,
+                82
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                363,
+                82
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Molecular vs network",
+      "title": "CO₂ and SiO₂",
+      "question": "Explain why solid CO₂ sublimes at low temperature compared with silica's high melting point.",
+      "steps": [
+        {
+          "explanation": "CO₂ consists of molecules; change of state separates them, without breaking C=O bonds."
+        },
+        {
+          "explanation": "SiO₂ has extended covalent network; many strong covalent bonds must be disrupted to melt."
+        }
+      ],
+      "answer": "Molecular versus covalent network structure.",
+      "check": "Do not compare individual bond strengths alone."
+    },
+    {
+      "type": "Carbon allotropes",
+      "title": "Diamond and graphite conductivity",
+      "question": "Explain why graphite conducts but diamond does not.",
+      "steps": [
+        {
+          "explanation": "In diamond each C forms four covalent bonds; electrons localised in bonds."
+        },
+        {
+          "explanation": "In graphite each C bonds to three neighbours; remaining electron density delocalised along layers."
+        }
+      ],
+      "answer": "Graphite conducts mainly along layers; diamond ordinarily insulates.",
+      "check": "Both are elemental carbon."
+    },
+    {
+      "type": "Network hardness",
+      "title": "Diamond's properties",
+      "question": "Explain diamond's hardness.",
+      "steps": [
+        {
+          "explanation": "Each carbon atom covalently bonded tetrahedrally to four others in extensive 3D network."
+        },
+        {
+          "explanation": "Deformation requires disruption of many strong bonds."
+        }
+      ],
+      "answer": "Very hard covalent network solid.",
+      "check": "Hardness does not mean unbreakable; cleavage can occur."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare carbon forms",
+      "question": "Diamond and graphite are both carbon.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Describe bonding arrangements.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain graphite's electrical conductivity.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Diamond has four bonds per carbon in 3D network; graphite has three bonds per carbon in sheets with delocalised electrons and weak interlayer interactions."
+        },
+        {
+          "explanation": "(b) Electrons delocalised within sheets carry charge along layers."
+        }
+      ],
+      "answer": "(a) Diamond 3D tetrahedral, graphite layered. (b) Mobile delocalised electrons.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 four bonds; 1 3D; 1 three bonds; 1 layers/delocalisation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 delocalised; 1 mobility/current."
+        }
+      ],
+      "check": "Do not claim graphite contains ions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Physical properties",
+      "question": "Substance X is a low-boiling nonconducting compound; Y is an electrically insulating solid with extremely high melting point.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Suggest a likely structure for each and justify.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why boiling X need not break covalent bonds.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) X likely molecular, with relatively weak intermolecular forces and no mobile charge. Y likely covalent network, with strong extended bonds and no freely mobile carriers."
+        },
+        {
+          "explanation": "(b) Boiling separates molecules by overcoming forces between them; atoms remain bonded within each molecule."
+        }
+      ],
+      "answer": "(a) X molecular; Y possible covalent network. (b) Intermolecular separation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each classification; 1 each supporting link."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 forces between molecules; 1 molecules intact."
+        }
+      ],
+      "check": "High melting point alone may also fit ionic solids."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w07-l3": [
+    {
+      "type": "Structure-property chain",
+      "title": "Wax versus quartz",
+      "question": "Explain why wax melts easily compared with quartz.",
+      "steps": [
+        {
+          "explanation": "Wax is molecular, with attractions between molecules weaker than a covalent network."
+        },
+        {
+          "explanation": "Quartz SiO₂ forms extended bonds; melting disrupts covalent network and requires more energy."
+        }
+      ],
+      "answer": "Wax lower melting point.",
+      "check": "Identify structure, interaction, energy and property."
+    },
+    {
+      "type": "Classify evidence",
+      "title": "Unknown high-melting solid",
+      "question": "Solid conducts when molten but not solid. Suggest bonding model.",
+      "steps": [
+        {
+          "explanation": "Mobile ions only in liquid explain observed change in conductivity."
+        },
+        {
+          "explanation": "High melting point is consistent with strong electrostatic lattice attraction."
+        }
+      ],
+      "answer": "Ionic lattice likely.",
+      "check": "Use multiple observations to distinguish from covalent networks."
+    },
+    {
+      "type": "Compare structure",
+      "title": "Graphite and diamond",
+      "question": "Link graphite's softness to its arrangement.",
+      "steps": [
+        {
+          "explanation": "Strong covalent bonds within sheet do not imply strong attraction between sheets."
+        },
+        {
+          "explanation": "Layers can slide as weak interlayer attractions are overcome."
+        }
+      ],
+      "answer": "Graphite is soft/slippery.",
+      "check": "Do not say all covalent bonds in graphite are weak."
+    },
+    {
+      "type": "Four-category properties",
+      "title": "Identify carriers",
+      "question": "State mobile carriers in copper, aqueous NaCl, molten NaCl and solid diamond.",
+      "steps": [
+        {
+          "explanation": "Copper: mobile electrons. Aqueous and molten NaCl: mobile Na⁺ and Cl⁻ ions. Diamond: no readily mobile charges under ordinary conditions."
+        }
+      ],
+      "answer": "Electrons; ions; ions; none.",
+      "check": "Presence of charged particles alone does not establish mobility."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpret property table",
+      "question": "A: low melting point, nonconducting. B: very high melting point, solid nonconductor, molten conductor. C: solid conductor, malleable. D: extremely high melting point, very hard, insulating.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Assign likely structural classes.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain B molten conduction and D hardness.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A molecular; B ionic; C metallic; D covalent network (diamond-like)."
+        },
+        {
+          "explanation": "(b) B has mobile ions when molten; D has 3D strong covalent bonds that resist rearrangement."
+        }
+      ],
+      "answer": "(a) A molecular, B ionic, C metallic, D covalent network. (b) B transport by ions; D extended bonds.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 mobile ions; 1 molten condition; 1 network; 1 strong bonds."
+        }
+      ],
+      "check": "Inference relies on combined evidence."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare conductivity",
+      "question": "Graphite and sodium chloride both conduct in appropriate conditions.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Describe charge carrier in graphite.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why solid NaCl differs from graphite but molten NaCl conducts.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Delocalised electrons travel along conducting carbon sheets."
+        },
+        {
+          "explanation": "(b) Ions fixed in solid lattice; molten ions move and carry charge; unlike graphite the carriers are ions."
+        }
+      ],
+      "answer": "(a) Mobile electrons. (b) Solid NaCl nonconducting, molten conducts by ions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 electron carrier; 1 delocalisation/mobility."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 fixed; 1 mobile ions; 1 comparison."
+        }
+      ],
+      "check": "Do not say all covalent materials are insulating."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w07-l4": [
+    {
+      "type": "Physical change",
+      "title": "Melting ice",
+      "question": "What interactions change when ice melts?",
+      "steps": [
+        {
+          "explanation": "Ordered network of intermolecular hydrogen bonds rearranges and partly disrupts."
+        },
+        {
+          "explanation": "Water molecules retain O–H covalent bonds."
+        }
+      ],
+      "answer": "Intermolecular attractions partly disrupted; covalent bonds intact.",
+      "check": "Melting is not decomposition."
+    },
+    {
+      "type": "Physical change",
+      "title": "Melting sodium chloride",
+      "question": "Describe structural change in ionic solid during melting.",
+      "steps": [
+        {
+          "explanation": "Heating supplies energy to loosen ordered lattice attractions."
+        },
+        {
+          "explanation": "Ions remain Na⁺ and Cl⁻ but become mobile in liquid."
+        }
+      ],
+      "answer": "Lattice order lost; ions remain charged.",
+      "check": "Molten salt contains ions, not Na and Cl₂."
+    },
+    {
+      "type": "Allotrope distinction",
+      "title": "Carbon forms",
+      "question": "Explain why diamond and graphite have different properties though both carbon.",
+      "steps": [
+        {
+          "explanation": "Different bonding connectivity: diamond four neighbours in 3D; graphite three per carbon in sheets."
+        },
+        {
+          "explanation": "Delocalisation and weak interlayer interactions change electrical and mechanical properties."
+        }
+      ],
+      "answer": "Same element, different structural allotropes.",
+      "check": "Not isotopes; atomic nuclei do not differ."
+    },
+    {
+      "type": "Inference limits",
+      "title": "Unknown conductor",
+      "question": "A substance conducts as solid. Must it be metallic?",
+      "steps": [
+        {
+          "explanation": "Metal has mobile delocalised electrons; graphite also conducts by delocalised electrons within layers."
+        },
+        {
+          "explanation": "Assess malleability, bonding/structure and other evidence."
+        }
+      ],
+      "answer": "Not necessarily; graphite is counterexample.",
+      "check": "One observation can fit several models."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare changes of state",
+      "question": "Iodine crystals sublime; silica melts only at high temperatures.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Describe what is overcome in iodine sublimation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why silica needs much more energy.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Dispersion attractions between I₂ molecules are overcome; I–I covalent bonds remain."
+        },
+        {
+          "explanation": "(b) SiO₂ has an extended 3D covalent network; many strong covalent bonds are disrupted in melting, requiring more energy."
+        }
+      ],
+      "answer": "(a) Intermolecular forces, not I–I bonds. (b) Strong covalent network.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 intermolecular; 1 molecules retained."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 extended structure; 1 bonds; 1 energy."
+        }
+      ],
+      "check": "Sublimation solid to gas is physical change."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Explain converging data",
+      "question": "Sample X is black, conducts in one direction preferentially, and flakes easily; elemental analysis identifies only C.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify likely allotrope and justify from two properties.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict different observations for diamond and explain.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Graphite has weak interlayer attractions allowing flaking and delocalised electron mobility along sheets."
+        },
+        {
+          "explanation": "(b) Diamond is hard due to 3D strong bonds, electrically insulating due to localised electrons."
+        }
+      ],
+      "answer": "(a) Graphite. (b) Hard and nonconducting under ordinary conditions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 identity; 1 flaking explanation; 1 directional conductivity."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 hardness; 1 network; 1 localised-electron conductivity."
+        }
+      ],
+      "check": "Properties result from structure not different elements."
+    }
+  ]
+}
