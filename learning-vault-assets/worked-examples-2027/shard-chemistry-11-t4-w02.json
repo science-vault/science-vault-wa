@@ -1,0 +1,700 @@
+{
+  "Chemistry ATAR|11|chem-y11-t4-w02-l1": [
+    {
+      "type": "Catalyst profile",
+      "title": "Ea change",
+      "question": "Uncatalysed Ea 80 kJ/mol, catalysed 50 kJ/mol. ΔH=−25 kJ/mol. Compare.",
+      "steps": [
+        {
+          "explanation": "Difference in barriers.",
+          "equation": "ΔE_a=80−50=30"
+        },
+        {
+          "explanation": "Same reactant/product states, ΔH unchanged."
+        }
+      ],
+      "answer": "Ea lowered 30 kJ/mol; ΔH −25 both.",
+      "check": "Catalyst doesn't make products lower energy.",
+      "solutionDiagrams": [
+        {
+          "title": "Catalysed reaction profile",
+          "alt": "Same reactant and product energy levels, catalysed curve has lower peak than uncatalysed.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                480,
+                210
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                65,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  80,
+                  130
+                ],
+                [
+                  140,
+                  130
+                ],
+                [
+                  210,
+                  45
+                ],
+                [
+                  270,
+                  45
+                ],
+                [
+                  350,
+                  170
+                ],
+                [
+                  470,
+                  170
+                ]
+              ],
+              "c": "force"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  80,
+                  130
+                ],
+                [
+                  140,
+                  130
+                ],
+                [
+                  210,
+                  90
+                ],
+                [
+                  270,
+                  90
+                ],
+                [
+                  350,
+                  170
+                ],
+                [
+                  470,
+                  170
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                240,
+                26
+              ],
+              "text": "uncatalysed",
+              "c": "force",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                240,
+                76
+              ],
+              "text": "catalysed",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                116,
+                115
+              ],
+              "text": "reactants",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                420,
+                154
+              ],
+              "text": "products",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                240
+              ],
+              "text": "reaction progress",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Enzyme action",
+      "title": "Protein catalyst",
+      "question": "Explain why enzyme speeds its substrate reaction.",
+      "steps": [
+        {
+          "explanation": "Substrate binds active site, positioning/assisting chemistry via alternative pathway with lower barrier."
+        }
+      ],
+      "answer": "More successful transformations at a given T.",
+      "check": "Enzyme activity depends on conditions."
+    },
+    {
+      "type": "Heterogeneous catalyst",
+      "title": "Metal surface",
+      "question": "Explain why reactants adsorb on metal catalyst.",
+      "steps": [
+        {
+          "explanation": "Adsorption brings reactants together and changes bonding/orientation, providing alternative pathway."
+        }
+      ],
+      "answer": "Surface-assisted reaction.",
+      "check": "Adsorption differs from absorption into bulk."
+    },
+    {
+      "type": "Nanocatalyst",
+      "title": "Surface available",
+      "question": "Why smaller catalyst particles often more effective per gram?",
+      "steps": [
+        {
+          "explanation": "Higher surface area relative to mass exposes more catalytic sites to reactants."
+        }
+      ],
+      "answer": "More accessible sites.",
+      "check": "Aggregation and site activity influence real performance."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare enzyme and metal catalyst",
+      "question": "Both accelerate reactions.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain common mechanism in terms of Ea.",
+          "marks": 2
+        },
+        {
+          "prompt": "Distinguish one feature of each.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why not consumed overall.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both provide alternative lower-energy pathways."
+        },
+        {
+          "explanation": "(b) Enzymes bind specific substrates at active sites; metal catalyst uses surface adsorption sites."
+        },
+        {
+          "explanation": "(c) Catalyst regenerated in catalytic cycle."
+        }
+      ],
+      "answer": "(a) Lower activation energy. (b) Specific active site vs metal surface. (c) Regenerated.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 pathway; 1 barrier."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 explanation."
+        }
+      ],
+      "check": "Catalysts can be poisoned/deactivated."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Energy diagram",
+      "question": "Reactants 80, products 20; uncatalysed peak 160 and catalysed peak 110 kJ/mol.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Compute both activation energies.",
+          "marks": 4
+        },
+        {
+          "prompt": "Compute reaction ΔH and classify.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Uncat.",
+          "equation": "160−80=80"
+        },
+        {
+          "explanation": "Cat.",
+          "equation": "110−80=30"
+        },
+        {
+          "explanation": "(b) ΔH products−reactants.",
+          "equation": "ΔH=20−80=−60"
+        }
+      ],
+      "answer": "(a) 80 and 30 kJ/mol. (b) −60 kJ/mol exothermic.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 method/1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 value; 1 class."
+        }
+      ],
+      "check": "Same ΔH both pathways."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w02-l2": [
+    {
+      "type": "Catalytic converter",
+      "title": "Purpose",
+      "question": "Explain catalytic converter role in vehicle exhaust.",
+      "steps": [
+        {
+          "explanation": "Catalyst surfaces promote oxidation of CO and unburned hydrocarbons and reduction of nitrogen oxides in appropriate converter systems."
+        }
+      ],
+      "answer": "Convert selected exhaust pollutants into less harmful products.",
+      "check": "CO₂ still greenhouse gas; converter not zero-emission."
+    },
+    {
+      "type": "Balance conversion",
+      "title": "CO oxidation",
+      "question": "Write balanced equation for carbon monoxide oxidation.",
+      "steps": [
+        {
+          "explanation": "Carbon balance 2, oxygen total 4.",
+          "equation": "2CO+O_2→2CO_2"
+        }
+      ],
+      "answer": "2CO+O₂→2CO₂.",
+      "check": "Catalyst not shown as reactant."
+    },
+    {
+      "type": "Model NO reduction",
+      "title": "NO reacting with CO",
+      "question": "Balance 2NO + CO → N₂ + CO₂.",
+      "steps": [
+        {
+          "explanation": "Two NO supply N₂; oxygen and carbon balance require 2CO and 2CO₂.",
+          "equation": "2NO+2CO→N_2+2CO_2"
+        }
+      ],
+      "answer": "Balanced.",
+      "check": "C2 N2 O4 both."
+    },
+    {
+      "type": "Trade-offs",
+      "title": "Converter performance",
+      "question": "Why evaluate conversion efficiency at different temperatures?",
+      "steps": [
+        {
+          "explanation": "Catalytic activity depends on temperature and exhaust composition; cold start may show lower conversion."
+        }
+      ],
+      "answer": "Measure performance across relevant conditions.",
+      "check": "Also lifetime, resources and emissions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Conversion efficiency",
+      "question": "Exhaust CO before catalyst 200 ppm and after 30 ppm under comparable flow.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate percentage decrease.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain catalytic effect and limitation.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Difference divided initial.",
+          "equation": "%=(200−30) / 200×100=85%"
+        },
+        {
+          "explanation": "(b) Lower Ea accelerates oxidation to CO₂; reduced CO not elimination of all emissions, and CO₂ still emitted."
+        }
+      ],
+      "answer": "(a) 85%. (b) Oxidation faster; other impacts remain.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 formula; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 pathway; 1 product; 1 limitation."
+        }
+      ],
+      "check": "Concentration comparison requires comparable flow/dilution."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Assess catalyst alternatives",
+      "question": "Catalyst X reduces pollutant 90% when new; Y reduces 80% but has longer lifetime.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Name two additional criteria to decide suitability.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why initial conversion alone insufficient.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Lifetime/activity decline, cost/material scarcity, performance in operating conditions, energy requirements, other products."
+        },
+        {
+          "explanation": "(b) Total environmental and economic performance depends on durability and realistic operation, not initial single measurement."
+        }
+      ],
+      "answer": "(a) Any two relevant criteria. (b) Evaluate sustained performance.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 limitation; 1 context."
+        }
+      ],
+      "check": "Do not assume higher conversion best overall."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w02-l3": [
+    {
+      "type": "Read profile",
+      "title": "Find reverse barrier",
+      "question": "Reactants 40, products 15, peak 110 kJ/mol.",
+      "steps": [
+        {
+          "explanation": "Reverse starts products.",
+          "equation": "E_a,r=110−15=95"
+        },
+        {
+          "explanation": "Forward.",
+          "equation": "E_a,f=110−40=70"
+        }
+      ],
+      "answer": "Reverse 95, forward 70 kJ/mol.",
+      "check": "Exothermic forward ΔH −25."
+    },
+    {
+      "type": "Compare profiles",
+      "title": "Catalysed endothermic",
+      "question": "Reactants 20 products 50; peaks 90 vs 65. Calculate both forward barriers.",
+      "steps": [
+        {
+          "explanation": "Subtract reactant energy.",
+          "equation": "E_a,unc=90−20=70; E_a,cat=65−20=45"
+        }
+      ],
+      "answer": "70 and 45 kJ/mol.",
+      "check": "ΔH +30 both."
+    },
+    {
+      "type": "Choose catalyst",
+      "title": "Rate comparison",
+      "question": "At same conditions A gives 0.20 mol/min, B 0.30 mol/min, no catalyst 0.05. Compare.",
+      "steps": [
+        {
+          "explanation": "Relative to control.",
+          "equation": "A/control=4; B/control=6"
+        }
+      ],
+      "answer": "B greater measured acceleration.",
+      "check": "Check mass, stability, selectivity."
+    },
+    {
+      "type": "Mechanistic limitation",
+      "title": "Curve is simplified",
+      "question": "Why catalytic pathway may have multiple peaks?",
+      "steps": [
+        {
+          "explanation": "Alternative mechanism can consist of multiple elementary steps and intermediates; each has its own barrier."
+        }
+      ],
+      "answer": "Multi-step profiles more realistic.",
+      "check": "Highest barriers influence rate but detailed mechanism matters."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Profile inference",
+      "question": "Uncatalysed Ea=120, catalysed Ea=65, products 35 kJ/mol below reactants.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Compute reverse barriers assuming each peak model.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain ΔH and equilibrium effect.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Reactants reference zero, products −35.",
+          "equation": "E_a,r,unc=120−(−35)=155"
+        },
+        {
+          "explanation": "Catalysed.",
+          "equation": "E_a,r,cat=65−(−35)=100"
+        },
+        {
+          "explanation": "(b) ΔH −35 unchanged; catalysis doesn't alter equilibrium at fixed T."
+        }
+      ],
+      "answer": "(a) 155 and100 kJ/mol. (b) Same exothermic enthalpy and equilibrium.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each setup; 1 each answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Single peak schematic."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Choosing best catalyst",
+      "question": "Equal 1.0 g samples: A initial rate 8 mL/s, B 6 mL/s. After 10 cycles A 3 mL/s, B 5 mL/s.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate retained rate percentages.",
+          "marks": 4
+        },
+        {
+          "prompt": "Evaluate for repeated use.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A.",
+          "equation": "3 / 8×100=37.5%"
+        },
+        {
+          "explanation": "B.",
+          "equation": "5 / 6×100=83.3%"
+        },
+        {
+          "explanation": "(b) B initially slower but retains higher activity and outperforms A after repeated cycles. Consider cost/other criteria."
+        }
+      ],
+      "answer": "(a) 37.5% and 83.3%. (b) B promising for repeated-use scenario.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 setup and result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 evidence; 1 qualified judgment."
+        }
+      ],
+      "check": "Do not extrapolate beyond 10 cycles."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w02-l4": [
+    {
+      "type": "Operational question",
+      "title": "Rate vs temperature",
+      "question": "Convert topic into testable question.",
+      "steps": [
+        {
+          "explanation": "Specify IV temperature, DV initial gas production rate, controlled reactant quantities."
+        }
+      ],
+      "answer": "How does solution temperature affect initial CO₂ production rate from equal CaCO₃ samples with fixed acid concentration?",
+      "check": "Measurable IV and DV."
+    },
+    {
+      "type": "Hypothesis",
+      "title": "Particle size",
+      "question": "Write direction and scientific reason.",
+      "steps": [
+        {
+          "explanation": "Smaller solid size yields more surface area per mass and more collisions per time."
+        }
+      ],
+      "answer": "If particle size decreases at constant mass, initial rate increases because exposed area increases.",
+      "check": "Hypothesis not predicted final total product."
+    },
+    {
+      "type": "Identify variables",
+      "title": "Acid concentration test",
+      "question": "What are IV, DV, two controls?",
+      "steps": [
+        {
+          "explanation": "IV acid molarity, DV gas volume per unit time. Controls solid mass/size, temperature and reaction vessel."
+        }
+      ],
+      "answer": "Concentration, initial rate, fixed mass/size and T.",
+      "check": "Control all relevant factors."
+    },
+    {
+      "type": "Safety planning",
+      "title": "Gas collection",
+      "question": "Why ensure gas collection apparatus designed for pressure and avoid sealed obstruction?",
+      "steps": [
+        {
+          "explanation": "Gas production raises pressure; blocked system may fail. Use suitable apparatus and risk assessment/teacher-approved procedure."
+        }
+      ],
+      "answer": "Prevent pressure build-up; use approved setup.",
+      "check": "Do not improvise pressurised vessel."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Design valid experiment",
+      "question": "Investigate effect of temperature on reaction rate between marble chips and dilute acid.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "State testable hypothesis.",
+          "marks": 3
+        },
+        {
+          "prompt": "Identify two controls and measure DV.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) As temperature increases, initial gas rate increases because larger fraction of collisions exceed Ea."
+        },
+        {
+          "explanation": "(b) Same solid mass/size and acid molarity; measure gas volume at regular times and estimate initial slope."
+        }
+      ],
+      "answer": "(a) Higher temperature→faster rate. (b) Fixed mass/size and concentration; initial rate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 IV; 1 DV trend; 1 mechanism."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each control; 1 measurement."
+        }
+      ],
+      "check": "Repeat at each temperature and use approved safe apparatus."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Improve method",
+      "question": "A group compares powders in hot acid and chunks in cold acid.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify two variables varied and why invalid.",
+          "marks": 3
+        },
+        {
+          "prompt": "Rewrite a controlled design.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both particle size and temperature vary; cannot isolate effect of either."
+        },
+        {
+          "explanation": "(b) For size test keep acid temperature/concentration and solid mass constant; vary size only; measure initial slope."
+        }
+      ],
+      "answer": "(a) Confounded. (b) One IV, controls and rate measurement.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each IV; 1 consequence."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 IV; 1 controls; 1 DV."
+        }
+      ],
+      "check": "Repeat and keep gas collection conditions constant."
+    }
+  ]
+}

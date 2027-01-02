@@ -1,0 +1,1202 @@
+{
+  "Chemistry ATAR|11|chem-y11-t4-w01-l1": [
+    {
+      "type": "Concentration effect",
+      "title": "Acid concentration",
+      "question": "Two identical Mg pieces react in 0.5 M and 1.0 M HCl, equal temperature. Predict initial rate.",
+      "steps": [
+        {
+          "explanation": "Higher acid concentration gives more acid particles per volume, hence more collisions at exposed Mg surface."
+        }
+      ],
+      "answer": "1.0 M generally faster.",
+      "check": "Compare same exposed surface area."
+    },
+    {
+      "type": "Gas pressure",
+      "title": "Gas reactants compressed",
+      "question": "Explain effect at fixed T.",
+      "steps": [
+        {
+          "explanation": "More particles per unit volume increases encounters per second without needing energy distribution change."
+        }
+      ],
+      "answer": "Higher pressure usually faster.",
+      "check": "Pressure alone does not change Ea."
+    },
+    {
+      "type": "Temperature distribution",
+      "title": "Heating effect",
+      "question": "Explain why increasing T increases reaction rate.",
+      "steps": [
+        {
+          "explanation": "Average kinetic energy rises and greater fraction have energies ≥ activation energy. More successful collisions per second."
+        }
+      ],
+      "answer": "Rate increases markedly.",
+      "check": "Collision frequency may also rise; energetic fraction important.",
+      "solutionDiagrams": [
+        {
+          "title": "Activation energy distribution",
+          "alt": "Two schematic Maxwell-Boltzmann curves: lower temperature peaks higher at lower energy; higher temperature spreads to higher energy, with more area above Ea.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic equal-area curves, not numeric measurements.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                60,
+                215
+              ],
+              "b": [
+                485,
+                215
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                215
+              ],
+              "b": [
+                60,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  60,
+                  215
+                ],
+                [
+                  90,
+                  130
+                ],
+                [
+                  125,
+                  55
+                ],
+                [
+                  165,
+                  40
+                ],
+                [
+                  205,
+                  75
+                ],
+                [
+                  255,
+                  140
+                ],
+                [
+                  330,
+                  190
+                ],
+                [
+                  420,
+                  208
+                ],
+                [
+                  480,
+                  213
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  60,
+                  215
+                ],
+                [
+                  95,
+                  175
+                ],
+                [
+                  140,
+                  110
+                ],
+                [
+                  200,
+                  75
+                ],
+                [
+                  260,
+                  80
+                ],
+                [
+                  330,
+                  130
+                ],
+                [
+                  400,
+                  175
+                ],
+                [
+                  480,
+                  200
+                ]
+              ],
+              "c": "force"
+            },
+            {
+              "t": "line",
+              "a": [
+                330,
+                30
+              ],
+              "b": [
+                330,
+                215
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                330,
+                24
+              ],
+              "text": "Ea",
+              "c": "dimension",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                174,
+                28
+              ],
+              "text": "lower T",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                267,
+                70
+              ],
+              "text": "higher T",
+              "c": "force",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                242
+              ],
+              "text": "collision energy",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Compare concentration and T",
+      "title": "Same collision model",
+      "question": "How do increasing concentration and temperature differ?",
+      "steps": [
+        {
+          "explanation": "Concentration primarily increases collision frequency; temperature increases energetic fraction above Ea, and often frequency."
+        }
+      ],
+      "answer": "Different mechanisms contribute to higher successful collision rate.",
+      "check": "Neither changes Ea for uncatalysed pathway."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two conditions",
+      "question": "A solution reaction is measured at 0.50 M and 1.00 M at fixed T.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain higher rate at 1.00 M.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why increasing T has an additional effect.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Greater particle density, increased collision frequency, more successful collisions per time."
+        },
+        {
+          "explanation": "(b) Higher T increases fraction of collisions with sufficient E≥Ea."
+        }
+      ],
+      "answer": "(a) Faster reaction. (b) More energetically successful collisions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each link."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 energy distribution; 1 threshold."
+        }
+      ],
+      "check": "Do not claim exact proportionality."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Temperature test",
+      "question": "Same reactants at 298 K and 318 K.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Sketch qualitative energy distributions and indicate same Ea threshold.",
+          "marks": 3
+        },
+        {
+          "prompt": "Use sketch to explain rate.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Higher T broadens distribution and shifts relative probability to greater energies; same activation energy threshold."
+        },
+        {
+          "explanation": "(b) Greater fraction of molecules exceed Ea, so rate of successful collisions increases."
+        }
+      ],
+      "answer": "(a) More area beyond Ea at higher T. (b) Higher T faster.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 lower T curve; 1 higher T curve; 1 common threshold."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 fraction; 1 rate."
+        }
+      ],
+      "check": "Temperature does not lower activation energy."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w01-l2": [
+    {
+      "type": "Surface area",
+      "title": "Marble chips vs powder",
+      "question": "Equal mass CaCO₃ reacts with excess acid. Which faster?",
+      "steps": [
+        {
+          "explanation": "Powder exposes more solid surface per mass, increasing acid collisions at surface."
+        }
+      ],
+      "answer": "Powder faster.",
+      "check": "Equal moles could still give same CO₂ plateau.",
+      "solutionDiagrams": [
+        {
+          "title": "Solid surface area",
+          "alt": "One large solid block versus eight smaller blocks of equal total volume; more exposed surface in smaller blocks.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                70,
+                70
+              ],
+              "size": [
+                130,
+                130
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                230
+              ],
+              "text": "one piece",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                220,
+                135
+              ],
+              "b": [
+                283,
+                135
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                300,
+                80
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                345,
+                80
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                390,
+                80
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                435,
+                80
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                300,
+                145
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                345,
+                145
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                390,
+                145
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                435,
+                145
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                380,
+                230
+              ],
+              "text": "8 pieces",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Calculate cube surface",
+      "title": "One vs 8 blocks",
+      "question": "4 cm cube cut into eight 2 cm cubes. Find total area comparison.",
+      "steps": [
+        {
+          "explanation": "Original.",
+          "equation": "S=6×4²=96 cm²"
+        },
+        {
+          "explanation": "Eight smaller.",
+          "equation": "S_total=8×6×2²=192 cm²"
+        }
+      ],
+      "answer": "Doubles.",
+      "check": "Volume equal."
+    },
+    {
+      "type": "Correct orientation",
+      "title": "Collision requirements",
+      "question": "Why energy ≥Ea alone insufficient?",
+      "steps": [
+        {
+          "explanation": "Reactants must also approach in geometry appropriate for old bonds to break and new bonds form."
+        }
+      ],
+      "answer": "Suitable orientation required.",
+      "check": "Energy is necessary, not sufficient."
+    },
+    {
+      "type": "Particle size effect limit",
+      "title": "Dissolved reactants",
+      "question": "Does grinding a solute continue increasing intrinsic reaction rate after fully dissolving?",
+      "steps": [
+        {
+          "explanation": "Once dissolved, reaction depends on molecular concentrations rather than original chunk area."
+        }
+      ],
+      "answer": "Not necessarily; surface area matters during heterogeneous reaction or dissolution.",
+      "check": "Distinguish dissolution from chemical reaction."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Surface area investigation",
+      "question": "Equal mass CaCO₃ chips and powder react with excess HCl.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Predict initial gas curves and final amount.",
+          "marks": 3
+        },
+        {
+          "prompt": "Specify two controls.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Powder steeper initial slope from greater exposed surface. Equal limiting CaCO₃ gives same final CO₂ amount."
+        },
+        {
+          "explanation": "(b) Keep acid concentration and temperature constant, as well as calcium carbonate mass."
+        }
+      ],
+      "answer": "(a) Powder faster; same plateau. (b) Any two relevant controls.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 slope; 1 area; 1 plateau."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Ensure acid remains excess."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Quantitative surface",
+      "question": "A 6 cm cube is divided into 27 cubes of 2 cm side.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find original and new total surface areas.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain rate response for solid reactant.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Original.",
+          "equation": "S=6×6²=216 cm²"
+        },
+        {
+          "explanation": "New.",
+          "equation": "S_total=27×6×2²=648 cm²"
+        },
+        {
+          "explanation": "(b) More accessible surface sites expose more particles to reactant collisions per time."
+        }
+      ],
+      "answer": "(a) 216 and 648 cm²; factor 3. (b) Often faster reaction.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each area; 1 comparison."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 sites; 1 collision increase."
+        }
+      ],
+      "check": "No assumption that rate exactly triples."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w01-l3": [
+    {
+      "type": "Energy fraction",
+      "title": "Warmer molecules",
+      "question": "Does higher T lower Ea?",
+      "steps": [
+        {
+          "explanation": "Temperature changes collision energy distribution, not reaction pathway barrier."
+        }
+      ],
+      "answer": "No; greater fraction exceed same Ea.",
+      "check": "Catalyst changes pathway."
+    },
+    {
+      "type": "Rate and surface",
+      "title": "Powder vs lumps",
+      "question": "Why increasing area doesn't change activation energy?",
+      "steps": [
+        {
+          "explanation": "More exposed particles create more collision opportunities. Microscopic reaction pathway barrier remains same absent other changes."
+        }
+      ],
+      "answer": "Collision frequency increases, not lower Ea.",
+      "check": "Surface chemistry itself can also vary; controlled material assumed."
+    },
+    {
+      "type": "Compare numeric proxy",
+      "title": "Temperature rates",
+      "question": "Fixed endpoint 80 s at 20°C, 20 s at 40°C.",
+      "steps": [
+        {
+          "explanation": "Invert times.",
+          "equation": "r_20=0.0125; r_40=0.050 s⁻¹"
+        },
+        {
+          "explanation": "Ratio.",
+          "equation": "r_40/r_20=4"
+        }
+      ],
+      "answer": "Fourfold proxy increase.",
+      "check": "Same endpoint required."
+    },
+    {
+      "type": "Energy distribution evidence",
+      "title": "Explain curve tails",
+      "question": "At high T, more high-energy collisions despite lower peak height. Why?",
+      "steps": [
+        {
+          "explanation": "Distribution is broader with greater high-energy fraction, total probability constant."
+        }
+      ],
+      "answer": "Larger area beyond Ea.",
+      "check": "Peak height not total particle number.",
+      "solutionDiagrams": [
+        {
+          "title": "Activation energy distribution",
+          "alt": "Schematic low and high temperature energy distributions; high temperature has larger high-energy fraction above the common Ea.",
+          "w": 520,
+          "h": 260,
+          "note": "Qualitative probability curves; same total area conceptually.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                60,
+                215
+              ],
+              "b": [
+                485,
+                215
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                215
+              ],
+              "b": [
+                60,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  60,
+                  215
+                ],
+                [
+                  90,
+                  130
+                ],
+                [
+                  125,
+                  55
+                ],
+                [
+                  165,
+                  40
+                ],
+                [
+                  205,
+                  75
+                ],
+                [
+                  255,
+                  140
+                ],
+                [
+                  330,
+                  190
+                ],
+                [
+                  420,
+                  208
+                ],
+                [
+                  480,
+                  213
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  60,
+                  215
+                ],
+                [
+                  95,
+                  175
+                ],
+                [
+                  140,
+                  110
+                ],
+                [
+                  200,
+                  75
+                ],
+                [
+                  260,
+                  80
+                ],
+                [
+                  330,
+                  130
+                ],
+                [
+                  400,
+                  175
+                ],
+                [
+                  480,
+                  200
+                ]
+              ],
+              "c": "force"
+            },
+            {
+              "t": "line",
+              "a": [
+                330,
+                30
+              ],
+              "b": [
+                330,
+                215
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                330,
+                24
+              ],
+              "text": "Ea",
+              "c": "dimension",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                174,
+                28
+              ],
+              "text": "lower T",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                267,
+                70
+              ],
+              "text": "higher T",
+              "c": "force",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                242
+              ],
+              "text": "collision energy",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two variables",
+      "question": "Experiment A cold powdered solid; B warm large chips. B faster.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why cannot isolate temperature effect.",
+          "marks": 2
+        },
+        {
+          "prompt": "Design controlled test of temperature.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both temperature and surface area changed, so rate difference may reflect both."
+        },
+        {
+          "explanation": "(b) Same solid mass/size, reactant concentration and volume; vary temperature; measure initial gas rate."
+        }
+      ],
+      "answer": "(a) Confounded comparison. (b) Vary only temperature, measure rate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 variables; 1 consequence."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 two controls; 1 independent variable; 1 rate."
+        }
+      ],
+      "check": "Repeat at each condition."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mechanistic comparison",
+      "question": "One experiment doubles concentration; another raises temperature.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Describe concentration effect.",
+          "marks": 2
+        },
+        {
+          "prompt": "Describe temperature effect.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) More particles per volume; more collisions per time."
+        },
+        {
+          "explanation": "(b) Higher kinetic energy distribution gives larger fraction above Ea, increasing successful collisions."
+        }
+      ],
+      "answer": "(a) Higher collision frequency. (b) More successful energetic collisions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 density; 1 collision."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 kinetic energy; 1 fraction≥Ea; 1 successful rate."
+        }
+      ],
+      "check": "Neither changes Ea absent pathway change."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w01-l4": [
+    {
+      "type": "Activation energy",
+      "title": "Energy barrier",
+      "question": "Reactants 50 kJ/mol, peak 125, products 20. Calculate Ea and ΔH.",
+      "steps": [
+        {
+          "explanation": "Ea peak minus reactants.",
+          "equation": "E_a=125−50=75"
+        },
+        {
+          "explanation": "Enthalpy products minus reactants.",
+          "equation": "ΔH=20−50=−30"
+        }
+      ],
+      "answer": "75 and −30 kJ mol⁻¹.",
+      "check": "Ea positive; ΔH negative."
+    },
+    {
+      "type": "Catalysed pathway",
+      "title": "Lower peak",
+      "question": "Same reaction, catalysed peak 90. Find new Ea and ΔH.",
+      "steps": [
+        {
+          "explanation": "Same endpoints.",
+          "equation": "E_a=90−50=40"
+        },
+        {
+          "explanation": "Same ΔH.",
+          "equation": "ΔH=20−50=−30"
+        }
+      ],
+      "answer": "Ea 40; ΔH −30 kJ/mol.",
+      "check": "Catalyst changes pathway, not endpoints.",
+      "solutionDiagrams": [
+        {
+          "title": "Catalysed and uncatalysed energy profiles",
+          "alt": "Both pathways share reactants and products; catalysed curve has smaller peak.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                480,
+                210
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                65,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  75,
+                  135
+                ],
+                [
+                  150,
+                  135
+                ],
+                [
+                  230,
+                  45
+                ],
+                [
+                  270,
+                  45
+                ],
+                [
+                  350,
+                  180
+                ],
+                [
+                  470,
+                  180
+                ]
+              ],
+              "c": "force"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  75,
+                  135
+                ],
+                [
+                  150,
+                  135
+                ],
+                [
+                  230,
+                  92
+                ],
+                [
+                  270,
+                  92
+                ],
+                [
+                  350,
+                  180
+                ],
+                [
+                  470,
+                  180
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                250,
+                29
+              ],
+              "text": "125",
+              "c": "force",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                250,
+                78
+              ],
+              "text": "90",
+              "c": "field",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                110,
+                118
+              ],
+              "text": "50",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                420,
+                164
+              ],
+              "text": "20",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                240
+              ],
+              "text": "reaction progress",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Explain catalyst",
+      "title": "Rate without consumption",
+      "question": "Why can a catalyst increase rate but not be consumed overall?",
+      "steps": [
+        {
+          "explanation": "It participates in alternative steps, then regenerated at end of catalytic cycle."
+        }
+      ],
+      "answer": "Lower activation pathway; catalyst recovered/regenerated overall.",
+      "check": "Can deactivate over time."
+    },
+    {
+      "type": "Catalyst and equilibrium",
+      "title": "Equilibrium amount",
+      "question": "Does catalyst increase equilibrium yield?",
+      "steps": [
+        {
+          "explanation": "Catalyst lowers barriers for forward and reverse pathways; equilibrium reached faster. Equilibrium constant at fixed T unchanged."
+        }
+      ],
+      "answer": "No equilibrium composition change at fixed conditions.",
+      "check": "Actual isolated yield in finite time may increase."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Energy profiles",
+      "question": "Reactants energy 40, products 70, uncatalysed peak 140, catalysed peak 100 kJ/mol.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate uncatalysed and catalysed Ea.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find ΔH and explain unchanged.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Uncatalysed.",
+          "equation": "E_a=140−40=100"
+        },
+        {
+          "explanation": "Catalysed.",
+          "equation": "E_a=100−40=60"
+        },
+        {
+          "explanation": "(b) Endpoint difference.",
+          "equation": "ΔH=70−40=+30"
+        },
+        {
+          "explanation": "Catalyst affects pathway not endpoints."
+        }
+      ],
+      "answer": "(a) 100 and 60 kJ/mol. (b) +30 kJ/mol in both.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 subtraction and 1 answer each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ΔH; 1 endpoint explanation."
+        }
+      ],
+      "check": "Endothermic reaction."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Catalyst experiment",
+      "question": "With catalyst a gas-volume curve plateaus sooner but both trials reach 60 mL.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Interpret rate and yield.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain molecular mechanism.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Earlier plateau and steeper initial slope indicate faster; same final gas amount."
+        },
+        {
+          "explanation": "(b) Alternative pathway has lower Ea; larger fraction of existing collisions satisfy criterion, increasing successful collisions per time."
+        }
+      ],
+      "answer": "(a) Faster, equal product. (b) Lower Ea mechanism.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 rate; 1 yield."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 pathway; 1 Ea; 1 fraction/rate."
+        }
+      ],
+      "check": "Catalyst not extra reactant."
+    }
+  ]
+}
