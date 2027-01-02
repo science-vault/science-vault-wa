@@ -1,0 +1,1365 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w08-l1": [
+    {
+      "type": "Valence accounting",
+      "title": "Water valence electrons",
+      "question": "Calculate total valence electrons for H₂O and construct Lewis structure.",
+      "steps": [
+        {
+          "explanation": "O group 16 has 6; each H one.",
+          "equation": "N_val=6+2×1=8"
+        },
+        {
+          "explanation": "Two O–H bonds use four electrons, four remain as two lone pairs on oxygen."
+        }
+      ],
+      "answer": "H–O–H with two O lone pairs.",
+      "check": "H each duet; O octet.",
+      "solutionDiagrams": [
+        {
+          "title": "Lewis structure of water",
+          "alt": "Central oxygen bonded to two hydrogen atoms with two nonbonding pairs on oxygen.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                125
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 27
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                180
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "text",
+              "at": [
+                385,
+                180
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "line",
+              "a": [
+                245,
+                136
+              ],
+              "b": [
+                154,
+                172
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                275,
+                136
+              ],
+              "b": [
+                366,
+                172
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                235,
+                82
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                247,
+                82
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                273,
+                82
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                285,
+                82
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Central valence",
+      "title": "Ammonia Lewis structure",
+      "question": "Construct NH₃ Lewis diagram and count bonding/nonbonding pairs.",
+      "steps": [
+        {
+          "explanation": "N contributes five; H contributes one each: total eight."
+        },
+        {
+          "explanation": "Three single bonds use six electrons; remaining two form one N lone pair."
+        }
+      ],
+      "answer": "Three bonding pairs, one lone pair.",
+      "check": "Octet on N, duet on each H.",
+      "solutionDiagrams": [
+        {
+          "title": "Lewis structure of ammonia",
+          "alt": "Nitrogen single bonded to three hydrogen atoms and carries one lone pair.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                120
+              ],
+              "text": "N",
+              "c": "ink",
+              "align": "center",
+              "font": 26
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                120
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "text",
+              "at": [
+                385,
+                120
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                215
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "line",
+              "a": [
+                153,
+                120
+              ],
+              "b": [
+                242,
+                120
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                278,
+                120
+              ],
+              "b": [
+                366,
+                120
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                137
+              ],
+              "b": [
+                260,
+                197
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                254,
+                76
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                266,
+                76
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Multiple bond",
+      "title": "CO₂ Lewis diagram",
+      "question": "Explain why two single C–O bonds are insufficient in neutral CO₂.",
+      "steps": [
+        {
+          "explanation": "Total valence electrons 4+2×6=16. Single bonds and filled O octets leave C deficient."
+        },
+        {
+          "explanation": "Convert one lone pair from each O into a shared pair, creating O=C=O."
+        }
+      ],
+      "answer": "Two C=O double bonds, two lone pairs each oxygen.",
+      "check": "16 electrons accounted for.",
+      "solutionDiagrams": [
+        {
+          "title": "Carbon dioxide Lewis structure",
+          "alt": "Carbon has two double bonds to oxygens; each O has two lone pairs.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                125
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 28
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                125
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 28
+            },
+            {
+              "t": "text",
+              "at": [
+                400,
+                125
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 28
+            },
+            {
+              "t": "line",
+              "a": [
+                138,
+                118
+              ],
+              "b": [
+                242,
+                118
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                138,
+                132
+              ],
+              "b": [
+                242,
+                132
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                278,
+                118
+              ],
+              "b": [
+                382,
+                118
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                278,
+                132
+              ],
+              "b": [
+                382,
+                132
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                106,
+                80
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                118,
+                80
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                106,
+                170
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                118,
+                170
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                394,
+                80
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                406,
+                80
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                394,
+                170
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                406,
+                170
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Read dots",
+      "title": "Chlorine molecule",
+      "question": "Draw Lewis structure of Cl₂.",
+      "steps": [
+        {
+          "explanation": "Each Cl contributes seven valence electrons, total 14."
+        },
+        {
+          "explanation": "One shared pair creates Cl–Cl; six nonbonding electrons on each Cl."
+        }
+      ],
+      "answer": "Single bond, three lone pairs per Cl.",
+      "check": "2 bonding +12 nonbonding electrons=14."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Electron accounting",
+      "question": "Consider CH₄ and NH₃.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "State total valence electrons for each.",
+          "marks": 2
+        },
+        {
+          "prompt": "Construct both Lewis structures with lone pairs.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) C contributes 4 and H four; N contributes 5 and H three."
+        },
+        {
+          "explanation": "(b) CH₄ uses all 8 electrons in four single C–H bonds. NH₃ uses 6 in three N–H bonds and 2 in one lone pair."
+        }
+      ],
+      "answer": "(a) 8 each. (b) CH₄ four bonding pairs no lone pairs; NH₃ three bonding pairs one lone pair.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each bond connectivity; 1 each correct lone-pair count."
+        }
+      ],
+      "check": "Each H has a duet."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Double bond accounting",
+      "question": "Use CO₂ as a molecule.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Determine total valence count.",
+          "marks": 2
+        },
+        {
+          "prompt": "Draw Lewis structure and count electron pairs on terminal oxygen.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) C four plus two O six each.",
+          "equation": "N_val=4+2×6=16"
+        },
+        {
+          "explanation": "(b) O=C=O: each O shares two pairs with C and retains two lone pairs."
+        }
+      ],
+      "answer": "(a) 16. (b) Two double bonds; each O has two lone pairs.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each contribution/total."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 skeleton; 1 double bonds; 1 lone pairs."
+        }
+      ],
+      "check": "Each atom except H follows octet here."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w08-l2": [
+    {
+      "type": "Electron count",
+      "title": "Hydrogen chloride",
+      "question": "Draw HCl showing all valence electrons.",
+      "steps": [
+        {
+          "explanation": "H contributes one, Cl seven. Single bond uses pair; six remain on Cl."
+        }
+      ],
+      "answer": "H–Cl with three Cl lone pairs.",
+      "check": "Eight valence electrons shown."
+    },
+    {
+      "type": "Lewis correction",
+      "title": "Ammonia missing pair",
+      "question": "A diagram of NH₃ shows three N–H lines only. Identify omission.",
+      "steps": [
+        {
+          "explanation": "Total eight valence electrons. Lines account for six; two must be shown as N lone pair."
+        }
+      ],
+      "answer": "One lone pair on N must be drawn.",
+      "check": "Omitting lone pair changes predicted shape.",
+      "solutionDiagrams": [
+        {
+          "title": "Lewis structure of ammonia",
+          "alt": "Nitrogen single bonded to three hydrogen atoms and carries one lone pair.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                120
+              ],
+              "text": "N",
+              "c": "ink",
+              "align": "center",
+              "font": 26
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                120
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "text",
+              "at": [
+                385,
+                120
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                215
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "line",
+              "a": [
+                153,
+                120
+              ],
+              "b": [
+                242,
+                120
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                278,
+                120
+              ],
+              "b": [
+                366,
+                120
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                137
+              ],
+              "b": [
+                260,
+                197
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                254,
+                76
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                266,
+                76
+              ],
+              "r": 3.5,
+              "c": "ink",
+              "fill": "ink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Octet model",
+      "title": "Molecular oxygen",
+      "question": "Construct O₂ Lewis structure.",
+      "steps": [
+        {
+          "explanation": "12 valence electrons. Double bond uses four, leaving eight (four electrons per oxygen) as lone pairs."
+        }
+      ],
+      "answer": "O=O with two lone pairs on each O.",
+      "check": "Lewis model does not explain all magnetic behaviour."
+    },
+    {
+      "type": "Charged species",
+      "title": "Hydroxide ion",
+      "question": "Count total valence electrons in OH⁻ and draw structure.",
+      "steps": [
+        {
+          "explanation": "O6 + H1 + an additional electron due to negative charge gives eight. Bond uses two; six form three O lone pairs."
+        }
+      ],
+      "answer": "[H–O]⁻ with three lone pairs on O.",
+      "check": "Bracket and negative charge required."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Check incomplete diagram",
+      "question": "Student draws H₂O with two single bonds and one lone pair on O.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Count total shown electrons and required total.",
+          "marks": 2
+        },
+        {
+          "prompt": "Correct structure and explain octet.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Two bonds =4, one lone pair=2, shown 6. Required O6+2H=8."
+        },
+        {
+          "explanation": "(b) Add one more pair on oxygen to give 4 bonding electrons plus 4 nonbonding electrons around O."
+        }
+      ],
+      "answer": "(a) 6 shown; 8 required. (b) Two lone pairs on O; two O–H single bonds.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 shown total; 1 required total."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 additional pair; 1 full structure; 1 octet."
+        }
+      ],
+      "check": "Water shape depends on all four electron domains."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Lewis structures",
+      "question": "Compare HF and H₂.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Construct HF showing total valence electrons.",
+          "marks": 3
+        },
+        {
+          "prompt": "Construct H₂ and explain duet rule.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) H contributes 1, F 7; one single bond and three F lone pairs."
+        },
+        {
+          "explanation": "(b) Two H share a single pair, giving each 2 electrons in outer shell."
+        }
+      ],
+      "answer": "(a) H–F with 3 lone pairs (8 electrons). (b) H–H; shared pair satisfies both duets.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 count; 1 shared pair; 1 lone pairs."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 bond; 1 duet."
+        }
+      ],
+      "check": "H never has an octet in ordinary neutral molecule."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w08-l3": [
+    {
+      "type": "Triple bond",
+      "title": "Nitrogen molecule",
+      "question": "Draw N₂ with all valence electrons.",
+      "steps": [
+        {
+          "explanation": "Each N contributes five; total ten. Triple bond uses six, leaving one lone pair on each N."
+        }
+      ],
+      "answer": "N≡N with one lone pair per atom.",
+      "check": "10 electrons; each N octet.",
+      "solutionDiagrams": [
+        {
+          "title": "Nitrogen triple bond",
+          "alt": "Two N atoms with three shared bond lines and one lone pair at either end.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                160,
+                130
+              ],
+              "text": "N",
+              "c": "ink",
+              "align": "center",
+              "font": 30
+            },
+            {
+              "t": "text",
+              "at": [
+                360,
+                130
+              ],
+              "text": "N",
+              "c": "ink",
+              "align": "center",
+              "font": 30
+            },
+            {
+              "t": "line",
+              "a": [
+                182,
+                119
+              ],
+              "b": [
+                338,
+                119
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                182,
+                130
+              ],
+              "b": [
+                338,
+                130
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                182,
+                141
+              ],
+              "b": [
+                338,
+                141
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                115,
+                124
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                115,
+                136
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                405,
+                124
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                405,
+                136
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Cation Lewis structure",
+      "title": "Ammonium ion",
+      "question": "Construct NH₄⁺.",
+      "steps": [
+        {
+          "explanation": "Total valence count 5+4−1=8. Four N–H bonds use all eight, leaving no lone pair."
+        }
+      ],
+      "answer": "[NH₄]⁺ with four N–H single bonds.",
+      "check": "Net charge plus one represented with brackets."
+    },
+    {
+      "type": "Anion accounting",
+      "title": "Chloride ion",
+      "question": "Draw Lewis symbol for Cl⁻.",
+      "steps": [
+        {
+          "explanation": "Neutral Cl contributes seven valence electrons; add one for negative charge."
+        }
+      ],
+      "answer": "[Cl]⁻ with four lone pairs (eight dots).",
+      "check": "No bond needs to be shown for isolated monatomic ion."
+    },
+    {
+      "type": "Formal charge reasoning",
+      "title": "Carbonate ion",
+      "question": "Count valence electrons and explain why carbonate uses resonance structures.",
+      "steps": [
+        {
+          "explanation": "C=4, three O=18, plus two extra electrons: 24 total."
+        },
+        {
+          "explanation": "A single octet-satisfying Lewis form has one double and two single C–O bonds; double bond can occupy any one of three equivalent positions."
+        }
+      ],
+      "answer": "24 electrons; [CO₃]²⁻ with three resonance contributors.",
+      "check": "Actual bonds are equivalent in ideal carbonate, not rapidly switching."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ion and molecule",
+      "question": "Compare NH₃ and NH₄⁺.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate valence electrons for each.",
+          "marks": 2
+        },
+        {
+          "prompt": "Draw Lewis structures and compare lone pair count.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) NH₃=5+3=8. NH₄⁺=5+4−1=8."
+        },
+        {
+          "explanation": "(b) NH₃: three bonds and one lone pair. NH₄⁺: four bonds, zero lone pairs; brackets plus charge."
+        }
+      ],
+      "answer": "(a) 8 each. (b) Three and one vs four and zero.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 NH₃ bonds; 1 lone pair; 1 NH₄ bonds; 1 charge/lone-pair absence."
+        }
+      ],
+      "check": "Ammonium ion is not neutral NH₄."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Multiple bonding",
+      "question": "Acetylene C₂H₂.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate valence electron count.",
+          "marks": 2
+        },
+        {
+          "prompt": "Draw Lewis structure and justify C≡C.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Two carbons and two hydrogens.",
+          "equation": "N_val=2×4+2×1=10"
+        },
+        {
+          "explanation": "(b) Two terminal C–H single bonds use four electrons; remaining six form triple bond between carbons, satisfying both octets."
+        }
+      ],
+      "answer": "(a) 10. (b) H–C≡C–H.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 expression; 1 total."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 skeleton; 1 triple bond; 1 electron accounting."
+        }
+      ],
+      "check": "Hydrogen never forms multiple bonds here."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w08-l4": [
+    {
+      "type": "VSEPR electron domains",
+      "title": "CO₂",
+      "question": "Predict shape and angle of CO₂.",
+      "steps": [
+        {
+          "explanation": "Carbon has two double bonds; each counts as one electron region in VSEPR. Two regions maximise separation opposite each other."
+        }
+      ],
+      "answer": "Linear, 180°.",
+      "check": "Double bond counts as one region.",
+      "solutionDiagrams": [
+        {
+          "title": "Linear carbon dioxide",
+          "alt": "O=C=O with bond directions opposite and 180 degree angle.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                100,
+                130
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 28
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                130
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 28
+            },
+            {
+              "t": "text",
+              "at": [
+                420,
+                130
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 28
+            },
+            {
+              "t": "line",
+              "a": [
+                120,
+                124
+              ],
+              "b": [
+                240,
+                124
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                120,
+                136
+              ],
+              "b": [
+                240,
+                136
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                280,
+                124
+              ],
+              "b": [
+                400,
+                124
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                280,
+                136
+              ],
+              "b": [
+                400,
+                136
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                193
+              ],
+              "text": "180°",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Trigonal planar",
+      "title": "BF₃",
+      "question": "Predict shape and ideal F–B–F angles.",
+      "steps": [
+        {
+          "explanation": "B has three bonding regions and no lone pair in Lewis model, even though B electron-deficient."
+        }
+      ],
+      "answer": "Trigonal planar approximately 120°.",
+      "check": "B can be an octet exception.",
+      "solutionDiagrams": [
+        {
+          "title": "Trigonal planar BF3",
+          "alt": "B at centre and three F atoms arranged in a plane at approximately 120 degrees.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                126
+              ],
+              "text": "B",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                35
+              ],
+              "text": "F",
+              "c": "ink",
+              "align": "center",
+              "font": 24
+            },
+            {
+              "t": "text",
+              "at": [
+                173,
+                177
+              ],
+              "text": "F",
+              "c": "ink",
+              "align": "center",
+              "font": 24
+            },
+            {
+              "t": "text",
+              "at": [
+                347,
+                177
+              ],
+              "text": "F",
+              "c": "ink",
+              "align": "center",
+              "font": 24
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                110
+              ],
+              "b": [
+                260,
+                52
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                245,
+                135
+              ],
+              "b": [
+                189,
+                168
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                275,
+                135
+              ],
+              "b": [
+                331,
+                168
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                230
+              ],
+              "text": "120° ideal",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Electron geometry",
+      "title": "Water",
+      "question": "Predict geometry around O using two bond pairs and two lone pairs.",
+      "steps": [
+        {
+          "explanation": "Four domains arrange approximately tetrahedrally. Molecular shape counts atoms only, so two O–H bonds form bent structure."
+        },
+        {
+          "explanation": "Lone pairs repel strongly, compress angle from tetrahedral ideal."
+        }
+      ],
+      "answer": "Bent near 104.5°.",
+      "check": "Electron-domain geometry is tetrahedral, molecular geometry bent."
+    },
+    {
+      "type": "Compare domains",
+      "title": "C₂H₂ carbon",
+      "question": "Predict local geometry around each carbon.",
+      "steps": [
+        {
+          "explanation": "One C–H single bond and one C≡C triple bond form two regions. No other central lone pair."
+        }
+      ],
+      "answer": "Linear around each C, approximately 180°.",
+      "check": "Triple bond one electron region."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Geometry from counts",
+      "question": "Molecules BeCl₂(g) and BF₃ have central Be/B attached respectively to 2 and 3 terminal atoms and no central lone pairs.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "State electron domain count and molecular shape for both.",
+          "marks": 4
+        },
+        {
+          "prompt": "Predict ideal bond angles.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) 2 regions separate 180°; 3 regions spread in plane."
+        },
+        {
+          "explanation": "(b) Opposite directions and equidistant 3 directions around circle."
+        }
+      ],
+      "answer": "(a) BeCl₂ linear (2); BF₃ trigonal planar (3). (b) 180°; 120°.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each count; 1 each shape."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Gas-phase molecule specified for BeCl₂."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Geometry comparison",
+      "question": "CO₂ and H₂O each have two bonds from central atom.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Explain why shapes differ.",
+          "marks": 4
+        },
+        {
+          "prompt": "Estimate bond angles.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) CO₂ central C has two domains, no lone pairs → linear. H₂O central O has four domains including two lone pairs → bent."
+        },
+        {
+          "explanation": "(b) CO₂ opposite domains 180°; water compressed tetrahedral angle near104.5°."
+        }
+      ],
+      "answer": "(a) CO₂ linear, H₂O bent. (b) 180° and 104.5°.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each domain count; 1 each shape."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Multiple bonds each count one domain."
+    }
+  ]
+}
