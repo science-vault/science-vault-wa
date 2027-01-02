@@ -1,0 +1,1526 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w04-l1": [
+    {
+      "type": "Periodic position",
+      "title": "Locate element from configuration",
+      "question": "An element has [Ne]3s²3p². Identify period, group and element.",
+      "steps": [
+        {
+          "explanation": "Largest principal shell n=3 gives period 3. Four main-group valence electrons indicate group 14."
+        },
+        {
+          "explanation": "Total 14 electrons identifies silicon."
+        }
+      ],
+      "answer": "Si, period 3, group 14.",
+      "check": "Neutral atom has 14 protons."
+    },
+    {
+      "type": "Explain atomic radius",
+      "title": "Na versus Cl",
+      "question": "Which has larger atomic radius and why?",
+      "steps": [
+        {
+          "explanation": "Both have electrons in n=3, so similar core shielding."
+        },
+        {
+          "explanation": "Cl has more protons; greater effective nuclear attraction pulls outer electrons closer."
+        }
+      ],
+      "answer": "Na is larger than Cl.",
+      "check": "Do not say more shells across the same period."
+    },
+    {
+      "type": "Down-group trend",
+      "title": "Lithium versus potassium",
+      "question": "Explain which atom is larger.",
+      "steps": [
+        {
+          "explanation": "K has occupied outer shell n=4; Li n=2. Distance and additional shielding outweigh increased nuclear charge."
+        }
+      ],
+      "answer": "Potassium has larger atomic radius.",
+      "check": "Compare number of occupied principal shells."
+    },
+    {
+      "type": "Trend graph",
+      "title": "Period 3 radii",
+      "question": "Given Na 186, Mg 160, Al 143, Si 118 pm, describe and explain the trend.",
+      "steps": [
+        {
+          "explanation": "Radius falls from left to right while valence shell remains n=3; nuclear charge increases."
+        }
+      ],
+      "answer": "Decreasing radius owing to increasing effective nuclear attraction.",
+      "check": "Values illustrative, definitions of atomic radius vary.",
+      "solutionDiagrams": [
+        {
+          "title": "Atomic-radius data",
+          "alt": "Bar chart: Na = 186; Mg = 160; Al = 143; Si = 118. Vertical axis: radius / pm",
+          "w": 520,
+          "h": 260,
+          "note": "Bar heights proportional to listed data.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                485,
+                205
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                60,
+                35
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                18
+              ],
+              "text": "radius / pm",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                113.5,
+                65.5
+              ],
+              "size": [
+                48,
+                139.5
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                137.5,
+                220
+              ],
+              "text": "Na",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                137.5,
+                55.5
+              ],
+              "text": "186",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                208.5,
+                85
+              ],
+              "size": [
+                48,
+                120
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                232.5,
+                220
+              ],
+              "text": "Mg",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                232.5,
+                75
+              ],
+              "text": "160",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                303.5,
+                97.75
+              ],
+              "size": [
+                48,
+                107.25
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                327.5,
+                220
+              ],
+              "text": "Al",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                327.5,
+                87.75
+              ],
+              "text": "143",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                398.5,
+                116.5
+              ],
+              "size": [
+                48,
+                88.5
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                422.5,
+                220
+              ],
+              "text": "Si",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                422.5,
+                106.5
+              ],
+              "text": "118",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Position and size",
+      "question": "Element A has shell arrangement 2,8,1; B is 2,8,7.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify both elements and their period.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict larger radius and explain.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A has total 11 electrons, Na. B has 17 electrons, Cl. Both have three occupied shells."
+        },
+        {
+          "explanation": "(b) Both have the same valence shell and similar core shielding; more protons in Cl attract valence electrons more strongly."
+        }
+      ],
+      "answer": "(a) Na, Cl; period 3. (b) Na larger.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each element; 1 period."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 choice; 1 same shell/shielding; 1 greater nuclear attraction."
+        }
+      ],
+      "check": "Atomic radius compares atoms, not corresponding ions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Group comparison",
+      "question": "Consider fluorine and chlorine.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "State group, periods and common valence electron count.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain their atomic radius trend.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) F: 2,7 and Cl: 2,8,7; both group 17, periods 2 and 3."
+        },
+        {
+          "explanation": "(b) Chlorine has an additional occupied shell, greater distance from nucleus and more shielding; its outer electrons extend farther."
+        }
+      ],
+      "answer": "(a) Group 17, period 2 and 3, seven valence electrons. (b) Cl larger.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 group; 1 periods; 1 valence count."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 larger choice; 1 extra shell/distance; 1 shielding."
+        }
+      ],
+      "check": "Proton count alone cannot predict down-group radius."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w04-l2": [
+    {
+      "type": "Write ionisation equation",
+      "title": "Magnesium first ionisation",
+      "question": "Represent the first ionisation of magnesium including state symbols.",
+      "steps": [
+        {
+          "explanation": "Remove one electron from an isolated gaseous atom, leaving gaseous singly charged cation."
+        },
+        {
+          "explanation": "Write balanced charge and species.",
+          "equation": "Mg(g) → Mg⁺(g) + e⁻"
+        }
+      ],
+      "answer": "Mg(g) → Mg⁺(g) + e⁻.",
+      "check": "Not solid Mg and not Mg²⁺."
+    },
+    {
+      "type": "Trend explanation",
+      "title": "K versus Na",
+      "question": "Which has lower first ionisation energy and why?",
+      "steps": [
+        {
+          "explanation": "K has outer electron in 4s rather than 3s; greater distance and shielding reduce attraction."
+        },
+        {
+          "explanation": "Less energy is needed to remove it."
+        }
+      ],
+      "answer": "K lower.",
+      "check": "Compare neutral atom first ionisation."
+    },
+    {
+      "type": "Electronegativity",
+      "title": "H–Cl bond",
+      "question": "Predict which atom has partial negative charge.",
+      "steps": [
+        {
+          "explanation": "Cl is more electronegative, so attracts shared electron density more strongly."
+        }
+      ],
+      "answer": "Hδ⁺–Clδ⁻.",
+      "check": "Partial charges are not full ionic charges.",
+      "solutionDiagrams": [
+        {
+          "title": "Polar H–Cl bond",
+          "alt": "Hydrogen labelled partial positive and chlorine labelled partial negative; arrow points toward chlorine.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                145,
+                115
+              ],
+              "text": "Hδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 27
+            },
+            {
+              "t": "text",
+              "at": [
+                365,
+                115
+              ],
+              "text": "Clδ⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 27
+            },
+            {
+              "t": "line",
+              "a": [
+                186,
+                115
+              ],
+              "b": [
+                320,
+                115
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arrow",
+              "a": [
+                180,
+                165
+              ],
+              "b": [
+                345,
+                165
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                199
+              ],
+              "text": "towards greater electron density",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Successive ionisation",
+      "title": "Identify valence count",
+      "question": "Successive energies are 580, 1820, 2750, 11600 kJ mol⁻¹. Infer valence electron number.",
+      "steps": [
+        {
+          "explanation": "Largest jump follows removal of three electrons."
+        },
+        {
+          "explanation": "The fourth removes an inner-shell electron, much more tightly held."
+        }
+      ],
+      "answer": "Three valence electrons (consistent with group 13).",
+      "check": "Use the jump, not merely the largest value.",
+      "solutionDiagrams": [
+        {
+          "title": "Successive ionisation",
+          "alt": "Bar chart: 1st = 580; 2nd = 1820; 3rd = 2750; 4th = 11600. Vertical axis: kJ mol⁻¹",
+          "w": 520,
+          "h": 260,
+          "note": "Bar heights proportional to listed data.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                485,
+                205
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                60,
+                35
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                18
+              ],
+              "text": "kJ mol⁻¹",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                113.5,
+                197.75
+              ],
+              "size": [
+                48,
+                7.25
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                137.5,
+                220
+              ],
+              "text": "1st",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                137.5,
+                187.75
+              ],
+              "text": "580",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                208.5,
+                182.25
+              ],
+              "size": [
+                48,
+                22.75
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                232.5,
+                220
+              ],
+              "text": "2nd",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                232.5,
+                172.25
+              ],
+              "text": "1820",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                303.5,
+                170.625
+              ],
+              "size": [
+                48,
+                34.375
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                327.5,
+                220
+              ],
+              "text": "3rd",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                327.5,
+                160.625
+              ],
+              "text": "2750",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                398.5,
+                60
+              ],
+              "size": [
+                48,
+                145
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                422.5,
+                220
+              ],
+              "text": "4th",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                422.5,
+                50
+              ],
+              "text": "11600",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare ionisation",
+      "question": "Consider Li and Na.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write first ionisation equation for Li.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict which first ionisation energy is lower and explain.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) One gaseous atom loses one electron."
+        },
+        {
+          "explanation": "Li(g) → Li⁺(g)+e⁻"
+        },
+        {
+          "explanation": "(b) Na's 3s outer electron is further out and shielded by more core electrons than Li's 2s; lower attraction needs less energy."
+        }
+      ],
+      "answer": "(a) Li(g) → Li⁺(g)+e⁻. (b) Na lower.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 species and charge; 1 states."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 choice; 1 distance/shielding; 1 attraction/energy."
+        }
+      ],
+      "check": "Ionisation energy is positive."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Successive energy evidence",
+      "question": "An element has successive IE values 738, 1451, 7733, 10543 kJ mol⁻¹.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify the biggest jump and deduce group for a main-group element.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the third ionisation is so much higher.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Compare differences: jump 2 to 3 is 6282, larger than others. Two valence electrons have been removed."
+        },
+        {
+          "explanation": "(b) Third removes a core electron closer to nucleus, less shielded and more strongly attracted."
+        }
+      ],
+      "answer": "(a) After second; group 2. (b) Core-shell change.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 jump; 1 two valence electrons; 1 group."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 core electron; 1 stronger attraction."
+        }
+      ],
+      "check": "Successive ionisations start from increasingly positive ions.",
+      "questionDiagram": {
+        "title": "Four successive ionisation energies",
+        "alt": "Bar chart: 1 = 738; 2 = 1451; 3 = 7733; 4 = 10543. Vertical axis: kJ mol⁻¹",
+        "w": 520,
+        "h": 260,
+        "note": "Bar heights proportional to listed data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              60,
+              205
+            ],
+            "b": [
+              485,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              60,
+              205
+            ],
+            "b": [
+              60,
+              35
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              135,
+              18
+            ],
+            "text": "kJ mol⁻¹",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              113.5,
+              194.93636363636364
+            ],
+            "size": [
+              48,
+              10.063636363636363
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              137.5,
+              220
+            ],
+            "text": "1",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              137.5,
+              184.93636363636364
+            ],
+            "text": "738",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              208.5,
+              185.21363636363637
+            ],
+            "size": [
+              48,
+              19.78636363636364
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              232.5,
+              220
+            ],
+            "text": "2",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              232.5,
+              175.21363636363637
+            ],
+            "text": "1451",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              303.5,
+              99.55000000000001
+            ],
+            "size": [
+              48,
+              105.44999999999999
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              327.5,
+              220
+            ],
+            "text": "3",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              327.5,
+              89.55000000000001
+            ],
+            "text": "7733",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              398.5,
+              61.23181818181817
+            ],
+            "size": [
+              48,
+              143.76818181818183
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              422.5,
+              220
+            ],
+            "text": "4",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              422.5,
+              51.23181818181817
+            ],
+            "text": "10543",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w04-l3": [
+    {
+      "type": "Exception across period",
+      "title": "Mg and Al",
+      "question": "Why is first ionisation energy of Al lower than Mg despite greater nuclear charge?",
+      "steps": [
+        {
+          "explanation": "Mg loses a 3s electron; Al loses higher-energy 3p electron."
+        },
+        {
+          "explanation": "3p electron penetrates core less and is less tightly held, so the subshell effect outweighs nuclear increase."
+        }
+      ],
+      "answer": "Al has lower first IE.",
+      "check": "Do not generalise trend blindly."
+    },
+    {
+      "type": "Pairing exception",
+      "title": "N and O",
+      "question": "Explain why O first ionisation energy is slightly lower than N.",
+      "steps": [
+        {
+          "explanation": "N has 2p³ with three unpaired electrons. O 2p⁴ has one pair."
+        },
+        {
+          "explanation": "Electron-electron repulsion in paired orbital makes removal from oxygen easier."
+        }
+      ],
+      "answer": "O lower first IE.",
+      "check": "Both remove a 2p electron; pairing explains exception.",
+      "solutionDiagrams": [
+        {
+          "title": "Nitrogen and oxygen p occupancy",
+          "alt": "Nitrogen has three singly occupied p boxes; oxygen has one paired and two singly occupied boxes.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                90,
+                66
+              ],
+              "text": "N 2p³",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                90,
+                169
+              ],
+              "text": "O 2p⁴",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "rect",
+              "at": [
+                165,
+                32
+              ],
+              "size": [
+                70,
+                65
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                200,
+                84
+              ],
+              "b": [
+                200,
+                44
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                165,
+                135
+              ],
+              "size": [
+                70,
+                65
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                190,
+                187
+              ],
+              "b": [
+                190,
+                147
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                265,
+                32
+              ],
+              "size": [
+                70,
+                65
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                300,
+                84
+              ],
+              "b": [
+                300,
+                44
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                265,
+                135
+              ],
+              "size": [
+                70,
+                65
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                290,
+                187
+              ],
+              "b": [
+                290,
+                147
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                365,
+                32
+              ],
+              "size": [
+                70,
+                65
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                400,
+                84
+              ],
+              "b": [
+                400,
+                44
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                365,
+                135
+              ],
+              "size": [
+                70,
+                65
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                390,
+                187
+              ],
+              "b": [
+                390,
+                147
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                214,
+                147
+              ],
+              "b": [
+                214,
+                187
+              ],
+              "c": "force"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Compare attraction",
+      "title": "F⁻ and Na⁺",
+      "question": "Both have ten electrons. Which is larger and why?",
+      "steps": [
+        {
+          "explanation": "F⁻ has 9 protons, Na⁺ 11. With comparable electron arrangements, Na⁺ has stronger nuclear attraction."
+        }
+      ],
+      "answer": "F⁻ larger.",
+      "check": "Compare like electron counts; ionic radii also depend on environment."
+    },
+    {
+      "type": "Successive energy calculation",
+      "title": "Shell boundary jump",
+      "question": "Ionisation values 496, 4562, 6910 kJ mol⁻¹. Calculate first jump and interpret.",
+      "steps": [
+        {
+          "explanation": "Subtract adjacent values.",
+          "equation": "ΔIE=4562−496=4066 kJ mol⁻¹"
+        },
+        {
+          "explanation": "A particularly large jump after first means the next electron comes from inner shell."
+        }
+      ],
+      "answer": "4066 kJ mol⁻¹; one valence electron.",
+      "check": "Consistent with group 1; later energies also increase."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Subshell and pairing",
+      "question": "Experimental first IE decreases from Mg to Al and from P to S.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Explain Mg to Al exception.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain P to S exception.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Al loses higher-energy more weakly penetrating 3p; Mg loses 3s."
+        },
+        {
+          "explanation": "(b) P has 3p³ half-filled orbitals; S has 3p⁴ with a paired electron whose repulsion eases removal."
+        }
+      ],
+      "answer": "(a) Subshell change 3s to 3p. (b) Pairing repulsion in S.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 subshell identities; 1 relative attraction."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 configurations; 1 repulsion."
+        }
+      ],
+      "check": "Two different mechanisms cause the exceptions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Competing factors",
+      "question": "Compare lithium to sodium, and sodium to magnesium.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Explain the radius change Li→Na.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain the radius change Na→Mg.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Na has another occupied shell; outer electrons are further and more shielded despite extra protons."
+        },
+        {
+          "explanation": "(b) Both have n=3 outer electrons with comparable core shielding; Mg's greater nuclear charge increases attraction."
+        }
+      ],
+      "answer": "(a) Na larger. (b) Mg smaller.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 larger; 1 extra shell/distance; 1 shielding."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 smaller; 1 same shell/shielding; 1 greater attraction."
+        }
+      ],
+      "check": "Across-period and down-group explanations use different dominant effects."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w04-l4": [
+    {
+      "type": "Classify matter",
+      "title": "Salt water and iron",
+      "question": "Classify pure iron, pure NaCl and salt water.",
+      "steps": [
+        {
+          "explanation": "Iron contains one element. NaCl has fixed ratio of Na and Cl; a compound. Salt water contains variable proportions of dissolved salt and water."
+        }
+      ],
+      "answer": "Element; compound; homogeneous mixture.",
+      "check": "Mixtures do not have fixed chemical formulas."
+    },
+    {
+      "type": "Select separation",
+      "title": "Sand in water",
+      "question": "Choose method to recover sand from a sand-water mixture.",
+      "steps": [
+        {
+          "explanation": "Sand is insoluble and particles larger than filter pores; water passes through."
+        },
+        {
+          "explanation": "Filter, rinse retained solid if necessary and dry."
+        }
+      ],
+      "answer": "Filtration; sand residue.",
+      "check": "Dissolved salt would not be trapped by ordinary filter paper.",
+      "solutionDiagrams": [
+        {
+          "title": "Filtration",
+          "alt": "Mixture enters a funnel containing filter paper; residue remains while filtrate collects in a flask.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                153,
+                42
+              ],
+              "b": [
+                365,
+                42
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                153,
+                42
+              ],
+              "b": [
+                240,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                365,
+                42
+              ],
+              "b": [
+                280,
+                135
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                240,
+                135
+              ],
+              "b": [
+                240,
+                168
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                280,
+                135
+              ],
+              "b": [
+                280,
+                168
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                173,
+                55
+              ],
+              "b": [
+                258,
+                125
+              ],
+              "c": "dimension",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                345,
+                55
+              ],
+              "b": [
+                258,
+                125
+              ],
+              "c": "dimension",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                75
+              ],
+              "text": "sand residue",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                140
+              ],
+              "b": [
+                260,
+                184
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                185,
+                185
+              ],
+              "size": [
+                150,
+                50
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                218
+              ],
+              "text": "filtrate",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Solubility separation",
+      "title": "Sand and sodium chloride",
+      "question": "Recover both dry solids from a dry mixture.",
+      "steps": [
+        {
+          "explanation": "Add water to dissolve salt but not sand; filter."
+        },
+        {
+          "explanation": "Rinse and dry sand residue. Concentrate filtrate and crystallise salt, then recover and dry crystals."
+        }
+      ],
+      "answer": "Dissolution → filtration → crystallisation.",
+      "check": "Do not evaporate sand with salt before separating."
+    },
+    {
+      "type": "Purity evidence",
+      "title": "Fixed melting point",
+      "question": "Two samples are claimed to be pure. One melts over several degrees; another has a sharp point near accepted value. Evaluate.",
+      "steps": [
+        {
+          "explanation": "A pure crystalline solid often melts sharply at a characteristic temperature under specified conditions."
+        },
+        {
+          "explanation": "Broad melting range suggests mixture or measurement limitations. Sharp melting point supports but does not establish purity alone."
+        }
+      ],
+      "answer": "Second is better supported.",
+      "check": "Compare with reference and measurement uncertainty."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Separation sequence",
+      "question": "A powder is a mixture of iron filings, sand and sodium chloride.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Select an initial separation and link to a physical property.",
+          "marks": 2
+        },
+        {
+          "prompt": "Describe how to recover remaining components.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use a magnet; iron is ferromagnetic while sand and salt are not appreciably attracted."
+        },
+        {
+          "explanation": "(b) Add water to dissolve salt; filter to collect sand; rinse and dry it; evaporate/concentrate the filtrate and crystallise salt."
+        }
+      ],
+      "answer": "(a) Magnetic separation. (b) Dissolve salt, filter sand, dry sand, crystallise salt.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 method; 1 property."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 dissolution; 1 filtration; 1 sand recovery; 1 salt recovery."
+        }
+      ],
+      "check": "Physical separation does not chemically decompose compounds."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mixture classification",
+      "question": "A sample of clear salt water contains 4.0 g salt and 96.0 g water.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Explain why it is a homogeneous mixture.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate mass percentage of salt.",
+          "marks": 2
+        },
+        {
+          "prompt": "Choose method for collecting water rather than salt.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Dissolved species are distributed uniformly; salt and water can be present in variable amounts."
+        },
+        {
+          "explanation": "(b) Divide solute mass by solution mass.",
+          "equation": "%m=4.0 / (4.0+96.0)×100=4.0%"
+        },
+        {
+          "explanation": "(c) Simple distillation: water vaporises then condenses; nonvolatile salt remains."
+        }
+      ],
+      "answer": "(a) Uniform composition at macroscopic scale; variable proportions. (b) 4.0% by mass. (c) Distillation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 uniform; 1 variable composition."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 correct denominator; 1 result."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 method; 1 property/process."
+        }
+      ],
+      "check": "Filtration cannot separate the dissolved salt."
+    }
+  ]
+}
