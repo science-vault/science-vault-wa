@@ -1,0 +1,852 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w11-l1": [
+    {
+      "type": "Boiling explanation",
+      "title": "Ethanol and dimethyl ether",
+      "question": "Compare boiling points of C₂H₆O isomers.",
+      "steps": [
+        {
+          "explanation": "Ethanol molecules have O–H donors and acceptors so form hydrogen bonds; ether lacks suitable donor."
+        },
+        {
+          "explanation": "More energy required to separate ethanol molecules."
+        }
+      ],
+      "answer": "Ethanol higher boiling point.",
+      "check": "Disrupt intermolecular forces, not O–H bonds."
+    },
+    {
+      "type": "Dispersion trend",
+      "title": "Pentane and octane",
+      "question": "Which boils higher and why?",
+      "steps": [
+        {
+          "explanation": "Octane has larger polarisable electron cloud and greater possible molecular contact."
+        }
+      ],
+      "answer": "Octane stronger dispersion, higher boiling point.",
+      "check": "Same homologous series."
+    },
+    {
+      "type": "Vapour pressure",
+      "title": "A and B liquids",
+      "question": "At same temperature, A has higher vapour pressure. Which has weaker attractions, all else comparable?",
+      "steps": [
+        {
+          "explanation": "Weaker attractions make escape to vapour easier, giving larger equilibrium vapour pressure."
+        }
+      ],
+      "answer": "A weaker attractions.",
+      "check": "Compare same temperature.",
+      "solutionDiagrams": [
+        {
+          "title": "Vapour pressure curves",
+          "alt": "At any given temperature liquid A has higher vapour pressure than B; both curves increase with temperature.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                480,
+                210
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                65,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  75,
+                  200
+                ],
+                [
+                  160,
+                  185
+                ],
+                [
+                  245,
+                  145
+                ],
+                [
+                  330,
+                  90
+                ],
+                [
+                  410,
+                  30
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  75,
+                  207
+                ],
+                [
+                  160,
+                  202
+                ],
+                [
+                  245,
+                  180
+                ],
+                [
+                  330,
+                  155
+                ],
+                [
+                  410,
+                  100
+                ],
+                [
+                  455,
+                  50
+                ]
+              ],
+              "c": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                420,
+                25
+              ],
+              "text": "A",
+              "c": "field",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                465,
+                42
+              ],
+              "text": "B",
+              "c": "force",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                65,
+                115
+              ],
+              "b": [
+                480,
+                115
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                102
+              ],
+              "text": "external pressure",
+              "c": "dimension",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                242
+              ],
+              "text": "temperature",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                122,
+                15
+              ],
+              "text": "vapour pressure",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Boiling at lower pressure",
+      "title": "Mountain cooking",
+      "question": "Explain lower boiling temperature at lower external pressure.",
+      "steps": [
+        {
+          "explanation": "A liquid boils when vapour pressure equals external pressure. Lower external pressure is reached at lower temperature."
+        }
+      ],
+      "answer": "Boiling point falls at lower pressure.",
+      "check": "Temperature-dependent vapour pressure not fixed property independent of pressure."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare intermolecular forces",
+      "question": "H₂O and H₂S.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify characteristic attractions.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain higher boiling point of water in spite of lower molar mass.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Water forms conventional hydrogen bonds; H₂S has dispersion and dipole attractions without strong conventional H bonding."
+        },
+        {
+          "explanation": "(b) Strong directional water H bonds produce greater collective attraction, requiring more energy to separate than H₂S."
+        }
+      ],
+      "answer": "(a) H₂O hydrogen bonding; H₂S dispersion/dipole. (b) Water higher.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 comparison; 1 hydrogen bonds; 1 energy link."
+        }
+      ],
+      "check": "Both have dispersion."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Vapour pressure graph",
+      "question": "Curves A and B represent two liquids. A has higher vapour pressure at each temperature within range.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify which reaches an external-pressure line first as temperature increases.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain molecular-level difference in vapour pressure.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A reaches line at lower temperature since its pressure is higher throughout."
+        },
+        {
+          "explanation": "(b) All else comparable, weaker attraction allows easier escape, increasing equilibrium vapour population and pressure at same T."
+        }
+      ],
+      "answer": "(a) A lower boiling temperature. (b) A has weaker effective interactions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 curve; 1 reasoning."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 weaker force; 1 escape; 1 greater vapour/pressure."
+        }
+      ],
+      "check": "Boiling occurs when vapour pressure equals external pressure.",
+      "questionDiagram": {
+        "title": "Vapour pressure curves",
+        "alt": "At any given temperature liquid A has higher vapour pressure than B; both curves increase with temperature.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              65,
+              210
+            ],
+            "b": [
+              480,
+              210
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              210
+            ],
+            "b": [
+              65,
+              25
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                75,
+                200
+              ],
+              [
+                160,
+                185
+              ],
+              [
+                245,
+                145
+              ],
+              [
+                330,
+                90
+              ],
+              [
+                410,
+                30
+              ]
+            ],
+            "c": "field"
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                75,
+                207
+              ],
+              [
+                160,
+                202
+              ],
+              [
+                245,
+                180
+              ],
+              [
+                330,
+                155
+              ],
+              [
+                410,
+                100
+              ],
+              [
+                455,
+                50
+              ]
+            ],
+            "c": "force"
+          },
+          {
+            "t": "text",
+            "at": [
+              420,
+              25
+            ],
+            "text": "A",
+            "c": "field",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              465,
+              42
+            ],
+            "text": "B",
+            "c": "force",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              115
+            ],
+            "b": [
+              480,
+              115
+            ],
+            "c": "dimension",
+            "dash": true
+          },
+          {
+            "t": "text",
+            "at": [
+              135,
+              102
+            ],
+            "text": "external pressure",
+            "c": "dimension",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              270,
+              242
+            ],
+            "text": "temperature",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              122,
+              15
+            ],
+            "text": "vapour pressure",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w11-l2": [
+    {
+      "type": "Dynamic equilibrium",
+      "title": "Closed container",
+      "question": "Describe evaporation and condensation in closed bottle at constant temperature.",
+      "steps": [
+        {
+          "explanation": "Molecules continually escape liquid; vapour molecules collide with surface and return."
+        },
+        {
+          "explanation": "At equilibrium rates equal, producing constant vapour pressure despite ongoing transfer."
+        }
+      ],
+      "answer": "Dynamic evaporation–condensation balance.",
+      "check": "Equal rates not zero rates."
+    },
+    {
+      "type": "Temperature change",
+      "title": "Vapour pressure rise",
+      "question": "Explain why heating increases liquid equilibrium vapour pressure.",
+      "steps": [
+        {
+          "explanation": "Higher average kinetic energy and distribution with more high-energy molecules enable escape."
+        },
+        {
+          "explanation": "More vapour molecules present at new equilibrium, pressure rises."
+        }
+      ],
+      "answer": "Higher temperature generally increases vapour pressure.",
+      "check": "Not all molecules have same kinetic energy."
+    },
+    {
+      "type": "Solubility prediction",
+      "title": "Hexane and water",
+      "question": "Explain immiscibility with interactions.",
+      "steps": [
+        {
+          "explanation": "Water has strong hydrogen bonds. Hexane nonpolar with dispersion interactions; water–hexane interactions do not sufficiently replace disrupted interactions."
+        }
+      ],
+      "answer": "Poor mixing under ordinary conditions.",
+      "check": "Like dissolves like is shorthand, not absolute law."
+    },
+    {
+      "type": "Melting vs boiling",
+      "title": "Why melting trends can differ",
+      "question": "Can stronger force always predict higher melting point?",
+      "steps": [
+        {
+          "explanation": "Melting depends on solid packing, symmetry, crystal arrangement and intermolecular interactions."
+        },
+        {
+          "explanation": "Two isomers may pack differently; melting trend need not mirror boiling trend."
+        }
+      ],
+      "answer": "No universal force-only ranking.",
+      "check": "Consider actual lattice or crystal structure."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Vapour pressure at two temperatures",
+      "question": "At 20°C liquid X has vapour pressure 5 kPa; at 40°C 18 kPa.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate pressure increase and multiplicative factor.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain trend using particle model.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract for change.",
+          "equation": "ΔP=18−5=13 kPa"
+        },
+        {
+          "explanation": "Divide for factor.",
+          "equation": "18 / 5=3.6"
+        },
+        {
+          "explanation": "(b) Heating increases molecular kinetic energies and fraction escaping liquid; equilibrium vapour population increases, causing higher pressure."
+        }
+      ],
+      "answer": "(a) 13 kPa; 3.6 times. (b) More vapour at equilibrium.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 change; 1 ratio method; 1 factor."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 kinetic energy; 1 escape; 1 pressure."
+        }
+      ],
+      "check": "Do not assume linear relationship from two points."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Solvent choice",
+      "question": "A nonpolar hydrocarbon and a polar alcohol are compared for solubility in water.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Predict which more soluble for small comparable molecules.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why long-chain alcohols may be less soluble than short-chain alcohols.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Alcohol's hydroxyl forms favourable H bonds with water; hydrocarbon interacts mostly via weaker dispersion."
+        },
+        {
+          "explanation": "(b) Larger nonpolar chain increases hydrophobic character relative to single OH group."
+        }
+      ],
+      "answer": "(a) Alcohol generally more soluble. (b) Nonpolar portion grows.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 selection; 1 interaction."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 increased chain; 1 relative polarity/interaction."
+        }
+      ],
+      "check": "Solubility depends on overall molecule."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w11-l3": [
+    {
+      "type": "Four-part explanation",
+      "title": "Methanol versus methane",
+      "question": "Explain boiling points using structure→force→energy→property.",
+      "steps": [
+        {
+          "explanation": "Methanol polar with O–H donor/acceptor; methane nonpolar."
+        },
+        {
+          "explanation": "Methanol H bonding plus dispersion/dipole; methane dispersion only. Stronger attractions need more energy."
+        }
+      ],
+      "answer": "Methanol much higher boiling point.",
+      "check": "Specify structures and forces, not merely polar."
+    },
+    {
+      "type": "Compare similar masses",
+      "title": "Propane and dimethyl ether",
+      "question": "Explain possible boiling-point difference.",
+      "steps": [
+        {
+          "explanation": "Similar masses, but ether polar with permanent dipole; propane nonpolar with dispersion only."
+        }
+      ],
+      "answer": "Dimethyl ether higher boiling point.",
+      "check": "Compare actual attractions at similar size."
+    },
+    {
+      "type": "Distinguish energies",
+      "title": "Steam formation",
+      "question": "Does boiling water need energy to break O–H covalent bonds?",
+      "steps": [
+        {
+          "explanation": "Heat overcomes intermolecular attraction to separate molecules; O–H intramolecular bonds stay intact."
+        }
+      ],
+      "answer": "No; liquid to vapour H₂O molecules unchanged.",
+      "check": "Boiling physical change not decomposition."
+    },
+    {
+      "type": "Evaluate trend claim",
+      "title": "H-bonds always highest boiling",
+      "question": "Explain why iodine can boil higher than a small hydrogen-bonding substance.",
+      "steps": [
+        {
+          "explanation": "Iodine has large, highly polarisable electron cloud and strong dispersion interactions collectively."
+        },
+        {
+          "explanation": "Magnitude of total attractions, not force type name, determines boiling."
+        }
+      ],
+      "answer": "Large nonpolar molecules can have high boiling point.",
+      "check": "Use actual size and evidence."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Exam response",
+      "question": "Ethanol (C₂H₅OH) and dimethyl ether (CH₃OCH₃) have same formula.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "State intermolecular force comparison.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain ethanol higher boiling point.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both dispersion and permanent dipole interactions. Ethanol also forms self hydrogen bonding via O–H donor."
+        },
+        {
+          "explanation": "(b) Stronger collective interactions require greater energy to separate molecules; boiling occurs at higher T."
+        }
+      ],
+      "answer": "(a) Ethanol H bonds; ether lacks donor. (b) Ethanol higher.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 common dispersion; 1 dipole; 1 H-bond contrast."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 stronger attractions; 1 energy; 1 higher temperature."
+        }
+      ],
+      "check": "No covalent bonds broken on boiling."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Physical-property claim",
+      "question": "Two substances A and B are polar; A boils at 45°C, B at 110°C at same pressure.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why polarity alone cannot account for full difference.",
+          "marks": 2
+        },
+        {
+          "prompt": "Provide a suitable explanation framework using structure and energies.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both may have permanent dipoles; total attractions depend on size, shape, H-bond connectivity and strength."
+        },
+        {
+          "explanation": "(b) Identify relevant forces from structure, compare strengths including size/H-bonds, relate energy needed to separate to boiling point."
+        }
+      ],
+      "answer": "(a) Need full structure/force evidence. (b) Structure → attraction → separation energy → boiling.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 common polarity; 1 additional factor."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 structure; 1 force/strength; 1 energy/property."
+        }
+      ],
+      "check": "Without structures cannot uniquely identify reason."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w11-l4": [
+    {
+      "type": "Dynamic balance",
+      "title": "Evaporation vs condensation",
+      "question": "At equilibrium in sealed system are all molecules stationary?",
+      "steps": [
+        {
+          "explanation": "Molecules move and continually cross between phases. Average evaporation rate equals condensation rate."
+        }
+      ],
+      "answer": "No; dynamic equilibrium.",
+      "check": "Constant vapour pressure not zero molecular exchange."
+    },
+    {
+      "type": "Vapour pressure ordering",
+      "title": "Liquids with different boiling points",
+      "question": "At a shared temperature A vapour pressure 30 kPa; B 10 kPa. Which more volatile?",
+      "steps": [
+        {
+          "explanation": "More vapour in equilibrium at same temperature means larger pressure."
+        }
+      ],
+      "answer": "A more volatile.",
+      "check": "Assume comparable measurement conditions."
+    },
+    {
+      "type": "Solubility energy",
+      "title": "Why NaCl dissolves but AgCl sparingly",
+      "question": "Explain why ion–dipole forces alone insufficient.",
+      "steps": [
+        {
+          "explanation": "Dissolution requires disrupting ionic lattice and solvation structure while hydration stabilises ions; entropy also contributes."
+        },
+        {
+          "explanation": "Different lattice/hydration balance produces different solubilities."
+        }
+      ],
+      "answer": "Solubility depends on net thermodynamic change.",
+      "check": "Do not imply all ionic solids dissolve in water."
+    },
+    {
+      "type": "Melting limitation",
+      "title": "Isomer solids",
+      "question": "Explain different melting points of isomers even with identical formula.",
+      "steps": [
+        {
+          "explanation": "Different shape and symmetry affect how molecules pack in crystal and total solid attractions."
+        }
+      ],
+      "answer": "Packing influences melting.",
+      "check": "Same formula not same structure or crystal."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Boiling and vapour pressure",
+      "question": "Liquid A reaches 101.3 kPa vapour pressure at 58°C. Liquid B reaches it at 78°C.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State normal boiling points.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain lower atmospheric pressure effect on both.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Normal boiling point occurs when vapour pressure equals 101.3 kPa."
+        },
+        {
+          "explanation": "(b) Boiling requires equilibrium vapour pressure matching external pressure. Lower external target reached at lower T, for both liquids."
+        }
+      ],
+      "answer": "(a) A≈58°C; B≈78°C. (b) Both boiling temperatures decrease.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 condition; 1 lower pressure target; 1 lower T."
+        }
+      ],
+      "check": "Do not assume exactly same temperature change."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate dissolution claim",
+      "question": "A student says all polar solutes dissolve completely in water.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why polarity is useful but insufficient.",
+          "marks": 3
+        },
+        {
+          "prompt": "Give one illustration using an alcohol series.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Water–solute polar attractions can favour mixing, but solute–solute interactions and structural/entropy effects may oppose dissolution."
+        },
+        {
+          "explanation": "(b) Short alcohols can hydrogen bond with water; increasing hydrocarbon chain decreases relative polar contribution and often solubility."
+        }
+      ],
+      "answer": "(a) Polarity supports but does not guarantee solubility. (b) Longer-chain alcohol can be less soluble.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 favourable attraction; 1 competing interactions; 1 qualification."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 H bonding; 1 nonpolar chain."
+        }
+      ],
+      "check": "Evaluate full intermolecular balance."
+    }
+  ]
+}

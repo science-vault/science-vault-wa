@@ -1,0 +1,1237 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w10-l1": [
+    {
+      "type": "Dispersion mechanism",
+      "title": "Noble gas liquefaction",
+      "question": "Explain attraction between neutral Ar atoms.",
+      "steps": [
+        {
+          "explanation": "Electron density fluctuates momentarily, forming instantaneous dipole."
+        },
+        {
+          "explanation": "This distorts neighbouring electron cloud to induce opposite-oriented dipole and attraction."
+        }
+      ],
+      "answer": "London dispersion attraction.",
+      "check": "Neutral/nonpolar species still attract.",
+      "solutionDiagrams": [
+        {
+          "title": "Instantaneous induced dipoles",
+          "alt": "An instantaneous negative end on one molecule induces an adjacent positive region in another; dotted link shows attraction.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                30,
+                78
+              ],
+              "size": [
+                200,
+                98
+              ],
+              "c": "muted",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                290,
+                78
+              ],
+              "size": [
+                200,
+                98
+              ],
+              "c": "muted",
+              "fill": "paper"
+            },
+            {
+              "t": "text",
+              "at": [
+                70,
+                125
+              ],
+              "text": "δ⁺",
+              "c": "force",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                125
+              ],
+              "text": "δ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                330,
+                125
+              ],
+              "text": "δ⁺",
+              "c": "force",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                450,
+                125
+              ],
+              "text": "δ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "line",
+              "a": [
+                230,
+                125
+              ],
+              "b": [
+                290,
+                125
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                208
+              ],
+              "text": "temporary dipoles",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Compare polarisability",
+      "title": "Neon vs xenon",
+      "question": "Which has stronger dispersion and higher boiling point?",
+      "steps": [
+        {
+          "explanation": "Xe has more electrons and larger, more polarisable cloud. Greater instantaneous-induced dipole attractions."
+        }
+      ],
+      "answer": "Xe higher boiling point.",
+      "check": "No permanent dipole needed."
+    },
+    {
+      "type": "Permanent dipole",
+      "title": "HCl intermolecular forces",
+      "question": "Identify all intermolecular force types in pure HCl.",
+      "steps": [
+        {
+          "explanation": "All molecules have dispersion. HCl is polar, so permanent dipole–dipole attractions also occur."
+        }
+      ],
+      "answer": "Dispersion and dipole–dipole.",
+      "check": "Ordinary strong hydrogen bonding requires H bonded to N,O,F.",
+      "solutionDiagrams": [
+        {
+          "title": "Dipole-dipole attraction",
+          "alt": "Two polar molecules orient such that partial positive end of one is near partial negative end of the other.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                60,
+                125
+              ],
+              "text": "δ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                125
+              ],
+              "text": "δ⁺",
+              "c": "force",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "line",
+              "a": [
+                87,
+                125
+              ],
+              "b": [
+                163,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                330,
+                125
+              ],
+              "text": "δ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                460,
+                125
+              ],
+              "text": "δ⁺",
+              "c": "force",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "line",
+              "a": [
+                357,
+                125
+              ],
+              "b": [
+                433,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                215,
+                125
+              ],
+              "b": [
+                305,
+                125
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                166
+              ],
+              "text": "attraction",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Boiling comparison",
+      "title": "Cl₂ vs Br₂",
+      "question": "Explain why Br₂ has higher boiling temperature.",
+      "steps": [
+        {
+          "explanation": "Both nonpolar molecules; Br₂ has more electrons, more polarisable cloud and stronger dispersion attraction."
+        }
+      ],
+      "answer": "Br₂ boils higher.",
+      "check": "Intramolecular halogen bonds not what is overcome."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Dispersion in nonpolar molecules",
+      "question": "Compare CH₄ and C₄H₁₀.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify intermolecular forces present.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain which has higher boiling point.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both nonpolar hydrocarbons have dispersion."
+        },
+        {
+          "explanation": "(b) Butane larger electron cloud and effective contact; stronger dispersion; more energy needed to separate."
+        }
+      ],
+      "answer": "(a) Dispersion in both. (b) Butane.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 size/polarisability; 1 stronger attraction; 1 energy/boiling."
+        }
+      ],
+      "check": "Do not use covalent bond strength."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare polar and nonpolar",
+      "question": "HCl and Cl₂ can both condense.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State attractions in each.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why a nonpolar molecule can condense.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) HCl polar: dispersion and dipole–dipole; Cl₂ nonpolar: dispersion."
+        },
+        {
+          "explanation": "(b) Temporary electron-density fluctuations produce dipoles and induce complementary dipoles in neighbours."
+        }
+      ],
+      "answer": "(a) HCl two types, Cl₂ dispersion. (b) London dispersion between nonpolar molecules.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each relevant attraction."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 instantaneous; 1 induced attraction."
+        }
+      ],
+      "check": "A dipole–dipole substance does not necessarily boil above every nonpolar one."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w10-l2": [
+    {
+      "type": "Dipole orientation",
+      "title": "Polar neighbours",
+      "question": "Explain preferential attraction of polar molecules at close separation.",
+      "steps": [
+        {
+          "explanation": "Opposite ends of permanent molecular dipoles attract; random thermal movement means not perfectly aligned always."
+        }
+      ],
+      "answer": "Partial positive near partial negative.",
+      "check": "Partial charges not whole ionic charges.",
+      "solutionDiagrams": [
+        {
+          "title": "Dipole-dipole attraction",
+          "alt": "Two polar molecules orient such that partial positive end of one is near partial negative end of the other.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                60,
+                125
+              ],
+              "text": "δ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                190,
+                125
+              ],
+              "text": "δ⁺",
+              "c": "force",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "line",
+              "a": [
+                87,
+                125
+              ],
+              "b": [
+                163,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                330,
+                125
+              ],
+              "text": "δ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                460,
+                125
+              ],
+              "text": "δ⁺",
+              "c": "force",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "line",
+              "a": [
+                357,
+                125
+              ],
+              "b": [
+                433,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                215,
+                125
+              ],
+              "b": [
+                305,
+                125
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                166
+              ],
+              "text": "attraction",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Hydrogen bonding",
+      "title": "Water network",
+      "question": "Explain requirements for H bonding in water.",
+      "steps": [
+        {
+          "explanation": "H covalently bonded to highly electronegative O gains partial positive charge; O has lone pairs."
+        }
+      ],
+      "answer": "H of one molecule is attracted to lone pair on neighbour O.",
+      "check": "Intermolecular H bond different from intramolecular O–H.",
+      "solutionDiagrams": [
+        {
+          "title": "Hydrogen bonding between water molecules",
+          "alt": "Two water molecules with dashed line from donor H to acceptor O.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                145,
+                120
+              ],
+              "text": "Oδ⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "text",
+              "at": [
+                65,
+                65
+              ],
+              "text": "Hδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                240,
+                120
+              ],
+              "text": "Hδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "line",
+              "a": [
+                133,
+                106
+              ],
+              "b": [
+                85,
+                76
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                166,
+                120
+              ],
+              "b": [
+                218,
+                120
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                365,
+                120
+              ],
+              "text": "Oδ⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "text",
+              "at": [
+                435,
+                57
+              ],
+              "text": "Hδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                435,
+                180
+              ],
+              "text": "Hδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                385,
+                106
+              ],
+              "b": [
+                422,
+                68
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                385,
+                134
+              ],
+              "b": [
+                422,
+                169
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                265,
+                120
+              ],
+              "b": [
+                339,
+                120
+              ],
+              "c": "field",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                300,
+                164
+              ],
+              "text": "H bond",
+              "c": "field",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Identify donor/acceptor",
+      "title": "Ethanoic acid and acetone",
+      "question": "Can acetone accept a hydrogen bond from acid?",
+      "steps": [
+        {
+          "explanation": "Acetone carbonyl oxygen has lone pairs and can accept; acid has O–H group to donate."
+        }
+      ],
+      "answer": "Yes, acid donor and carbonyl O acceptor.",
+      "check": "Acetone alone lacks O–H/N–H/F–H donor."
+    },
+    {
+      "type": "Compare HF and HCl",
+      "title": "Boiling-point anomaly",
+      "question": "Why does HF have unusually high boiling point for its molar mass?",
+      "steps": [
+        {
+          "explanation": "HF forms hydrogen-bond interactions because H bonded to F and neighbouring F lone pairs."
+        },
+        {
+          "explanation": "HCl lacks analogous strong conventional hydrogen bonding; both also dispersion/dipole attractions."
+        }
+      ],
+      "answer": "HF has stronger specific intermolecular attraction.",
+      "check": "Compare complete set, not bond breaking."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two compounds",
+      "question": "Methanol CH₃OH and methanal HCHO.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify H-bond donor and acceptor capabilities.",
+          "marks": 4
+        },
+        {
+          "prompt": "State common other intermolecular forces.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Methanol has O–H donor and O lone-pair acceptor; methanal carbonyl O accepts but no O/N/F-bound H donor."
+        },
+        {
+          "explanation": "(b) Both polar, both experience dispersion and permanent dipole–dipole attractions."
+        }
+      ],
+      "answer": "(a) Methanol both; methanal acceptor only. (b) Dispersion and dipole–dipole.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each donor/acceptor classification."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Acceptor alone cannot self-associate by conventional hydrogen bonding."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Draw force correctly",
+      "question": "Two HF molecules are near each other.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify partial charges and draw intermolecular hydrogen bond.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why boiling does not split H–F covalent bonds.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Hδ⁺ covalently bonded Fδ⁻; dashed connection H of one to F lone pair on another."
+        },
+        {
+          "explanation": "(b) Boiling overcomes intermolecular attractions; HF molecules remain intact."
+        }
+      ],
+      "answer": "(a) F–H···F–H arrangement. (b) Only intermolecular separation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 partial charges; 1 correct atoms; 1 inter vs intra bond."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 separation; 1 bond intact."
+        }
+      ],
+      "check": "Hydrogen bonding is not covalent bond."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w10-l3": [
+    {
+      "type": "Ion-dipole hydration",
+      "title": "Sodium cation",
+      "question": "Orient water molecules around Na⁺.",
+      "steps": [
+        {
+          "explanation": "Water O is partial negative; it preferentially points toward positive full charge."
+        }
+      ],
+      "answer": "O sides face Na⁺.",
+      "check": "Ion–dipole uses full ionic charge.",
+      "solutionDiagrams": [
+        {
+          "title": "Na+ hydration",
+          "alt": "Positive sodium ion at centre; negative oxygen ends of labelled water molecules face it.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                260,
+                130
+              ],
+              "r": 28,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                130
+              ],
+              "text": "Na⁺",
+              "c": "paper",
+              "align": "center",
+              "font": 17
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                65
+              ],
+              "text": "Oδ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                242,
+                30
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                278,
+                30
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                254,
+                52
+              ],
+              "b": [
+                244,
+                39
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                266,
+                52
+              ],
+              "b": [
+                276,
+                39
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                155,
+                130
+              ],
+              "text": "Oδ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                108,
+                109
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                108,
+                153
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                136,
+                125
+              ],
+              "b": [
+                117,
+                112
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                136,
+                135
+              ],
+              "b": [
+                117,
+                149
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                365,
+                130
+              ],
+              "text": "Oδ⁻",
+              "c": "field",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                412,
+                109
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                412,
+                153
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                384,
+                125
+              ],
+              "b": [
+                403,
+                112
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                384,
+                135
+              ],
+              "b": [
+                403,
+                149
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                80
+              ],
+              "b": [
+                260,
+                102
+              ],
+              "c": "field",
+              "dash": true
+            },
+            {
+              "t": "line",
+              "a": [
+                180,
+                130
+              ],
+              "b": [
+                232,
+                130
+              ],
+              "c": "field",
+              "dash": true
+            },
+            {
+              "t": "line",
+              "a": [
+                288,
+                130
+              ],
+              "b": [
+                340,
+                130
+              ],
+              "c": "field",
+              "dash": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Anion hydration",
+      "title": "Chloride ion",
+      "question": "Which water end faces chloride ion?",
+      "steps": [
+        {
+          "explanation": "Cl⁻ has negative full charge; water H ends carry partial positive charge."
+        }
+      ],
+      "answer": "Hydrogen ends orient toward Cl⁻.",
+      "check": "Water molecules remain polar molecules."
+    },
+    {
+      "type": "Compare force types",
+      "title": "Na⁺–H₂O vs HCl–HCl",
+      "question": "Classify interactions.",
+      "steps": [
+        {
+          "explanation": "Na⁺ has full ionic positive charge interacting with water dipole: ion–dipole."
+        },
+        {
+          "explanation": "Two HCl molecules are neutral polar species: permanent dipole–dipole (and dispersion)."
+        }
+      ],
+      "answer": "Ion–dipole versus dipole–dipole.",
+      "check": "No new covalent bonds required."
+    },
+    {
+      "type": "Dispersion universally present",
+      "title": "H₂O attractions",
+      "question": "Student claims water only hydrogen bonds. Correct.",
+      "steps": [
+        {
+          "explanation": "Dispersion occurs due to electron fluctuations in all particles; permanent dipole interactions also exist."
+        },
+        {
+          "explanation": "Hydrogen bonding is strong, directional subtype of intermolecular attraction."
+        }
+      ],
+      "answer": "Water exhibits dispersion, dipole interactions and H bonding.",
+      "check": "Dominant type not sole type."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Dissolution interactions",
+      "question": "NaCl(s) dissolves in water.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State orientation around each ion.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how ion–dipole interactions stabilise separated ions.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Oδ⁻ toward Na⁺; Hδ⁺ toward Cl⁻."
+        },
+        {
+          "explanation": "(b) Water dipoles surround each full charge with opposite partial-charge end; electrostatic attraction stabilises dispersed ions relative to bare ions."
+        }
+      ],
+      "answer": "(a) O toward Na⁺; H toward Cl⁻. (b) Hydration via ion–dipole attraction.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 full charge; 1 oriented partial charge; 1 stabilization."
+        }
+      ],
+      "check": "Solubility also depends on lattice/entropy and other energies."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Identify forces",
+      "question": "Pure methane, pure HCl, and Na⁺ dissolved in water.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify characteristic intermolecular/particle attraction in each.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why dispersion still operates in HCl.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) CH₄ nonpolar dispersion; HCl permanent dipole–dipole plus dispersion; Na⁺ with H₂O ion–dipole."
+        },
+        {
+          "explanation": "(b) Electron clouds fluctuate and induce dipoles in neighbours regardless of permanent dipoles."
+        }
+      ],
+      "answer": "(a) Dispersion; dipole–dipole; ion–dipole. (b) Instantaneous-induced attractions still present.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each characteristic type."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 fluctuation; 1 induced interaction."
+        }
+      ],
+      "check": "Do not label Na⁺–H₂O as merely dipole–dipole."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w10-l4": [
+    {
+      "type": "Connectivity requirement",
+      "title": "Dimethyl ether",
+      "question": "Does CH₃OCH₃ hydrogen bond with itself?",
+      "steps": [
+        {
+          "explanation": "It has oxygen lone pairs (acceptor), but H atoms bonded to carbon rather than O/N/F; no conventional donor present."
+        }
+      ],
+      "answer": "No conventional self H bonding; dispersion and dipole–dipole present.",
+      "check": "May accept H bonds from water."
+    },
+    {
+      "type": "Compare ethanol and ether",
+      "title": "Two C₂H₆O isomers",
+      "question": "Explain ethanol forms H bonds between molecules but ether does not.",
+      "steps": [
+        {
+          "explanation": "Ethanol O–H provides donor; O lone pairs accept. Ether lacks O–H but oxygen can accept."
+        }
+      ],
+      "answer": "Ethanol self hydrogen bonds, ether not conventionally.",
+      "check": "Same formula does not imply same connectivity."
+    },
+    {
+      "type": "Ion vs dipole",
+      "title": "Calcium ion or acetone",
+      "question": "Classify Ca²⁺ interacting with water versus acetone interacting with water.",
+      "steps": [
+        {
+          "explanation": "Ca²⁺ full charge gives ion–dipole with water oxygen. Acetone carbonyl O can accept hydrogen bonds from water H."
+        }
+      ],
+      "answer": "Ion–dipole; hydrogen bonding (and other attractions).",
+      "check": "Do not confuse full and partial charges."
+    },
+    {
+      "type": "Check strength rule",
+      "title": "Always hydrogen bonding stronger?",
+      "question": "Explain why presence of H bonding alone cannot universally rank boiling points.",
+      "steps": [
+        {
+          "explanation": "Dispersion increases with molecular size and contact; number/geometry of H bonds also matters."
+        },
+        {
+          "explanation": "Compare total intermolecular attractions, not label alone."
+        }
+      ],
+      "answer": "Not universal; examine all forces and structure.",
+      "check": "Boiling depends on collective intermolecular interactions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Water interactions",
+      "question": "Compare acetone, ethanol and sodium ions in water.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify characteristic interaction for each with water.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why acetone does not self hydrogen bond in conventional model.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Acetone accepts H bond at carbonyl O; ethanol donates/accepts H bonds; Na⁺ experiences ion–dipole with O end."
+        },
+        {
+          "explanation": "(b) It lacks H bonded to O/N/F and thus lacks suitable donor despite carbonyl acceptor."
+        }
+      ],
+      "answer": "(a) H bond; H bond; ion–dipole. (b) Acceptor only.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 no donor; 1 acceptor distinction."
+        }
+      ],
+      "check": "Dispersion also present."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Unknown molecular structures",
+      "question": "A is CH₃CH₂OH and B is CH₃OCH₃.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify donor and acceptor sites in A and B.",
+          "marks": 4
+        },
+        {
+          "prompt": "Predict higher boiling point and explain.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A donor O–H and O lone pair acceptor. B no conventional donor but O lone pairs accept."
+        },
+        {
+          "explanation": "(b) A forms intermolecular hydrogen bonds among its molecules, B does not; similar molar mass."
+        }
+      ],
+      "answer": "(a) A donor+acceptor; B acceptor only. (b) A, ethanol.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each classification."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 choice; 1 force explanation."
+        }
+      ],
+      "check": "Consider similar mass, so extra H bonding is informative."
+    }
+  ]
+}

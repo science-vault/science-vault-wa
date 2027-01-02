@@ -1,0 +1,1112 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w09-l1": [
+    {
+      "type": "Linear shape",
+      "title": "BeCl₂ gas",
+      "question": "Predict molecular geometry from two bonding regions, no lone pairs.",
+      "steps": [
+        {
+          "explanation": "Two regions repel and maximise separation in opposite directions."
+        }
+      ],
+      "answer": "Linear, 180°.",
+      "check": "Gas-phase molecule specified."
+    },
+    {
+      "type": "Trigonal planar",
+      "title": "BF₃",
+      "question": "Explain why shape has 120° angles.",
+      "steps": [
+        {
+          "explanation": "Three bonding regions and no central lone pairs separate evenly within plane."
+        }
+      ],
+      "answer": "Trigonal planar, 120°.",
+      "check": "Boron is incomplete octet exception.",
+      "solutionDiagrams": [
+        {
+          "title": "Trigonal planar shape",
+          "alt": "Three atoms on a plane around central atom with angles 120 degrees.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                120
+              ],
+              "text": "X",
+              "c": "ink",
+              "align": "center",
+              "font": 25
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                22
+              ],
+              "text": "Y",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                175,
+                174
+              ],
+              "text": "Y",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                345,
+                174
+              ],
+              "text": "Y",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                103
+              ],
+              "b": [
+                260,
+                37
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                245,
+                129
+              ],
+              "b": [
+                190,
+                166
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                275,
+                129
+              ],
+              "b": [
+                330,
+                166
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                225
+              ],
+              "text": "120°",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Tetrahedral",
+      "title": "Methane geometry",
+      "question": "Use VSEPR for CH₄.",
+      "steps": [
+        {
+          "explanation": "Four bonding domains, no lone pair. Tetrahedral arrangement maximises separation in 3D."
+        }
+      ],
+      "answer": "Tetrahedral, 109.5°.",
+      "check": "Drawing flat cross not actual geometry.",
+      "solutionDiagrams": [
+        {
+          "title": "Tetrahedral methane",
+          "alt": "Central carbon has four bonds to H directed tetrahedrally; wedge and dashed bond indicate out of and behind page.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                130
+              ],
+              "text": "C",
+              "c": "ink",
+              "align": "center",
+              "font": 26
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                35
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "text",
+              "at": [
+                130,
+                152
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "text",
+              "at": [
+                385,
+                155
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "text",
+              "at": [
+                245,
+                232
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                113
+              ],
+              "b": [
+                260,
+                52
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                241,
+                133
+              ],
+              "b": [
+                148,
+                150
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  277,
+                  134
+                ],
+                [
+                  370,
+                  145
+                ],
+                [
+                  370,
+                  166
+                ]
+              ],
+              "close": true,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "line",
+              "a": [
+                258,
+                146
+              ],
+              "b": [
+                247,
+                215
+              ],
+              "c": "ink",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                207
+              ],
+              "text": "109.5°",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Pyramidal vs bent",
+      "title": "NH₃ and H₂O",
+      "question": "Explain shapes and relative angles.",
+      "steps": [
+        {
+          "explanation": "Both have four domains. N has three bonds one lone pair; O has two bonds two lone pairs."
+        },
+        {
+          "explanation": "Lone pair repulsion reduces angles: NH₃ around107°, H₂O around104.5°."
+        }
+      ],
+      "answer": "NH₃ trigonal pyramidal; water bent.",
+      "check": "Both tetrahedral electron geometry.",
+      "solutionDiagrams": [
+        {
+          "title": "Bent water shape",
+          "alt": "Central oxygen bonded to two H atoms with bond angle near 104.5 degrees.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                83
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 26
+            },
+            {
+              "t": "text",
+              "at": [
+                144,
+                174
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 24
+            },
+            {
+              "t": "text",
+              "at": [
+                376,
+                174
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 24
+            },
+            {
+              "t": "line",
+              "a": [
+                244,
+                96
+              ],
+              "b": [
+                160,
+                162
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                276,
+                96
+              ],
+              "b": [
+                360,
+                162
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arc",
+              "at": [
+                260,
+                98
+              ],
+              "r": 65,
+              "start": 38,
+              "end": 142,
+              "c": "dimension"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                186
+              ],
+              "text": "104.5°",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Geometry predictions",
+      "question": "CO₂, BF₃ and CH₄.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "State number of central electron domains.",
+          "marks": 3
+        },
+        {
+          "prompt": "Give shape and ideal angle each.",
+          "marks": 6
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) CO₂ two double-bond regions, BF₃ three single bonds, CH₄ four single bonds."
+        },
+        {
+          "explanation": "(b) Repulsion maximises separation in linear, planar and tetrahedral arrangements."
+        }
+      ],
+      "answer": "(a) 2,3,4. (b) Linear 180°; trigonal planar 120°; tetrahedral 109.5°.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 6,
+          "criteria": "1 shape and 1 angle each."
+        }
+      ],
+      "check": "A double bond counts one region."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Four-domain molecules",
+      "question": "CH₄, NH₃ and H₂O all have four electron regions around central atom.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "State molecular geometry and lone pair count.",
+          "marks": 6
+        },
+        {
+          "prompt": "Explain angle order.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) CH₄ four bonds zero lone pairs; NH₃ three bonds one lone pair; H₂O two bonds two lone pairs."
+        },
+        {
+          "explanation": "(b) Lone pair repulsions exceed bonding-pair repulsion; increasing lone pairs compress bond angle."
+        }
+      ],
+      "answer": "(a) Tetrahedral 0; pyramidal 1; bent 2. (b) CH₄ > NH₃ > H₂O.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 6,
+          "criteria": "1 shape and 1 lone-pair count each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 order; 1 repulsion."
+        }
+      ],
+      "check": "All have tetrahedral electron-domain arrangement."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w09-l2": [
+    {
+      "type": "Bond polarity",
+      "title": "H–F",
+      "question": "Identify bond dipole and partial charges.",
+      "steps": [
+        {
+          "explanation": "F more electronegative; shared electron density shifted toward F."
+        }
+      ],
+      "answer": "Hδ⁺→Fδ⁻.",
+      "check": "Arrow indicates bond polarity, not electron transfer.",
+      "solutionDiagrams": [
+        {
+          "title": "HF bond dipole",
+          "alt": "Hydrogen partial positive, fluorine partial negative; dipole arrow towards F.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                140,
+                125
+              ],
+              "text": "Hδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 27
+            },
+            {
+              "t": "text",
+              "at": [
+                380,
+                125
+              ],
+              "text": "Fδ⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 27
+            },
+            {
+              "t": "line",
+              "a": [
+                178,
+                125
+              ],
+              "b": [
+                342,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arrow",
+              "a": [
+                160,
+                180
+              ],
+              "b": [
+                360,
+                180
+              ],
+              "c": "field"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Nonpolar molecule with polar bonds",
+      "title": "CO₂",
+      "question": "Explain why CO₂ has no permanent net dipole.",
+      "steps": [
+        {
+          "explanation": "C=O bonds are polar towards O. Linear symmetric structure has equal opposite dipoles."
+        }
+      ],
+      "answer": "Net dipole zero.",
+      "check": "Bond polarity is not molecular polarity.",
+      "solutionDiagrams": [
+        {
+          "title": "CO2 dipole cancellation",
+          "alt": "Linear O–C–O with equal arrows pointing outward opposite ways.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                100,
+                125
+              ],
+              "text": "Oδ⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                125
+              ],
+              "text": "Cδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "text",
+              "at": [
+                420,
+                125
+              ],
+              "text": "Oδ⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 22
+            },
+            {
+              "t": "line",
+              "a": [
+                140,
+                125
+              ],
+              "b": [
+                220,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                300,
+                125
+              ],
+              "b": [
+                380,
+                125
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arrow",
+              "a": [
+                235,
+                175
+              ],
+              "b": [
+                130,
+                175
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                285,
+                175
+              ],
+              "b": [
+                390,
+                175
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                219
+              ],
+              "text": "dipoles cancel",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Polar molecule",
+      "title": "H₂O",
+      "question": "Explain why water has a permanent dipole.",
+      "steps": [
+        {
+          "explanation": "O more electronegative than H; each bond dipole towards oxygen."
+        },
+        {
+          "explanation": "Bent geometry so dipole vectors do not cancel and resultant points toward O side."
+        }
+      ],
+      "answer": "Water polar.",
+      "check": "Two polar bonds do not automatically cancel.",
+      "solutionDiagrams": [
+        {
+          "title": "Bent water shape",
+          "alt": "Central oxygen bonded to two H atoms with bond angle near 104.5 degrees.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                83
+              ],
+              "text": "O",
+              "c": "ink",
+              "align": "center",
+              "font": 26
+            },
+            {
+              "t": "text",
+              "at": [
+                144,
+                174
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 24
+            },
+            {
+              "t": "text",
+              "at": [
+                376,
+                174
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 24
+            },
+            {
+              "t": "line",
+              "a": [
+                244,
+                96
+              ],
+              "b": [
+                160,
+                162
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                276,
+                96
+              ],
+              "b": [
+                360,
+                162
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arc",
+              "at": [
+                260,
+                98
+              ],
+              "r": 65,
+              "start": 38,
+              "end": 142,
+              "c": "dimension"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                186
+              ],
+              "text": "104.5°",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Symmetry test",
+      "title": "CCl₄ vs CH₃Cl",
+      "question": "Compare molecular polarity.",
+      "steps": [
+        {
+          "explanation": "CCl₄ tetrahedral with four identical polar C–Cl bonds whose vectors cancel."
+        },
+        {
+          "explanation": "CH₃Cl tetrahedral but substituents differ, so vector contributions do not cancel."
+        }
+      ],
+      "answer": "CCl₄ nonpolar; CH₃Cl polar.",
+      "check": "Shape alone insufficient; bond types also matter."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine polarity",
+      "question": "BF₃ and NH₃ both contain three bonds to central atom.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "State their shapes.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain molecular polarity of each.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) BF₃ three domains and no lone pair; NH₃ four domains with one lone pair."
+        },
+        {
+          "explanation": "(b) BF₃ equal B–F dipoles cancel by planar symmetry. NH₃ N–H dipoles do not cancel in pyramidal arrangement."
+        }
+      ],
+      "answer": "(a) Trigonal planar and trigonal pyramidal. (b) BF₃ nonpolar, NH₃ polar.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each classification; 1 each vector explanation."
+        }
+      ],
+      "check": "All three bond dipoles in BF₃ are polar."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare O-containing species",
+      "question": "CO₂ and H₂O.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify more electronegative atom in each bond type.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain different overall molecular polarity with shape.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) O more electronegative than C and H."
+        },
+        {
+          "explanation": "(b) CO₂ linear equal opposing vectors cancel; H₂O bent vectors sum to nonzero."
+        }
+      ],
+      "answer": "(a) O for both. (b) CO₂ nonpolar; H₂O polar.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each shape; 1 each dipole reasoning."
+        }
+      ],
+      "check": "Do not label polar bond as ionic."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w09-l3": [
+    {
+      "type": "Geometry versus shape",
+      "title": "NH₃",
+      "question": "Distinguish electron geometry from molecular shape.",
+      "steps": [
+        {
+          "explanation": "Three bonds and one lone pair give four domains with tetrahedral electron geometry."
+        },
+        {
+          "explanation": "Molecular shape names positions of N and H, not lone pair."
+        }
+      ],
+      "answer": "Tetrahedral domains; trigonal pyramidal molecule.",
+      "check": "Lone pair still affects geometry."
+    },
+    {
+      "type": "Unfamiliar shape",
+      "title": "PH₃",
+      "question": "Predict qualitative shape and discuss angle.",
+      "steps": [
+        {
+          "explanation": "P has 5 valence electrons; three H bonds and one lone pair."
+        },
+        {
+          "explanation": "Four regions suggest pyramidal shape; actual H–P–H angle differs from NH₃ due to orbital/bonding effects."
+        }
+      ],
+      "answer": "Trigonal pyramidal.",
+      "check": "Avoid asserting exact universal angle."
+    },
+    {
+      "type": "Multiple bond domain",
+      "title": "HCN",
+      "question": "Predict geometry around carbon.",
+      "steps": [
+        {
+          "explanation": "H–C single and C≡N triple count as two domains, no central lone pair."
+        }
+      ],
+      "answer": "Linear.",
+      "check": "Do not count triple bond as three domains."
+    },
+    {
+      "type": "VSEPR limitations",
+      "title": "Real bond angles",
+      "question": "Why do water and ammonia have different angles despite same domain geometry?",
+      "steps": [
+        {
+          "explanation": "Electron domains have unequal repulsion. Lone pairs occupy more effective angular space and compress bonds."
+        },
+        {
+          "explanation": "Other effects such as electronegativity and multiple bonds can alter actual angles."
+        }
+      ],
+      "answer": "Approximately 104.5° vs 107°.",
+      "check": "VSEPR is a qualitative predictive model."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Carbon molecules",
+      "question": "CH₄ and H₂CO (formaldehyde, H₂C=O).",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "State domain geometry and ideal angle at carbon.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why formaldehyde angles may deviate from 120°.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) CH₄ has four single-bond domains, tetrahedral. H₂CO has two C–H domains plus one C=O domain, trigonal planar."
+        },
+        {
+          "explanation": "(b) Double-bond electron density repels more strongly than single bonds; domains are not identical."
+        }
+      ],
+      "answer": "(a) Tetrahedral 109.5°; planar about120°. (b) Unequal domain repulsions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each geometry; 1 each angle."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 double bond; 1 angle deviation."
+        }
+      ],
+      "check": "Multiple bonds count one region, not equal repulsion necessarily."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Unknown central atom",
+      "question": "A central atom has four electron regions, two are lone pairs.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Name electron-domain and molecular geometries.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict angle relative to 109.5° and explain.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Four regions tetrahedral; two bonded atoms viewed without lone pairs form bent molecule."
+        },
+        {
+          "explanation": "(b) Lone pair repels bonding domains more strongly, tends to compress bond angle."
+        }
+      ],
+      "answer": "(a) Tetrahedral; bent. (b) Typically less than 109.5°.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 prediction; 1 explanation."
+        }
+      ],
+      "check": "Precise value depends on identity and bonding."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w09-l4": [
+    {
+      "type": "Vector addition",
+      "title": "Linear OCS",
+      "question": "O=C=S is linear but C–O and C–S bonds have different polarities. Predict polarity.",
+      "steps": [
+        {
+          "explanation": "Linear opposing dipoles need not be equal. Different terminal atoms mean unequal magnitudes."
+        }
+      ],
+      "answer": "OCS is polar.",
+      "check": "Linear does not always mean nonpolar."
+    },
+    {
+      "type": "Molecular symmetry",
+      "title": "CH₂Cl₂",
+      "question": "Determine whether molecule polar.",
+      "steps": [
+        {
+          "explanation": "Tetrahedral geometry with two C–H and two C–Cl bonds of differing polarity; contributions not fully symmetric."
+        }
+      ],
+      "answer": "Polar molecule.",
+      "check": "Equal counts of different ligands do not guarantee cancellation."
+    },
+    {
+      "type": "Nonpolar bonds",
+      "title": "N₂",
+      "question": "Explain polarity of nitrogen molecule.",
+      "steps": [
+        {
+          "explanation": "Both atoms have same electronegativity, share electron density symmetrically."
+        }
+      ],
+      "answer": "Nonpolar bond and molecule.",
+      "check": "Dispersion forces still present."
+    },
+    {
+      "type": "Compare VSEPR prediction",
+      "title": "BF₃ angles",
+      "question": "Why does ideal spacing work relatively well for BF₃?",
+      "steps": [
+        {
+          "explanation": "Three equivalent B–F bonds and no central lone pairs create symmetric electron regions in plane."
+        }
+      ],
+      "answer": "Approximately equal 120° angles.",
+      "check": "Symmetry predicts ideal geometry but not all molecular angle values."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Molecular polarity evaluation",
+      "question": "Linear CO₂ and linear HCN.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Explain which is nonpolar and which polar.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain limitation of rule 'linear is nonpolar'.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) CO₂ identical opposite C=O dipoles cancel. HCN unequal terminal atoms and bond dipoles do not cancel; N-end more electron-rich."
+        },
+        {
+          "explanation": "(b) Linear describes positions only. Cancellation requires equal opposing dipoles."
+        }
+      ],
+      "answer": "(a) CO₂ nonpolar; HCN polar. (b) Need bond magnitudes/directions, not shape alone.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each classification; 1 each vector reason."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 shape limitation; 1 cancellation condition."
+        }
+      ],
+      "check": "Always examine vector sum."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Tetrahedral comparisons",
+      "question": "CH₄, CCl₄ and CH₃Cl.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why CH₄ and CCl₄ have zero net dipoles.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why CH₃Cl differs.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Four identical bond directions arranged symmetrically tetrahedral; polar C–Cl dipoles cancel; any C–H dipoles cancel too."
+        },
+        {
+          "explanation": "(b) C–Cl and C–H have different dipole contributions; asymmetry gives net dipole."
+        }
+      ],
+      "answer": "(a) Both nonpolar by symmetry. (b) CH₃Cl polar.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 tetrahedral; 1 identical bonds; 1 vector cancellation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 different bonds; 1 resultant."
+        }
+      ],
+      "check": "Polarity cannot be inferred solely from presence of chlorine."
+    }
+  ]
+}
