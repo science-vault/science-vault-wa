@@ -1,0 +1,544 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w04-l1": [
+    {
+      "type": "Controlled variables",
+      "title": "Test Charles law",
+      "question": "Design simple comparison of gas volume with temperature.",
+      "steps": [
+        {
+          "explanation": "Use fixed gas amount in expandable container under constant pressure; equilibrate at each temperature."
+        }
+      ],
+      "answer": "Measure V vs absolute T; keep P,n constant.",
+      "check": "Check leaks and volume calibration."
+    },
+    {
+      "type": "Constant volume law",
+      "title": "Predict pressure",
+      "question": "P=95.0 kPa at 285 K. Heat to 342 K at fixed V,n.",
+      "steps": [
+        {
+          "explanation": "Use P/T constant.",
+          "equation": "P_2=95.0×342 / 285=114"
+        }
+      ],
+      "answer": "114 kPa.",
+      "check": "Pressure ratio equals kelvin ratio."
+    },
+    {
+      "type": "Kinetic distribution",
+      "title": "Different particle speeds",
+      "question": "Are all gas molecules at same temperature moving equally fast?",
+      "steps": [
+        {
+          "explanation": "Temperature describes mean translational kinetic energy, not the energy of each particle."
+        }
+      ],
+      "answer": "No; distribution of speeds.",
+      "check": "Collisions redistribute energy continually."
+    },
+    {
+      "type": "Compress isothermally",
+      "title": "Piston comparison",
+      "question": "Why must compression be slow if measuring Boyle relationship?",
+      "steps": [
+        {
+          "explanation": "Mechanical work may raise gas temperature. Slow process allows heat transfer to surrounding and approximate thermal equilibrium."
+        }
+      ],
+      "answer": "Maintain constant T.",
+      "check": "Control pressure readings after stabilisation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two trials",
+      "question": "At 300 K a gas volume 1.20 L pressure 100 kPa. At 360 K volume 1.20 L.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Predict pressure with fixed n.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why this is not a Boyle-law test.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use pressure proportional to kelvin T.",
+          "equation": "P_2=100×360 / 300=120 kPa"
+        },
+        {
+          "explanation": "(b) Boyle requires constant T while V changes; here V constant and T changes."
+        }
+      ],
+      "answer": "(a) 120 kPa. (b) Tests pressure–temperature law.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 method; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 Boyle condition; 1 actual condition."
+        }
+      ],
+      "check": "Use appropriate controlled variable."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Experimental hypothesis",
+      "question": "Pressure as a function of volume at fixed gas amount.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State predicted mathematical relationship at constant T.",
+          "marks": 2
+        },
+        {
+          "prompt": "Identify controls and a graph to test.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Pressure inversely proportional to volume.",
+          "equation": "PV=constant"
+        },
+        {
+          "explanation": "(b) Hold T and n; plot pressure against reciprocal volume; ideal straight line."
+        }
+      ],
+      "answer": "(a) P∝1/V. (b) T,n fixed; P vs 1/V.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 constant."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each control; 1 graph."
+        }
+      ],
+      "check": "Use stable absolute pressures."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w04-l2": [
+    {
+      "type": "Find gas amount",
+      "title": "Ideal gas",
+      "question": "P=100.0 kPa, V=2.50 L, T=298 K, R=8.314 kPa L mol⁻¹ K⁻¹.",
+      "steps": [
+        {
+          "explanation": "Rearrange PV=nRT.",
+          "equation": "n=PV / (RT)=100.0×2.50 / (8.314×298)=0.10091"
+        }
+      ],
+      "answer": "0.101 mol.",
+      "check": "Use compatible kPa and L."
+    },
+    {
+      "type": "Find volume",
+      "title": "Moles at STP",
+      "question": "0.500 mol at 273.15 K and 100 kPa; R=8.314.",
+      "steps": [
+        {
+          "explanation": "Use ideal gas volume.",
+          "equation": "V=nRT / P=0.500×8.314×273.15 / 100=11.355"
+        }
+      ],
+      "answer": "11.4 L.",
+      "check": "At stated STP (100 kPa), molar volume about22.7 L."
+    },
+    {
+      "type": "Find pressure",
+      "title": "Rigid vessel",
+      "question": "0.250 mol gas in 5.00 L at 300 K; R=8.314.",
+      "steps": [
+        {
+          "explanation": "Rearrange.",
+          "equation": "P=nRT / V=0.250×8.314×300 / 5.00=124.71"
+        }
+      ],
+      "answer": "125 kPa.",
+      "check": "Positive absolute pressure."
+    },
+    {
+      "type": "Find temperature",
+      "title": "Gas sample",
+      "question": "P=130 kPa, V=4.00 L, n=0.200 mol; R=8.314.",
+      "steps": [
+        {
+          "explanation": "Rearrange.",
+          "equation": "T=PV / (nR)=130×4.00 / (0.200×8.314)=312.73"
+        }
+      ],
+      "answer": "313 K (about40°C).",
+      "check": "Temperature must be K."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mass and gas equation",
+      "question": "4.40 g CO₂(M=44.01) at T=298 K and P=102 kPa, R=8.314.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate amount.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate volume.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide mass by M.",
+          "equation": "n=4.40 / 44.01=0.099977"
+        },
+        {
+          "explanation": "(b) Use ideal equation.",
+          "equation": "V=0.099977×8.314×298 / 102=2.4285"
+        }
+      ],
+      "answer": "(a) 0.100 mol. (b) 2.43 L.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 setup; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 equation; 1 substitution; 1 answer."
+        }
+      ],
+      "check": "Gas assumed ideal."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Determine molar mass",
+      "question": "A 1.50 g gas occupies 0.850 L at 100.0 kPa and 298 K; R=8.314.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find amount.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find molar mass.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Rearrange.",
+          "equation": "n=100.0×0.850 / (8.314×298)=0.034306"
+        },
+        {
+          "explanation": "(b) Mass divided by amount.",
+          "equation": "M=1.50 / 0.034306=43.72"
+        }
+      ],
+      "answer": "(a) 0.0343 mol. (b) 43.7 g mol⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 equation; 1 substitution; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 method; 1 result."
+        }
+      ],
+      "check": "Possible CO₂ but molar mass alone not conclusive."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w04-l3": [
+    {
+      "type": "STP molar volume",
+      "title": "Calculate volume per mole",
+      "question": "Use STP 273.15 K, 100 kPa and R=8.314 to find V_m.",
+      "steps": [
+        {
+          "explanation": "Set n=1 mol.",
+          "equation": "V_m=RT / P=8.314×273.15 / 100=22.710"
+        }
+      ],
+      "answer": "22.71 L mol⁻¹.",
+      "check": "Do not use 22.4 L at 101.325 kPa unless specified."
+    },
+    {
+      "type": "STP moles",
+      "title": "Gas volume 5.68 L",
+      "question": "Find amount at 273.15 K, 100 kPa, V_m=22.71.",
+      "steps": [
+        {
+          "explanation": "Divide volume by molar volume.",
+          "equation": "n=5.68 / 22.71=0.2501"
+        }
+      ],
+      "answer": "0.250 mol.",
+      "check": "STP conditions matter."
+    },
+    {
+      "type": "Reaction volume ratio",
+      "title": "Combustion",
+      "question": "CH₄+2O₂→CO₂+2H₂O(g). At same T,P, 2.00 L methane requires what O₂ volume?",
+      "steps": [
+        {
+          "explanation": "Gas volume proportional to moles at same T,P.",
+          "equation": "V_O2=2×2.00=4.00 L"
+        }
+      ],
+      "answer": "4.00 L O₂.",
+      "check": "Assume ideal gas and same conditions."
+    },
+    {
+      "type": "Mass to gas volume",
+      "title": "Carbonate decomposition",
+      "question": "5.00 g CaCO₃, M=100.09, produces CO₂ 1:1. Find volume at STP (22.71 L/mol).",
+      "steps": [
+        {
+          "explanation": "Find moles.",
+          "equation": "n=5.00 / 100.09=0.049955"
+        },
+        {
+          "explanation": "Convert to volume.",
+          "equation": "V=0.049955×22.71=1.1345"
+        }
+      ],
+      "answer": "1.13 L CO₂.",
+      "check": "Complete reaction assumed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Gas stoichiometry",
+      "question": "2KClO₃→2KCl+3O₂. 0.200 mol KClO₃ decomposes at stated STP, V_m=22.71.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Find O₂ amount.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find O₂ volume.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Apply 3/2 ratio.",
+          "equation": "n_O2=0.200×(3 / 2)=0.300 mol"
+        },
+        {
+          "explanation": "(b) Use STP molar volume.",
+          "equation": "V=0.300×22.71=6.813"
+        }
+      ],
+      "answer": "(a) 0.300 mol. (b) 6.81 L.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 amount."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 substitution; 1 result."
+        }
+      ],
+      "check": "Ideal complete decomposition."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reaction and conditions",
+      "question": "Mg+2HCl→MgCl₂+H₂. 3.00 g Mg, M=24.31. H₂ at 98.0 kPa and 298 K; R=8.314.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find theoretical amount H₂ with excess acid.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate volume at measured conditions.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Mg amount.",
+          "equation": "n_Mg=3.00 / 24.31=0.123406"
+        },
+        {
+          "explanation": "Ratio 1:1 gives H₂ amount."
+        },
+        {
+          "explanation": "(b) Use PV=nRT, not STP shortcut.",
+          "equation": "V=0.123406×8.314×298 / 98.0=3.120"
+        }
+      ],
+      "answer": "(a) 0.123 mol. (b) 3.12 L.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 Mg amount; 1 ratio; 1 H₂."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 equation; 1 substitution; 1 volume."
+        }
+      ],
+      "check": "Different from STP volume."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w04-l4": [
+    {
+      "type": "Gas collection by water",
+      "title": "Correct dry pressure",
+      "question": "Total pressure 101.0 kPa; water vapour pressure 3.2 kPa. Determine dry gas pressure.",
+      "steps": [
+        {
+          "explanation": "Partial pressures add.",
+          "equation": "P_dry=P_total−P_H2O=101.0−3.2=97.8 kPa"
+        }
+      ],
+      "answer": "97.8 kPa.",
+      "check": "Equal water levels assumed."
+    },
+    {
+      "type": "Gas over water calculation",
+      "title": "Wet sample",
+      "question": "V=0.500 L, T=298 K, total 100.0 kPa, water vapour 3.17 kPa. R=8.314. Find dry gas amount.",
+      "steps": [
+        {
+          "explanation": "Correct pressure.",
+          "equation": "P_dry=100.0−3.17=96.83"
+        },
+        {
+          "explanation": "Ideal gas calculation.",
+          "equation": "n=96.83×0.500 / (8.314×298)=0.01954"
+        }
+      ],
+      "answer": "0.0195 mol.",
+      "check": "Using total pressure overestimates dry gas."
+    },
+    {
+      "type": "Choose collection method",
+      "title": "Soluble gas",
+      "question": "Why unsuitable to collect highly water-soluble gas by displacement of water?",
+      "steps": [
+        {
+          "explanation": "Gas dissolves in water so measured gas volume smaller than produced."
+        }
+      ],
+      "answer": "Use compatible gas collection e.g. gas syringe if suitable.",
+      "check": "Avoid assuming all gases insoluble."
+    },
+    {
+      "type": "Molar mass error",
+      "title": "Leaking collection",
+      "question": "How may gas leakage affect molar mass from known initial mass and observed gas volume?",
+      "steps": [
+        {
+          "explanation": "Leak lowers observed V, so calculated n too low. If input mass assumed entirely in sample, M=m/n too high."
+        }
+      ],
+      "answer": "Apparent molar mass overestimated.",
+      "check": "Assumption about mass must be stated."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Wet gas stoichiometry",
+      "question": "Zn+2HCl→ZnCl₂+H₂. Collect 0.240 L at 99.0 kPa total, 298 K; water vapour 3.17 kPa, R=8.314.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate dry pressure.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate H₂ amount and Zn reacted (M=65.38).",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract vapour pressure.",
+          "equation": "P_H2=99.0−3.17=95.83 kPa"
+        },
+        {
+          "explanation": "(b) Use dry pressure.",
+          "equation": "n=95.83×0.240 / (8.314×298)=0.009283"
+        },
+        {
+          "explanation": "Ratio 1:1; mass.",
+          "equation": "m_Zn=0.009283×65.38=0.607"
+        }
+      ],
+      "answer": "(a) 95.8 kPa. (b) 0.00928 mol H₂; 0.607 g Zn.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 subtraction; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 equation; 1 amount; 1 ratio; 1 mass."
+        }
+      ],
+      "check": "Assume no gas loss or dissolution."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Measurement validity",
+      "question": "Gas syringe yields lower volume than theory at same T and P.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Suggest two causes.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why checking temperature and pressure is important.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Leakage or incomplete reaction can reduce volume; some gas may dissolve in reaction medium."
+        },
+        {
+          "explanation": "(b) Gas volume varies directly with T and inversely with P for fixed n; mismatched conditions distort comparison."
+        }
+      ],
+      "answer": "(a) Any two valid causes. (b) Match or correct conditions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each relation."
+        }
+      ],
+      "check": "Theoretical volume assumes complete reaction."
+    }
+  ]
+}

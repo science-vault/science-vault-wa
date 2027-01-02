@@ -1,0 +1,1179 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w03-l1": [
+    {
+      "type": "Peak area calibration",
+      "title": "Linear standards",
+      "question": "Area=250c, unknown area 1000. Find c mg L⁻¹.",
+      "steps": [
+        {
+          "explanation": "Divide signal by sensitivity.",
+          "equation": "c=1000 / 250=4.00"
+        }
+      ],
+      "answer": "4.00 mg L⁻¹.",
+      "check": "Valid within established linear range."
+    },
+    {
+      "type": "Response factor",
+      "title": "Equal areas",
+      "question": "Peaks X and Y have same area but sensitivity X twice Y. Compare concentrations.",
+      "steps": [
+        {
+          "explanation": "A=k c, so same A divided by double k yields half c."
+        }
+      ],
+      "answer": "c_X=0.5c_Y.",
+      "check": "Do not infer equal concentration from equal area."
+    },
+    {
+      "type": "Dilution",
+      "title": "Original sample",
+      "question": "Measured concentration 3.00 mg/L after 5.00→25.00 mL dilution.",
+      "steps": [
+        {
+          "explanation": "Use conservation of solute amount.",
+          "equation": "c_1=3.00×25.00 / 5.00=15.0"
+        }
+      ],
+      "answer": "15.0 mg L⁻¹.",
+      "check": "Measured diluted sample lower."
+    },
+    {
+      "type": "Identity limit",
+      "title": "Co-eluting peaks",
+      "question": "Two standards elute at same time. Can one unknown peak uniquely distinguish?",
+      "steps": [
+        {
+          "explanation": "No; chromatographic retention time is coincident. Change separation conditions or use spectral detection."
+        }
+      ],
+      "answer": "Identity unresolved.",
+      "check": "Detector area may sum both compounds."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Quantitative comparison",
+      "question": "Two peaks have areas 600 and 400; calibration sensitivities 300 and 100 area units per mg/L respectively.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find concentrations.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why peak area ranking differs from concentration ranking.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) For X.",
+          "equation": "c_X=600 / 300=2.00"
+        },
+        {
+          "explanation": "For Y.",
+          "equation": "c_Y=400 / 100=4.00"
+        },
+        {
+          "explanation": "(b) X has greater sensitivity; calibration removes different response factors."
+        }
+      ],
+      "answer": "(a) 2.00,4.00 mg/L. (b) X larger area but lower concentration.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 calculation and 1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 sensitivity; 1 implication."
+        }
+      ],
+      "check": "Same injection conditions assumed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mixed evidence",
+      "question": "Reference at 3.60 min; unknown peak at 3.60 min with A=820. Calibration A=200c+20.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate concentration.",
+          "marks": 2
+        },
+        {
+          "prompt": "State two checks before reporting definitive identity and amount.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract intercept and divide.",
+          "equation": "c=(820−20) / 200=4.00"
+        },
+        {
+          "explanation": "(b) Confirm retention match using another method or co-injection plus separation; check calibration range and blank/interference."
+        }
+      ],
+      "answer": "(a) 4.00 mg/L. (b) Independent identity evidence; valid quantification.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 calculation; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each check; 1 reason each."
+        }
+      ],
+      "check": "If peak is mixture, estimate may be biased."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w03-l2": [
+    {
+      "type": "Kinetic theory",
+      "title": "Gas pressure",
+      "question": "Why does gas exert pressure on container walls?",
+      "steps": [
+        {
+          "explanation": "Particles move randomly; collisions change their momentum with walls. Many impacts exert average force per area."
+        }
+      ],
+      "answer": "Pressure arises from collisions.",
+      "check": "Not particles resting against walls."
+    },
+    {
+      "type": "Compression",
+      "title": "Volume decreases at fixed T",
+      "question": "Explain pressure increase for fixed gas amount.",
+      "steps": [
+        {
+          "explanation": "At constant T average particle kinetic energy unchanged. Less space causes more frequent wall impacts per unit area."
+        }
+      ],
+      "answer": "Pressure increases.",
+      "check": "Do not claim kinetic energy increases if T constant.",
+      "solutionDiagrams": [
+        {
+          "title": "Gas compression",
+          "alt": "A piston decreases gas volume at constant temperature; identical particle count in smaller space, collisions more frequent.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                50,
+                70
+              ],
+              "size": [
+                170,
+                140
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                50,
+                55
+              ],
+              "size": [
+                170,
+                16
+              ],
+              "c": "muted",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                300,
+                115
+              ],
+              "size": [
+                170,
+                95
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                300,
+                99
+              ],
+              "size": [
+                170,
+                16
+              ],
+              "c": "muted",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                80,
+                90
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                125,
+                135
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                180,
+                100
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                90,
+                180
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                180,
+                180
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                145,
+                165
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                330,
+                130
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                375,
+                155
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                440,
+                135
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                335,
+                190
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                440,
+                190
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                400,
+                177
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                385,
+                40
+              ],
+              "b": [
+                385,
+                95
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                235
+              ],
+              "text": "larger volume",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                385,
+                235
+              ],
+              "text": "smaller volume",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Ideal model limits",
+      "title": "Real gas at high pressure",
+      "question": "Why ideal assumptions may fail at high pressure?",
+      "steps": [
+        {
+          "explanation": "Particles close together so own volume and intermolecular forces cannot be neglected."
+        }
+      ],
+      "answer": "Real gas deviates from ideal behaviour.",
+      "check": "Low pressures and high T favour ideal approximation."
+    },
+    {
+      "type": "Temperature relation",
+      "title": "Heating at fixed volume",
+      "question": "Explain pressure increase.",
+      "steps": [
+        {
+          "explanation": "Higher absolute T gives greater average kinetic energy and faster average molecules."
+        },
+        {
+          "explanation": "Collisions with walls become more frequent and transfer larger momentum."
+        }
+      ],
+      "answer": "Pressure rises.",
+      "check": "Individual speeds distributed, not all identical."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Particle model",
+      "question": "A sealed rigid flask is heated.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain temperature effect on particles.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain pressure increase.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Mean kinetic energy increases with absolute temperature; speed distribution shifts."
+        },
+        {
+          "explanation": "(b) At fixed volume, faster particles hit walls more often and with greater momentum change, so force per area rises."
+        }
+      ],
+      "answer": "(a) Faster on average. (b) Higher pressure.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 mean kinetic energy; 1 speeds."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 collision frequency; 1 momentum transfer; 1 pressure."
+        }
+      ],
+      "check": "Amount and volume constant."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Boyle prediction",
+      "question": "A gas occupies 120 mL at 100 kPa; compress at constant temperature to 60 mL.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Calculate pressure.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain with kinetic theory.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Boyle law.",
+          "equation": "P_2=P_1 V_1 / V_2=100×120 / 60=200 kPa"
+        },
+        {
+          "explanation": "(b) Same average kinetic energy but particles hit walls more frequently in smaller space."
+        }
+      ],
+      "answer": "(a) 200 kPa. (b) Pressure increases due to more frequent impacts.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 substitution; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 unchanged T/energy; 1 collision rate."
+        }
+      ],
+      "check": "Same gas quantity; no leak.",
+      "questionDiagram": {
+        "title": "Gas compression",
+        "alt": "A piston decreases gas volume at constant temperature; identical particle count in smaller space, collisions more frequent.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "rect",
+            "at": [
+              50,
+              70
+            ],
+            "size": [
+              170,
+              140
+            ],
+            "c": "object",
+            "fill": "paper"
+          },
+          {
+            "t": "rect",
+            "at": [
+              50,
+              55
+            ],
+            "size": [
+              170,
+              16
+            ],
+            "c": "muted",
+            "fill": "fill"
+          },
+          {
+            "t": "rect",
+            "at": [
+              300,
+              115
+            ],
+            "size": [
+              170,
+              95
+            ],
+            "c": "object",
+            "fill": "paper"
+          },
+          {
+            "t": "rect",
+            "at": [
+              300,
+              99
+            ],
+            "size": [
+              170,
+              16
+            ],
+            "c": "muted",
+            "fill": "fill"
+          },
+          {
+            "t": "circle",
+            "at": [
+              80,
+              90
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              125,
+              135
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              180,
+              100
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              90,
+              180
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              180,
+              180
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              145,
+              165
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              330,
+              130
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              375,
+              155
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              440,
+              135
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              335,
+              190
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              440,
+              190
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              400,
+              177
+            ],
+            "r": 5,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "arrow",
+            "a": [
+              385,
+              40
+            ],
+            "b": [
+              385,
+              95
+            ],
+            "c": "motion"
+          },
+          {
+            "t": "text",
+            "at": [
+              135,
+              235
+            ],
+            "text": "larger volume",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              235
+            ],
+            "text": "smaller volume",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          }
+        ]
+      }
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w03-l3": [
+    {
+      "type": "Find pressure",
+      "title": "Boyle law",
+      "question": "Gas 80 mL at 150 kPa expands to 120 mL at fixed T.",
+      "steps": [
+        {
+          "explanation": "Use P₁V₁=P₂V₂.",
+          "equation": "P_2=150×80 / 120=100 kPa"
+        }
+      ],
+      "answer": "100 kPa.",
+      "check": "Volume up, pressure down."
+    },
+    {
+      "type": "Find final volume",
+      "title": "Compress gas",
+      "question": "Gas 2.00 L at 100 kPa reaches 250 kPa, T constant.",
+      "steps": [
+        {
+          "explanation": "Rearrange.",
+          "equation": "V_2=100×2.00 / 250=0.800 L"
+        }
+      ],
+      "answer": "0.800 L.",
+      "check": "Volume decreases upon compression."
+    },
+    {
+      "type": "Charles law",
+      "title": "Gas heated at constant P",
+      "question": "1.50 L at 300 K heated to 450 K.",
+      "steps": [
+        {
+          "explanation": "Use V/T constant.",
+          "equation": "V_2=1.50×450 / 300=2.25 L"
+        }
+      ],
+      "answer": "2.25 L.",
+      "check": "Temperatures in kelvin."
+    },
+    {
+      "type": "Constant-volume pressure",
+      "title": "Rigid vessel",
+      "question": "100 kPa at 20°C, then 80°C.",
+      "steps": [
+        {
+          "explanation": "Convert temperatures.",
+          "equation": "T_1=293.15 K; T_2=353.15 K"
+        },
+        {
+          "explanation": "Use pressure ratio.",
+          "equation": "P_2=100×353.15 / 293.15=120.47"
+        }
+      ],
+      "answer": "120 kPa (approx.).",
+      "check": "Do not use Celsius ratio."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Boyle graph",
+      "question": "Gas volumes 40,80,160 mL have pressures 240,120,60 kPa.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Show whether data support Boyle's law.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict P at 100 mL.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Calculate products.",
+          "equation": "40×240=9600;80×120=9600;160×60=9600"
+        },
+        {
+          "explanation": "(b) Divide constant by volume.",
+          "equation": "P=9600 / 100=96 kPa"
+        }
+      ],
+      "answer": "(a) Constant PV=9600 kPa mL. (b) 96 kPa.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 products; 1 equality; 1 conclusion."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 substitution; 1 result."
+        }
+      ],
+      "check": "Inverse relationship, not linear P vs V.",
+      "questionDiagram": {
+        "title": "Boyle's law graph",
+        "alt": "At constant temperature, pressure decreases nonlinearly with increasing volume, approximately inverse proportional relationship.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              65,
+              210
+            ],
+            "b": [
+              480,
+              210
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              210
+            ],
+            "b": [
+              65,
+              25
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                80,
+                35
+              ],
+              [
+                100,
+                75
+              ],
+              [
+                130,
+                115
+              ],
+              [
+                170,
+                145
+              ],
+              [
+                220,
+                163
+              ],
+              [
+                285,
+                176
+              ],
+              [
+                360,
+                185
+              ],
+              [
+                460,
+                192
+              ]
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              110,
+              20
+            ],
+            "text": "pressure",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              270,
+              243
+            ],
+            "text": "volume",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              320,
+              130
+            ],
+            "text": "constant T",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Heating gas",
+      "question": "Sealed expandable container stays at constant pressure: V=0.750 L at 15°C; heated to 60°C.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate final volume.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why constant pressure requires expansion.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) To kelvin: 288.15 and 333.15."
+        },
+        {
+          "explanation": "Use Charles law.",
+          "equation": "V_2=0.750×333.15 / 288.15=0.8671"
+        },
+        {
+          "explanation": "(b) Heating speeds molecules; expansion lowers collision frequency per unit area to maintain pressure."
+        }
+      ],
+      "answer": "(a) 0.867 L. (b) Volume increases to compensate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 kelvin; 1 ratio; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 kinetic energy/speed; 1 expansion reduces collisions."
+        }
+      ],
+      "check": "Fixed amount of gas."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w03-l4": [
+    {
+      "type": "Collisions and pressure",
+      "title": "Increase gas amount",
+      "question": "At constant V,T add gas. Explain pressure change.",
+      "steps": [
+        {
+          "explanation": "More particles per volume cause more wall collisions per time and area."
+        }
+      ],
+      "answer": "Pressure rises.",
+      "check": "Average kinetic energy unchanged if T fixed."
+    },
+    {
+      "type": "Control variables",
+      "title": "Compare volume vs pressure",
+      "question": "What must be kept constant when testing Boyle's law?",
+      "steps": [
+        {
+          "explanation": "Keep temperature and number of gas particles constant; avoid leaks and allow equilibration after compression."
+        }
+      ],
+      "answer": "T and n fixed.",
+      "check": "Rapid compression can raise temperature."
+    },
+    {
+      "type": "Linear graph",
+      "title": "Test inverse law",
+      "question": "How identify linear plot for Boyle's law?",
+      "steps": [
+        {
+          "explanation": "P proportional to 1/V, so plot P versus 1/V at fixed n,T."
+        }
+      ],
+      "answer": "Straight line through origin ideally.",
+      "check": "P vs V curved.",
+      "solutionDiagrams": [
+        {
+          "title": "Boyle's law graph",
+          "alt": "At constant temperature, pressure decreases nonlinearly with increasing volume, approximately inverse proportional relationship.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                480,
+                210
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                65,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  80,
+                  35
+                ],
+                [
+                  100,
+                  75
+                ],
+                [
+                  130,
+                  115
+                ],
+                [
+                  170,
+                  145
+                ],
+                [
+                  220,
+                  163
+                ],
+                [
+                  285,
+                  176
+                ],
+                [
+                  360,
+                  185
+                ],
+                [
+                  460,
+                  192
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                110,
+                20
+              ],
+              "text": "pressure",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                243
+              ],
+              "text": "volume",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                320,
+                130
+              ],
+              "text": "constant T",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Average kinetic energy",
+      "title": "Temperature and molecular variation",
+      "question": "Does doubling kelvin temperature double every particle speed?",
+      "steps": [
+        {
+          "explanation": "Mean translational kinetic energy proportional to T. Speed distribution remains broad; kinetic energy ∝ speed²."
+        }
+      ],
+      "answer": "No; average energy doubles, not every speed; rms speed increases by √2.",
+      "check": "Distinguish average from individual."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Controlled pressure experiment",
+      "question": "Syringe gas is compressed rapidly and pressure read before it cools.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why measured pressure may exceed Boyle prediction.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest procedure improvement.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Compression may heat gas; pressure rises from both lower V and higher T, violating constant T."
+        },
+        {
+          "explanation": "(b) Compress slowly or wait until thermal equilibrium before each reading, confirm no leaks and consistent temperature."
+        }
+      ],
+      "answer": "(a) Temperature confounding. (b) Allow equilibration and fixed gas amount.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 heating; 1 pressure effect; 1 violation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 procedure; 1 condition."
+        }
+      ],
+      "check": "Read at stable pressure."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Collision explanation",
+      "question": "A rigid tank has gas at 300 K. It is heated to 360 K without gas loss.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Predict pressure ratio.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain change using walls and momentum.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) At fixed V,n P∝T.",
+          "equation": "P_2 / P_1=360 / 300=1.20"
+        },
+        {
+          "explanation": "(b) Higher mean kinetic energy means faster impacts, greater momentum transfer and more collisions per time, raising average force per area."
+        }
+      ],
+      "answer": "(a) 1.20. (b) Pressure increases.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 kinetic; 1 momentum; 1 collision frequency/pressure."
+        }
+      ],
+      "check": "Absolute temperatures used."
+    }
+  ]
+}
