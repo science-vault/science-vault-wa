@@ -1,0 +1,675 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w01-l1": [
+    {
+      "type": "Balance complete combustion",
+      "title": "Ethane combustion",
+      "question": "Write balanced equation for complete combustion of ethane.",
+      "steps": [
+        {
+          "explanation": "2 carbon atoms give 2CO₂; 6 H give 3H₂O; total 7 O atoms require 3.5O₂. Multiply all by two."
+        },
+        {
+          "explanation": "Balanced equation.",
+          "equation": "2C_2H_6+7O_2→4CO_2+6H_2O"
+        }
+      ],
+      "answer": "2C₂H₆+7O₂→4CO₂+6H₂O.",
+      "check": "Count C=4 H=12 O=14 both sides."
+    },
+    {
+      "type": "Oxygen coefficient",
+      "title": "Heptane combustion",
+      "question": "Calculate O₂ coefficient per mole heptane, C₇H₁₆.",
+      "steps": [
+        {
+          "explanation": "7CO₂ and 8H₂O contain 22 oxygen atoms."
+        },
+        {
+          "explanation": "Each O₂ molecule has 2 oxygen atoms.",
+          "equation": "ν_O2=(14+8) / 2=11"
+        }
+      ],
+      "answer": "11O₂ per C₇H₁₆.",
+      "check": "C₇H₁₆+11O₂→7CO₂+8H₂O."
+    },
+    {
+      "type": "Incomplete combustion",
+      "title": "Soot formation",
+      "question": "Balance combustion of methane producing only carbon and water.",
+      "steps": [
+        {
+          "explanation": "Carbon product C and two H₂O; one O₂ supplies two oxygen atoms.",
+          "equation": "CH_4+O_2→C+2H_2O"
+        }
+      ],
+      "answer": "CH₄+O₂→C+2H₂O.",
+      "check": "Soot pathway idealisation; real products may be mixtures."
+    },
+    {
+      "type": "Normalise energy",
+      "title": "Compare fuel masses",
+      "question": "A releases 880 kJ with 20 g, B releases 600 kJ with 15 g. Compare kJ/g.",
+      "steps": [
+        {
+          "explanation": "Divide energy released by fuel mass.",
+          "equation": "A=880 / 20=44; B=600 / 15=40"
+        }
+      ],
+      "answer": "A 44 kJ g⁻¹, B 40 kJ g⁻¹.",
+      "check": "Same mass basis; not total energy."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Balance and compare",
+      "question": "Propane C₃H₈ burns completely or produces CO under limited oxygen.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Balance the complete equation.",
+          "marks": 3
+        },
+        {
+          "prompt": "Balance CO-only incomplete pathway.",
+          "marks": 3
+        },
+        {
+          "prompt": "Compare oxygen demand per mol fuel.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Three CO₂, four H₂O contain ten oxygen atoms.",
+          "equation": "C_3H_8+5O_2→3CO_2+4H_2O"
+        },
+        {
+          "explanation": "(b) CO and H₂O amount 3 and 4; oxygen atoms seven; double coefficients.",
+          "equation": "2C_3H_8+7O_2→6CO+8H_2O"
+        },
+        {
+          "explanation": "(c) Complete uses 5 mol O₂; CO pathway uses 3.5 mol O₂ per mol propane."
+        }
+      ],
+      "answer": "(a) C₃H₈+5O₂→3CO₂+4H₂O. (b) 2C₃H₈+7O₂→6CO+8H₂O. (c) Complete requires more.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each element balanced."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each element balanced."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 correct comparison."
+        }
+      ],
+      "check": "Whole numbers preserve coefficients."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Fuel metrics",
+      "question": "A fuel releases 2.40 MJ per 60 g and produces 132 g CO₂. Another releases 1.80 MJ per 40 g and produces 90 g CO₂.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Compare energy per gram.",
+          "marks": 3
+        },
+        {
+          "prompt": "Compare direct CO₂ per MJ.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert MJ to kJ.",
+          "equation": "A=2400 / 60=40; B=1800 / 40=45"
+        },
+        {
+          "explanation": "(b) Normalize emission by energy.",
+          "equation": "A=132 / 2.40=55; B=90 / 1.80=50"
+        }
+      ],
+      "answer": "(a) A 40, B 45 kJ g⁻¹. (b) A 55, B 50 g MJ⁻¹; B lower.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 conversion; 1 each value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each value; 1 conclusion."
+        }
+      ],
+      "check": "Direct CO₂ comparison not full lifecycle."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w01-l2": [
+    {
+      "type": "Predict addition",
+      "title": "Ethene and bromine",
+      "question": "Write structural equation for addition of bromine to ethene.",
+      "steps": [
+        {
+          "explanation": "C=C becomes C–C as one bond pair is redistributed; one Br attaches to each carbon."
+        },
+        {
+          "explanation": "Equation.",
+          "equation": "CH_2=CH_2+Br_2→CH_2BrCH_2Br"
+        }
+      ],
+      "answer": "1,2-dibromoethane.",
+      "check": "No H atoms are removed."
+    },
+    {
+      "type": "Hydrogenation",
+      "title": "Propene and hydrogen",
+      "question": "Predict product in appropriate catalytic hydrogenation.",
+      "steps": [
+        {
+          "explanation": "Add H across double bond; central and terminal carbon each gain one H."
+        },
+        {
+          "explanation": "Equation.",
+          "equation": "CH_3CH=CH_2+H_2→CH_3CH_2CH_3"
+        }
+      ],
+      "answer": "Propane.",
+      "check": "Carbon skeleton unchanged."
+    },
+    {
+      "type": "Bromine test",
+      "title": "Hexane and hex-1-ene",
+      "question": "Predict observable difference in bromine water without UV.",
+      "steps": [
+        {
+          "explanation": "Hex-1-ene reacts readily by electrophilic addition, consuming coloured bromine."
+        },
+        {
+          "explanation": "Hexane generally does not react rapidly in these conditions."
+        }
+      ],
+      "answer": "Hex-1-ene decolourises orange/brown bromine; hexane does not rapidly.",
+      "check": "Observe colour change, not just presence of layers."
+    },
+    {
+      "type": "Test control",
+      "title": "False positive bromine",
+      "question": "A sample decolourises bromine water. Does it prove alkene?",
+      "steps": [
+        {
+          "explanation": "Other reducing or reactive compounds may consume bromine. Reagent blank and known alkene/alkane standards establish test performance."
+        }
+      ],
+      "answer": "Supports presence of reactive unsaturation but not unique identity.",
+      "check": "Confirm structure independently."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Alkene addition",
+      "question": "But-2-ene reacts with bromine.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write condensed equation and name product.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain observed colour change.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Add one Br to each carbon of C=C.",
+          "equation": "CH_3CH=CHCH_3+Br_2→CH_3CHBrCHBrCH_3"
+        },
+        {
+          "explanation": "(b) Coloured Br₂ is consumed in addition; product no longer has bromine molecule's colour."
+        }
+      ],
+      "answer": "(a) 2,3-dibromobutane. (b) Orange/brown colour disappears.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 reactants; 1 structure; 1 name."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 observation; 1 chemical explanation."
+        }
+      ],
+      "check": "Atom conservation: C₄H₈Br₂."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare hydrogenation and test",
+      "question": "A sample is believed to be propene.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write catalytic hydrogenation product equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Describe bromine-water test and one appropriate control.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Replace C=C with C–C and attach H to both carbons.",
+          "equation": "C_3H_6+H_2→C_3H_8"
+        },
+        {
+          "explanation": "(b) Observe rapid decolourisation under standard conditions. Run reagent blank or known alkane (no rapid colour change) / known alkene (decolourises)."
+        }
+      ],
+      "answer": "(a) Propane. (b) Rapid decolourisation with matching control.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 product; 1 balanced equation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 observation; 1 control; 1 expected outcome."
+        }
+      ],
+      "check": "Test is evidence, not unique proof of propene."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w01-l3": [
+    {
+      "type": "Substitution equation",
+      "title": "Methane chlorination",
+      "question": "Write monosubstitution equation for methane under UV.",
+      "steps": [
+        {
+          "explanation": "Replace one H with Cl; displaced hydrogen joins second chlorine to form HCl."
+        },
+        {
+          "explanation": "Equation.",
+          "equation": "CH_4+Cl_2→CH_3Cl+HCl"
+        }
+      ],
+      "answer": "Chloromethane and hydrogen chloride.",
+      "check": "UV initiates radical substitution; not addition."
+    },
+    {
+      "type": "Product diversity",
+      "title": "Propane monochlorination",
+      "question": "Predict distinct structural substitution products of propane.",
+      "steps": [
+        {
+          "explanation": "Two terminal C positions equivalent; central C distinct."
+        },
+        {
+          "explanation": "Replacing one terminal or one central H gives different constitutional products."
+        }
+      ],
+      "answer": "1-chloropropane and 2-chloropropane.",
+      "check": "Further substitution can occur; restrict to mono."
+    },
+    {
+      "type": "Benzene substitution",
+      "title": "Bromination of benzene",
+      "question": "Write ideal equation for monobromination under suitable catalyst.",
+      "steps": [
+        {
+          "explanation": "Ring H replaced by Br; aromatic ring retained; second bromine forms HBr."
+        },
+        {
+          "explanation": "Equation.",
+          "equation": "C_6H_6+Br_2→C_6H_5Br+HBr"
+        }
+      ],
+      "answer": "Bromobenzene and HBr, with suitable Lewis-acid catalyst.",
+      "check": "Unlike alkene addition, aromatic ring retained."
+    },
+    {
+      "type": "Compare reaction types",
+      "title": "Alkane vs benzene",
+      "question": "Explain common feature and different activation conditions.",
+      "steps": [
+        {
+          "explanation": "Both substitution replaces H with halogen and forms hydrogen halide."
+        },
+        {
+          "explanation": "Alkane radical substitution typically initiated by UV; benzene electrophilic substitution uses suitable catalyst."
+        }
+      ],
+      "answer": "Same broad reaction type, different mechanism/conditions.",
+      "check": "Do not confuse either with alkene addition."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Monosubstitution",
+      "question": "Ethane reacts with chlorine under UV.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write balanced equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why only one constitutional monochloroethane exists.",
+          "marks": 2
+        },
+        {
+          "prompt": "State why monosubstitution may not be sole product.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) One H is exchanged for one Cl.",
+          "equation": "C_2H_6+Cl_2→C_2H_5Cl+HCl"
+        },
+        {
+          "explanation": "(b) Both carbons and equivalent H positions are symmetry-related; substituting either gives same connectivity."
+        },
+        {
+          "explanation": "(c) Chloroethane may undergo further hydrogen substitution."
+        }
+      ],
+      "answer": "(a) Chloroethane and HCl. (b) All H equivalent by symmetry. (c) Further substitution.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 organic product; 1 HCl/balance."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 equivalent positions; 1 same structure."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 valid reason."
+        }
+      ],
+      "check": "Reaction mixture can contain multiple products."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare ring and chain",
+      "question": "Benzene and methane react with chlorine under appropriate but different conditions.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write ideal monosubstitution equations.",
+          "marks": 4
+        },
+        {
+          "prompt": "Identify typical condition for each.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Methane H replaced by Cl.",
+          "equation": "CH_4+Cl_2→CH_3Cl+HCl"
+        },
+        {
+          "explanation": "Benzene ring H replaced by Cl.",
+          "equation": "C_6H_6+Cl_2→C_6H_5Cl+HCl"
+        },
+        {
+          "explanation": "(b) Methane radical reaction: UV light. Benzene: appropriate Lewis-acid catalyst such as FeCl₃."
+        }
+      ],
+      "answer": "(a) Chloromethane, chlorobenzene; HCl each. (b) UV; suitable catalyst.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 correct organic product and 1 balanced equation each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Chemical conditions distinguish mechanisms."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w01-l4": [
+    {
+      "type": "Distinguish reaction",
+      "title": "Ethene + Br₂ versus ethane + Br₂",
+      "question": "Classify ideal reaction types under appropriate conditions.",
+      "steps": [
+        {
+          "explanation": "Ethene opens one part of C=C and attaches both Br: addition."
+        },
+        {
+          "explanation": "Ethane replaces H with Br and forms HBr under suitable radical initiation: substitution."
+        }
+      ],
+      "answer": "Addition versus substitution.",
+      "check": "Use product count and bond changes.",
+      "solutionDiagrams": [
+        {
+          "title": "Bond-change comparison",
+          "alt": "Ethene double bond changes to single with Br on each carbon; ethane replaces one H with Br and produces HBr.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                50
+              ],
+              "text": "CH₂=CH₂  +  Br₂",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                67
+              ],
+              "b": [
+                260,
+                96
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                115
+              ],
+              "text": "CH₂Br–CH₂Br",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                163
+              ],
+              "text": "CH₃–CH₃  +  Br₂",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                179
+              ],
+              "b": [
+                260,
+                208
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                231
+              ],
+              "text": "CH₃–CH₂Br  +  HBr",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Balance substitution",
+      "title": "Propane + chlorine",
+      "question": "Balance generic mono-substitution equation.",
+      "steps": [
+        {
+          "explanation": "Replace one H only; by-product HCl balances Cl₂."
+        },
+        {
+          "explanation": "Equation.",
+          "equation": "C_3H_8+Cl_2→C_3H_7Cl+HCl"
+        }
+      ],
+      "answer": "C₃H₈ + Cl₂ → C₃H₇Cl + HCl.",
+      "check": "C₃H₇Cl represents more than one connectivity."
+    },
+    {
+      "type": "Read structural equation",
+      "title": "Ethene hydration",
+      "question": "Predict product of addition of water across ethene's double bond.",
+      "steps": [
+        {
+          "explanation": "H and OH add across C=C, forming alcohol; two carbon skeleton retained."
+        },
+        {
+          "explanation": "Equation.",
+          "equation": "CH_2=CH_2+H_2O→CH_3CH_2OH"
+        }
+      ],
+      "answer": "Ethanol.",
+      "check": "Appropriate catalytic conditions required."
+    },
+    {
+      "type": "Model response",
+      "title": "Explain observed colour",
+      "question": "A student writes bromine disappears because mixture neutralises bromine. Improve.",
+      "steps": [
+        {
+          "explanation": "Orange/brown bromine is consumed when reacting with alkene; electrophilic addition takes place across C=C."
+        },
+        {
+          "explanation": "Neutralisation is acid-base process, not reaction classification here."
+        }
+      ],
+      "answer": "Bromine consumed by addition reaction.",
+      "check": "Observation separate from explanation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare structures and observations",
+      "question": "Separate samples of ethene and ethane are exposed to bromine water under ordinary conditions without UV.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Predict qualitative observations.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write ethene addition equation and explain structural change.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Ethene rapidly decolourises bromine; ethane has no rapid colour change."
+        },
+        {
+          "explanation": "(b) Both Br atoms attach to former alkene carbons.",
+          "equation": "CH_2=CH_2+Br_2→CH_2BrCH_2Br"
+        },
+        {
+          "explanation": "Double bond becomes single."
+        }
+      ],
+      "answer": "(a) Ethene decolourises; ethane not rapidly. (b) 1,2-dibromoethane.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 equation; 1 product; 1 bond change."
+        }
+      ],
+      "check": "Ethane may react under different conditions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Unfamiliar hydrocarbon",
+      "question": "A compound has formula C₅H₁₀, and is established independently as acyclic with one C=C.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Predict product formula after adding one H₂.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the reaction type and why no small molecule by-product is necessary.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) One hydrogen molecule adds two H.",
+          "equation": "C_5H_10+H_2→C_5H_12"
+        },
+        {
+          "explanation": "(b) Addition of both H atoms removes C=C π bond; all reactant atoms are retained in one organic product."
+        }
+      ],
+      "answer": "(a) C₅H₁₂. (b) Addition; all atoms retained.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 balanced equation; 1 formula."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 classification; 1 bond change; 1 atom conservation."
+        }
+      ],
+      "check": "Formula alone would not exclude ring; condition specified."
+    }
+  ]
+}

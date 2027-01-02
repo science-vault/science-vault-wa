@@ -1,0 +1,595 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w02-l1": [
+    {
+      "type": "Addition skeleton",
+      "title": "But-1-ene hydrogenation",
+      "question": "Write product and explain preserved skeleton.",
+      "steps": [
+        {
+          "explanation": "Attach H to each former alkene carbon; all four C remain connected in order."
+        },
+        {
+          "explanation": "Add H across the double bond; all atoms remain in one product.",
+          "equation": "CH_2=CHCH_2CH_3 + H_2 → CH_3CH_2CH_2CH_3"
+        }
+      ],
+      "answer": "Butane, CH₃CH₂CH₂CH₃.",
+      "check": "Check carbon count four."
+    },
+    {
+      "type": "Substitution balance",
+      "title": "Ethane bromination",
+      "question": "Balance monosubstitution of ethane with bromine.",
+      "steps": [
+        {
+          "explanation": "Replace one H with Br; remaining Br forms HBr.",
+          "equation": "C_2H_6+Br_2→C_2H_5Br+HBr"
+        }
+      ],
+      "answer": "Bromoethane and HBr.",
+      "check": "Two bromine atoms conserved."
+    },
+    {
+      "type": "Observation inference",
+      "title": "Bromine loses colour",
+      "question": "Differentiate observation and inference.",
+      "steps": [
+        {
+          "explanation": "Observable orange-brown colour fades. Interpretation: Br₂ was consumed; under appropriate controlled conditions this supports reactive unsaturation."
+        }
+      ],
+      "answer": "Observation: fading. Inference: reaction potentially addition.",
+      "check": "Do not claim visual observation alone identifies a molecule."
+    },
+    {
+      "type": "Distinguish radical vs addition",
+      "title": "Products differ",
+      "question": "Compare product formulas for ethene + Br₂ and ethane + Br₂ monosubstitution.",
+      "steps": [
+        {
+          "explanation": "Addition retains both Br in product.",
+          "equation": "C_2H_4+Br_2→C_2H_4Br_2"
+        },
+        {
+          "explanation": "Substitution replaces H and forms by-product.",
+          "equation": "C_2H_6+Br_2→C_2H_5Br+HBr"
+        }
+      ],
+      "answer": "C₂H₄Br₂ versus C₂H₅Br plus HBr.",
+      "check": "Check atom balance."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Organic reaction inference",
+      "question": "A hydrocarbon C₃H₆ adds H₂ under suitable conditions to form C₃H₈.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify most likely acyclic parent and product names.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write condensed structural equation.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Acyclic C₃H₆ monoalkene is propene; hydrogenation gives propane."
+        },
+        {
+          "explanation": "(b) Attach hydrogen across double bond.",
+          "equation": "CH_3CH=CH_2+H_2→CH_3CH_2CH_3"
+        }
+      ],
+      "answer": "(a) Propene; propane. (b) CH₃CH=CH₂ + H₂ → CH₃CH₂CH₃.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 reactant; 1 product; 1 balance."
+        }
+      ],
+      "check": "No carbon atom removed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Controlled inference",
+      "question": "Colour disappears when unknown X is mixed with bromine water; blank retains colour.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State observation and a justified inference separately.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write an illustrative alkene addition and explain carbon conservation.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Observation: colour fades in X, not blank. Inference: X consumes bromine, consistent with reaction of unsaturation but not unique."
+        },
+        {
+          "explanation": "(b) Choose ethene as a model.",
+          "equation": "CH_2=CH_2+Br_2→CH_2BrCH_2Br"
+        },
+        {
+          "explanation": "Both carbon atoms remain, C=C becomes single and bonds to two Br form."
+        }
+      ],
+      "answer": "(a) Colour fade; bromine reaction likely. (b) 1,2-dibromoethane; two carbons preserved.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 observation; 1 restrained inference."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 valid equation; 1 carbon count; 1 bond change."
+        }
+      ],
+      "check": "Do not identify X as ethene without further evidence."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w02-l2": [
+    {
+      "type": "Mass to amount",
+      "title": "Mass of sodium chloride",
+      "question": "Determine amount of NaCl in 11.70 g, M=58.44 g mol⁻¹.",
+      "steps": [
+        {
+          "explanation": "Use amount = mass / molar mass.",
+          "equation": "n=m / M"
+        },
+        {
+          "explanation": "Substitute.",
+          "equation": "n=11.70 / 58.44=0.2002 mol"
+        }
+      ],
+      "answer": "0.2002 mol.",
+      "check": "Mass of 0.2 mol should be close to 11.7 g."
+    },
+    {
+      "type": "Amount to mass",
+      "title": "Water",
+      "question": "Find mass of 0.350 mol water. M=18.02 g mol⁻¹.",
+      "steps": [
+        {
+          "explanation": "Rearrange n=m/M.",
+          "equation": "m=nM=0.350×18.02=6.307 g"
+        }
+      ],
+      "answer": "6.31 g.",
+      "check": "Mass less than one-mole mass."
+    },
+    {
+      "type": "Particles from amount",
+      "title": "Oxygen molecules",
+      "question": "How many O₂ molecules are in 0.250 mol O₂? Use N_A=6.022×10²³ mol⁻¹.",
+      "steps": [
+        {
+          "explanation": "Multiply amount of molecules by Avogadro constant.",
+          "equation": "N=nN_A=0.250×6.022×10²³=1.5055×10²³"
+        }
+      ],
+      "answer": "1.51×10²³ molecules.",
+      "check": "O atoms would be twice this count."
+    },
+    {
+      "type": "Particles to amount",
+      "title": "Carbon atoms",
+      "question": "Find moles of carbon atoms in 3.011×10²³ atoms.",
+      "steps": [
+        {
+          "explanation": "Divide by Avogadro constant.",
+          "equation": "n=N / N_A=(3.011×10²³) / (6.022×10²³)=0.5000"
+        }
+      ],
+      "answer": "0.5000 mol C atoms.",
+      "check": "Units cancel to mol."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mass–mole–particle pathway",
+      "question": "A sample contains 9.00 g H₂O, M=18.02 g mol⁻¹; N_A=6.022×10²³ mol⁻¹.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find moles of water.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find number of oxygen atoms and hydrogen atoms.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide mass by molar mass.",
+          "equation": "n=9.00 / 18.02=0.49945"
+        },
+        {
+          "explanation": "(b) Each molecule contains one O and two H.",
+          "equation": "N_O=0.49945×6.022×10²³=3.008×10²³; N_H=2N_O=6.016×10²³"
+        }
+      ],
+      "answer": "(a) 0.499 mol. (b) O 3.01×10²³; H 6.02×10²³.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 formula/substitution; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 molecules; 1 O count; 1 H count."
+        }
+      ],
+      "check": "Do not confuse number of molecules with total atoms."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reverse pathway",
+      "question": "A gas sample contains 1.2044×10²³ CO₂ molecules. M=44.01 g mol⁻¹, N_A=6.022×10²³ mol⁻¹.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find amount of CO₂.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find mass and amount of oxygen atoms.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide molecules by Avogadro constant.",
+          "equation": "n=(1.2044×10²³) / (6.022×10²³)=0.2000"
+        },
+        {
+          "explanation": "(b) Multiply amount by molar mass.",
+          "equation": "m=0.2000×44.01=8.802 g"
+        },
+        {
+          "explanation": "Two oxygen atoms per CO₂.",
+          "equation": "n_O=2×0.2000=0.4000 mol"
+        }
+      ],
+      "answer": "(a) 0.2000 mol. (b) 8.802 g; 0.4000 mol O atoms.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 setup; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 mass calculation; 1 stoichiometry; 1 oxygen amount."
+        }
+      ],
+      "check": "O atoms are counted within CO₂, not free O₂ molecules."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w02-l3": [
+    {
+      "type": "Percentage composition",
+      "title": "Carbon in CO₂",
+      "question": "Calculate percent by mass of carbon in carbon dioxide, C=12.01, O=16.00.",
+      "steps": [
+        {
+          "explanation": "Molar mass includes two O.",
+          "equation": "M=12.01+2×16.00=44.01"
+        },
+        {
+          "explanation": "Carbon mass per mole divided by total.",
+          "equation": "%C=12.01 / 44.01×100=27.29%"
+        }
+      ],
+      "answer": "27.29% C.",
+      "check": "O makes up 72.71%."
+    },
+    {
+      "type": "Composition multiple atoms",
+      "title": "Oxygen in calcium carbonate",
+      "question": "Ca=40.08 C=12.01 O=16.00. Find oxygen mass percent.",
+      "steps": [
+        {
+          "explanation": "Calculate molar mass.",
+          "equation": "M=40.08+12.01+3×16.00=100.09"
+        },
+        {
+          "explanation": "O contributes 48.00 g per mole.",
+          "equation": "%O=48.00 / 100.09×100=47.96%"
+        }
+      ],
+      "answer": "47.96%.",
+      "check": "Use 3 O atoms, not one."
+    },
+    {
+      "type": "Mass fraction reverse",
+      "title": "Iron in iron(III) oxide",
+      "question": "Fe₂O₃ is 69.94% iron by mass. Find iron in 25.0 g sample.",
+      "steps": [
+        {
+          "explanation": "Multiply mass fraction by sample mass.",
+          "equation": "m_Fe=0.6994×25.0=17.485 g"
+        }
+      ],
+      "answer": "17.5 g Fe.",
+      "check": "Element mass below total sample."
+    },
+    {
+      "type": "Find formula from ratio",
+      "title": "Simple empirical formula",
+      "question": "A compound contains 24.0 g C and 6.0 g H. Use C=12.0 H=1.0.",
+      "steps": [
+        {
+          "explanation": "Convert element masses to amount.",
+          "equation": "n_C=24.0 / 12.0=2.00; n_H=6.0 / 1.0=6.00"
+        },
+        {
+          "explanation": "Divide by smallest amount.",
+          "equation": "C:H=1:3"
+        }
+      ],
+      "answer": "CH₃ empirical formula.",
+      "check": "Empirical formula need not be molecular formula."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Composition of ammonium nitrate",
+      "question": "Use N=14.01, H=1.008, O=16.00 for NH₄NO₃.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find molar mass.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate nitrogen mass percentage and nitrogen mass in 50.0 g.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Count N₂H₄O₃.",
+          "equation": "M=2×14.01+4×1.008+3×16.00=80.052"
+        },
+        {
+          "explanation": "(b) Nitrogen contributes 28.02 g per mole.",
+          "equation": "%N=28.02 / 80.052×100=35.002%"
+        },
+        {
+          "explanation": "Multiply by fraction.",
+          "equation": "m_N=0.35002×50.0=17.501"
+        }
+      ],
+      "answer": "(a) 80.05 g mol⁻¹. (b) 35.00%; 17.5 g N.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 count; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 N contribution; 1 percentage; 1 calculation; 1 mass."
+        }
+      ],
+      "check": "Element mass fraction below 1."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Composition error",
+      "question": "A student states water is 66.7% hydrogen by mass because two of three atoms are H.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain distinction between atom and mass percentage.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate correct percent H using H=1.008 and O=16.00.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Atom fraction counts atoms equally; mass fraction weights each by mass."
+        },
+        {
+          "explanation": "(b) Hydrogen total 2.016 and water total 18.016.",
+          "equation": "%H=2.016 / 18.016×100=11.19%"
+        }
+      ],
+      "answer": "(a) Two H of three atoms is atom fraction, not mass fraction. (b) 11.19% H.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each distinction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 hydrogen mass; 1 denominator; 1 result."
+        }
+      ],
+      "check": "Oxygen contributes most molecular mass."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w02-l4": [
+    {
+      "type": "Entity recognition",
+      "title": "Molecules versus atoms",
+      "question": "Find moles of H atoms in 0.600 mol NH₃.",
+      "steps": [
+        {
+          "explanation": "Each NH₃ molecule contains three H atoms.",
+          "equation": "n_H=3×0.600=1.80 mol"
+        }
+      ],
+      "answer": "1.80 mol H atoms.",
+      "check": "NH₃ molecules: 0.600 mol."
+    },
+    {
+      "type": "Ionic formula units",
+      "title": "Calcium chloride ions",
+      "question": "Find total moles and numbers of Cl⁻ ions in 0.150 mol CaCl₂, complete dissociation. N_A=6.022×10²³.",
+      "steps": [
+        {
+          "explanation": "Two chloride ions per formula unit.",
+          "equation": "n_Cl=2×0.150=0.300 mol"
+        },
+        {
+          "explanation": "Multiply by N_A.",
+          "equation": "N_Cl=0.300×6.022×10²³=1.8066×10²³"
+        }
+      ],
+      "answer": "0.300 mol; 1.81×10²³ chloride ions.",
+      "check": "Do not call ionic formula units molecules."
+    },
+    {
+      "type": "Mass fraction versus atom count",
+      "title": "Nitrogen in NH₃",
+      "question": "Calculate N mass percentage, N=14.01 H=1.008.",
+      "steps": [
+        {
+          "explanation": "Total M=14.01+3×1.008=17.034 g mol⁻¹."
+        },
+        {
+          "explanation": "Mass fraction times 100.",
+          "equation": "%N=14.01 / 17.034×100=82.25%"
+        }
+      ],
+      "answer": "82.25% N.",
+      "check": "N atom fraction is 25%; mass fraction differs."
+    },
+    {
+      "type": "Dimensional analysis",
+      "title": "Correct a conversion",
+      "question": "A student multiplies 10 g NaCl by molar mass to calculate mol. Correct.",
+      "steps": [
+        {
+          "explanation": "M has units g mol⁻¹; mass multiplied by M gives g² mol⁻¹, wrong.",
+          "equation": "Division gives g/(g mol⁻¹)=mol."
+        },
+        {
+          "explanation": "Calculate using M=58.44.",
+          "equation": "n=10.0 / 58.44=0.1711 mol"
+        }
+      ],
+      "answer": "0.171 mol.",
+      "check": "Check dimensions before arithmetic."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ionic entities",
+      "question": "5.55 g CaCl₂, M=110.98 g mol⁻¹, dissolves completely. N_A=6.022×10²³.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find amount of dissolved CaCl₂ formula units.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find number of chloride ions.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide mass by molar mass.",
+          "equation": "n=5.55 / 110.98=0.050009"
+        },
+        {
+          "explanation": "(b) Each formula unit releases 2 Cl⁻.",
+          "equation": "n_Cl=2×0.050009=0.100018"
+        },
+        {
+          "explanation": "Multiply by Avogadro constant.",
+          "equation": "N_Cl=0.100018×6.022×10²³≈6.023×10²²"
+        }
+      ],
+      "answer": "(a) 0.0500 mol. (b) 6.02×10²² Cl⁻.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 conversion; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 factor 2; 1 N_A conversion; 1 answer."
+        }
+      ],
+      "check": "Charge balance maintained by Ca²⁺ ions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two routes",
+      "question": "A sample contains 0.250 mol CH₄. Use C=12.01, H=1.008 and N_A=6.022×10²³.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find methane mass.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find hydrogen atom count.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the difference between these quantities.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) M=12.01+4×1.008=16.042.",
+          "equation": "m=0.250×16.042=4.0105 g"
+        },
+        {
+          "explanation": "(b) Four H atoms per molecule gives 1.00 mol H atoms.",
+          "equation": "N_H=1.00×6.022×10²³=6.022×10²³"
+        },
+        {
+          "explanation": "(c) Mass measures grams of sample; atom count specifies hydrogen entities."
+        }
+      ],
+      "answer": "(a) 4.01 g. (b) 6.02×10²³ H atoms. (c) Different dimensions/entities.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 M; 1 mass."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 factor; 1 number."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 clear distinction."
+        }
+      ],
+      "check": "Use mole ratios within formula."
+    }
+  ]
+}
