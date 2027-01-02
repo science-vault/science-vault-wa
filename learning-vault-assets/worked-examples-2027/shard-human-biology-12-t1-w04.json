@@ -1,0 +1,1660 @@
+{
+  "Human Biology ATAR|12|hb-y12-t1-w04-l1": [
+    {
+      "type": "Explain biological significance",
+      "title": "Why circulating calcium matters",
+      "question": "Explain why calcium concentration in blood must be regulated even though most body calcium is stored in bone.",
+      "steps": [
+        {
+          "explanation": "Calcium ions contribute to neuronal signalling, muscle contraction and blood coagulation."
+        },
+        {
+          "explanation": "Bone contains a much larger mineral pool than blood; total skeletal mineral does not directly establish circulating concentration."
+        },
+        {
+          "explanation": "The regulated blood pool must remain within a suitable range to sustain these processes."
+        }
+      ],
+      "answer": "Blood calcium regulation protects cellular and tissue functions, distinct from total calcium stores.",
+      "check": "Blood concentration and skeletal mineral amount are not interchangeable."
+    },
+    {
+      "type": "Trace a low-calcium response",
+      "title": "Parathyroid activation",
+      "question": "Trace how a fall in blood calcium is corrected through PTH.",
+      "steps": [
+        {
+          "explanation": "Parathyroid cells detect low calcium and increase PTH secretion."
+        },
+        {
+          "explanation": "PTH promotes renal calcium retention and bone calcium mobilisation; it stimulates renal activation of vitamin D."
+        },
+        {
+          "explanation": "Active vitamin D supports intestinal absorption of calcium, helping restore the circulating pool."
+        }
+      ],
+      "answer": "PTH increases and promotes calcium conservation, mobilisation and absorption.",
+      "check": "The intestine is influenced indirectly through active vitamin D.",
+      "solutionDiagrams": [
+        {
+          "title": "PTH response to low calcium",
+          "alt": "Low blood calcium increases PTH from parathyroid glands; bone mobilisation, kidney retention and vitamin D activation increase circulating calcium",
+          "w": 520,
+          "h": 260,
+          "note": "Simplified responses; active vitamin D acts on intestinal absorption.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                165,
+                14
+              ],
+              "size": [
+                190,
+                43
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                35.5
+              ],
+              "text": "Blood Ca²⁺ falls",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                58
+              ],
+              "b": [
+                260,
+                87
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                155,
+                88
+              ],
+              "size": [
+                210,
+                42
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                109
+              ],
+              "text": "Parathyroids: PTH ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                184,
+                131
+              ],
+              "b": [
+                92,
+                168
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                131
+              ],
+              "b": [
+                260,
+                168
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                336,
+                131
+              ],
+              "b": [
+                430,
+                168
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                15,
+                170
+              ],
+              "size": [
+                155,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                92.5,
+                189
+              ],
+              "text": "Bone",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                92.5,
+                207
+              ],
+              "text": "Ca²⁺ release ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                183,
+                170
+              ],
+              "size": [
+                154,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                189
+              ],
+              "text": "Kidney",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                207
+              ],
+              "text": "Ca²⁺ retention ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                350,
+                170
+              ],
+              "size": [
+                155,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                427.5,
+                189
+              ],
+              "text": "Active vitamin D ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                427.5,
+                207
+              ],
+              "text": "Intestinal uptake ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                247
+              ],
+              "text": "Together: blood calcium rises; PTH drive falls",
+              "c": "field",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Predict loss of hormone",
+      "title": "Isolated parathyroid failure model",
+      "question": "Assume parathyroid cells cannot secrete PTH after blood calcium falls. Predict the effect on corrective responses.",
+      "steps": [
+        {
+          "explanation": "The low-calcium stimulus normally increases PTH release; the stipulated defect interrupts this link."
+        },
+        {
+          "explanation": "PTH-driven renal conservation and mobilisation from bone are diminished; stimulation of active vitamin D formation also falls."
+        },
+        {
+          "explanation": "Calcium correction is therefore impaired, despite the ongoing low-calcium stimulus."
+        }
+      ],
+      "answer": "Reduced corrective responses; persistent low calcium is possible.",
+      "check": "Do not assume these are the only mechanisms controlling calcium."
+    },
+    {
+      "type": "Calculate concentration change",
+      "title": "Two readings",
+      "question": "In a fictional physiology model blood calcium falls from 2.40 to 2.16 mmol L⁻¹ before correction. Calculate percentage fall.",
+      "steps": [
+        {
+          "explanation": "Subtract the lower reading from the original reading.",
+          "equation": "2.40−2.16=0.24 mmol L⁻¹"
+        },
+        {
+          "explanation": "Divide by initial concentration and multiply by 100.",
+          "equation": "0.24 / 2.40×100=10.0%"
+        },
+        {
+          "explanation": "A fall stimulates the PTH pathway in the intact model."
+        }
+      ],
+      "answer": "10.0% fall.",
+      "check": "These are fictional readings, not thresholds for assessing individuals."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Low-calcium model",
+      "question": "A model organism experiences a decrease in circulating ionised calcium. The parathyroid glands retain normal function.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Explain why circulating calcium is biologically significant.",
+          "marks": 2
+        },
+        {
+          "prompt": "Name the gland and hormone released in response.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain three routes through which the response restores calcium.",
+          "marks": 4
+        },
+        {
+          "prompt": "Describe the feedback after the concentration rises.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Calcium ions participate in signals for muscle contraction and nerve transmission; they also contribute to clotting."
+        },
+        {
+          "explanation": "(b) Parathyroid glands increase parathyroid hormone (PTH)."
+        },
+        {
+          "explanation": "(c) PTH promotes mobilisation from bone and calcium retention by the kidneys. It stimulates renal activation of vitamin D, which increases intestinal calcium absorption."
+        },
+        {
+          "explanation": "(d) As calcium recovers, the stimulus for PTH secretion decreases."
+        }
+      ],
+      "answer": "(a) Any two valid functions. (b) Parathyroids; PTH. (c) Bone mobilisation, kidney retention, vitamin D-mediated absorption. (d) Reduced PTH drive.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "1 bone; 1 kidney; 1 active vitamin D; 1 intestine."
+        },
+        {
+          "part": "d",
+          "marks": 1,
+          "criteria": "1 correct direction."
+        }
+      ],
+      "check": "The vitamin D–intestinal connection is indirect."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Calcium balance experiment",
+      "question": "A fictional model measures renal calcium excretion: baseline 4.5 units per day; after PTH rises, 2.7 units per day. Assume filtered load is unchanged.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate percentage reduction in excretion.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how reduced excretion can assist homeostasis.",
+          "marks": 2
+        },
+        {
+          "prompt": "Name two additional PTH-related routes.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Compare the fall to baseline.",
+          "equation": "(4.5−2.7) / 4.5×100=40%"
+        },
+        {
+          "explanation": "(b) Greater renal reabsorption means less calcium lost in urine and more retained in the circulation/body pool."
+        },
+        {
+          "explanation": "(c) Increased mobilisation from bone and activation of vitamin D in kidneys; active vitamin D increases intestinal calcium uptake."
+        }
+      ],
+      "answer": "(a) 40%. (b) Calcium conservation assists restoration. (c) Bone and vitamin D-mediated intestinal uptake.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 substitution; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 reabsorption; 1 retained calcium."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "1 bone; 1 activation; 1 intestinal uptake."
+        }
+      ],
+      "check": "The unchanged filtered load assumption supports the reabsorption inference."
+    }
+  ],
+  "Human Biology ATAR|12|hb-y12-t1-w04-l2": [
+    {
+      "type": "Sequence negative feedback",
+      "title": "From decreased calcium to recovery",
+      "question": "Order low blood calcium, increased PTH, kidney calcium retention, rising blood calcium and diminished PTH secretion.",
+      "steps": [
+        {
+          "explanation": "The initial stimulus is low blood calcium. Parathyroid glands respond with more PTH."
+        },
+        {
+          "explanation": "PTH promotes kidney calcium conservation alongside other responses."
+        },
+        {
+          "explanation": "Rising calcium decreases the stimulus to PTH release."
+        }
+      ],
+      "answer": "Low calcium → PTH ↑ → retention ↑ → calcium ↑ → PTH drive ↓.",
+      "check": "Both the original change and opposing response should be stated.",
+      "solutionDiagrams": [
+        {
+          "title": "PTH response to low calcium",
+          "alt": "Low blood calcium increases PTH from parathyroid glands; bone mobilisation, kidney retention and vitamin D activation increase circulating calcium",
+          "w": 520,
+          "h": 260,
+          "note": "Simplified responses; active vitamin D acts on intestinal absorption.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                165,
+                14
+              ],
+              "size": [
+                190,
+                43
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                35.5
+              ],
+              "text": "Blood Ca²⁺ falls",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                58
+              ],
+              "b": [
+                260,
+                87
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                155,
+                88
+              ],
+              "size": [
+                210,
+                42
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                109
+              ],
+              "text": "Parathyroids: PTH ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                184,
+                131
+              ],
+              "b": [
+                92,
+                168
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                131
+              ],
+              "b": [
+                260,
+                168
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                336,
+                131
+              ],
+              "b": [
+                430,
+                168
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                15,
+                170
+              ],
+              "size": [
+                155,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                92.5,
+                189
+              ],
+              "text": "Bone",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                92.5,
+                207
+              ],
+              "text": "Ca²⁺ release ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                183,
+                170
+              ],
+              "size": [
+                154,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                189
+              ],
+              "text": "Kidney",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                207
+              ],
+              "text": "Ca²⁺ retention ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                350,
+                170
+              ],
+              "size": [
+                155,
+                56
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                427.5,
+                189
+              ],
+              "text": "Active vitamin D ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                427.5,
+                207
+              ],
+              "text": "Intestinal uptake ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                247
+              ],
+              "text": "Together: blood calcium rises; PTH drive falls",
+              "c": "field",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Compare body compartments",
+      "title": "Bone mobilisation and renal conservation",
+      "question": "Explain why mobilisation from bone and retention by kidneys both raise circulating calcium but involve different processes.",
+      "steps": [
+        {
+          "explanation": "Bone mobilisation transfers stored mineral calcium to the circulating pool."
+        },
+        {
+          "explanation": "Renal conservation reduces calcium loss in urine by increasing reabsorption."
+        },
+        {
+          "explanation": "One redistributes an internal store; the other reduces net loss from the body."
+        }
+      ],
+      "answer": "Mobilisation adds from bone; conservation reduces loss.",
+      "check": "Neither route creates calcium atoms."
+    },
+    {
+      "type": "Interpret a mass balance",
+      "title": "A model circulating calcium pool",
+      "question": "In a simplified time interval, 6 units enter blood from bone, 4 from absorption and 3 are lost to urine or other sinks. Calculate net change.",
+      "steps": [
+        {
+          "explanation": "Combine all stated inputs.",
+          "equation": "6+4=10 units"
+        },
+        {
+          "explanation": "Subtract specified outputs.",
+          "equation": "10−3=+7 units"
+        },
+        {
+          "explanation": "The circulating pool increases by seven units in the stipulated interval."
+        }
+      ],
+      "answer": "+7 units.",
+      "check": "This is a simplified amount balance, not a concentration calculation unless volume stays fixed."
+    },
+    {
+      "type": "Explain indirect vitamin D effect",
+      "title": "Kidney and intestinal connection",
+      "question": "Explain why PTH can influence absorption of dietary calcium without directly stimulating intestinal cells in the pathway.",
+      "steps": [
+        {
+          "explanation": "PTH acts on kidneys to promote formation of active vitamin D."
+        },
+        {
+          "explanation": "Active vitamin D influences intestinal cells to increase calcium uptake."
+        },
+        {
+          "explanation": "Absorbed calcium enters blood and contributes to restoring concentration."
+        }
+      ],
+      "answer": "PTH → renal vitamin D activation → greater intestinal absorption.",
+      "check": "Keep the intermediate signal in the explanation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Recovery timeline",
+      "question": "In a fictional calcium model, calcium levels fall and later recover. PTH concentrations (arbitrary units) at three times are initial 20, during fall 45 and after recovery 23.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Calculate the PTH increase during the fall, and its decrease during recovery.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the increase and subsequent decline in PTH.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain one mechanism through which PTH conserves calcium and one that adds calcium to circulation.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Calculate the first change.",
+          "equation": "45−20=+25"
+        },
+        {
+          "explanation": "Calculate the later change.",
+          "equation": "23−45=−22"
+        },
+        {
+          "explanation": "(b) Low calcium increases PTH release. PTH-mediated responses raise calcium; as calcium recovers, the stimulus to secretion falls."
+        },
+        {
+          "explanation": "(c) Kidneys increase calcium reabsorption and reduce urine loss. Bone mobilisation transfers mineral calcium into blood, or active vitamin D enhances intestinal absorption."
+        }
+      ],
+      "answer": "(a) +25, then −22 units. (b) Rise followed by feedback-mediated decline. (c) Kidney conservation and bone mobilisation/intestinal absorption.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 low-calcium signal; 1 corrective response; 1 reduced drive."
+        },
+        {
+          "part": "c",
+          "marks": 4,
+          "criteria": "1 each mechanism; 1 each effect on circulating pool."
+        }
+      ],
+      "check": "PTH and calcium values need not be inversely proportional at every instant.",
+      "questionDiagram": {
+        "title": "PTH during recovery",
+        "alt": "Bars show Initial: 20 Relative units; Low Ca: 45 Relative units; Recovery: 23 Relative units",
+        "w": 520,
+        "h": 260,
+        "note": "Bars are proportional to the stated data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              495,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              55,
+              34
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              130,
+              18
+            ],
+            "text": "Relative units",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "rect",
+            "at": [
+              106.33333333333331,
+              143
+            ],
+            "size": [
+              44,
+              62
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              128.33333333333331,
+              131
+            ],
+            "text": "20",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              128.33333333333331,
+              222
+            ],
+            "text": "Initial",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              253,
+              65.5
+            ],
+            "size": [
+              44,
+              139.5
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              275,
+              53.5
+            ],
+            "text": "45",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              275,
+              222
+            ],
+            "text": "Low Ca",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              399.66666666666663,
+              133.7
+            ],
+            "size": [
+              44,
+              71.3
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              421.66666666666663,
+              121.7
+            ],
+            "text": "23",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              421.66666666666663,
+              222
+            ],
+            "text": "Recovery",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Blocked downstream pathway",
+      "question": "An educational model has intact parathyroids and bone response, but the kidneys cannot activate vitamin D normally.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Explain the effect on intestinal calcium absorption.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict whether PTH can still promote calcium mobilisation from bone.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why PTH may remain elevated if calcium stays low.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) PTH normally stimulates active vitamin D formation in kidneys. Less active vitamin D reduces stimulation of intestinal calcium uptake."
+        },
+        {
+          "explanation": "(b) The bone response is stated intact, so PTH can still promote mobilisation from bone despite the blocked vitamin D route."
+        },
+        {
+          "explanation": "(c) The low-calcium stimulus continues; incomplete correction does not remove the stimulus."
+        }
+      ],
+      "answer": "(a) Impaired vitamin D-mediated absorption. (b) Yes in this stipulated model. (c) Persistent stimulus sustains PTH drive.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 PTH role; 1 reduced active vitamin D; 1 intestinal consequence."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 preserved route; 1 effect."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 low calcium; 1 continued release."
+        }
+      ],
+      "check": "Loss of one downstream response does not imply loss of every PTH action."
+    }
+  ],
+  "Human Biology ATAR|12|hb-y12-t1-w04-l3": [
+    {
+      "type": "Compare opposing effects",
+      "title": "PTH and calcitonin",
+      "question": "Compare their source, initial stimulus and directional effect on circulating calcium.",
+      "steps": [
+        {
+          "explanation": "Parathyroid glands respond to falling calcium by raising PTH, which promotes renal conservation, bone mobilisation and active vitamin D-mediated absorption."
+        },
+        {
+          "explanation": "Thyroid C cells can release calcitonin when calcium rises. It can inhibit osteoclast-mediated bone resorption."
+        },
+        {
+          "explanation": "Calcitonin has a smaller role in normal adult calcium homeostasis; PTH and vitamin D are central."
+        }
+      ],
+      "answer": "PTH tends to raise calcium; calcitonin can oppose bone resorption and favour lower calcium.",
+      "check": "Do not present them as equally dominant adult regulators."
+    },
+    {
+      "type": "Distinguish thyroid secretions",
+      "title": "Calcitonin versus thyroxine",
+      "question": "Explain why the thyroid's calcitonin and thyroxine are not interchangeable.",
+      "steps": [
+        {
+          "explanation": "Calcitonin is produced by parafollicular C cells and can inhibit bone resorption."
+        },
+        {
+          "explanation": "Thyroxine is produced by follicular cells, requires iodine for synthesis and influences metabolism broadly."
+        },
+        {
+          "explanation": "Their sources within the gland, targets and physiological actions differ."
+        }
+      ],
+      "answer": "Calcitonin: calcium-related action; thyroxine: metabolic regulation.",
+      "check": "One endocrine organ can secrete hormones with distinct roles."
+    },
+    {
+      "type": "Evaluate a student model",
+      "title": "Does high dietary calcium equal high blood calcium?",
+      "question": "A student concludes people with greater bone mineral content always have higher blood calcium. Evaluate.",
+      "steps": [
+        {
+          "explanation": "Bone mineral content is an amount in a storage compartment, whereas blood calcium is a regulated concentration."
+        },
+        {
+          "explanation": "Renal conservation/excretion, intestinal absorption and bone exchange regulate the circulating level."
+        },
+        {
+          "explanation": "Differences in skeletal stores or dietary intake need not translate directly to circulating concentration."
+        }
+      ],
+      "answer": "The claim is not justified; the measures represent different compartments.",
+      "check": "Compare like measurements and recognise homeostatic regulation."
+    },
+    {
+      "type": "Trace feedback direction",
+      "title": "A rising-calcium stimulus",
+      "question": "In an intact simplified model, blood calcium rises above its previous level. Explain two expected regulatory changes.",
+      "steps": [
+        {
+          "explanation": "Higher calcium reduces PTH secretion, decreasing PTH-driven mobilisation and renal retention."
+        },
+        {
+          "explanation": "Calcitonin release may increase, inhibiting osteoclast-mediated bone resorption; its normal adult contribution is relatively limited."
+        },
+        {
+          "explanation": "Both changes tend to oppose the rise."
+        }
+      ],
+      "answer": "PTH drive falls; calcitonin may rise.",
+      "check": "Do not imply calcitonin alone controls adult calcium balance."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Calcium-regulation comparison",
+      "question": "Model A begins with falling blood calcium. Model B begins with rising blood calcium. Consider PTH and calcitonin.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Name source and expected direction of PTH in A.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the expected change in PTH and possible calcitonin response in B.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why a strictly equal-and-opposite two-hormone model is incomplete.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) The parathyroids release more PTH in response to low calcium."
+        },
+        {
+          "explanation": "(b) High calcium suppresses PTH secretion; thyroid C cells can release more calcitonin, which inhibits osteoclast-mediated bone resorption."
+        },
+        {
+          "explanation": "(c) Adult calcium homeostasis relies strongly on PTH and active vitamin D. Calcitonin generally plays a more limited role."
+        }
+      ],
+      "answer": "(a) Parathyroid glands; increased PTH. (b) Lower PTH and possible increased calcitonin. (c) Regulators have unequal physiological contributions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 PTH; 1 C-cell/calcitonin; 1 bone effect."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 PTH/vitamin D importance; 1 relative calcitonin limitation."
+        }
+      ],
+      "check": "An opposing effect does not imply equal dominance."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpreting two calcium measurements",
+      "question": "In a fictional experiment, skeletal calcium content falls by 4% over a period, while sampled blood calcium concentration remains within the model's regulated range.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Distinguish the measured quantities.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how these observations can coexist.",
+          "marks": 3
+        },
+        {
+          "prompt": "Evaluate the claim that stable blood calcium proves unchanged bone mass.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Skeletal calcium content represents mineral stores, while blood concentration is amount per blood volume."
+        },
+        {
+          "explanation": "(b) Bone mobilisation can transfer calcium to blood. Coupled with renal conservation and intestinal absorption, feedback can help maintain the circulating concentration even as storage declines."
+        },
+        {
+          "explanation": "(c) The measured skeletal calcium declined, so stable blood concentration does not establish stable stores or bone mass."
+        }
+      ],
+      "answer": "(a) Stored amount versus concentration. (b) Compartment exchange and homeostatic regulation. (c) Claim unsupported.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 bone transfer; 1 other regulatory response; 1 concentration maintenance."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 use of evidence."
+        }
+      ],
+      "check": "Blood concentration is not a direct measurement of bone mineral content."
+    }
+  ],
+  "Human Biology ATAR|12|hb-y12-t1-w04-l4": [
+    {
+      "type": "Identify gland regions",
+      "title": "Adrenal cortex and medulla",
+      "question": "Identify the outer and inner parts of an adrenal gland and give two hormones from each.",
+      "steps": [
+        {
+          "explanation": "The adrenal gland lies above a kidney. The outer layer is cortex, producing steroid hormones including cortisol and aldosterone."
+        },
+        {
+          "explanation": "The central region is medulla, which releases catecholamines adrenaline and noradrenaline."
+        }
+      ],
+      "answer": "Cortex: cortisol and aldosterone; medulla: adrenaline and noradrenaline.",
+      "check": "The adrenal gland does not release only adrenaline.",
+      "solutionDiagrams": [
+        {
+          "title": "Adrenal cross-section",
+          "alt": "Simplified adrenal gland with outer cortex and inner medulla above kidney",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "path",
+              "points": [
+                [
+                  150,
+                  104
+                ],
+                [
+                  187,
+                  50
+                ],
+                [
+                  254,
+                  31
+                ],
+                [
+                  320,
+                  52
+                ],
+                [
+                  355,
+                  104
+                ],
+                [
+                  312,
+                  121
+                ],
+                [
+                  189,
+                  121
+                ]
+              ],
+              "c": "dimension",
+              "close": true,
+              "fill": "fill"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  218,
+                  96
+                ],
+                [
+                  237,
+                  61
+                ],
+                [
+                  266,
+                  58
+                ],
+                [
+                  294,
+                  91
+                ],
+                [
+                  270,
+                  106
+                ],
+                [
+                  238,
+                  106
+                ]
+              ],
+              "c": "force",
+              "close": true,
+              "fill": "force"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  175,
+                  140
+                ],
+                [
+                  129,
+                  158
+                ],
+                [
+                  126,
+                  200
+                ],
+                [
+                  168,
+                  230
+                ],
+                [
+                  217,
+                  227
+                ],
+                [
+                  245,
+                  183
+                ],
+                [
+                  218,
+                  140
+                ]
+              ],
+              "c": "object",
+              "close": true,
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                184,
+                188
+              ],
+              "text": "Kidney",
+              "c": "ink",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "line",
+              "a": [
+                195,
+                67
+              ],
+              "b": [
+                91,
+                42
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                72,
+                31
+              ],
+              "text": "Cortex",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "line",
+              "a": [
+                272,
+                75
+              ],
+              "b": [
+                415,
+                61
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                440,
+                44
+              ],
+              "text": "Medulla",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Compare response times",
+      "title": "Sudden versus prolonged demand",
+      "question": "Compare adrenaline and cortisol roles in a model of sudden fright followed by a prolonged energy demand.",
+      "steps": [
+        {
+          "explanation": "Adrenaline released by medulla under sympathetic stimulation can rapidly increase heart activity and glucose availability."
+        },
+        {
+          "explanation": "Cortisol from adrenal cortex supports energy availability across longer demands and influences metabolism/immune activity."
+        },
+        {
+          "explanation": "The response times differ but may overlap; both can contribute to stress physiology."
+        }
+      ],
+      "answer": "Adrenaline rapid; cortisol longer-lasting metabolic support.",
+      "check": "Do not claim cortisol is solely a rapid medullary hormone."
+    },
+    {
+      "type": "Explain sodium conservation",
+      "title": "Aldosterone target",
+      "question": "Describe how aldosterone contributes to fluid balance through the kidney.",
+      "steps": [
+        {
+          "explanation": "Aldosterone is a steroid hormone from adrenal cortex."
+        },
+        {
+          "explanation": "It increases sodium reabsorption in relevant distal nephron regions; it also promotes potassium secretion."
+        },
+        {
+          "explanation": "Water balance can be affected because retaining sodium influences extracellular fluid volume; water availability and other regulatory pathways matter."
+        }
+      ],
+      "answer": "Greater sodium conservation and contribution to fluid-volume regulation.",
+      "check": "Aldosterone is not ADH and does not directly provide collecting-duct water channels."
+    },
+    {
+      "type": "Correct source-target confusion",
+      "title": "ACTH and adrenaline",
+      "question": "A student says ACTH from the anterior pituitary targets the adrenal medulla to release cortisol. Correct the pathway.",
+      "steps": [
+        {
+          "explanation": "ACTH targets the adrenal cortex, particularly supporting cortisol production."
+        },
+        {
+          "explanation": "Adrenal medulla is primarily activated by sympathetic nervous input and releases adrenaline/noradrenaline."
+        },
+        {
+          "explanation": "Distinguish hormonal control of cortex from neural control of medulla."
+        }
+      ],
+      "answer": "ACTH → adrenal cortex → cortisol; sympathetic input → medulla → catecholamines.",
+      "check": "Both signals can involve different routes to adjacent tissues."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Cross-section of adrenal tissue",
+      "question": "A specimen model shows region A forming the outer layer and region B centrally. It is located above a kidney.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Identify A and B and name one hormone from each.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain how adrenaline helps meet rapid demand.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why a sodium-retention effect is more consistent with aldosterone.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A is cortex, e.g. cortisol or aldosterone. B is medulla, e.g. adrenaline or noradrenaline."
+        },
+        {
+          "explanation": "(b) It increases cardiac activity and promotes fuel availability, including increased hepatic glucose output."
+        },
+        {
+          "explanation": "(c) Aldosterone acts on kidney distal nephron, increasing sodium reabsorption."
+        }
+      ],
+      "answer": "(a) A cortex–cortisol/aldosterone; B medulla–adrenaline/noradrenaline. (b) Increased cardiac output-related activity and glucose availability. (c) Aldosterone targets renal sodium transport.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each location; 1 each hormone."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each effect."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 target; 1 sodium reabsorption."
+        }
+      ],
+      "check": "Identify the region rather than attributing all effects to the gland as a whole.",
+      "questionDiagram": {
+        "title": "Adrenal gland regions",
+        "alt": "Cross-section shows A in outer layer and B in central region above kidney",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "path",
+            "points": [
+              [
+                150,
+                104
+              ],
+              [
+                187,
+                50
+              ],
+              [
+                254,
+                31
+              ],
+              [
+                320,
+                52
+              ],
+              [
+                355,
+                104
+              ],
+              [
+                312,
+                121
+              ],
+              [
+                189,
+                121
+              ]
+            ],
+            "c": "dimension",
+            "close": true,
+            "fill": "fill"
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                218,
+                96
+              ],
+              [
+                237,
+                61
+              ],
+              [
+                266,
+                58
+              ],
+              [
+                294,
+                91
+              ],
+              [
+                270,
+                106
+              ],
+              [
+                238,
+                106
+              ]
+            ],
+            "c": "force",
+            "close": true,
+            "fill": "force"
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                175,
+                140
+              ],
+              [
+                129,
+                158
+              ],
+              [
+                126,
+                200
+              ],
+              [
+                168,
+                230
+              ],
+              [
+                217,
+                227
+              ],
+              [
+                245,
+                183
+              ],
+              [
+                218,
+                140
+              ]
+            ],
+            "c": "object",
+            "close": true,
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              184,
+              188
+            ],
+            "text": "Kidney",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "line",
+            "a": [
+              195,
+              67
+            ],
+            "b": [
+              91,
+              42
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              72,
+              31
+            ],
+            "text": "A",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "line",
+            "a": [
+              272,
+              75
+            ],
+            "b": [
+              415,
+              61
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              440,
+              44
+            ],
+            "text": "B",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two signalling routes",
+      "question": "A fictional study selectively blocks sympathetic stimulation of adrenal medulla while preserving blood-borne ACTH stimulation of adrenal cortex.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Predict the medullary response to a sudden demand.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict whether ACTH-stimulated cortisol production can continue in this model.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why isolated measurement of heart rate cannot quantify both hormone concentrations.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Neural stimulation normally triggers medullary catecholamine release. Blocking it should reduce the stimulus-driven adrenaline response."
+        },
+        {
+          "explanation": "(b) ACTH acts on preserved cortical tissue; medullary blockade does not directly block this pathway."
+        },
+        {
+          "explanation": "(c) Heart rate is influenced by several neural and hormonal factors. It is not a direct assay of either catecholamine or cortisol concentration."
+        }
+      ],
+      "answer": "(a) Reduced adrenaline release. (b) Yes, cortisol production can continue. (c) Indirect and non-specific measurement.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 neural route; 1 prediction."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ACTH target; 1 prediction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 alternative influences; 1 concentration evidence gap."
+        }
+      ],
+      "check": "The experimental blockade is a fictional model, not a medical procedure."
+    }
+  ]
+}
