@@ -1,0 +1,862 @@
+{
+  "Chemistry ATAR|11|chem-y11-t4-w03-l1": [
+    {
+      "type": "Validity",
+      "title": "Confounded variables",
+      "question": "Rate test changes concentration and acid temperature simultaneously. Is valid for concentration alone?",
+      "steps": [
+        {
+          "explanation": "Cannot separate effects; vary one independent variable and control temperature."
+        }
+      ],
+      "answer": "Invalid for isolating concentration.",
+      "check": "Repeats don't fix confounding."
+    },
+    {
+      "type": "Reliability",
+      "title": "Replicate measurements",
+      "question": "Rates 1.1,1.2,1.1 mL/s. How assess repeatability?",
+      "steps": [
+        {
+          "explanation": "Calculate mean and range.",
+          "equation": "mean=(1.1+1.2+1.1) / 3=1.133; range=1.2−1.1=0.1"
+        }
+      ],
+      "answer": "Mean 1.13, range 0.1 mL/s.",
+      "check": "Small spread supports repeatability, not accuracy."
+    },
+    {
+      "type": "Random error",
+      "title": "Timing reaction",
+      "question": "Manual stopwatch reaction completion judgement differs slightly trial to trial. Error type?",
+      "steps": [
+        {
+          "explanation": "Variable reading/timing causes unpredictable variation about mean."
+        }
+      ],
+      "answer": "Random error; repeat or automate endpoint.",
+      "check": "Not necessarily systematic."
+    },
+    {
+      "type": "Systematic error",
+      "title": "Unzeroed balance",
+      "question": "Balance reads +0.20 g with empty pan. Explain effect.",
+      "steps": [
+        {
+          "explanation": "All direct absolute masses biased high by same offset; a mass difference may cancel constant offset."
+        }
+      ],
+      "answer": "Systematic zero error.",
+      "check": "Calibrate/zero; repeating does not remove bias.",
+      "solutionDiagrams": [
+        {
+          "title": "Accuracy and precision",
+          "alt": "Left cluster closely grouped but away from target centre; right cluster dispersed around target centre.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                130,
+                125
+              ],
+              "r": 75,
+              "c": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                130,
+                125
+              ],
+              "r": 45,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                130,
+                125
+              ],
+              "r": 14,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                165,
+                90
+              ],
+              "r": 5,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                174,
+                98
+              ],
+              "r": 5,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                169,
+                87
+              ],
+              "r": 5,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                177,
+                94
+              ],
+              "r": 5,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                390,
+                125
+              ],
+              "r": 75,
+              "c": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                390,
+                125
+              ],
+              "r": 45,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                390,
+                125
+              ],
+              "r": 14,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                354,
+                90
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                416,
+                160
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                405,
+                102
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                365,
+                145
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                130,
+                220
+              ],
+              "text": "precise, biased",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                220
+              ],
+              "text": "spread around target",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Validity versus reliability",
+      "question": "A student repeats same rate test three times but temperature drifts higher as concentration increases.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Distinguish reliability and validity in this context.",
+          "marks": 3
+        },
+        {
+          "prompt": "Propose two improvements.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Replicates test consistency. Temperature confounds concentration, so even consistent results do not isolate IV effect."
+        },
+        {
+          "explanation": "(b) Maintain temperature using controlled bath; randomise/run conditions with equilibration; keep other variables fixed."
+        }
+      ],
+      "answer": "(a) May be reliable but not valid for concentration. (b) Any two suitable changes.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 reliability; 1 confound; 1 validity."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Control systematic drift."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Measurement uncertainty",
+      "question": "Gas syringe scale divisions 1 mL, reading estimated ±0.5 mL at each endpoint. Initial 0.0 mL, final 25.0 mL.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Find change and conservative bound on uncertainty.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest way of reducing random variation.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) ΔV=25.0−0.0=25.0 mL."
+        },
+        {
+          "explanation": "Add endpoint uncertainty for worst-case difference.",
+          "equation": "Δ(ΔV)=0.5+0.5=1.0 mL"
+        },
+        {
+          "explanation": "(b) Repeat measurements or use finer-resolution sensor."
+        }
+      ],
+      "answer": "(a) 25.0±1.0 mL. (b) Repeat/appropriate instrument.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 change; 1 sum; 1 final."
+        },
+        {
+          "part": "b",
+          "marks": 1,
+          "criteria": "1 valid improvement."
+        }
+      ],
+      "check": "Worst-case bound rather than statistical uncertainty."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w03-l2": [
+    {
+      "type": "Mean and range",
+      "title": "Timing repeats",
+      "question": "Times 20.1,19.9,20.3 s. Find mean and half-range.",
+      "steps": [
+        {
+          "explanation": "Mean.",
+          "equation": "t_mean=(20.1+19.9+20.3) / 3=20.1"
+        },
+        {
+          "explanation": "Half-range.",
+          "equation": "Δt=(20.3−19.9) / 2=0.2"
+        }
+      ],
+      "answer": "20.1±0.2 s.",
+      "check": "Half-range represents spread only."
+    },
+    {
+      "type": "Question anomalous data",
+      "title": "Rates 1.1,1.2,4.9,1.1",
+      "question": "What should be done with 4.9?",
+      "steps": [
+        {
+          "explanation": "Flag anomaly, investigate possible timing/measurement issue and repeat. Retain unless justified by evidence."
+        }
+      ],
+      "answer": "Do not discard automatically.",
+      "check": "Report criterion and effect on conclusion."
+    },
+    {
+      "type": "Graph variables",
+      "title": "Choose axes",
+      "question": "Concentration is varied; initial rate measured. Axes?",
+      "steps": [
+        {
+          "explanation": "Independent variable concentration on x; dependent initial rate on y, units labelled."
+        }
+      ],
+      "answer": "x concentration mol/L, y rate e.g. mL/s.",
+      "check": "Choose appropriate scale and best fit."
+    },
+    {
+      "type": "Source quality",
+      "title": "Anonymous chemistry blog vs reviewed paper",
+      "question": "Which stronger evidence and why?",
+      "steps": [
+        {
+          "explanation": "Peer-reviewed source typically exposes methods, evidence and limitations to expert review. Check relevance/currency independently."
+        }
+      ],
+      "answer": "Reviewed study usually stronger for claim.",
+      "check": "Do not accept a claim just because site looks professional."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Data processing",
+      "question": "Gas reaction times (s): 18.2,18.5,18.3,30.1 at same condition.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate mean of all and first three.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain how to handle 30.1.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) All.",
+          "equation": "mean=(18.2+18.5+18.3+30.1) / 4=21.275"
+        },
+        {
+          "explanation": "First three.",
+          "equation": "mean=(18.2+18.5+18.3) / 3=18.333"
+        },
+        {
+          "explanation": "(b) Investigate and repeat; justify exclusion only if documented error or pre-specified criterion."
+        }
+      ],
+      "answer": "(a) 21.28 s and 18.33 s. (b) Report anomaly transparently.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 expression and 1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 investigation; 1 justification."
+        }
+      ],
+      "check": "Do not silently delete data."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Graph and report",
+      "question": "At concentrations 0.20,0.40,0.60 M, mean rates 0.50,1.02,1.49 mL/s.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Choose axes and describe pattern quantitatively.",
+          "marks": 3
+        },
+        {
+          "prompt": "State one limitation.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Concentration x, rate y; rate approximately triples as concentration triples (1.49/0.50≈2.98)."
+        },
+        {
+          "explanation": "(b) Only three concentrations; uncertainty and wider range not reported."
+        }
+      ],
+      "answer": "(a) Approximately proportional in measured range. (b) Limited range/data.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 x; 1 y; 1 numeric pattern."
+        },
+        {
+          "part": "b",
+          "marks": 1,
+          "criteria": "1 relevant limitation."
+        }
+      ],
+      "check": "Avoid extrapolation."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w03-l3": [
+    {
+      "type": "Evidence question",
+      "title": "Define measured variables",
+      "question": "Rewrite 'does acid work faster when hot?'",
+      "steps": [
+        {
+          "explanation": "Specify temperature range and measurable initial volume of gas produced per second at fixed reactant conditions."
+        }
+      ],
+      "answer": "How does acid temperature affect initial CO₂ production rate with same mass/size carbonate and acid concentration?",
+      "check": "Operational IV and DV."
+    },
+    {
+      "type": "Scientific report",
+      "title": "Distinguish results and discussion",
+      "question": "Where include rates and collision explanation?",
+      "steps": [
+        {
+          "explanation": "Results reports processed measurements and graphs. Discussion interprets trends using mechanism, uncertainty and validity."
+        }
+      ],
+      "answer": "Results data; discussion explanation.",
+      "check": "Avoid unsupported claims."
+    },
+    {
+      "type": "Source reliability",
+      "title": "Commercial catalyst claim",
+      "question": "Manufacturer claims 100% effective. What evidence seek?",
+      "steps": [
+        {
+          "explanation": "Independent test conditions, actual rates and uncertainty, comparative control, evidence of sustained efficacy."
+        }
+      ],
+      "answer": "Look for independent reproducible data.",
+      "check": "Check conflicts of interest."
+    },
+    {
+      "type": "Referencing",
+      "title": "Use external value",
+      "question": "How integrate a literature enthalpy value into report?",
+      "steps": [
+        {
+          "explanation": "Cite relevant source near value, include conditions and reference details, compare with measurement using appropriate units."
+        }
+      ],
+      "answer": "Cite and contextualise.",
+      "check": "Do not copy without attribution."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Operational investigation",
+      "question": "Compare effect of CaCO₃ size on reaction rate.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Write question and directional hypothesis.",
+          "marks": 3
+        },
+        {
+          "prompt": "Describe two controlled variables and reason.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Vary particle size at fixed mass; measure initial CO₂ volume per second. Smaller size faster due more exposed area."
+        },
+        {
+          "explanation": "(b) Same mass keeps limiting amount comparable; same acid concentration/temperature avoids collision-frequency/energy confounds."
+        }
+      ],
+      "answer": "(a) Smaller particles increase rate. (b) Two controls with justification.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 operational IV/DV; 1 direction; 1 mechanism."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each control and 1 each reason."
+        }
+      ],
+      "check": "Repeat to assess variation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate literature",
+      "question": "Study A reports 2 trials with missing controls; B records method, 5 repeats, variability, conditions.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Which better supports reproducible comparison and why?",
+          "marks": 3
+        },
+        {
+          "prompt": "Identify a reason B still may not be generalisable.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) B reports controls and replicates, allowing replication and variability assessment."
+        },
+        {
+          "explanation": "(b) Tested only certain chemicals, temperatures or concentrations."
+        }
+      ],
+      "answer": "(a) B generally stronger. (b) Limited conditions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 selection; 1 reporting/controls; 1 repeatability."
+        },
+        {
+          "part": "b",
+          "marks": 1,
+          "criteria": "1 qualification."
+        }
+      ],
+      "check": "Quality is evidence-specific."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w03-l4": [
+    {
+      "type": "Accuracy vs precision",
+      "title": "True 10.00, measured 9.50,9.51,9.49",
+      "question": "Assess.",
+      "steps": [
+        {
+          "explanation": "Close cluster around 9.50 indicates good precision. Mean differs from true 10.00 indicating poor accuracy/bias."
+        }
+      ],
+      "answer": "Precise but inaccurate.",
+      "check": "Repeating won't fix offset.",
+      "solutionDiagrams": [
+        {
+          "title": "Accuracy and precision",
+          "alt": "Left cluster closely grouped but away from target centre; right cluster dispersed around target centre.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                130,
+                125
+              ],
+              "r": 75,
+              "c": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                130,
+                125
+              ],
+              "r": 45,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                130,
+                125
+              ],
+              "r": 14,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                165,
+                90
+              ],
+              "r": 5,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                174,
+                98
+              ],
+              "r": 5,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                169,
+                87
+              ],
+              "r": 5,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                177,
+                94
+              ],
+              "r": 5,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                390,
+                125
+              ],
+              "r": 75,
+              "c": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                390,
+                125
+              ],
+              "r": 45,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                390,
+                125
+              ],
+              "r": 14,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                354,
+                90
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                416,
+                160
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                405,
+                102
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                365,
+                145
+              ],
+              "r": 5,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                130,
+                220
+              ],
+              "text": "precise, biased",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                220
+              ],
+              "text": "spread around target",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Percent error",
+      "title": "Expected 5.00 g, observed 4.80 g",
+      "question": "Find percent error magnitude.",
+      "steps": [
+        {
+          "explanation": "Absolute difference divided accepted.",
+          "equation": "%error=|4.80−5.00| / 5.00×100=4.0%"
+        }
+      ],
+      "answer": "4.0%.",
+      "check": "Sign can be reported separately."
+    },
+    {
+      "type": "Systematic drift",
+      "title": "Temperature sensor +2°C",
+      "question": "What type error and effect?",
+      "steps": [
+        {
+          "explanation": "Consistent +2°C offset biases temperatures systematically; a temperature difference may cancel constant offset."
+        }
+      ],
+      "answer": "Systematic error; calibrate.",
+      "check": "If drift changes, differences not necessarily cancel."
+    },
+    {
+      "type": "Conclusion limits",
+      "title": "Data support range",
+      "question": "Rate increases 0.1–0.5 M. Can conclude direct relationship up to 5 M?",
+      "steps": [
+        {
+          "explanation": "No; outside measured range different mechanism or saturation possible."
+        }
+      ],
+      "answer": "Support limited to tested range.",
+      "check": "Extrapolation uncertain."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Uncertainty and accuracy",
+      "question": "Accepted concentration 0.500 M; measurements 0.460,0.461,0.459 M.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate mean and percentage error.",
+          "marks": 4
+        },
+        {
+          "prompt": "Interpret repeatability and accuracy.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Mean.",
+          "equation": "c=(0.460+0.461+0.459) / 3=0.460"
+        },
+        {
+          "explanation": "Error.",
+          "equation": "%error=|0.460−0.500| / 0.500×100=8.0%"
+        },
+        {
+          "explanation": "(b) Readings close (range .002) precise, but below reference systematic bias suspected."
+        }
+      ],
+      "answer": "(a) 0.460 M; 8.0%. (b) Precise, inaccurate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each method; 1 each result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 precision; 1 accuracy."
+        }
+      ],
+      "check": "Check calibration and method."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate data claim",
+      "question": "Rate repeats at 20°C: 1.0,1.1,1.0; at 30°C: 1.4,1.5,1.4 mL/s.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find mean each.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write evidence-based conclusion and limitation.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Means.",
+          "equation": "r_20=3.1 / 3=1.033; r_30=4.3 / 3=1.433"
+        },
+        {
+          "explanation": "(b) Measured average rate rises ~0.40 mL/s from20→30°C; repeats support difference. Only two temperatures tested, no general rate law."
+        }
+      ],
+      "answer": "(a) 1.03 and1.43 mL/s. (b) Higher measured rate at 30°C; limited range.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 numeric evidence; 1 conclusion; 1 limitation."
+        }
+      ],
+      "check": "Control other variables to infer cause."
+    }
+  ]
+}

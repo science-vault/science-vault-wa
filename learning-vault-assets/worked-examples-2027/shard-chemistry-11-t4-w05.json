@@ -1,0 +1,562 @@
+{
+  "Chemistry ATAR|11|chem-y11-t4-w05-l1": [
+    {
+      "type": "Peak response",
+      "title": "Calibration A=125c+5",
+      "question": "Unknown area 380, find c.",
+      "steps": [
+        {
+          "explanation": "Subtract baseline and divide.",
+          "equation": "c=(380−5) / 125=3.00 mg L⁻¹"
+        }
+      ],
+      "answer": "3.00 mg/L.",
+      "check": "In-range calibration assumed."
+    },
+    {
+      "type": "Compare unequal response",
+      "title": "Two peaks equal area 500",
+      "question": "Factors 100 and 250 area/(mg/L). Find concentrations.",
+      "steps": [
+        {
+          "explanation": "Divide by respective factors.",
+          "equation": "c_A=500 / 100=5.00; c_B=500 / 250=2.00"
+        }
+      ],
+      "answer": "5.00 and 2.00 mg/L.",
+      "check": "Equal area not equal concentration."
+    },
+    {
+      "type": "Choose instrumental method",
+      "title": "Volatile versus dye",
+      "question": "Which for volatile constituents vs thermally unstable soluble dye?",
+      "steps": [
+        {
+          "explanation": "GC requires vapour-phase analytes; HPLC uses liquid mobile phase."
+        }
+      ],
+      "answer": "GC volatile; HPLC dye.",
+      "check": "Detector compatibility also matters."
+    },
+    {
+      "type": "Retention identity",
+      "title": "Match standard 2.8 min",
+      "question": "Can matching retention time prove identity?",
+      "steps": [
+        {
+          "explanation": "Co-elution can occur; same method supports but not prove. Confirm other separation or spectral method."
+        }
+      ],
+      "answer": "Tentative identity.",
+      "check": "Same conditions required."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Peak area plus dilution",
+      "question": "Calibrated A=200c, sample area 600. Original sample diluted from 10.0 to 50.0 mL.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Calculate diluted concentration.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find original concentration.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide by sensitivity.",
+          "equation": "c=600 / 200=3.00"
+        },
+        {
+          "explanation": "(b) Dilution factor.",
+          "equation": "c_1=3.00×50.0 / 10.0=15.0"
+        }
+      ],
+      "answer": "(a) 3.00 mg/L. (b) 15.0 mg/L.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 calculation; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 factor; 1 answer."
+        }
+      ],
+      "check": "Response assumed linear."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Assess quantification",
+      "question": "Two peaks elute 4.5 min and 6.0 min; both area 900. Reference identifies 4.5 min; response factors 300 and 150.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find concentrations.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain identity and quantity caveat.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Peak 1.",
+          "equation": "c_1=900 / 300=3.0"
+        },
+        {
+          "explanation": "Peak 2.",
+          "equation": "c_2=900 / 150=6.0"
+        },
+        {
+          "explanation": "(b) Retention match for peak1 tentative; factors specific to substances and no co-elution assumed."
+        }
+      ],
+      "answer": "(a) 3.0 and6.0 mg/L. (b) Need confirmed identity and appropriate calibration.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each method; 1 each value."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 identity;1 quantity limitation."
+        }
+      ],
+      "check": "Detector response not universal."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w05-l2": [
+    {
+      "type": "Boyle calculation",
+      "title": "Volume changes",
+      "question": "1.20 L at 110 kPa expands to 1.50 L constant T.",
+      "steps": [
+        {
+          "explanation": "Boyle law.",
+          "equation": "P_2=110×1.20 / 1.50=88.0"
+        }
+      ],
+      "answer": "88.0 kPa.",
+      "check": "P decreases."
+    },
+    {
+      "type": "Pressure temperature",
+      "title": "At fixed V",
+      "question": "110 kPa at 300K heated to 330K.",
+      "steps": [
+        {
+          "explanation": "P proportional T.",
+          "equation": "P_2=110×330 / 300=121"
+        }
+      ],
+      "answer": "121 kPa.",
+      "check": "Absolute temperatures."
+    },
+    {
+      "type": "Ideal gas amount",
+      "title": "95 kPa, 1.50L, 295K",
+      "question": "Find n, R=8.314.",
+      "steps": [
+        {
+          "explanation": "Use PV/nRT.",
+          "equation": "n=95×1.50 / (8.314×295)=0.05810"
+        }
+      ],
+      "answer": "0.0581 mol (nominal).",
+      "check": "kPa and L compatible."
+    },
+    {
+      "type": "Collision model",
+      "title": "Gas expands isothermally",
+      "question": "Explain pressure drop.",
+      "steps": [
+        {
+          "explanation": "Same average kinetic energy; larger volume gives fewer wall collisions per area per time."
+        }
+      ],
+      "answer": "Pressure falls.",
+      "check": "Fixed amount assumed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Combined gas law",
+      "question": "P1=100 kPa,V1=2.0 L,T1=300 K; V2=1.0 L,T2=360 K.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find pressure.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain contributions.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Combined law.",
+          "equation": "P_2=100×2.0×360 / (300×1.0)=240"
+        },
+        {
+          "explanation": "(b) Smaller volume increases collision frequency; hotter molecules transfer more momentum."
+        }
+      ],
+      "answer": "(a) 240 kPa. (b) Both raise pressure.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 method;1 substitution;1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each mechanism."
+        }
+      ],
+      "check": "No leak."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Gas collection",
+      "question": "Wet gas pressure 100.0 kPa, water vapour 3.0 kPa; V=0.400 L, T=298 K.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Determine dry gas pressure.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate dry gas amount.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract.",
+          "equation": "P_dry=100.0−3.0=97.0"
+        },
+        {
+          "explanation": "(b) R=8.314.",
+          "equation": "n=97.0×0.400 / (8.314×298)=0.01566"
+        }
+      ],
+      "answer": "(a) 97.0 kPa. (b) 0.0157 mol.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each method/result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 equation;1 substitution;1 result."
+        }
+      ],
+      "check": "Use dry gas partial pressure."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w05-l3": [
+    {
+      "type": "Hydration orientation",
+      "title": "Ca²⁺ and NO₃⁻",
+      "question": "Describe orientation of water around ions.",
+      "steps": [
+        {
+          "explanation": "Oδ⁻ faces positive calcium; Hδ⁺ faces nitrate's negative oxygen regions."
+        }
+      ],
+      "answer": "Ion–dipole attractions.",
+      "check": "Polyatomic nitrate remains intact."
+    },
+    {
+      "type": "Dissociation",
+      "title": "Potassium carbonate",
+      "question": "Write equation and find K⁺ moles when 0.200 mol dissolves.",
+      "steps": [
+        {
+          "explanation": "Dissociation.",
+          "equation": "K_2CO_3(s)→2K⁺(aq)+CO_3²⁻(aq)"
+        },
+        {
+          "explanation": "Ratio.",
+          "equation": "n_K=2×0.200=0.400"
+        }
+      ],
+      "answer": "0.400 mol K⁺.",
+      "check": "Carbonate 0.200 mol."
+    },
+    {
+      "type": "Molecular dissolving",
+      "title": "Alcohol-water structure",
+      "question": "Explain ethanol miscibility.",
+      "steps": [
+        {
+          "explanation": "Polar OH group hydrogen bonds favourably with water; ethanol's short chain allows overall favourable mixing."
+        }
+      ],
+      "answer": "H bonding and other attractions.",
+      "check": "Longer chains may reduce solubility."
+    },
+    {
+      "type": "Solubility calculation",
+      "title": "Cooling solution",
+      "question": "70 g dissolved in 200 g water, solubility falls to 20 g per100g. How much precipitates?",
+      "steps": [
+        {
+          "explanation": "At lower T capacity.",
+          "equation": "m_diss=20×200 / 100=40 g"
+        },
+        {
+          "explanation": "Difference.",
+          "equation": "m_solid=70−40=30 g"
+        }
+      ],
+      "answer": "30 g.",
+      "check": "Water mass constant."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Water and salts",
+      "question": "K₂SO₄ and glucose dissolve in water.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write ionic equation for salt and explain glucose.",
+          "marks": 3
+        },
+        {
+          "prompt": "Compare conductivity.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Salt.",
+          "equation": "K_2SO_4(s)→2K⁺(aq)+SO_4²⁻(aq)"
+        },
+        {
+          "explanation": "Glucose remains neutral molecules hydrated via hydrogen bonding."
+        },
+        {
+          "explanation": "(b) Salt provides mobile ions; glucose negligible ionic carriers."
+        }
+      ],
+      "answer": "(a) Salt dissociation; molecular dissolution for glucose. (b) Salt much more conductive at comparable concentration.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 salt products;1 balance;1 glucose explanation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ions;1 contrast."
+        }
+      ],
+      "check": "Water itself weakly conducts."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ice and solubility",
+      "question": "Explain two properties of water.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Why ice floats.",
+          "marks": 2
+        },
+        {
+          "prompt": "Why water does not dissolve all ionic substances completely.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Open hydrogen-bonded lattice produces lower density than liquid."
+        },
+        {
+          "explanation": "(b) Hydration favourable but lattice disruption and solvent rearrangement/entropy also contribute, so insoluble salts remain sparingly soluble."
+        }
+      ],
+      "answer": "(a) Less dense. (b) Balance of competing factors.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 lattice;1 density."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 hydration;1 lattice;1 qualification."
+        }
+      ],
+      "check": "Avoid absolute rules."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w05-l4": [
+    {
+      "type": "Dilute from stock",
+      "title": "0.250 M to 0.0500 M, final250 mL",
+      "question": "Calculate stock volume.",
+      "steps": [
+        {
+          "explanation": "Concentration×volume conserved.",
+          "equation": "V_1=0.0500×250 / 0.250=50.0 mL"
+        }
+      ],
+      "answer": "50.0 mL.",
+      "check": "Make to final volume."
+    },
+    {
+      "type": "Prepare from mass",
+      "title": "NaCl 0.100 M in 500.0 mL",
+      "question": "Find mass, M=58.44.",
+      "steps": [
+        {
+          "explanation": "Amount.",
+          "equation": "n=0.100×0.5000=0.0500"
+        },
+        {
+          "explanation": "Mass.",
+          "equation": "m=0.0500×58.44=2.922"
+        }
+      ],
+      "answer": "2.92 g.",
+      "check": "Solution volume, not solvent volume."
+    },
+    {
+      "type": "Convert concentration",
+      "title": "0.150 M glucose",
+      "question": "M=180.16. Calculate mass concentration.",
+      "steps": [
+        {
+          "explanation": "Multiply.",
+          "equation": "γ=0.150×180.16=27.024"
+        }
+      ],
+      "answer": "27.0 g/L.",
+      "check": "Does not require density."
+    },
+    {
+      "type": "PPM conversion",
+      "title": "2.00 mg solute in 0.250 kg",
+      "question": "Find ppm.",
+      "steps": [
+        {
+          "explanation": "Mass basis.",
+          "equation": "ppm=2.00 / 0.250=8.00"
+        }
+      ],
+      "answer": "8.00 ppm.",
+      "check": "mg/kg."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two-stage solution",
+      "question": "5.844 g NaCl M58.44 made to 250.0 mL; then 10.00 mL diluted to 100.0 mL.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find stock concentration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find diluted concentration.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Amount.",
+          "equation": "n=5.844 / 58.44=0.1000"
+        },
+        {
+          "explanation": "c.",
+          "equation": "c=0.1000 / 0.2500=0.4000"
+        },
+        {
+          "explanation": "(b) Conserve moles.",
+          "equation": "c_2=0.4000×10.00 / 100.0=0.04000"
+        }
+      ],
+      "answer": "(a) 0.4000 M. (b) 0.04000 M.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each amount,volume,result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 equation;1 result."
+        }
+      ],
+      "check": "Stock tenfold more concentrated."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Dilution and ions",
+      "question": "20.0 mL 0.300 M CaCl₂ made to 100.0 mL.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find final salt concentration.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate [Cl⁻] and [Ca²⁺].",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why moles chloride conserved.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use dilution.",
+          "equation": "c=0.300×20.0 / 100.0=0.0600"
+        },
+        {
+          "explanation": "(b) Two chloride and one calcium ion per formula unit."
+        },
+        {
+          "explanation": "(c) Dilution adds solvent without removing or reacting solute."
+        }
+      ],
+      "answer": "(a) 0.0600 M. (b) 0.120 M chloride and 0.0600 M calcium. (c) No solute removed.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 setup;1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 reason."
+        }
+      ],
+      "check": "Complete dissociation assumed."
+    }
+  ]
+}

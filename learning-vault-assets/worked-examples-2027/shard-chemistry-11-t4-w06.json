@@ -1,0 +1,1915 @@
+{
+  "Chemistry ATAR|11|chem-y11-t4-w06-l1": [
+    {
+      "type": "Predict and explain precipitation",
+      "title": "Mixing silver nitrate and potassium bromide",
+      "question": "Equal volumes of dilute aqueous AgNO₃ and KBr are mixed. Predict the observation, name the precipitate and write the net ionic equation.",
+      "steps": [
+        {
+          "explanation": "All nitrates and potassium salts are soluble, so these ions remain in solution. Silver bromide is insoluble and forms a cream precipitate."
+        },
+        {
+          "explanation": "Cancel K⁺ and NO₃⁻, which are spectator ions.",
+          "equation": "\\mathrm{Ag^+(aq)+Br^-(aq)\\rightarrow AgBr(s)}"
+        }
+      ],
+      "answer": "Cream silver bromide precipitate.",
+      "check": "Check both atoms and total charge are conserved.",
+      "solutionDiagrams": [
+        {
+          "title": "Precipitation",
+          "alt": "Dissolved silver and bromide ions combine to form solid silver bromide",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                38,
+                35
+              ],
+              "size": [
+                145,
+                150
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                110,
+                22
+              ],
+              "text": "AgNO₃(aq)",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                80,
+                85
+              ],
+              "r": 16,
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                80,
+                85
+              ],
+              "text": "Ag⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 12
+            },
+            {
+              "t": "circle",
+              "at": [
+                142,
+                138
+              ],
+              "r": 20,
+              "c": "dimension"
+            },
+            {
+              "t": "text",
+              "at": [
+                142,
+                138
+              ],
+              "text": "NO₃⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 10
+            },
+            {
+              "t": "rect",
+              "at": [
+                335,
+                35
+              ],
+              "size": [
+                145,
+                150
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "text",
+              "at": [
+                405,
+                22
+              ],
+              "text": "KBr(aq)",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                375,
+                75
+              ],
+              "r": 16,
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                375,
+                75
+              ],
+              "text": "K⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 12
+            },
+            {
+              "t": "circle",
+              "at": [
+                445,
+                130
+              ],
+              "r": 16,
+              "c": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                445,
+                130
+              ],
+              "text": "Br⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 12
+            },
+            {
+              "t": "arrow",
+              "a": [
+                185,
+                110
+              ],
+              "b": [
+                245,
+                178
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                335,
+                110
+              ],
+              "b": [
+                275,
+                178
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                218,
+                180
+              ],
+              "size": [
+                84,
+                52
+              ],
+              "c": "ink",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                205
+              ],
+              "text": "AgBr(s)",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                249
+              ],
+              "text": "cream solid",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Quantitative precipitation",
+      "title": "Finding dry barium sulfate mass",
+      "question": "Mix 25.0 mL of 0.200 mol L⁻¹ BaCl₂ with excess Na₂SO₄. Calculate the theoretical dry BaSO₄ mass (M = 233.39 g mol⁻¹).",
+      "steps": [
+        {
+          "explanation": "Identify the 1:1 reacting ratio.",
+          "equation": "\\mathrm{Ba^{2+}(aq)+SO_4^{2-}(aq)\\rightarrow BaSO_4(s)}"
+        },
+        {
+          "explanation": "Convert millilitres to litres and find barium ions.",
+          "equation": "n=0.200\\times 0.0250=0.00500\\ mol"
+        },
+        {
+          "explanation": "Apply the 1:1 ratio and calculate product mass.",
+          "equation": "m=0.00500\\times233.39=1.17\\ g"
+        }
+      ],
+      "answer": "1.17 g BaSO₄.",
+      "check": "The sulfate is in excess; the amount of barium controls yield."
+    },
+    {
+      "type": "Reverse stoichiometry",
+      "title": "Minimum reagent volume",
+      "question": "Determine the minimum volume of 0.150 mol L⁻¹ Na₂CO₃ needed to remove 0.0120 mol of Ca²⁺ as calcium carbonate.",
+      "steps": [
+        {
+          "explanation": "Write the ionic equation; carbonate to calcium is 1:1.",
+          "equation": "\\mathrm{Ca^{2+}(aq)+CO_3^{2-}(aq)\\rightarrow CaCO_3(s)}"
+        },
+        {
+          "explanation": "One mole of sodium carbonate supplies one mole of carbonate ions.",
+          "equation": "n(\\mathrm{Na_2CO_3})=0.0120\\ mol"
+        },
+        {
+          "explanation": "Rearrange concentration to find volume.",
+          "equation": "V=\\frac{0.0120}{0.150}=0.0800\\ L"
+        }
+      ],
+      "answer": "80.0 mL.",
+      "check": "This is the theoretical minimum, ignoring small equilibrium solubility."
+    },
+    {
+      "type": "Evaluate a treatment method",
+      "title": "Removing dissolved calcium",
+      "question": "A student proposes adding sodium carbonate to hard water and then filtering. Explain why filtering alone cannot achieve the same outcome.",
+      "steps": [
+        {
+          "explanation": "Dissolved calcium ions are too small to be retained by ordinary filter paper."
+        },
+        {
+          "explanation": "Carbonate reacts with calcium ions to form sparingly soluble calcium carbonate."
+        },
+        {
+          "explanation": "Filtration removes the resulting solid particles; soluble sodium ions pass through."
+        }
+      ],
+      "answer": "Precipitate first, then filter; not all dissolved salts are removed.",
+      "check": "Do not confuse removal of suspended solids with removal of dissolved species."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Gravimetric sulfate measurement",
+      "question": "A 100.0 mL water sample contains sulfate ions. Excess barium chloride is added, and 0.4668 g of washed, dry BaSO₄ is recovered. M(BaSO₄) = 233.39 g mol⁻¹.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Write the net ionic equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine sulfate concentration in the original sample.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain the effect of weighing the precipitate while damp.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Barium and sulfate form an insoluble 1:1 product.",
+          "equation": "\\mathrm{Ba^{2+}(aq)+SO_4^{2-}(aq)\\rightarrow BaSO_4(s)}"
+        },
+        {
+          "explanation": "(b) Calculate product amount.",
+          "equation": "n=\\frac{0.4668}{233.39}=0.002000\\ mol"
+        },
+        {
+          "explanation": "The mole ratio is 1:1.",
+          "equation": "n(\\mathrm{SO_4^{2-}})=0.002000\\ mol"
+        },
+        {
+          "explanation": "Divide by original volume.",
+          "equation": "c=\\frac{0.002000}{0.1000}=0.02000\\ mol\\ L^{-1}"
+        },
+        {
+          "explanation": "(c) Retained wash water adds mass but does not represent additional BaSO₄. The calculated sulfate amount and concentration are therefore too high."
+        }
+      ],
+      "answer": "(a) Balanced equation with states. (b) 0.02000 mol L⁻¹. (c) Overestimate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 correct species; 1 balance and states."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 mass divided by molar mass; 1 ratio; 1 litre conversion; 1 correct concentration and units."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 source of extra mass; 1 direction of error."
+        }
+      ],
+      "check": "Only washed, dry pure precipitate should be weighed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Recovering phosphate from wastewater",
+      "question": "A treatment trial mixes 200.0 mL of 0.150 mol L⁻¹ CaCl₂ with 100.0 mL of 0.100 mol L⁻¹ Na₃PO₄. Assume complete precipitation of Ca₃(PO₄)₂; M = 310.18 g mol⁻¹.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Write a balanced ionic equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Identify the limiting ion and calculate precipitate mass.",
+          "marks": 5
+        },
+        {
+          "prompt": "Find the remaining calcium ion amount.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Balance atoms and charge.",
+          "equation": "\\mathrm{3Ca^{2+}(aq)+2PO_4^{3-}(aq)\\rightarrow Ca_3(PO_4)_2(s)}"
+        },
+        {
+          "explanation": "(b) Calculate initial amounts.",
+          "equation": "n(\\mathrm{Ca^{2+}})=0.2000\\times0.150=0.0300\\ mol"
+        },
+        {
+          "explanation": "Calculate phosphate amount.",
+          "equation": "n(\\mathrm{PO_4^{3-}})=0.1000\\times0.100=0.0100\\ mol"
+        },
+        {
+          "explanation": "Compare amount divided by coefficient.",
+          "equation": "\\frac{0.0300}{3}=0.0100>\\frac{0.0100}{2}=0.00500"
+        },
+        {
+          "explanation": "Phosphate limits the reaction.",
+          "equation": "m=0.00500\\times310.18=1.55\\ g"
+        },
+        {
+          "explanation": "(c) Deduct calcium consumed.",
+          "equation": "n=0.0300-3(0.00500)=0.0150\\ mol"
+        }
+      ],
+      "answer": "(a) Equation as shown. (b) Phosphate; 1.55 g. (c) 0.0150 mol.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 species; 1 coefficients and states."
+        },
+        {
+          "part": "b",
+          "marks": 5,
+          "criteria": "1 each ion amount; 1 ratio comparison; 1 limiting ion/product amount; 1 mass."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 consumed amount; 1 difference."
+        }
+      ],
+      "check": "The remaining calcium is soluble, not part of the recovered solid."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w06-l2": [
+    {
+      "type": "Compare rates",
+      "title": "Time to a fixed endpoint",
+      "question": "Identical 0.500 g calcium carbonate samples react with excess acid. A powdered sample reaches a fixed gas volume in 15.0 s; chips reach it in 60.0 s. Compare their inverse-time rate proxies.",
+      "steps": [
+        {
+          "explanation": "The endpoint is identical, so reciprocal time compares average progress to that endpoint.",
+          "equation": "r_{powder}=\\frac{1}{15.0}=0.0667\\ s^{-1}"
+        },
+        {
+          "explanation": "Calculate the chips proxy.",
+          "equation": "r_{chips}=\\frac{1}{60.0}=0.0167\\ s^{-1}"
+        },
+        {
+          "explanation": "Compare without premature rounding.",
+          "equation": "\\frac{r_{powder}}{r_{chips}}=\\frac{60.0}{15.0}=4.00"
+        }
+      ],
+      "answer": "Powder is four times as fast by this proxy.",
+      "check": "Reciprocal time is not a molar rate unless the fixed quantity is specified."
+    },
+    {
+      "type": "Interpret a plateau",
+      "title": "Rate versus yield",
+      "question": "Two trials with identical reactant amounts give 48 mL of gas at completion. Trial A reaches 48 mL in 50 s and trial B in 100 s. Which trial is faster and which gives more product?",
+      "steps": [
+        {
+          "explanation": "Trial A reaches the same endpoint sooner; its average rate to completion is greater."
+        },
+        {
+          "explanation": "Both plateau at 48 mL, so the final gas amounts are equal at the same temperature and pressure."
+        }
+      ],
+      "answer": "A is faster; neither gives more gas.",
+      "check": "A steeper graph is not necessarily a higher final plateau.",
+      "solutionDiagrams": [
+        {
+          "title": "Gas volume against time",
+          "alt": "A reaches 48 mL at 50 seconds; B reaches 48 mL at 100 seconds",
+          "w": 520,
+          "h": 260,
+          "note": "Straight segments illustrate the stated endpoints, not a fitted kinetic law.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                490,
+                205
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                60,
+                30
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                275,
+                248
+              ],
+              "text": "Time (s)",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                100,
+                18
+              ],
+              "text": "Gas (mL)",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                61
+              ],
+              "b": [
+                470,
+                61
+              ],
+              "c": "muted",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                38,
+                61
+              ],
+              "text": "48",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                245,
+                222
+              ],
+              "text": "50",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                430,
+                222
+              ],
+              "text": "100",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                245,
+                61
+              ],
+              "c": "field",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                245,
+                61
+              ],
+              "b": [
+                480,
+                61
+              ],
+              "c": "field",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                430,
+                61
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                430,
+                61
+              ],
+              "b": [
+                480,
+                61
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                157,
+                108
+              ],
+              "text": "A",
+              "c": "field",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                310,
+                138
+              ],
+              "text": "B",
+              "c": "force",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Calculate average rate",
+      "title": "Collecting hydrogen",
+      "question": "A reaction produces 24.0 mL H₂ during its first 20.0 s and another 12.0 mL in the next 20.0 s. Determine the mean rate for each interval.",
+      "steps": [
+        {
+          "explanation": "Divide the volume change by the elapsed time for the initial interval.",
+          "equation": "r_1=\\frac{24.0}{20.0}=1.20\\ mL\\ s^{-1}"
+        },
+        {
+          "explanation": "Calculate the second interval independently.",
+          "equation": "r_2=\\frac{12.0}{20.0}=0.600\\ mL\\ s^{-1}"
+        },
+        {
+          "explanation": "The second interval is slower; reactant depletion may reduce collision frequency."
+        }
+      ],
+      "answer": "1.20 and 0.600 mL s⁻¹.",
+      "check": "Use changes in volume, not total accumulated volume for the second interval."
+    },
+    {
+      "type": "Evaluate evidence",
+      "title": "Fair endpoint comparisons",
+      "question": "Experiment A times formation of 10 mL gas; experiment B times formation of 25 mL. A takes 20 s, B takes 25 s. Explain why reciprocals of the two times are not a fair comparison.",
+      "steps": [
+        {
+          "explanation": "The endpoint quantities differ, so a greater 1/t need not mean more gas produced per second."
+        },
+        {
+          "explanation": "Calculate the actual average volume rates over these intervals.",
+          "equation": "r_A=10/20=0.50\\ mL\\ s^{-1};\\quad r_B=25/25=1.0\\ mL\\ s^{-1}"
+        },
+        {
+          "explanation": "For a defensible reciprocal-time comparison, use the same endpoint and control the other conditions."
+        }
+      ],
+      "answer": "B has the larger measured average volume rate; 1/t alone would misleadingly favour A.",
+      "check": "Different sampling intervals may also conceal changes in instantaneous rate."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Temperature trial data",
+      "question": "Equal amounts of reactants are mixed at 20 °C and 40 °C under otherwise identical conditions. Gas volumes measured after 10 s are 12 mL and 25 mL; both eventually reach 60 mL.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate average gas production rates over the first 10 s.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the effect of higher temperature using collision theory.",
+          "marks": 3
+        },
+        {
+          "prompt": "Compare the final quantities and justify your conclusion.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide each volume change by time.",
+          "equation": "r_{20}=12/10=1.2\\ mL\\ s^{-1}"
+        },
+        {
+          "explanation": "Repeat for the warm trial.",
+          "equation": "r_{40}=25/10=2.5\\ mL\\ s^{-1}"
+        },
+        {
+          "explanation": "(b) Particles have higher average kinetic energy. They collide more frequently, and a greater fraction of collisions have energy equal to or greater than the activation energy."
+        },
+        {
+          "explanation": "(c) Both reach 60 mL. Identical gas amounts are obtained if compared at the same temperature and pressure; warmer reaction conditions change how quickly the limiting reactant is consumed."
+        }
+      ],
+      "answer": "(a) 1.2 and 2.5 mL s⁻¹. (b) More successful collisions per second. (c) Same final gas amount under common measurement conditions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each correct rate."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 kinetic energy; 1 frequency; 1 fraction meeting activation energy."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 equal plateau; 1 limiting-reactant reasoning."
+        }
+      ],
+      "check": "Ensure gas volumes are corrected to common temperature and pressure."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Rate versus additional reactant",
+      "question": "Two trials use 0.0500 mol of acid with excess solid and an identical reaction stoichiometry requiring two acid molecules per gas molecule. Trial Y uses a catalyst; Trial X does not. X makes 0.0100 mol of gas in 30 s and Y makes 0.0180 mol in 30 s.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find the first 30 s average rates.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict the theoretical final gas amount in each trial.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why the catalyst changes the time but not the theoretical yield.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide the amount change by the interval.",
+          "equation": "r_X=0.0100/30=3.33\\times10^{-4}\\ mol\\ s^{-1}"
+        },
+        {
+          "explanation": "Repeat for Y.",
+          "equation": "r_Y=0.0180/30=6.00\\times10^{-4}\\ mol\\ s^{-1}"
+        },
+        {
+          "explanation": "(b) Use the given 2:1 acid-to-gas ratio.",
+          "equation": "n(\\mathrm{gas})=0.0500/2=0.0250\\ mol"
+        },
+        {
+          "explanation": "(c) A catalyst provides an alternative pathway with a lower activation energy. It does not change the stoichiometric amount available from the limiting acid."
+        }
+      ],
+      "answer": "(a) 3.33 × 10⁻⁴ and 6.00 × 10⁻⁴ mol s⁻¹. (b) 0.0250 mol in both. (c) Faster, same theoretical yield.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each rate."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ratio; 1 amount and equality."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 lower activation energy; 1 unchanged limiting amount."
+        }
+      ],
+      "check": "The comparison assumes complete reaction and no competing reactions."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w06-l3": [
+    {
+      "type": "Explain concentration",
+      "title": "More particles in the same volume",
+      "question": "Explain why increasing HCl concentration while keeping temperature and exposed magnesium area constant increases the initial rate.",
+      "steps": [
+        {
+          "explanation": "Higher acid concentration means more reacting particles per unit volume."
+        },
+        {
+          "explanation": "More acid particles encounter the magnesium surface per second, increasing the rate of successful collisions."
+        },
+        {
+          "explanation": "At the same temperature, the energy distribution is not raised merely by increasing concentration."
+        }
+      ],
+      "answer": "Greater initial collision frequency and reaction rate.",
+      "check": "Do not say concentration lowers activation energy."
+    },
+    {
+      "type": "Calculate exposed surface area",
+      "title": "Breaking up a cube",
+      "question": "A 2.00 cm cube of a solid is cut into eight identical 1.00 cm cubes. Find total surface area before and after, assuming every face is exposed.",
+      "steps": [
+        {
+          "explanation": "Each cube has six square faces.",
+          "equation": "A_{original}=6(2.00)^2=24.0\\ cm^2"
+        },
+        {
+          "explanation": "Calculate the area of all eight cubes.",
+          "equation": "A_{cut}=8\\times6(1.00)^2=48.0\\ cm^2"
+        },
+        {
+          "explanation": "More exposed surface allows more collisions between solution particles and the solid per second."
+        }
+      ],
+      "answer": "Area doubles; mass and volume are unchanged.",
+      "check": "The prediction requires all small cubes to be separated.",
+      "solutionDiagrams": [
+        {
+          "title": "Exposed surface area",
+          "alt": "One 2 centimetre cube is split into eight 1 centimetre cubes, doubling exposed surface area",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                55,
+                70
+              ],
+              "size": [
+                100,
+                100
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "line",
+              "a": [
+                55,
+                70
+              ],
+              "b": [
+                80,
+                45
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                155,
+                70
+              ],
+              "b": [
+                180,
+                45
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                155,
+                170
+              ],
+              "b": [
+                180,
+                145
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                80,
+                45
+              ],
+              "b": [
+                180,
+                45
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                180,
+                45
+              ],
+              "b": [
+                180,
+                145
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                196
+              ],
+              "text": "2 cm cube",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                195,
+                108
+              ],
+              "b": [
+                255,
+                108
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                280,
+                50
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                330,
+                50
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                380,
+                50
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                430,
+                50
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                280,
+                116
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                330,
+                116
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                380,
+                116
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                430,
+                116
+              ],
+              "size": [
+                34,
+                34
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                370,
+                196
+              ],
+              "text": "8 separate cubes",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                112,
+                228
+              ],
+              "text": "24 cm²",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                370,
+                228
+              ],
+              "text": "48 cm²",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Explain temperature",
+      "title": "Energy distribution and successful collisions",
+      "question": "A solution is warmed from 15 °C to 35 °C. Describe two reasons why reaction rate usually increases.",
+      "steps": [
+        {
+          "explanation": "Higher temperature corresponds to higher average kinetic energy and faster particles."
+        },
+        {
+          "explanation": "Collisions occur more frequently; more importantly, the fraction of collisions with sufficient energy to overcome the activation energy increases."
+        },
+        {
+          "explanation": "Successful collisions still require appropriate orientation when relevant."
+        }
+      ],
+      "answer": "More effective collisions per second.",
+      "check": "Activation energy is unchanged unless the pathway changes."
+    },
+    {
+      "type": "Apply collision requirements",
+      "title": "Why not all collisions react?",
+      "question": "Two molecules collide with energies below the activation energy. In a second encounter their energy is adequate but orientation prevents the necessary bonds from interacting. Predict each outcome.",
+      "steps": [
+        {
+          "explanation": "Insufficient collision energy cannot overcome the reaction energy barrier."
+        },
+        {
+          "explanation": "Even if enough energy is available, unsuitable orientation may prevent the required bond changes."
+        }
+      ],
+      "answer": "Neither collision is necessarily successful; both sufficient energy and suitable orientation are needed.",
+      "check": "Do not treat every collision as a chemical reaction."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Surface area investigation",
+      "question": "A student reacts equal 1.00 g samples of limestone with 50.0 mL excess hydrochloric acid. Powder yields 40 mL CO₂ in 20 s; coarse chips yield 16 mL in 20 s at the same temperature and pressure.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Calculate and compare mean gas rates.",
+          "marks": 3
+        },
+        {
+          "prompt": "Use collision theory to explain the result.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict the relative final gas amounts.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) For powder, divide gas volume by elapsed time.",
+          "equation": "r_p=40/20=2.0\\ mL\\ s^{-1}"
+        },
+        {
+          "explanation": "For chips, apply the same interval.",
+          "equation": "r_c=16/20=0.80\\ mL\\ s^{-1}"
+        },
+        {
+          "explanation": "Compare the values.",
+          "equation": "r_p/r_c=2.5"
+        },
+        {
+          "explanation": "(b) Powder has a larger exposed surface area for the same mass. More acid particles can collide with limestone per unit time. This increases the frequency of successful surface collisions."
+        },
+        {
+          "explanation": "(c) The identical mass of pure limestone is limiting in excess acid. Both should give equal final amounts if reacted completely."
+        }
+      ],
+      "answer": "(a) 2.0 versus 0.80 mL s⁻¹; powder 2.5 times as fast. (b) More exposed area increases successful collision frequency. (c) Equal theoretical CO₂ amounts.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each rate; 1 ratio."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 greater surface area; 1 more collisions; 1 successful collisions per time."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 limiting reactant; 1 equal yield."
+        }
+      ],
+      "check": "Hold purity, acid concentration and temperature constant."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Identifying anomalous data",
+      "question": "The time to produce a fixed amount of gas is recorded at three acid concentrations: 0.50 mol L⁻¹ (60 s), 1.00 mol L⁻¹ (32 s) and 1.50 mol L⁻¹ (43 s). Temperature and solid mass are intended to be constant.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Calculate the reciprocal-time rate proxies.",
+          "marks": 3
+        },
+        {
+          "prompt": "Identify the result inconsistent with a simple increasing concentration trend and explain the expected trend.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest two improvements to test the finding.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use the same endpoint in each trial.",
+          "equation": "1/60=0.0167\\ s^{-1}"
+        },
+        {
+          "explanation": "Calculate for the second concentration.",
+          "equation": "1/32=0.0313\\ s^{-1}"
+        },
+        {
+          "explanation": "Repeat for the third concentration.",
+          "equation": "1/43=0.0233\\ s^{-1}"
+        },
+        {
+          "explanation": "(b) The 1.50 mol L⁻¹ proxy is lower than the 1.00 mol L⁻¹ proxy. More particles per unit volume normally produce more collisions with the solid and thus more successful collisions per unit time."
+        },
+        {
+          "explanation": "(c) Repeat each concentration and compare replicates; standardise the solid particle size or use a temperature-controlled water bath."
+        }
+      ],
+      "answer": "(a) 0.0167, 0.0313 and 0.0233 s⁻¹. (b) Third result is inconsistent with the expected trend. (c) Repeat and control an additional relevant variable.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 identify; 1 more particles per unit volume; 1 collision frequency."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 repetition; 1 specific control."
+        }
+      ],
+      "check": "An anomalous value should be investigated rather than discarded automatically."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w06-l4": [
+    {
+      "type": "Calculate activation energy",
+      "title": "Interpreting an exothermic profile",
+      "question": "Reactants have an energy level of 40 kJ mol⁻¹, products are at 10 kJ mol⁻¹ and the transition-state maximum is 115 kJ mol⁻¹. Calculate forward activation energy and reaction enthalpy.",
+      "steps": [
+        {
+          "explanation": "Subtract the reactant energy from the peak.",
+          "equation": "E_a=115-40=75\\ kJ\\ mol^{-1}"
+        },
+        {
+          "explanation": "Subtract reactant energy from product energy.",
+          "equation": "\\Delta H=10-40=-30\\ kJ\\ mol^{-1}"
+        },
+        {
+          "explanation": "Negative enthalpy means an exothermic reaction."
+        }
+      ],
+      "answer": "Forward activation energy 75 kJ mol⁻¹; ΔH = −30 kJ mol⁻¹.",
+      "check": "Use reactants as the baseline for forward activation energy."
+    },
+    {
+      "type": "Compare pathways",
+      "title": "Catalyst effect on the energy diagram",
+      "question": "For the same 40 kJ mol⁻¹ reactants and 10 kJ mol⁻¹ products, a catalyst reduces the highest energy level from 115 to 75 kJ mol⁻¹. Calculate the new forward activation energy and compare ΔH.",
+      "steps": [
+        {
+          "explanation": "The catalysed pathway has a smaller energy barrier.",
+          "equation": "E_{a,cat}=75-40=35\\ kJ\\ mol^{-1}"
+        },
+        {
+          "explanation": "The original barrier is 75 kJ mol⁻¹, so the decrease is 40 kJ mol⁻¹.",
+          "equation": "75-35=40\\ kJ\\ mol^{-1}"
+        },
+        {
+          "explanation": "Endpoints are unchanged.",
+          "equation": "\\Delta H=10-40=-30\\ kJ\\ mol^{-1}"
+        }
+      ],
+      "answer": "35 kJ mol⁻¹; reduction 40 kJ mol⁻¹; ΔH unchanged at −30 kJ mol⁻¹.",
+      "check": "A catalyst does not change the reactant or product enthalpies.",
+      "solutionDiagrams": [
+        {
+          "title": "Catalysed and uncatalysed energy profiles",
+          "alt": "Reactants at 40, products at 10, uncatalysed maximum at 115, catalysed maximum at 75 kilojoules per mole",
+          "w": 520,
+          "h": 260,
+          "note": "Energy levels are labelled; curves are schematic.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                58,
+                215
+              ],
+              "b": [
+                485,
+                215
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                58,
+                215
+              ],
+              "b": [
+                58,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                145,
+                17
+              ],
+              "text": "Energy (kJ mol⁻¹)",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                282,
+                246
+              ],
+              "text": "Reaction progress",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                58,
+                160
+              ],
+              "b": [
+                480,
+                160
+              ],
+              "c": "muted",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                34,
+                160
+              ],
+              "text": "40",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                58,
+                202
+              ],
+              "b": [
+                480,
+                202
+              ],
+              "c": "muted",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                34,
+                202
+              ],
+              "text": "10",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                34,
+                55
+              ],
+              "text": "115",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                34,
+                111
+              ],
+              "text": "75",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "path",
+              "c": "force",
+              "points": [
+                [
+                  75,
+                  160
+                ],
+                [
+                  115,
+                  153
+                ],
+                [
+                  165,
+                  118
+                ],
+                [
+                  215,
+                  69
+                ],
+                [
+                  260,
+                  55
+                ],
+                [
+                  308,
+                  69
+                ],
+                [
+                  355,
+                  140
+                ],
+                [
+                  400,
+                  188
+                ],
+                [
+                  470,
+                  202
+                ]
+              ]
+            },
+            {
+              "t": "path",
+              "c": "field",
+              "points": [
+                [
+                  75,
+                  160
+                ],
+                [
+                  120,
+                  157
+                ],
+                [
+                  170,
+                  140
+                ],
+                [
+                  215,
+                  118
+                ],
+                [
+                  260,
+                  111
+                ],
+                [
+                  310,
+                  127
+                ],
+                [
+                  355,
+                  168
+                ],
+                [
+                  405,
+                  195
+                ],
+                [
+                  470,
+                  202
+                ]
+              ]
+            },
+            {
+              "t": "text",
+              "at": [
+                274,
+                38
+              ],
+              "text": "Uncatalysed",
+              "c": "force",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                97
+              ],
+              "text": "Catalysed",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                93,
+                145
+              ],
+              "text": "Reactants",
+              "c": "ink",
+              "align": "center",
+              "font": 12
+            },
+            {
+              "t": "text",
+              "at": [
+                434,
+                184
+              ],
+              "text": "Products",
+              "c": "ink",
+              "align": "center",
+              "font": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Reverse activation energy",
+      "title": "Endothermic reverse pathway",
+      "question": "The forward exothermic reaction has ΔH = −45 kJ mol⁻¹ and forward activation energy 60 kJ mol⁻¹. Calculate the uncatalysed reverse activation energy.",
+      "steps": [
+        {
+          "explanation": "Sketch the reactants above the products by 45 kJ mol⁻¹. The peak is 60 kJ mol⁻¹ above the reactants."
+        },
+        {
+          "explanation": "Measure the peak height from the product energy, the starting point of the reverse reaction.",
+          "equation": "E_{a,reverse}=60+45=105\\ kJ\\ mol^{-1}"
+        }
+      ],
+      "answer": "105 kJ mol⁻¹.",
+      "check": "The reverse enthalpy is +45 kJ mol⁻¹."
+    },
+    {
+      "type": "Apply a catalyst",
+      "title": "Catalysis in an industrial process",
+      "question": "A factory can either raise temperature or introduce a suitable catalyst to speed a reaction. Explain why catalysis may reduce energy demand and identify a limitation.",
+      "steps": [
+        {
+          "explanation": "A catalyst supplies an alternative reaction pathway with lower activation energy, increasing the rate of successful collisions at a given temperature."
+        },
+        {
+          "explanation": "A lower operating temperature may reduce energy required for heating, provided the desired production rate is maintained."
+        },
+        {
+          "explanation": "A catalyst may be expensive, poisoned by impurities or require separation and recycling."
+        }
+      ],
+      "answer": "Potential energy savings; assess catalyst costs and lifetime.",
+      "check": "Do not assume a catalyst makes every process cheaper or changes theoretical yield."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Energy profile analysis",
+      "question": "An exothermic reaction has the reactants, products and two pathways shown on the supplied schematic. Energy values are in kJ mol⁻¹.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Determine the enthalpy change and classify the reaction.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate both forward activation energies and the reduction.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the catalysed reaction has a higher rate even at constant temperature.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract the reactant level from the product level.",
+          "equation": "\\Delta H=10-40=-30\\ kJ\\ mol^{-1}"
+        },
+        {
+          "explanation": "The negative sign identifies an exothermic process."
+        },
+        {
+          "explanation": "(b) For the uncatalysed pathway.",
+          "equation": "E_{a,u}=115-40=75\\ kJ\\ mol^{-1}"
+        },
+        {
+          "explanation": "For the catalysed pathway.",
+          "equation": "E_{a,c}=75-40=35\\ kJ\\ mol^{-1}"
+        },
+        {
+          "explanation": "Difference between barriers.",
+          "equation": "75-35=40\\ kJ\\ mol^{-1}"
+        },
+        {
+          "explanation": "(c) The energy distribution of collisions is unchanged at constant temperature, but a greater fraction of collisions exceeds the reduced activation energy."
+        }
+      ],
+      "answer": "(a) −30 kJ mol⁻¹; exothermic. (b) 75, 35 and 40 kJ mol⁻¹. (c) More successful collisions per unit time.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 value; 1 classification."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each value."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 lower barrier; 1 larger successful fraction."
+        }
+      ],
+      "check": "Read all energy differences from the appropriate starting level.",
+      "questionDiagram": {
+        "title": "Catalysed and uncatalysed energy profiles",
+        "alt": "Reactants at 40, products at 10, uncatalysed maximum at 115, catalysed maximum at 75 kilojoules per mole",
+        "w": 520,
+        "h": 260,
+        "note": "Energy levels are labelled; curves are schematic.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              58,
+              215
+            ],
+            "b": [
+              485,
+              215
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              58,
+              215
+            ],
+            "b": [
+              58,
+              25
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              145,
+              17
+            ],
+            "text": "Energy (kJ mol⁻¹)",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              282,
+              246
+            ],
+            "text": "Reaction progress",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "line",
+            "a": [
+              58,
+              160
+            ],
+            "b": [
+              480,
+              160
+            ],
+            "c": "muted",
+            "dash": true
+          },
+          {
+            "t": "text",
+            "at": [
+              34,
+              160
+            ],
+            "text": "40",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "line",
+            "a": [
+              58,
+              202
+            ],
+            "b": [
+              480,
+              202
+            ],
+            "c": "muted",
+            "dash": true
+          },
+          {
+            "t": "text",
+            "at": [
+              34,
+              202
+            ],
+            "text": "10",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              34,
+              55
+            ],
+            "text": "115",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              34,
+              111
+            ],
+            "text": "75",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "path",
+            "c": "force",
+            "points": [
+              [
+                75,
+                160
+              ],
+              [
+                115,
+                153
+              ],
+              [
+                165,
+                118
+              ],
+              [
+                215,
+                69
+              ],
+              [
+                260,
+                55
+              ],
+              [
+                308,
+                69
+              ],
+              [
+                355,
+                140
+              ],
+              [
+                400,
+                188
+              ],
+              [
+                470,
+                202
+              ]
+            ]
+          },
+          {
+            "t": "path",
+            "c": "field",
+            "points": [
+              [
+                75,
+                160
+              ],
+              [
+                120,
+                157
+              ],
+              [
+                170,
+                140
+              ],
+              [
+                215,
+                118
+              ],
+              [
+                260,
+                111
+              ],
+              [
+                310,
+                127
+              ],
+              [
+                355,
+                168
+              ],
+              [
+                405,
+                195
+              ],
+              [
+                470,
+                202
+              ]
+            ]
+          },
+          {
+            "t": "text",
+            "at": [
+              274,
+              38
+            ],
+            "text": "Uncatalysed",
+            "c": "force",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              270,
+              97
+            ],
+            "text": "Catalysed",
+            "c": "field",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              93,
+              145
+            ],
+            "text": "Reactants",
+            "c": "ink",
+            "align": "center",
+            "font": 12
+          },
+          {
+            "t": "text",
+            "at": [
+              434,
+              184
+            ],
+            "text": "Products",
+            "c": "ink",
+            "align": "center",
+            "font": 12
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Hydrogen peroxide decomposition",
+      "question": "Equal 25.0 mL samples of 0.800 mol L⁻¹ hydrogen peroxide decompose according to 2H₂O₂(aq) → 2H₂O(l) + O₂(g), with and without a catalyst. The catalysed trial reaches its gas plateau sooner.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Determine the theoretical amount of oxygen produced by each sample.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the catalysed trial reaches the plateau earlier.",
+          "marks": 3
+        },
+        {
+          "prompt": "Describe a control and a measurement that make the comparison valid.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Find the starting peroxide amount.",
+          "equation": "n(\\mathrm{H_2O_2})=0.0250\\times0.800=0.0200\\ mol"
+        },
+        {
+          "explanation": "The equation produces one oxygen molecule for two peroxide molecules.",
+          "equation": "n(\\mathrm{O_2})=0.0200/2=0.0100\\ mol"
+        },
+        {
+          "explanation": "(b) The catalyst provides a different pathway with a lower activation energy. At the same temperature, more collisions have sufficient energy for reaction, so the same quantity of peroxide is consumed sooner."
+        },
+        {
+          "explanation": "(c) Keep starting concentration and volume, or temperature, identical. Measure accumulated oxygen volume at regular time intervals using the same apparatus."
+        }
+      ],
+      "answer": "(a) 0.0100 mol in each. (b) Lower barrier, more successful collisions, faster completion. (c) Suitable controlled condition plus consistent oxygen measurement.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 peroxide amount; 1 ratio; 1 correct oxygen amount."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 pathway; 1 lower activation energy; 1 successful collision frequency."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 valid control; 1 rate measurement."
+        }
+      ],
+      "check": "The theoretical amount is unchanged; compare oxygen volumes at the same temperature and pressure."
+    }
+  ]
+}

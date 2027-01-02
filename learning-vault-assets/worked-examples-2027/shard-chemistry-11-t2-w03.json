@@ -871,224 +871,226 @@
         }
       ],
       "check": "Limiting reactant fully consumed in theoretical model.",
-      "questionDiagram": {
-        "title": "Mass-to-mass pathway",
-        "alt": "Four labelled boxes connected by arrows: reactant mass, reactant moles, product moles, product mass.",
-        "w": 520,
-        "h": 260,
-        "note": "Schematic; not to scale.",
-        "elements": [
-          {
-            "t": "rect",
-            "at": [
-              10,
-              85
-            ],
-            "size": [
-              115,
-              80
-            ],
-            "c": "field",
-            "fill": "paper"
-          },
-          {
-            "t": "rect",
-            "at": [
-              140,
-              85
-            ],
-            "size": [
-              115,
-              80
-            ],
-            "c": "field",
-            "fill": "paper"
-          },
-          {
-            "t": "rect",
-            "at": [
-              270,
-              85
-            ],
-            "size": [
-              115,
-              80
-            ],
-            "c": "field",
-            "fill": "paper"
-          },
-          {
-            "t": "rect",
-            "at": [
-              400,
-              85
-            ],
-            "size": [
-              110,
-              80
-            ],
-            "c": "field",
-            "fill": "paper"
-          },
-          {
-            "t": "text",
-            "at": [
-              67,
-              111
-            ],
-            "text": "reactant",
-            "c": "ink",
-            "align": "center",
-            "font": 14
-          },
-          {
-            "t": "text",
-            "at": [
-              67,
-              137
-            ],
-            "text": "mass (g)",
-            "c": "ink",
-            "align": "center",
-            "font": 14
-          },
-          {
-            "t": "text",
-            "at": [
-              197,
-              111
-            ],
-            "text": "reactant",
-            "c": "ink",
-            "align": "center",
-            "font": 14
-          },
-          {
-            "t": "text",
-            "at": [
-              197,
-              137
-            ],
-            "text": "amount (mol)",
-            "c": "ink",
-            "align": "center",
-            "font": 13
-          },
-          {
-            "t": "text",
-            "at": [
-              327,
-              111
-            ],
-            "text": "product",
-            "c": "ink",
-            "align": "center",
-            "font": 14
-          },
-          {
-            "t": "text",
-            "at": [
-              327,
-              137
-            ],
-            "text": "amount (mol)",
-            "c": "ink",
-            "align": "center",
-            "font": 13
-          },
-          {
-            "t": "text",
-            "at": [
-              455,
-              111
-            ],
-            "text": "product",
-            "c": "ink",
-            "align": "center",
-            "font": 14
-          },
-          {
-            "t": "text",
-            "at": [
-              455,
-              137
-            ],
-            "text": "mass (g)",
-            "c": "ink",
-            "align": "center",
-            "font": 14
-          },
-          {
-            "t": "arrow",
-            "a": [
-              125,
-              125
-            ],
-            "b": [
-              140,
-              125
-            ],
-            "c": "field"
-          },
-          {
-            "t": "arrow",
-            "a": [
-              255,
-              125
-            ],
-            "b": [
-              270,
-              125
-            ],
-            "c": "field"
-          },
-          {
-            "t": "arrow",
-            "a": [
-              385,
-              125
-            ],
-            "b": [
-              400,
-              125
-            ],
-            "c": "field"
-          },
-          {
-            "t": "text",
-            "at": [
-              130,
-              185
-            ],
-            "text": "÷ M",
-            "c": "dimension",
-            "align": "center",
-            "font": 14
-          },
-          {
-            "t": "text",
-            "at": [
-              260,
-              185
-            ],
-            "text": "mole ratio",
-            "c": "dimension",
-            "align": "center",
-            "font": 14
-          },
-          {
-            "t": "text",
-            "at": [
-              390,
-              185
-            ],
-            "text": "× M",
-            "c": "dimension",
-            "align": "center",
-            "font": 14
-          }
-        ]
-      }
+      "solutionDiagrams": [
+        {
+          "title": "Mass-to-mass pathway",
+          "alt": "Four labelled boxes connected by arrows: reactant mass, reactant moles, product moles, product mass.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                10,
+                85
+              ],
+              "size": [
+                115,
+                80
+              ],
+              "c": "field",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                140,
+                85
+              ],
+              "size": [
+                115,
+                80
+              ],
+              "c": "field",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                270,
+                85
+              ],
+              "size": [
+                115,
+                80
+              ],
+              "c": "field",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                400,
+                85
+              ],
+              "size": [
+                110,
+                80
+              ],
+              "c": "field",
+              "fill": "paper"
+            },
+            {
+              "t": "text",
+              "at": [
+                67,
+                111
+              ],
+              "text": "reactant",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                67,
+                137
+              ],
+              "text": "mass (g)",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                197,
+                111
+              ],
+              "text": "reactant",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                197,
+                137
+              ],
+              "text": "amount (mol)",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                327,
+                111
+              ],
+              "text": "product",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                327,
+                137
+              ],
+              "text": "amount (mol)",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                455,
+                111
+              ],
+              "text": "product",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                455,
+                137
+              ],
+              "text": "mass (g)",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                125,
+                125
+              ],
+              "b": [
+                140,
+                125
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                255,
+                125
+              ],
+              "b": [
+                270,
+                125
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                385,
+                125
+              ],
+              "b": [
+                400,
+                125
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                130,
+                185
+              ],
+              "text": "÷ M",
+              "c": "dimension",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                185
+              ],
+              "text": "mole ratio",
+              "c": "dimension",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                185
+              ],
+              "text": "× M",
+              "c": "dimension",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
     }
   ]
 }

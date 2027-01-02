@@ -32,11 +32,11 @@
       "check": "Water itself does not explain high conductivity.",
       "solutionDiagrams": [
         {
-          "title": "Ionic charge carriers",
-          "alt": "Solid ionic lattice with alternating fixed ions compared with separated mobile ions in liquid.",
+          "title": "Mobile charge carriers in aqueous potassium chloride",
+          "alt": "Solid KCl has fixed ions; aqueous potassium chloride contains separated mobile potassium and chloride ions surrounded by water.",
           "w": 520,
           "h": 260,
-          "note": "Schematic; not to scale.",
+          "note": "Dissociated ions are shown; water molecules omitted for clarity.",
           "elements": [
             {
               "t": "text",
@@ -55,7 +55,7 @@
                 390,
                 27
               ],
-              "text": "molten",
+              "text": "aqueous KCl",
               "c": "ink",
               "align": "center",
               "font": 16
@@ -265,22 +265,10 @@
                 340,
                 70
               ],
-              "text": "−",
+              "text": "Cl⁻",
               "c": "paper",
               "align": "center",
               "font": 15
-            },
-            {
-              "t": "arrow",
-              "a": [
-                357,
-                70
-              ],
-              "b": [
-                379,
-                57
-              ],
-              "c": "motion"
             },
             {
               "t": "circle",
@@ -298,22 +286,10 @@
                 421,
                 90
               ],
-              "text": "+",
+              "text": "K⁺",
               "c": "paper",
               "align": "center",
               "font": 15
-            },
-            {
-              "t": "arrow",
-              "a": [
-                438,
-                90
-              ],
-              "b": [
-                460,
-                77
-              ],
-              "c": "motion"
             },
             {
               "t": "circle",
@@ -331,22 +307,10 @@
                 325,
                 160
               ],
-              "text": "−",
+              "text": "Cl⁻",
               "c": "paper",
               "align": "center",
               "font": 15
-            },
-            {
-              "t": "arrow",
-              "a": [
-                342,
-                160
-              ],
-              "b": [
-                364,
-                147
-              ],
-              "c": "motion"
             },
             {
               "t": "circle",
@@ -364,55 +328,21 @@
                 452,
                 174
               ],
-              "text": "+",
+              "text": "K⁺",
               "c": "paper",
               "align": "center",
               "font": 15
-            },
-            {
-              "t": "arrow",
-              "a": [
-                469,
-                174
-              ],
-              "b": [
-                491,
-                161
-              ],
-              "c": "motion"
-            },
-            {
-              "t": "circle",
-              "at": [
-                395,
-                220
-              ],
-              "r": 17,
-              "c": "field",
-              "fill": "field"
             },
             {
               "t": "text",
               "at": [
-                395,
-                220
+                385,
+                245
               ],
-              "text": "−",
-              "c": "paper",
+              "text": "mobile ions in water",
+              "c": "ink",
               "align": "center",
-              "font": 15
-            },
-            {
-              "t": "arrow",
-              "a": [
-                412,
-                220
-              ],
-              "b": [
-                434,
-                207
-              ],
-              "c": "motion"
+              "font": 14
             },
             {
               "t": "text",

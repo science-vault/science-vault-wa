@@ -1,0 +1,624 @@
+{
+  "Chemistry ATAR|11|chem-y11-t4-w04-l1": [
+    {
+      "type": "Lewis count",
+      "title": "Hydrogen sulfide",
+      "question": "Count valence electrons and draw H₂S.",
+      "steps": [
+        {
+          "explanation": "S contributes 6; H 2, total8. Two S–H single bonds use4; remaining four form two lone pairs."
+        }
+      ],
+      "answer": "H–S–H with two S lone pairs.",
+      "check": "Duets on H and octet on S."
+    },
+    {
+      "type": "Multiple bond",
+      "title": "CO₂",
+      "question": "Draw Lewis structure and count total electron pairs.",
+      "steps": [
+        {
+          "explanation": "Total16 electrons: two double bonds (8 shared), four lone pairs total (8 nonbonding)."
+        }
+      ],
+      "answer": "O=C=O; eight pairs across structure.",
+      "check": "Each O two lone pairs."
+    },
+    {
+      "type": "Ion valence",
+      "title": "OH⁻",
+      "question": "Count electrons and draw complete Lewis.",
+      "steps": [
+        {
+          "explanation": "6+1+1=8. Single O–H bond and three O lone pairs."
+        }
+      ],
+      "answer": "[OH]⁻ with three lone pairs on O.",
+      "check": "Show brackets/net charge."
+    },
+    {
+      "type": "Lewis correction",
+      "title": "NH₃ no lone pair",
+      "question": "Correct incomplete Lewis drawing.",
+      "steps": [
+        {
+          "explanation": "Three lines show six electrons; total valence count 8. Add two as lone pair on N."
+        }
+      ],
+      "answer": "One lone pair on N.",
+      "check": "Needed for VSEPR geometry.",
+      "solutionDiagrams": [
+        {
+          "title": "Ammonia Lewis model",
+          "alt": "One nitrogen atom linked to three hydrogen atoms, with pair of nonbonding dots above N.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                110
+              ],
+              "text": "N",
+              "c": "ink",
+              "align": "center",
+              "font": 27
+            },
+            {
+              "t": "text",
+              "at": [
+                130,
+                110
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                390,
+                110
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                205
+              ],
+              "text": "H",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                150,
+                110
+              ],
+              "b": [
+                242,
+                110
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                278,
+                110
+              ],
+              "b": [
+                370,
+                110
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                260,
+                128
+              ],
+              "b": [
+                260,
+                188
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                253,
+                64
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            },
+            {
+              "t": "circle",
+              "at": [
+                267,
+                64
+              ],
+              "r": 4,
+              "c": "ink",
+              "fill": "ink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare ions",
+      "question": "NH₄⁺ and OH⁻.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate valence totals.",
+          "marks": 2
+        },
+        {
+          "prompt": "Show bonds, lone pairs and charge.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) NH₄⁺ 5+4−1=8; OH⁻ 6+1+1=8."
+        },
+        {
+          "explanation": "(b) NH₄⁺ four single bonds, no N lone pair; OH⁻ one bond, three O lone pairs. Bracket and label charges."
+        }
+      ],
+      "answer": "(a) 8 each. (b) [NH₄]⁺, [OH]⁻ correct Lewis structures.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 bond and 1 other details each."
+        }
+      ],
+      "check": "Cation subtract electron, anion add."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Electron counting",
+      "question": "HCN.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Count total valence electrons.",
+          "marks": 2
+        },
+        {
+          "prompt": "Construct Lewis and count regions at C.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) H1+C4+N5.",
+          "equation": "N_val=1+4+5=10"
+        },
+        {
+          "explanation": "(b) H–C≡N, one N lone pair; C has two domains, one C–H and one C≡N."
+        }
+      ],
+      "answer": "(a) 10. (b) H–C≡N with N lone pair; two domains.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 sum; 1 total."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 connectivity;1 lone pair;1 domains."
+        }
+      ],
+      "check": "Triple bond one domain."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w04-l2": [
+    {
+      "type": "Nonpolar despite polar bonds",
+      "title": "CCl₄",
+      "question": "Explain zero net dipole.",
+      "steps": [
+        {
+          "explanation": "Four equivalent C–Cl dipoles tetrahedrally symmetric, vector sum zero."
+        }
+      ],
+      "answer": "Nonpolar molecule.",
+      "check": "Polar bonds remain."
+    },
+    {
+      "type": "Compare molecular shapes",
+      "title": "CO₂ vs SO₂",
+      "question": "Predict polarity (SO₂ bent).",
+      "steps": [
+        {
+          "explanation": "CO₂ linear equal opposed C=O dipoles cancel. SO₂ bent, S–O dipoles don't cancel."
+        }
+      ],
+      "answer": "CO₂ nonpolar, SO₂ polar.",
+      "check": "Need shape and dipoles."
+    },
+    {
+      "type": "3D vs electron geometry",
+      "title": "NH₃",
+      "question": "State electron domains, shape and polarity.",
+      "steps": [
+        {
+          "explanation": "Four domains three bond regions plus one lone pair; pyramidal molecular shape; N–H dipoles noncancelling."
+        }
+      ],
+      "answer": "Tetrahedral domains, pyramidal, polar.",
+      "check": "Lone pair influences shape."
+    },
+    {
+      "type": "Bond angles",
+      "title": "BF₃, CH₄, H₂O",
+      "question": "Rank ideal/typical angle largest to smallest.",
+      "steps": [
+        {
+          "explanation": "BF₃ planar 120; CH₄ tetrahedral109.5; H₂O bent near104.5 due lone pairs."
+        }
+      ],
+      "answer": "BF₃>CH₄>H₂O.",
+      "check": "Approximate measured angles."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Polarity from geometry",
+      "question": "Three molecules: CO₂, BF₃, NH₃.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Give geometry each.",
+          "marks": 3
+        },
+        {
+          "prompt": "Classify polarity and justify.",
+          "marks": 6
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) 2,3 and4 domains respectively; NH₃ one lone pair."
+        },
+        {
+          "explanation": "(b) CO₂ equal opposing dipoles cancel; BF₃ symmetric 3 vectors cancel; NH₃ pyramidal vectors do not cancel."
+        }
+      ],
+      "answer": "(a) Linear, trigonal planar, trigonal pyramidal. (b) Nonpolar, nonpolar, polar.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 6,
+          "criteria": "1 classification+1 reasoning each."
+        }
+      ],
+      "check": "No lone pair is not itself guarantee of nonpolarity."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two tetrahedral compounds",
+      "question": "CH₃Cl and CCl₄.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State molecular geometry.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain difference in polarity.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both have four bonding regions no central lone pairs."
+        },
+        {
+          "explanation": "(b) CCl₄ has identical bond dipoles symmetric cancellation; CH₃Cl has unlike C–H and C–Cl bonds resulting in nonzero resultant."
+        }
+      ],
+      "answer": "(a) Tetrahedral both. (b) CCl₄ nonpolar; CH₃Cl polar.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each conclusion; 1 vector explanation."
+        }
+      ],
+      "check": "Different ligand identities matter."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w04-l3": [
+    {
+      "type": "Identify intermolecular forces",
+      "title": "CH₄, HBr, H₂O",
+      "question": "State strongest characteristic interaction in each (also recognise dispersion).",
+      "steps": [
+        {
+          "explanation": "CH₄ nonpolar: dispersion. HBr polar: dipole–dipole plus dispersion. H₂O: H bonds plus dipole/dispersion."
+        }
+      ],
+      "answer": "Dispersion; dipole–dipole; H bonding.",
+      "check": "All have dispersion."
+    },
+    {
+      "type": "Hydrogen bond donor/acceptor",
+      "title": "Ammonia vs acetone",
+      "question": "Compare abilities.",
+      "steps": [
+        {
+          "explanation": "NH₃ N–H donor and N lone pair acceptor; acetone carbonyl O acceptor no N/O/F-bound H donor."
+        }
+      ],
+      "answer": "NH₃ both; acetone acceptor only.",
+      "check": "Acetone can bond with water."
+    },
+    {
+      "type": "Ion–dipole",
+      "title": "K⁺ in water",
+      "question": "Orient water molecules and classify interaction.",
+      "steps": [
+        {
+          "explanation": "Water Oδ⁻ faces positive ion; attraction involves full charge and permanent dipole."
+        }
+      ],
+      "answer": "Ion–dipole.",
+      "check": "Covalent O–H retained."
+    },
+    {
+      "type": "Boiling data",
+      "title": "Methanol vs dimethyl ether",
+      "question": "Explain why methanol has higher boiling point than ether in comparable small molecules despite differing mass.",
+      "steps": [
+        {
+          "explanation": "Methanol self hydrogen bonds via OH; ether no suitable donor. Dispersion size influences both."
+        }
+      ],
+      "answer": "Methanol's strong hydrogen bonding raises boiling point.",
+      "check": "Not universal force-only ranking."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare three solutes",
+      "question": "Propane, ethanol and NaCl in water.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify most relevant interactions with water.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why ethanol mixes much more readily than propane.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Propane largely dispersion/induced dipoles; ethanol H bonding; Na⁺/Cl⁻ ion–dipole."
+        },
+        {
+          "explanation": "(b) Ethanol OH forms favourable interactions with water, propane nonpolar lacks strong H bonding."
+        }
+      ],
+      "answer": "(a) Dispersion/induced; H bonding; ion–dipole. (b) Favourable water–ethanol interactions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 OH; 1 contrast."
+        }
+      ],
+      "check": "Solubility involves total interaction balance."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Force classification",
+      "question": "Pure HF, pure CO₂ and dissolved chloride.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Name characteristic attractions.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain dispersion in HF and orient water around Cl⁻.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) HF hydrogen bonding; nonpolar CO₂ dispersion; Cl⁻ with water ion–dipole."
+        },
+        {
+          "explanation": "(b) Electron fluctuations induce dipoles even in polar molecules; positive water H faces full negative ion."
+        }
+      ],
+      "answer": "(a) H bond; dispersion; ion–dipole. (b) Dispersion present; H to Cl⁻.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 instantaneous;1 induced;1 orientation."
+        }
+      ],
+      "check": "Do not confuse HF intramolecular bond with H bond."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t4-w04-l4": [
+    {
+      "type": "Rf calculation",
+      "title": "Unknown spot",
+      "question": "d=4.8 cm, front=8.0 cm.",
+      "steps": [
+        {
+          "explanation": "Use ratio.",
+          "equation": "R_f=4.8 / 8.0=0.60"
+        }
+      ],
+      "answer": "0.60.",
+      "check": "No units."
+    },
+    {
+      "type": "Reverse Rf",
+      "title": "Target distance",
+      "question": "Rf=.35, front=10.0 cm. Predict spot migration.",
+      "steps": [
+        {
+          "explanation": "Multiply.",
+          "equation": "d=0.35×10.0=3.5 cm"
+        }
+      ],
+      "answer": "3.5 cm.",
+      "check": "From baseline."
+    },
+    {
+      "type": "TLC purity",
+      "title": "Two solvents",
+      "question": "One solvent gives single spot, second yields two. Interpret.",
+      "steps": [
+        {
+          "explanation": "First may co-migrate components; changed solvent resolves."
+        }
+      ],
+      "answer": "Evidence of mixture.",
+      "check": "Single spot not conclusive."
+    },
+    {
+      "type": "Phase affinity",
+      "title": "Compare high and low Rf",
+      "question": "Which more retained if same phase system?",
+      "steps": [
+        {
+          "explanation": "Lower Rf indicates spends more time associated with stationary phase relative to mobile."
+        }
+      ],
+      "answer": "Lower Rf more retained.",
+      "check": "Both phases matter."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reference lanes",
+      "question": "Solvent front=7.5 cm. Standard travels 3.0 cm; sample spots travel 3.0 and 6.0 cm.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate Rf values.",
+          "marks": 3
+        },
+        {
+          "prompt": "Interpret identity and purity.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide each distance by 7.5.",
+          "equation": "R_ref=3.0 / 7.5=0.40; R_sample=0.40,0.80"
+        },
+        {
+          "explanation": "(b) Sample contains at least two detected components; one may match reference but co-migration not proof."
+        }
+      ],
+      "answer": "(a) 0.40; 0.40 and 0.80. (b) Mixture, tentative reference match.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each ratio result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 mixture; 1 match; 1 limitation."
+        }
+      ],
+      "check": "Compare under same conditions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Develop improved method",
+      "question": "Separation gives overlapping spots Rf 0.48,0.51.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Explain poor resolution.",
+          "marks": 2
+        },
+        {
+          "prompt": "Propose and justify a method improvement.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Migration distances almost equal, spot widths may overlap."
+        },
+        {
+          "explanation": "(b) Try different solvent/stationary phase to change relative affinities, test with standards."
+        }
+      ],
+      "answer": "(a) Low difference in relative retention. (b) Alter phase system and compare resolution.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 distance;1 overlap."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 proposal;1 explanation."
+        }
+      ],
+      "check": "Maintain consistent sample loading."
+    }
+  ]
+}
