@@ -1,0 +1,950 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w05-l1": [
+    {
+      "type": "Assign system sign",
+      "title": "Exothermic reaction warming water",
+      "question": "A chemical reaction increases surrounding water temperature. Is q_rxn positive or negative?",
+      "steps": [
+        {
+          "explanation": "Choose reacting chemicals as system; water gains heat."
+        },
+        {
+          "explanation": "By conservation, system loses corresponding energy."
+        }
+      ],
+      "answer": "q_rxn negative.",
+      "check": "Do not use positive thermometer change as reaction heat sign."
+    },
+    {
+      "type": "Compare bonds",
+      "title": "Net energy change",
+      "question": "Bond breaking needs 1800 kJ mol⁻¹; formation releases 2100 kJ mol⁻¹.",
+      "steps": [
+        {
+          "explanation": "Use energy absorbed minus energy released.",
+          "equation": "ΔH≈1800−2100=−300 kJ mol⁻¹"
+        }
+      ],
+      "answer": "−300 kJ mol⁻¹.",
+      "check": "Bond breaking is endothermic."
+    },
+    {
+      "type": "Scale coefficient",
+      "title": "Thermochemical quantity",
+      "question": "2H₂+O₂→2H₂O, ΔH=−572 kJ. Find ΔH for 0.750 mol O₂ consumed.",
+      "steps": [
+        {
+          "explanation": "Reaction as written uses one O₂.",
+          "equation": "q=0.750×(−572)=−429 kJ"
+        }
+      ],
+      "answer": "−429 kJ.",
+      "check": "Do not halve per mol O₂: its coefficient is one."
+    },
+    {
+      "type": "Reverse sign",
+      "title": "Melting and freezing",
+      "question": "Melting 1 mol ice absorbs 6.01 kJ. What is heat change for freezing 2 mol water at melting point?",
+      "steps": [
+        {
+          "explanation": "Reverse phase change releases same magnitude per mole.",
+          "equation": "q=2×(−6.01)=−12.02 kJ"
+        }
+      ],
+      "answer": "−12.0 kJ.",
+      "check": "Same initial/final conditions reversed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Thermochemical calculation",
+      "question": "C₃H₈+5O₂→3CO₂+4H₂O has ΔH=−2220 kJ per mol propane.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate heat released by 11.0 g propane, M=44.10.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why ΔH is negative using energy terms.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert to moles.",
+          "equation": "n=11.0 / 44.10=0.249433"
+        },
+        {
+          "explanation": "Scale enthalpy.",
+          "equation": "q=0.249433×(−2220)=−553.74"
+        },
+        {
+          "explanation": "(b) More energy released forming products than absorbed breaking reactants."
+        }
+      ],
+      "answer": "(a) 554 kJ released. (b) Net energy leaves reaction system.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 moles; 1 scale; 1 signed result or release magnitude."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 breaking absorbs; 1 formation releases more."
+        }
+      ],
+      "check": "Heat released magnitude positive; enthalpy sign negative."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Reverse and scale",
+      "question": "A+B→2C, ΔH=+150 kJ.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write ΔH for 4C→2A+2B.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find heat absorbed when 0.40 mol A reacts completely.",
+          "marks": 2
+        },
+        {
+          "prompt": "Classify forward process.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Reverse and double equation.",
+          "equation": "ΔH=−2×150=−300 kJ"
+        },
+        {
+          "explanation": "(b) Coefficient A=1.",
+          "equation": "q=0.40×150=+60 kJ"
+        },
+        {
+          "explanation": "(c) Positive enthalpy means endothermic."
+        }
+      ],
+      "answer": "(a) −300 kJ. (b) +60 kJ. (c) Endothermic.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 reverse; 1 scaling."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 amount scaling; 1 answer."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 classification."
+        }
+      ],
+      "check": "Enthalpy changes valid for specified states/conditions."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w05-l2": [
+    {
+      "type": "Direct calorimetry",
+      "title": "Heat warming water",
+      "question": "200.0 g water warms 8.0°C. c=4.18 J g⁻¹ °C⁻¹. Determine heat gained.",
+      "steps": [
+        {
+          "explanation": "Use heat capacity relationship for water.",
+          "equation": "q=mcΔT=200.0×4.18×8.0=6688 J"
+        },
+        {
+          "explanation": "Convert J to kJ.",
+          "equation": "q=6.688 kJ"
+        }
+      ],
+      "answer": "6.7 kJ (2 s.f.).",
+      "check": "Positive for warming water."
+    },
+    {
+      "type": "Find temperature change",
+      "title": "Heat input",
+      "question": "250 g water receives 12.54 kJ. Find temperature rise, c=4.18.",
+      "steps": [
+        {
+          "explanation": "Convert to J and rearrange.",
+          "equation": "ΔT=q / (mc)=12540 / (250×4.18)=12.0"
+        }
+      ],
+      "answer": "12.0°C rise.",
+      "check": "Temperature difference in °C equals K difference."
+    },
+    {
+      "type": "Find water mass",
+      "title": "Thermal transfer",
+      "question": "8.36 kJ heats water by 10.0°C. c=4.18. Calculate mass.",
+      "steps": [
+        {
+          "explanation": "Rearrange.",
+          "equation": "m=q / (cΔT)=8360 / (4.18×10.0)=200"
+        }
+      ],
+      "answer": "200 g.",
+      "check": "Use consistent J units."
+    },
+    {
+      "type": "Calculate fuel energy per gram",
+      "title": "Burning ethanol",
+      "question": "Fuel mass decreases by 0.600 g; 150.0 g water warms 12.0°C. Neglect heat loss. c=4.18.",
+      "steps": [
+        {
+          "explanation": "Calculate water heat.",
+          "equation": "q_water=150.0×4.18×12.0=7524 J=7.524 kJ"
+        },
+        {
+          "explanation": "Divide heat by fuel mass.",
+          "equation": "E=7.524 / 0.600=12.54 kJ g⁻¹"
+        }
+      ],
+      "answer": "12.5 kJ g⁻¹ measured.",
+      "check": "Actual combustion energy magnitude often higher due to loss.",
+      "solutionDiagrams": [
+        {
+          "title": "Simple calorimeter",
+          "alt": "Fuel flame below metal water container, thermometer immersed in measured water, lid and surrounding heat loss.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                160,
+                60
+              ],
+              "size": [
+                200,
+                108
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                163,
+                100
+              ],
+              "size": [
+                194,
+                65
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "line",
+              "a": [
+                160,
+                60
+              ],
+              "b": [
+                360,
+                60
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                287,
+                26
+              ],
+              "b": [
+                287,
+                135
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                287,
+                135
+              ],
+              "r": 6,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                350,
+                26
+              ],
+              "text": "thermometer",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                240,
+                120
+              ],
+              "text": "water",
+              "c": "field",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                184
+              ],
+              "text": "heat to water",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                215
+              ],
+              "b": [
+                260,
+                171
+              ],
+              "c": "force"
+            },
+            {
+              "t": "rect",
+              "at": [
+                225,
+                220
+              ],
+              "size": [
+                70,
+                24
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                239
+              ],
+              "text": "fuel",
+              "c": "ink",
+              "align": "center",
+              "font": 12
+            },
+            {
+              "t": "arrow",
+              "a": [
+                365,
+                112
+              ],
+              "b": [
+                445,
+                90
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "text",
+              "at": [
+                438,
+                71
+              ],
+              "text": "heat loss",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Fuel calorimetry",
+      "question": "A burner loses 0.850 g fuel while 250.0 g water rises from 20.0°C to 33.0°C; c=4.18 J g⁻¹ °C⁻¹.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate heat gained by water.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate experimental specific energy and identify sign for fuel.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Temperature difference.",
+          "equation": "ΔT=33.0−20.0=13.0"
+        },
+        {
+          "explanation": "Use heat equation.",
+          "equation": "q=250.0×4.18×13.0=13585 J=13.585 kJ"
+        },
+        {
+          "explanation": "(b) Divide magnitude by burned mass.",
+          "equation": "E=13.585 / 0.850=15.98 kJ g⁻¹"
+        },
+        {
+          "explanation": "Fuel reaction releases energy, so its q is negative."
+        }
+      ],
+      "answer": "(a) 13.6 kJ. (b) 16.0 kJ g⁻¹ released; q_fuel negative.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 ΔT; 1 substitution; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 division; 1 value; 1 sign."
+        }
+      ],
+      "check": "Assumes all lost fuel burns and heat to water measured."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare fuels",
+      "question": "Fuel A heats 100 g water by 20°C burning 0.50 g; B heats 200 g by 9.0°C burning 0.40 g. c=4.18.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find measured energy per gram for A and B.",
+          "marks": 4
+        },
+        {
+          "prompt": "State which higher and one limitation.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Calculate q and divide by fuel mass.",
+          "equation": "A=(100×4.18×20 / 1000) / 0.50=16.72"
+        },
+        {
+          "explanation": "Same method for B.",
+          "equation": "B=(200×4.18×9.0 / 1000) / 0.40=18.81"
+        },
+        {
+          "explanation": "(b) B higher measured specific energy; heat losses or incomplete combustion differ between trials."
+        }
+      ],
+      "answer": "(a) A 17, B 19 kJ g⁻¹ (2 s.f.). (b) B under measured conditions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each heat; 1 each specific energy."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 B; 1 limitation."
+        }
+      ],
+      "check": "Do not compare temperature rise alone."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w05-l3": [
+    {
+      "type": "Heat-loss direction",
+      "title": "Measured enthalpy too small",
+      "question": "Fuel calorimeter ignores heat lost to air. Explain bias.",
+      "steps": [
+        {
+          "explanation": "Only energy absorbed by water counted; some released energy warms apparatus/air."
+        },
+        {
+          "explanation": "Calculated magnitude of released heat too low; exothermic ΔH appears less negative than true."
+        }
+      ],
+      "answer": "Underestimates magnitude.",
+      "check": "Do not call numerical negative value smaller without specifying magnitude.",
+      "solutionDiagrams": [
+        {
+          "title": "Simple calorimeter",
+          "alt": "Fuel flame below metal water container, thermometer immersed in measured water, lid and surrounding heat loss.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                160,
+                60
+              ],
+              "size": [
+                200,
+                108
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                163,
+                100
+              ],
+              "size": [
+                194,
+                65
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "line",
+              "a": [
+                160,
+                60
+              ],
+              "b": [
+                360,
+                60
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                287,
+                26
+              ],
+              "b": [
+                287,
+                135
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "circle",
+              "at": [
+                287,
+                135
+              ],
+              "r": 6,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                350,
+                26
+              ],
+              "text": "thermometer",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                240,
+                120
+              ],
+              "text": "water",
+              "c": "field",
+              "align": "center",
+              "font": 15
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                184
+              ],
+              "text": "heat to water",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                215
+              ],
+              "b": [
+                260,
+                171
+              ],
+              "c": "force"
+            },
+            {
+              "t": "rect",
+              "at": [
+                225,
+                220
+              ],
+              "size": [
+                70,
+                24
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                239
+              ],
+              "text": "fuel",
+              "c": "ink",
+              "align": "center",
+              "font": 12
+            },
+            {
+              "t": "arrow",
+              "a": [
+                365,
+                112
+              ],
+              "b": [
+                445,
+                90
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "text",
+              "at": [
+                438,
+                71
+              ],
+              "text": "heat loss",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Add apparatus heat",
+      "title": "Corrected calorimeter",
+      "question": "Water absorbs 6.50 kJ; calorimeter heat capacity 0.120 kJ °C⁻¹, rises 10.0°C. Find total absorbed.",
+      "steps": [
+        {
+          "explanation": "Apparatus also warms.",
+          "equation": "q_cal=C_calΔT=0.120×10.0=1.20 kJ"
+        },
+        {
+          "explanation": "Add.",
+          "equation": "q_total=6.50+1.20=7.70 kJ"
+        }
+      ],
+      "answer": "7.70 kJ.",
+      "check": "Still ignores other losses."
+    },
+    {
+      "type": "Improve validity",
+      "title": "Compare burners",
+      "question": "One fuel burner is closer to water vessel than another. Explain why unfair.",
+      "steps": [
+        {
+          "explanation": "Distance changes fraction of heat transferred to water rather than surroundings."
+        },
+        {
+          "explanation": "Keep distance, insulation, water mass and similar temperature range constant."
+        }
+      ],
+      "answer": "Control apparatus geometry and conditions.",
+      "check": "Rate of burning may also differ."
+    },
+    {
+      "type": "Fuel evaporation",
+      "title": "Mass loss not all combustion",
+      "question": "A volatile fuel evaporates while burner is weighed. Explain bias in calculated kJ/g.",
+      "steps": [
+        {
+          "explanation": "Evaporated mass contributes to measured mass loss but not combustion energy reaching water."
+        },
+        {
+          "explanation": "Denominator too high, causing measured energy per gram too low."
+        }
+      ],
+      "answer": "Underestimation.",
+      "check": "Weigh promptly and cap when appropriate."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Correct measurement",
+      "question": "200 g water warms 15.0°C; c=4.18 J g⁻¹ °C⁻¹. Calorimeter C=90.0 J °C⁻¹, fuel 0.800 g burned.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Find heat absorbed by water and vessel.",
+          "marks": 4
+        },
+        {
+          "prompt": "Determine corrected measured specific energy.",
+          "marks": 2
+        },
+        {
+          "prompt": "Name a remaining error source.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Water.",
+          "equation": "q_water=200×4.18×15.0=12540 J"
+        },
+        {
+          "explanation": "Vessel.",
+          "equation": "q_vessel=90.0×15.0=1350 J"
+        },
+        {
+          "explanation": "Sum.",
+          "equation": "q_total=13890 J=13.890 kJ"
+        },
+        {
+          "explanation": "(b) Divide heat gained by mass.",
+          "equation": "E=13.890 / 0.800=17.3625"
+        },
+        {
+          "explanation": "(c) Heat transfer to surrounding air or incomplete combustion."
+        }
+      ],
+      "answer": "(a) Water 12.54 kJ, vessel 1.35 kJ, total 13.89 kJ. (b) 17.4 kJ g⁻¹. (c) Heat loss to air, for example.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each calculation; 1 sum; 1 units."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 setup; 1 answer."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 valid source."
+        }
+      ],
+      "check": "Correcting vessel alone does not make apparatus ideal."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate fair comparison",
+      "question": "A fuel test uses 100 g water initially 20°C; B uses 200 g initially 35°C. Both have the same nominal burner mass loss.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why comparing temperature rises alone is invalid.",
+          "marks": 2
+        },
+        {
+          "prompt": "Propose three controlled improvements.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Different water masses have different heat capacities; different initial temperatures may change heat loss."
+        },
+        {
+          "explanation": "(b) Same water mass and initial temperature; fixed burner distance and vessel; repeat and calculate q per gram fuel."
+        }
+      ],
+      "answer": "(a) Temperature rise alone is not energy. (b) Any three relevant controls/improvements.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 water mass; 1 heat loss/temperature."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Measure water temperature change and fuel mass in each trial."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w05-l4": [
+    {
+      "type": "Identify heat recipient",
+      "title": "Dissolving salt",
+      "question": "50.0 g solution cools 4.0°C, c≈4.18. Find heat change of solution and process.",
+      "steps": [
+        {
+          "explanation": "Solution heat.",
+          "equation": "q_sol=50.0×4.18×(−4.0)=−836 J"
+        },
+        {
+          "explanation": "Assume solution only surroundings.",
+          "equation": "q_process=−q_sol=+836 J"
+        }
+      ],
+      "answer": "Solution −0.84 kJ, process +0.84 kJ.",
+      "check": "Process endothermic."
+    },
+    {
+      "type": "Correct for calibration",
+      "title": "Water + apparatus",
+      "question": "100.0 g water heats 5.00°C; c=4.18 and calorimeter 50.0 J °C⁻¹.",
+      "steps": [
+        {
+          "explanation": "Total heat capacity add.",
+          "equation": "C_total=100.0×4.18+50.0=468 J °C⁻¹"
+        },
+        {
+          "explanation": "Multiply rise.",
+          "equation": "q=468×5.00=2340 J"
+        }
+      ],
+      "answer": "2.34 kJ.",
+      "check": "Separate object capacities."
+    },
+    {
+      "type": "Calculate molar enthalpy",
+      "title": "Fuel mass conversion",
+      "question": "0.500 g methanol (M=32.04) heats water by measured 7.00 kJ. Ignore losses. Find apparent molar enthalpy.",
+      "steps": [
+        {
+          "explanation": "Find fuel amount.",
+          "equation": "n=0.500 / 32.04=0.0156055"
+        },
+        {
+          "explanation": "Reaction negative as water gains heat.",
+          "equation": "ΔH=−7.00 / 0.0156055=−448.56"
+        }
+      ],
+      "answer": "−449 kJ mol⁻¹.",
+      "check": "Apparent magnitude may be low due to heat loss."
+    },
+    {
+      "type": "Compare bases",
+      "title": "Per gram vs per mole",
+      "question": "Fuel A 20 kJ/g, M=30; B 18 kJ/g, M=50. Compare molar release.",
+      "steps": [
+        {
+          "explanation": "Multiply specific energy by molar mass.",
+          "equation": "A=20×30=600; B=18×50=900"
+        }
+      ],
+      "answer": "A 600; B 900 kJ mol⁻¹; B higher per mol.",
+      "check": "A higher per gram."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "From calorimetry to ΔH",
+      "question": "0.750 g fuel M=46.07 heats 200.0 g water by 10.5°C; c=4.18. Apparatus heat capacity 80.0 J °C⁻¹.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate total heat gained.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate apparent molar reaction enthalpy.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Heat capacity of water plus apparatus.",
+          "equation": "C_total=200.0×4.18+80.0=916 J °C⁻¹"
+        },
+        {
+          "explanation": "Multiply.",
+          "equation": "q=916×10.5=9618 J=9.618 kJ"
+        },
+        {
+          "explanation": "(b) Convert fuel amount.",
+          "equation": "n=0.750 / 46.07=0.01628"
+        },
+        {
+          "explanation": "Heat released by reaction.",
+          "equation": "ΔH=−9.618 / 0.01628≈−591 kJ mol⁻¹"
+        }
+      ],
+      "answer": "(a) 9.62 kJ. (b) −591 kJ mol⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 water capacity; 1 sum; 1 heat."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 amount; 1 division; 1 sign/value."
+        }
+      ],
+      "check": "Other heat losses not corrected."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate expected value",
+      "question": "A fuel's literature combustion enthalpy is −900 kJ mol⁻¹. Experimental value is −540 kJ mol⁻¹.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate percentage of expected magnitude recovered.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain difference and propose one improvement.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use magnitudes.",
+          "equation": "%recovered=540 / 900×100=60%"
+        },
+        {
+          "explanation": "(b) Heat lost to air and apparatus reduces measured magnitude; use insulation/draught shield or calibrated calorimeter to capture more heat."
+        }
+      ],
+      "answer": "(a) 60%. (b) Unmeasured heat; improved insulation/calibration.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 loss; 1 effect on magnitude; 1 improvement."
+        }
+      ],
+      "check": "A less negative result does not mean endothermic."
+    }
+  ]
+}

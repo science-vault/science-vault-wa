@@ -1,0 +1,568 @@
+{
+  "Chemistry ATAR|11|chem-y11-t2-w07-l1": [
+    {
+      "type": "Parent chain",
+      "title": "Branched formula",
+      "question": "Name CH₃CH₂CH(CH₃)CH₂CH₃.",
+      "steps": [
+        {
+          "explanation": "Longest chain five; methyl at carbon 3 regardless of direction."
+        }
+      ],
+      "answer": "3-methylpentane.",
+      "check": "Six total C, C₆H₁₄."
+    },
+    {
+      "type": "Draw from name",
+      "title": "2,3-dimethylbutane",
+      "question": "Write formula.",
+      "steps": [
+        {
+          "explanation": "Butane parent four C; add methyl at C2 and C3, leaving each central CH."
+        }
+      ],
+      "answer": "CH₃CH(CH₃)CH(CH₃)CH₃; C₆H₁₄.",
+      "check": "All carbons total six."
+    },
+    {
+      "type": "Isomer check",
+      "title": "Two representations",
+      "question": "Compare CH₃CH(CH₃)CH₂CH₃ with CH₃CH₂CH(CH₃)CH₃.",
+      "steps": [
+        {
+          "explanation": "Reverse chain order; one methyl branch on second carbon from closest end in both."
+        }
+      ],
+      "answer": "Same 2-methylbutane.",
+      "check": "Redrawing does not change connectivity."
+    },
+    {
+      "type": "Correct longest chain",
+      "title": "Wrong ethyl name",
+      "question": "Student names CH₃CH(CH₂CH₃)CH₂CH₂CH₃ as 2-ethylpentane. Correct.",
+      "steps": [
+        {
+          "explanation": "Trace branch CH₃CH₂ through central CH and continuing CH₂CH₂CH₃, giving six-carbon chain. Remaining branch methyl at 3."
+        }
+      ],
+      "answer": "3-methylhexane.",
+      "check": "Seven carbons overall; longest chain not all seven."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Branched skeleton practice",
+      "question": "A hydrocarbon has condensed formula CH₃CH(CH₃)CH₂CH(CH₃)CH₃.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Name the compound and determine formula.",
+          "marks": 4
+        },
+        {
+          "prompt": "Write a different straight-chain isomer.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Longest chain five C; methyl substituents at 2 and 4; total seven C gives H16."
+        },
+        {
+          "explanation": "(b) Use seven-carbon straight chain containing only single bonds."
+        }
+      ],
+      "answer": "(a) 2,4-dimethylpentane, C₇H₁₆. (b) CH₃(CH₂)₅CH₃; heptane.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 parent; 1 branches; 1 locants; 1 formula."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 structure; 1 name."
+        }
+      ],
+      "check": "Same formula, different carbon skeleton."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Formula from branching",
+      "question": "A student sketches 2,2-dimethylbutane.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write condensed formula and molecular formula.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why central carbon cannot have H.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Parent CH₃-C-CH₂-CH₃; two attached methyls on C2; central carbon has no H."
+        },
+        {
+          "explanation": "(b) Central C has four single C–C bonds and is tetravalent; a H would create five bonds."
+        }
+      ],
+      "answer": "(a) CH₃C(CH₃)₂CH₂CH₃; C₆H₁₄. (b) Already four bonds.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 parent; 1 branches; 1 formula."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 count; 1 valence."
+        }
+      ],
+      "check": "Verify each carbon's valency."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w07-l2": [
+    {
+      "type": "Balance combustion",
+      "title": "Hexane",
+      "question": "Write complete combustion balanced equation.",
+      "steps": [
+        {
+          "explanation": "6C gives 6 CO₂; 14H gives 7 H₂O; 19 oxygen atoms need 9.5 O₂; double."
+        }
+      ],
+      "answer": "2C₆H₁₄+19O₂→12CO₂+14H₂O.",
+      "check": "C12 H28 O38 both sides."
+    },
+    {
+      "type": "Relative boiling point",
+      "title": "Linear vs branched hexane",
+      "question": "Explain why linear hexane generally boils at higher T than more branched isomer.",
+      "steps": [
+        {
+          "explanation": "Same molecular mass but elongated shape can allow greater intermolecular contact."
+        },
+        {
+          "explanation": "Stronger effective dispersion forces require more energy for separation."
+        }
+      ],
+      "answer": "Linear generally higher.",
+      "check": "No covalent bond break on boiling."
+    },
+    {
+      "type": "Compare CO₂ per mass",
+      "title": "Methane and propane",
+      "question": "Complete combustion: one CH₄ gives one CO₂; one C₃H₈ gives 3 CO₂. M(CH₄)=16.04, M(C₃H₈)=44.10, M(CO₂)=44.01. Find g CO₂ per g fuel.",
+      "steps": [
+        {
+          "explanation": "Use mole yields per mol then divide by fuel molar mass.",
+          "equation": "CH_4:44.01 / 16.04=2.74; C_3H_8:(3×44.01) / 44.10=2.99"
+        }
+      ],
+      "answer": "2.74 vs 2.99 g CO₂ g⁻¹.",
+      "check": "Mass basis, not energy basis."
+    },
+    {
+      "type": "Evaluate fuel claim",
+      "title": "Higher boiling means better fuel",
+      "question": "Assess statement.",
+      "steps": [
+        {
+          "explanation": "Boiling point reflects intermolecular forces and volatility. Fuel usefulness also depends on energy and emissions per useful output, storage and application."
+        }
+      ],
+      "answer": "Not necessarily.",
+      "check": "Use data on common basis."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Fuel comparison",
+      "question": "A yields 40 kJ/g and 2.8 g CO₂/g. B yields 50 kJ/g and 3.0 g CO₂/g.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Compare direct g CO₂/MJ.",
+          "marks": 4
+        },
+        {
+          "prompt": "Which gives less CO₂ for same energy and why raw mass comparison differs?",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide and convert.",
+          "equation": "A=(2.8 / 40)×1000=70; B=(3.0 / 50)×1000=60"
+        },
+        {
+          "explanation": "(b) B has higher carbon per gram but also higher energy per gram; ratio per energy lower."
+        }
+      ],
+      "answer": "(a) A 70, B 60 g MJ⁻¹. (b) B per MJ.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 ratio each; 1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 B; 1 basis explanation."
+        }
+      ],
+      "check": "Does not include life cycle."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Combustion and property",
+      "question": "Octane and propane are alkanes.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write balanced octane complete combustion equation.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict which has higher boiling point and explain.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) 8CO₂ and 9H₂O need 25 O atoms; scale by 2."
+        },
+        {
+          "explanation": "(b) Octane larger electron cloud and contact, hence stronger dispersion forces and more energy needed to separate."
+        }
+      ],
+      "answer": "(a) 2C₈H₁₈+25O₂→16CO₂+18H₂O. (b) Octane.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each atom balance."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 molecule; 1 dispersion factors; 1 energy link."
+        }
+      ],
+      "check": "Combustion breaks bonds; boiling separates molecules."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w07-l3": [
+    {
+      "type": "Amount of entities",
+      "title": "Moles of CO₂ molecules",
+      "question": "Find molecules in 0.0800 mol CO₂. N_A=6.022×10²³.",
+      "steps": [
+        {
+          "explanation": "Multiply.",
+          "equation": "N=nN_A=0.0800×6.022×10²³=4.8176×10²²"
+        }
+      ],
+      "answer": "4.82×10²² molecules.",
+      "check": "O atoms twice molecules."
+    },
+    {
+      "type": "Mass percentage",
+      "title": "Sulfur in sulfate",
+      "question": "For Na₂SO₄, Na=22.99, S=32.06, O=16.00. Find percent S.",
+      "steps": [
+        {
+          "explanation": "M=2×22.99+32.06+4×16.00=142.04."
+        },
+        {
+          "explanation": "Mass fraction.",
+          "equation": "%S=32.06 / 142.04×100=22.57%"
+        }
+      ],
+      "answer": "22.57%.",
+      "check": "Use total formula-unit molar mass."
+    },
+    {
+      "type": "Reverse entity count",
+      "title": "Water molecule count",
+      "question": "2.409×10²³ water molecules. N_A=6.022×10²³, M=18.02. Find mass.",
+      "steps": [
+        {
+          "explanation": "Convert count to mol.",
+          "equation": "n=(2.409×10²³) / (6.022×10²³)=0.40003"
+        },
+        {
+          "explanation": "Convert.",
+          "equation": "m=0.40003×18.02=7.2085"
+        }
+      ],
+      "answer": "7.209 g.",
+      "check": "Magnitude close to 0.4 mol ×18 g."
+    },
+    {
+      "type": "Different entities",
+      "title": "O atoms in Ca(NO₃)₂",
+      "question": "Find moles O atoms in 0.250 mol calcium nitrate formula units.",
+      "steps": [
+        {
+          "explanation": "Each nitrate has 3 O; there are two nitrate ions per unit."
+        },
+        {
+          "explanation": "Multiply.",
+          "equation": "n_O=0.250×6=1.50"
+        }
+      ],
+      "answer": "1.50 mol O atoms.",
+      "check": "Not 0.750 mol."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Multiple conversions",
+      "question": "12.50 g CaCO₃, M=100.09; N_A=6.022×10²³.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate amount and formula-unit count.",
+          "marks": 4
+        },
+        {
+          "prompt": "Find number of O atoms and mass of O in the sample (O=16.00).",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert mass.",
+          "equation": "n=12.50 / 100.09=0.124887"
+        },
+        {
+          "explanation": "Multiply.",
+          "equation": "N=0.124887×6.022×10²³=7.5207×10²²"
+        },
+        {
+          "explanation": "(b) Three oxygen atoms per unit.",
+          "equation": "N_O=3×7.5207×10²²=2.2562×10²³"
+        },
+        {
+          "explanation": "Mass of three oxygen moles per formula amount.",
+          "equation": "m_O=0.124887×3×16.00=5.9946"
+        }
+      ],
+      "answer": "(a) 0.1249 mol; 7.521×10²² units. (b) 2.256×10²³ O atoms; 5.995 g O.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each setup; 1 each result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 factor 3; 1 atom count; 1 mass."
+        }
+      ],
+      "check": "Ionic solid has formula units, not CaCO₃ molecules."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Composition and particles",
+      "question": "0.300 mol NH₄Cl; N=14.01, H=1.008, Cl=35.45, N_A=6.022×10²³.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate mass of sample.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate H atom count.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) M=14.01+4×1.008+35.45=53.492."
+        },
+        {
+          "explanation": "m=nM.",
+          "equation": "m=0.300×53.492=16.0476"
+        },
+        {
+          "explanation": "(b) Four H per formula unit.",
+          "equation": "N_H=4×0.300×6.022×10²³=7.2264×10²³"
+        }
+      ],
+      "answer": "(a) 16.0 g. (b) 7.23×10²³.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 correctly count atoms; 1 M; 1 mass."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 factor 4; 1 result."
+        }
+      ],
+      "check": "Mass and particle count different units."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t2-w07-l4": [
+    {
+      "type": "Find extent",
+      "title": "Aluminium and chlorine",
+      "question": "2Al+3Cl₂→2AlCl₃. Start 0.40 mol Al and 0.45 mol Cl₂.",
+      "steps": [
+        {
+          "explanation": "Divide quantities by coefficients.",
+          "equation": "Al:0.40 / 2=0.20; Cl_2:0.45 / 3=0.15"
+        }
+      ],
+      "answer": "Cl₂ limits, extent 0.15 mol.",
+      "check": "Not determined by smaller initial mole count."
+    },
+    {
+      "type": "Excess amount",
+      "title": "Same reaction",
+      "question": "For 0.40 mol Al and 0.45 mol Cl₂, find Al remaining.",
+      "steps": [
+        {
+          "explanation": "Cl₂ limits extent 0.15, Al consumption 2×0.15=0.30."
+        },
+        {
+          "explanation": "Subtract.",
+          "equation": "n_left=0.40−0.30=0.10 mol"
+        }
+      ],
+      "answer": "0.10 mol Al.",
+      "check": "No chlorine remaining in ideal completion."
+    },
+    {
+      "type": "Calculate product mass",
+      "title": "Iron sulfide",
+      "question": "0.150 mol Fe and 0.0800 mol S react Fe+S→FeS. M(FeS)=87.91.",
+      "steps": [
+        {
+          "explanation": "S limiting by 1:1 ratio; product 0.0800 mol."
+        },
+        {
+          "explanation": "Multiply.",
+          "equation": "m_FeS=0.0800×87.91=7.0328"
+        }
+      ],
+      "answer": "7.03 g FeS.",
+      "check": "Theoretical mass excludes Fe excess."
+    },
+    {
+      "type": "Yield and losses",
+      "title": "Recovered product 6.50 g, predicted 7.03 g",
+      "question": "Calculate percentage yield.",
+      "steps": [
+        {
+          "explanation": "Actual/theoretical.",
+          "equation": "%yield=6.50 / 7.03×100=92.46%"
+        }
+      ],
+      "answer": "92.5%.",
+      "check": "Incomplete conversion or loss can lower recovery."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Limiting mass data",
+      "question": "2Mg+O₂→2MgO; 6.00 g Mg and 3.20 g O₂. M(Mg)=24.31, M(O₂)=32.00, M(MgO)=40.31.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Determine limiting reagent.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate MgO and Mg remaining.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert masses.",
+          "equation": "n_Mg=6.00 / 24.31=0.24681; n_O2=3.20 / 32.00=0.1000"
+        },
+        {
+          "explanation": "Extents Mg=0.12340; O₂=0.1000."
+        },
+        {
+          "explanation": "(b) Product 2×0.1000=0.2000 mol.",
+          "equation": "m_MgO=0.2000×40.31=8.062 g"
+        },
+        {
+          "explanation": "Mg consumed 0.2000 mol; leftover mass.",
+          "equation": "m_Mgleft=6.00−0.2000×24.31=1.138 g"
+        }
+      ],
+      "answer": "(a) O₂ limits. (b) 8.06 g MgO and 1.14 g Mg left.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each moles; 1 comparison."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 ratio; 1 product mass; 1 consumption; 1 remaining mass."
+        }
+      ],
+      "check": "8.062+1.138=9.200 g equals start."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Stoichiometry and actual yield",
+      "question": "N₂+3H₂→2NH₃. Initial 0.200 mol N₂ and 0.450 mol H₂. Isolated ammonia is 4.00 g; M(NH₃)=17.03.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Identify limiting reagent and theoretical NH₃ mass.",
+          "marks": 4
+        },
+        {
+          "prompt": "Compute percent yield and leftover N₂ at theoretical completion.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Extents N₂=0.200, H₂=0.450/3=0.150; H₂ limits."
+        },
+        {
+          "explanation": "Product mass.",
+          "equation": "m=2×0.150×17.03=5.109"
+        },
+        {
+          "explanation": "(b) Yield.",
+          "equation": "%yield=4.00 / 5.109×100=78.29%"
+        },
+        {
+          "explanation": "Ideal N₂ remaining.",
+          "equation": "n_N2,left=0.200−0.150=0.050 mol"
+        }
+      ],
+      "answer": "(a) H₂; 5.11 g. (b) 78.3%; 0.050 mol theoretical excess.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each extent; 1 choice; 1 theoretical mass."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 ratio; 1 yield; 1 theoretical excess."
+        }
+      ],
+      "check": "Actual leftover can differ because equilibrium/handling affects isolated yield."
+    }
+  ]
+}
