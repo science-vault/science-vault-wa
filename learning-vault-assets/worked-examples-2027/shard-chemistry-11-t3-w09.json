@@ -1,0 +1,581 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w09-l1": [
+    {
+      "type": "pH to concentration",
+      "title": "Acid pH 3.50",
+      "question": "Find [H₃O⁺].",
+      "steps": [
+        {
+          "explanation": "Inverse logarithm.",
+          "equation": "[H_3O⁺]=10^(−3.50)=3.162×10⁻⁴"
+        }
+      ],
+      "answer": "3.2×10⁻⁴ mol/L.",
+      "check": "Two pH decimal places correspond two concentration sig figs."
+    },
+    {
+      "type": "Relative acidity",
+      "title": "pH 2 vs pH 5",
+      "question": "Compare hydronium concentrations.",
+      "steps": [
+        {
+          "explanation": "Each unit factor10.",
+          "equation": "10^(5−2)=1000"
+        }
+      ],
+      "answer": "pH2 has 1000× higher hydronium.",
+      "check": "Log scale, not ratio of pH values."
+    },
+    {
+      "type": "Acid carbonate",
+      "title": "HCl + CaCO₃",
+      "question": "Write ionic equation.",
+      "steps": [
+        {
+          "explanation": "Carbonate reacts with two protons forming water and carbon dioxide.",
+          "equation": "CaCO_3(s)+2H⁺(aq)→Ca²⁺(aq)+CO_2(g)+H_2O(l)"
+        }
+      ],
+      "answer": "CO₂ effervescence.",
+      "check": "Use solid CaCO₃ if actual reactant is solid."
+    },
+    {
+      "type": "Acid metal",
+      "title": "Mg + dilute acid",
+      "question": "Write net ionic equation.",
+      "steps": [
+        {
+          "explanation": "Mg loses two electrons to hydrogen ions; hydrogen gas forms.",
+          "equation": "Mg(s)+2H⁺(aq)→Mg²⁺(aq)+H_2(g)"
+        }
+      ],
+      "answer": "Hydrogen gas bubbles.",
+      "check": "Not all metals react with dilute nonoxidising acid."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "pH readings",
+      "question": "A has pH 2.30; B pH 4.30.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate hydronium for each.",
+          "marks": 4
+        },
+        {
+          "prompt": "Compare ratio.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use inverse pH.",
+          "equation": "[H_3O⁺]_A=10^(−2.30)=5.01×10⁻³"
+        },
+        {
+          "explanation": "B.",
+          "equation": "[H_3O⁺]_B=10^(−4.30)=5.01×10⁻⁵"
+        },
+        {
+          "explanation": "(b) Difference 2 units.",
+          "equation": "A/B=10^2=100"
+        }
+      ],
+      "answer": "(a) 5.0×10⁻³ and 5.0×10⁻⁵ M. (b) A 100× more hydronium.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 formula and 1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ratio; 1 result."
+        }
+      ],
+      "check": "Not simple multiple of pH."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Acid reactions",
+      "question": "Hydrochloric acid added separately to magnesium and calcium carbonate.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write balanced net ionic for magnesium.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write balanced net ionic for CaCO₃.",
+          "marks": 2
+        },
+        {
+          "prompt": "State observable similarity.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Mg and two H⁺ yield Mg²⁺ and H₂.",
+          "equation": "Mg(s)+2H⁺(aq)→Mg²⁺(aq)+H_2(g)"
+        },
+        {
+          "explanation": "(b) Acid-carbonate reaction forms CO₂.",
+          "equation": "CaCO_3(s)+2H⁺(aq)→Ca²⁺(aq)+CO_2(g)+H_2O(l)"
+        },
+        {
+          "explanation": "(c) Both may effervesce due to gas formation."
+        }
+      ],
+      "answer": "(a) Hydrogen gas. (b) Carbon dioxide gas. (c) Bubbles.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 equation; 1 balance/state."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 equation; 1 balance/state."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 observation."
+        }
+      ],
+      "check": "Gas identities differ."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w09-l2": [
+    {
+      "type": "Weak acid equation",
+      "title": "Acetic acid and sodium hydroxide",
+      "question": "Write net ionic equation.",
+      "steps": [
+        {
+          "explanation": "Keep weak acid as molecular species; hydroxide accepts proton.",
+          "equation": "CH_3COOH(aq)+OH⁻(aq)→CH_3COO⁻(aq)+H_2O(l)"
+        }
+      ],
+      "answer": "Acetate and water.",
+      "check": "Weak acid not split as fully dissociated in ionic equation."
+    },
+    {
+      "type": "Strength versus concentration",
+      "title": "0.001 M HCl vs 1.0 M acetic acid",
+      "question": "Which strong acid? Can infer pH ordering solely from strength?",
+      "steps": [
+        {
+          "explanation": "HCl strong because complete ionisation; acetic weak partial ionisation despite higher concentration."
+        },
+        {
+          "explanation": "Actual hydronium for weak depends on equilibrium and concentration."
+        }
+      ],
+      "answer": "HCl strong; pH order not from strength alone.",
+      "check": "Do not equate dilute with weak."
+    },
+    {
+      "type": "Neutralisation amount",
+      "title": "25.0 mL 0.100 M acetic acid",
+      "question": "Find OH⁻ moles for complete neutralisation.",
+      "steps": [
+        {
+          "explanation": "Acid amount.",
+          "equation": "n=0.0250×0.100=0.00250"
+        },
+        {
+          "explanation": "One proton per acid molecule, OH:acid 1:1."
+        }
+      ],
+      "answer": "0.00250 mol OH⁻.",
+      "check": "Weak acid still stoichiometrically neutralised."
+    },
+    {
+      "type": "Neutralisation pH",
+      "title": "Acetic acid + NaOH equivalence",
+      "question": "Is resulting solution necessarily neutral at 25°C?",
+      "steps": [
+        {
+          "explanation": "Acetate is weak base; it can react with water forming OH⁻."
+        }
+      ],
+      "answer": "Typically basic at equivalence, not exactly pH 7.",
+      "check": "Equivalence counts reacted amounts, not neutrality."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Weak and strong acids",
+      "question": "Equal 0.100 M HCl and acetic acid.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Compare ionisation extent and initial pH.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find NaOH volume 0.200 M neutralising 25.0 mL of either acid.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) HCl essentially complete; acetic partially; HCl has higher hydronium and lower pH."
+        },
+        {
+          "explanation": "(b) One proton per acid, amount 0.0250×0.100=0.00250."
+        },
+        {
+          "explanation": "V=n/c.",
+          "equation": "V=0.00250 / 0.200=0.0125 L"
+        }
+      ],
+      "answer": "(a) HCl lower pH. (b) 12.5 mL either.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 strong; 1 weak; 1 pH comparison."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 amount; 1 ratio; 1 volume."
+        }
+      ],
+      "check": "Strength differs, stoichiometric capacity same."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Net ionic contrast",
+      "question": "Strong HCl and weak methanoic acid HCOOH each react with OH⁻.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write strong acid net ionic equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write weak acid net ionic and explain why acid not split.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Hydronium and hydroxide.",
+          "equation": "H_3O⁺+OH⁻→2H_2O"
+        },
+        {
+          "explanation": "(b) Weak acid mostly molecular.",
+          "equation": "HCOOH+OH⁻→HCOO⁻+H_2O"
+        }
+      ],
+      "answer": "(a) H₃O⁺+OH⁻→2H₂O. (b) Equation as shown; weak acid molecular.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 species; 1 balance."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 weak acid; 1 products/balance; 1 justification."
+        }
+      ],
+      "check": "Neutralisation drives consumption even if weak acid only partially ionises initially."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w09-l3": [
+    {
+      "type": "pH calculation",
+      "title": "Strong base",
+      "question": "0.00200 M NaOH at 25°C. Find pH.",
+      "steps": [
+        {
+          "explanation": "Complete dissociation: [OH⁻]=0.00200.",
+          "equation": "pOH=−log(0.00200)=2.699"
+        },
+        {
+          "explanation": "At 25°C pH+pOH≈14.00.",
+          "equation": "pH=14.00−2.699=11.301"
+        }
+      ],
+      "answer": "pH≈11.30.",
+      "check": "Use pOH first for base."
+    },
+    {
+      "type": "Find concentration",
+      "title": "pH 2.75",
+      "question": "Find [H₃O⁺].",
+      "steps": [
+        {
+          "explanation": "Inverse log.",
+          "equation": "[H_3O⁺]=10^(−2.75)=1.778×10⁻³"
+        }
+      ],
+      "answer": "1.8×10⁻³ M.",
+      "check": "Two decimal places → two sig figs."
+    },
+    {
+      "type": "Neutralisation volumes",
+      "title": "HCl and NaOH",
+      "question": "20.0 mL 0.150 M HCl neutralised by 0.100 M NaOH. Find base volume.",
+      "steps": [
+        {
+          "explanation": "n_H=0.0200×0.150=0.00300 mol; ratio 1:1."
+        },
+        {
+          "explanation": "Calculate V.",
+          "equation": "V=0.00300 / 0.100=0.0300 L"
+        }
+      ],
+      "answer": "30.0 mL.",
+      "check": "Use balance before cV."
+    },
+    {
+      "type": "Acid excess",
+      "title": "Mix equal volumes",
+      "question": "50.0 mL 0.100 M HCl and 50.0 mL 0.0800 M NaOH. Find remaining [H⁺].",
+      "steps": [
+        {
+          "explanation": "Acid 0.00500; base 0.00400 mol; acid excess 0.00100 mol."
+        },
+        {
+          "explanation": "Divide total 0.1000 L.",
+          "equation": "[H⁺]=0.00100 / 0.1000=0.0100"
+        }
+      ],
+      "answer": "0.0100 M, pH 2.00 approximately.",
+      "check": "Account for total solution volume."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Neutralisation and pH",
+      "question": "Mix 25.0 mL 0.120 M HCl and 25.0 mL 0.0800 M NaOH.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find excess acid amount.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate final pH.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Acid=0.0250×0.120=0.00300 mol; base=0.0250×0.0800=0.00200."
+        },
+        {
+          "explanation": "(b) Total volume 0.0500 L.",
+          "equation": "[H⁺]=0.00100 / 0.0500=0.0200"
+        },
+        {
+          "explanation": "log.",
+          "equation": "pH=−log(0.0200)=1.699"
+        }
+      ],
+      "answer": "(a) 0.00100 mol acid excess. (b) pH=1.699.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each amount; 1 excess."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 total volume; 1 concentration; 1 pH."
+        }
+      ],
+      "check": "Strong acid/base and additive volume assumed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Triprotic stoichiometry",
+      "question": "H₃PO₄ fully neutralised by NaOH to phosphate. 20.0 mL 0.100 M acid.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write molecular balance.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find volume of 0.200 M NaOH.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Three hydroxide equivalents required.",
+          "equation": "H_3PO_4+3NaOH→Na_3PO_4+3H_2O"
+        },
+        {
+          "explanation": "(b) n_acid=0.0200×0.100=0.00200; n_base=0.00600."
+        },
+        {
+          "explanation": "V=n/c.",
+          "equation": "V=0.00600 / 0.200=0.0300 L"
+        }
+      ],
+      "answer": "(a) Balanced equation. (b) 30.0 mL.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 products; 1 coefficient."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 acid amount; 1 ratio; 1 volume."
+        }
+      ],
+      "check": "Specified full neutralisation to phosphate."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w09-l4": [
+    {
+      "type": "Direct reaction rate",
+      "title": "Gas production",
+      "question": "Gas volume rises from 10 to 46 mL during 8–20 s. Find average rate.",
+      "steps": [
+        {
+          "explanation": "Change divided elapsed time.",
+          "equation": "rate=(46−10) / (20−8)=3.0 mL s⁻¹"
+        }
+      ],
+      "answer": "3.0 mL s⁻¹.",
+      "check": "Use interval not final time."
+    },
+    {
+      "type": "Reactant disappearance",
+      "title": "Concentration change",
+      "question": "Reactant 0.500 M to 0.350 M in 30.0 s.",
+      "steps": [
+        {
+          "explanation": "Rate of disappearance positive magnitude.",
+          "equation": "rate=−(0.350−0.500) / 30.0=0.00500"
+        }
+      ],
+      "answer": "5.00×10⁻³ mol L⁻¹ s⁻¹.",
+      "check": "Negative concentration slope, positive disappearance rate."
+    },
+    {
+      "type": "Find time",
+      "title": "Product growth",
+      "question": "Product accumulates 0.024 mol at average 0.0020 mol/s. Time?",
+      "steps": [
+        {
+          "explanation": "Rearrange rate = change/time.",
+          "equation": "t=0.024 / 0.0020=12 s"
+        }
+      ],
+      "answer": "12 s.",
+      "check": "Assumes stated average."
+    },
+    {
+      "type": "Slope interpretation",
+      "title": "Completion plateau",
+      "question": "Why gas-volume curve becomes horizontal?",
+      "steps": [
+        {
+          "explanation": "No further net measurable product forming, typically limiting reactant exhausted or reaction stopped."
+        }
+      ],
+      "answer": "Rate approaches zero.",
+      "check": "Plateau height is total product, not rate."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Multi-interval rates",
+      "question": "Gas volumes at t=0,10,20,40 s: 0,30,48,60 mL.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate rates 0–10 and 10–20.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain decline.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) First.",
+          "equation": "r_1=30 / 10=3.0"
+        },
+        {
+          "explanation": "Second.",
+          "equation": "r_2=(48−30) / (20−10)=1.8"
+        },
+        {
+          "explanation": "(b) Reactant concentrations may decrease and collision frequency falls as reaction proceeds."
+        }
+      ],
+      "answer": "(a) 3.0 and 1.8 mL/s. (b) Rate slows with reactant consumption.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 calculation and 1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 concentration; 1 collision."
+        }
+      ],
+      "check": "Compare same intervals."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Concentration graph",
+      "question": "Reactant concentration falls from 0.80 M at 0 s to 0.50 M at 15 s to 0.38 M at 30 s.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate average disappearance rate for each interval.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain what instantaneous rate would require.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) First.",
+          "equation": "r_1=(0.80−0.50) / 15=0.020"
+        },
+        {
+          "explanation": "Second.",
+          "equation": "r_2=(0.50−0.38) / 15=0.0080"
+        },
+        {
+          "explanation": "(b) Draw tangent at given time and calculate negative gradient for reactant disappearance."
+        }
+      ],
+      "answer": "(a) 0.020 and 0.0080 M/s. (b) Tangent slope at time of interest.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 method and 1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 tangent; 1 gradient."
+        }
+      ],
+      "check": "Average rate uses secant across interval."
+    }
+  ]
+}

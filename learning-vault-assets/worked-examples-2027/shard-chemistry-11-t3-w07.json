@@ -1,0 +1,843 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w07-l1": [
+    {
+      "type": "PPM from mass",
+      "title": "Trace contaminant",
+      "question": "5.0 mg contaminant in 1.50 kg solution. Calculate mass ppm.",
+      "steps": [
+        {
+          "explanation": "Use mg/kg.",
+          "equation": "ppm=5.0 / 1.50=3.33"
+        }
+      ],
+      "answer": "3.3 ppm.",
+      "check": "Mass-basis units."
+    },
+    {
+      "type": "Find mass from ppm",
+      "title": "Water sample",
+      "question": "8.0 ppm in 250 g water solution. Find contaminant mass.",
+      "steps": [
+        {
+          "explanation": "0.250 kg; ppm equivalent mg/kg.",
+          "equation": "m=8.0×0.250=2.0 mg"
+        }
+      ],
+      "answer": "2.0 mg.",
+      "check": "No mg/L assumption needed."
+    },
+    {
+      "type": "Dilute stock",
+      "title": "0.500 M to 0.100 M",
+      "question": "Prepare 250.0 mL. Find stock volume.",
+      "steps": [
+        {
+          "explanation": "Solute amount conserved.",
+          "equation": "c_1V_1=c_2V_2"
+        },
+        {
+          "explanation": "Rearrange.",
+          "equation": "V_1=0.100×250.0 / 0.500=50.0 mL"
+        }
+      ],
+      "answer": "50.0 mL stock.",
+      "check": "Dilute to total 250.0 mL, not add 250."
+    },
+    {
+      "type": "Concentration after dilution",
+      "title": "Stock dilution",
+      "question": "20.0 mL 0.300 M to 100.0 mL. Calculate c.",
+      "steps": [
+        {
+          "explanation": "Use dilution.",
+          "equation": "c_2=0.300×20.0 / 100.0=0.0600"
+        }
+      ],
+      "answer": "0.0600 mol L⁻¹.",
+      "check": "Lower concentration as volume increased."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Preparing a dilution",
+      "question": "A 2.00 mol L⁻¹ stock is used to prepare 100.0 mL 0.250 mol L⁻¹.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Determine stock volume.",
+          "marks": 3
+        },
+        {
+          "prompt": "Describe accurate dilution.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use conservation.",
+          "equation": "V_1=0.250×100.0 / 2.00=12.5 mL"
+        },
+        {
+          "explanation": "(b) Measure aliquot using suitable calibrated equipment; transfer into volumetric flask; add solvent to mark and mix."
+        }
+      ],
+      "answer": "(a) 12.5 mL. (b) Aliquot, make to 100.0 mL, mix.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 equation; 1 substitution; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each step."
+        }
+      ],
+      "check": "Do not add 100 mL solvent.",
+      "questionDiagram": {
+        "title": "Volumetric solution preparation",
+        "alt": "Volumetric flask with calibration line; bottom of meniscus aligned with marked line.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              235,
+              25
+            ],
+            "b": [
+              235,
+              104
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              285,
+              25
+            ],
+            "b": [
+              285,
+              104
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                235,
+                104
+              ],
+              [
+                190,
+                180
+              ],
+              [
+                195,
+                220
+              ],
+              [
+                325,
+                220
+              ],
+              [
+                330,
+                180
+              ],
+              [
+                285,
+                104
+              ]
+            ],
+            "c": "object"
+          },
+          {
+            "t": "line",
+            "a": [
+              238,
+              75
+            ],
+            "b": [
+              282,
+              75
+            ],
+            "c": "dimension",
+            "dash": false
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                236,
+                67
+              ],
+              [
+                248,
+                75
+              ],
+              [
+                260,
+                77
+              ],
+              [
+                272,
+                75
+              ],
+              [
+                284,
+                67
+              ]
+            ],
+            "c": "field"
+          },
+          {
+            "t": "arrow",
+            "a": [
+              405,
+              75
+            ],
+            "b": [
+              286,
+              75
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              411,
+              54
+            ],
+            "text": "mark",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              260,
+              246
+            ],
+            "text": "volumetric flask",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Trace solute concentration",
+      "question": "1.20 mg in 0.400 kg aqueous solution, density approximately 1.00 kg/L.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Find ppm.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate concentration after mixing with 0.600 kg pure water.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Mass basis.",
+          "equation": "ppm=1.20 / 0.400=3.00"
+        },
+        {
+          "explanation": "(b) Total mass 1.000 kg; solute conserved.",
+          "equation": "ppm=1.20 / 1.000=1.20"
+        }
+      ],
+      "answer": "(a) 3.00 ppm. (b) 1.20 ppm.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 total mass; 1 result."
+        }
+      ],
+      "check": "Mass basis exact within given data."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w07-l2": [
+    {
+      "type": "Ion concentration",
+      "title": "0.150 M CaCl₂",
+      "question": "Find [Ca²⁺] and [Cl⁻].",
+      "steps": [
+        {
+          "explanation": "Complete dissociation gives one calcium and two chloride per unit."
+        },
+        {
+          "explanation": "Apply stoichiometry.",
+          "equation": "[Ca²⁺]=0.150; [Cl⁻]=2×0.150=0.300"
+        }
+      ],
+      "answer": "0.150 M and 0.300 M.",
+      "check": "Charge balance 2×0.150=0.300."
+    },
+    {
+      "type": "Polyatomic ion",
+      "title": "0.0800 M Al₂(SO₄)₃",
+      "question": "Find ion concentrations.",
+      "steps": [
+        {
+          "explanation": "Two Al³⁺, three sulfate ions per unit.",
+          "equation": "[Al³⁺]=2×0.0800=0.160; [SO_4²⁻]=3×0.0800=0.240"
+        }
+      ],
+      "answer": "0.160 M and 0.240 M.",
+      "check": "Sulfate remains intact."
+    },
+    {
+      "type": "Mix same ion",
+      "title": "Chloride from two salts",
+      "question": "Mix 100 mL 0.100 M NaCl and 100 mL 0.100 M CaCl₂; volumes additive, no reaction.",
+      "steps": [
+        {
+          "explanation": "Count chloride moles.",
+          "equation": "n=0.100×0.100+2×0.100×0.100=0.0300"
+        },
+        {
+          "explanation": "Divide total volume.",
+          "equation": "c_Cl=0.0300 / 0.200=0.150"
+        }
+      ],
+      "answer": "0.150 M Cl⁻.",
+      "check": "Moles add; concentrations not directly add."
+    },
+    {
+      "type": "Reverse ion concentration",
+      "title": "Nitrate in Mg(NO₃)₂",
+      "question": "If [NO₃⁻]=0.360 M, determine salt formal concentration.",
+      "steps": [
+        {
+          "explanation": "Two nitrates per formula unit.",
+          "equation": "c_salt=0.360 / 2=0.180"
+        }
+      ],
+      "answer": "0.180 M.",
+      "check": "[Mg²⁺]=0.180 M."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ion concentrations",
+      "question": "Dissolve 0.0500 mol Na₂SO₄ and make up to 250.0 mL.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find formal salt concentration.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find concentrations of constituent ions.",
+          "marks": 2
+        },
+        {
+          "prompt": "Check electroneutrality.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide amount by solution volume.",
+          "equation": "c=0.0500 / 0.2500=0.200"
+        },
+        {
+          "explanation": "(b) 2:1 sodium:sulfate ratio."
+        },
+        {
+          "explanation": "(c) Positive charge concentration 0.400; negative 2×0.200=0.400."
+        }
+      ],
+      "answer": "(a) 0.200 M. (b) [Na⁺]=0.400 M, [SO₄²⁻]=0.200 M. (c) Charges balance.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 calculation; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 check."
+        }
+      ],
+      "check": "Assume complete dissociation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Mix solutions",
+      "question": "100.0 mL 0.200 M KCl mixed with 50.0 mL 0.300 M MgCl₂.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find total moles chloride.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find chloride concentration.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Sum contributions.",
+          "equation": "n_Cl=0.1000×0.200+2×0.0500×0.300=0.0500"
+        },
+        {
+          "explanation": "(b) Total volume 0.1500 L.",
+          "equation": "c=0.0500 / 0.1500=0.3333"
+        }
+      ],
+      "answer": "(a) 0.0500 mol. (b) 0.333 M.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each contribution; 1 sum."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 total volume; 1 result."
+        }
+      ],
+      "check": "Volumes additive and no precipitation assumed."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w07-l3": [
+    {
+      "type": "Prepare standard solution",
+      "title": "0.200 M NaCl, 250.0 mL",
+      "question": "Find required mass, M=58.44.",
+      "steps": [
+        {
+          "explanation": "n=cV.",
+          "equation": "n=0.200×0.2500=0.0500"
+        },
+        {
+          "explanation": "m=nM.",
+          "equation": "m=0.0500×58.44=2.922 g"
+        }
+      ],
+      "answer": "2.92 g.",
+      "check": "Use final solution volume."
+    },
+    {
+      "type": "Procedure",
+      "title": "Make up to mark",
+      "question": "Explain why dissolve before final dilution.",
+      "steps": [
+        {
+          "explanation": "Dissolving can change volume; undissolved solid interferes with accurate volume. Transfer quantitatively, rinse, then make to mark."
+        }
+      ],
+      "answer": "Dissolve and transfer fully; set meniscus at mark.",
+      "check": "Mix afterward.",
+      "solutionDiagrams": [
+        {
+          "title": "Volumetric solution preparation",
+          "alt": "Volumetric flask with calibration line; bottom of meniscus aligned with marked line.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                235,
+                25
+              ],
+              "b": [
+                235,
+                104
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                285,
+                25
+              ],
+              "b": [
+                285,
+                104
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  235,
+                  104
+                ],
+                [
+                  190,
+                  180
+                ],
+                [
+                  195,
+                  220
+                ],
+                [
+                  325,
+                  220
+                ],
+                [
+                  330,
+                  180
+                ],
+                [
+                  285,
+                  104
+                ]
+              ],
+              "c": "object"
+            },
+            {
+              "t": "line",
+              "a": [
+                238,
+                75
+              ],
+              "b": [
+                282,
+                75
+              ],
+              "c": "dimension",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  236,
+                  67
+                ],
+                [
+                  248,
+                  75
+                ],
+                [
+                  260,
+                  77
+                ],
+                [
+                  272,
+                  75
+                ],
+                [
+                  284,
+                  67
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                405,
+                75
+              ],
+              "b": [
+                286,
+                75
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                411,
+                54
+              ],
+              "text": "mark",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                246
+              ],
+              "text": "volumetric flask",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PPM to mg/L",
+      "title": "Density assumption",
+      "question": "A solution density 1.20 kg/L and analyte 5.00 ppm by mass. Find mg/L.",
+      "steps": [
+        {
+          "explanation": "5.00 mg/kg × kg/L.",
+          "equation": "c=5.00×1.20=6.00 mg L⁻¹"
+        }
+      ],
+      "answer": "6.00 mg/L.",
+      "check": "Equals ppm only at density near 1."
+    },
+    {
+      "type": "Meniscus error",
+      "title": "Above line",
+      "question": "If volumetric flask overfilled, how affects c?",
+      "steps": [
+        {
+          "explanation": "Moles solute unchanged; volume greater than intended. c=n/V smaller."
+        }
+      ],
+      "answer": "Concentration too low.",
+      "check": "Do not remove excess without remix/reprepare."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Prepare calcium chloride",
+      "question": "Target 100.0 mL 0.150 M CaCl₂; anhydrous M=110.98.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate mass needed.",
+          "marks": 3
+        },
+        {
+          "prompt": "Outline preparation.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Find mol.",
+          "equation": "n=0.150×0.1000=0.0150"
+        },
+        {
+          "explanation": "Mass.",
+          "equation": "m=0.0150×110.98=1.6647"
+        },
+        {
+          "explanation": "(b) Weigh specified solid; dissolve and transfer quantitatively with rinses; make up to mark and invert/mix."
+        }
+      ],
+      "answer": "(a) 1.66 g. (b) Correct volumetric preparation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 n; 1 M conversion; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 mass; 1 transfer; 1 mark/mix."
+        }
+      ],
+      "check": "Hydrated salt requires different molar mass."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Trace concentration",
+      "question": "Water mass 0.800 kg contains 0.00400 g solute.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate ppm by mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why ppm alone does not necessarily equal mg/L.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Convert mass.",
+          "equation": "m=0.00400 g=4.00 mg"
+        },
+        {
+          "explanation": "Divide by kg.",
+          "equation": "ppm=4.00 / 0.800=5.00"
+        },
+        {
+          "explanation": "(b) ppm by mass uses mg/kg; mg/L measures per volume; density required."
+        }
+      ],
+      "answer": "(a) 5.00 ppm. (b) Need density.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 conversion; 1 ratio; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 units distinction; 1 density."
+        }
+      ],
+      "check": "No assumed density unless specified."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w07-l4": [
+    {
+      "type": "Predict precipitate",
+      "title": "AgNO₃ and NaCl",
+      "question": "Predict solid and write ionic equation.",
+      "steps": [
+        {
+          "explanation": "Ag⁺ and Cl⁻ form poorly soluble AgCl; sodium/nitrate spectator ions.",
+          "equation": "Ag⁺(aq)+Cl⁻(aq)→AgCl(s)"
+        }
+      ],
+      "answer": "White AgCl precipitate.",
+      "check": "Charge and atoms balanced."
+    },
+    {
+      "type": "No precipitate",
+      "title": "NaNO₃ and KCl",
+      "question": "Will solid form?",
+      "steps": [
+        {
+          "explanation": "Possible exchanged salts NaCl and KNO₃ soluble. All ions remain aqueous."
+        }
+      ],
+      "answer": "No precipitation expected.",
+      "check": "Solubility rules apply under ordinary conditions."
+    },
+    {
+      "type": "Ionic equation",
+      "title": "BaCl₂ + Na₂SO₄",
+      "question": "Write net ionic equation and identify spectators.",
+      "steps": [
+        {
+          "explanation": "Ba²⁺+SO₄²⁻ yields insoluble BaSO₄.",
+          "equation": "Ba²⁺(aq)+SO_4²⁻(aq)→BaSO_4(s)"
+        }
+      ],
+      "answer": "BaSO₄ solid; Na⁺, Cl⁻ spectator.",
+      "check": "Do not include spectator ions in net ionic."
+    },
+    {
+      "type": "Observations",
+      "title": "Cu²⁺ and OH⁻",
+      "question": "Predict reaction and observation.",
+      "steps": [
+        {
+          "explanation": "Cu(OH)₂ poorly soluble; two OH required.",
+          "equation": "Cu²⁺(aq)+2OH⁻(aq)→Cu(OH)_2(s)"
+        }
+      ],
+      "answer": "Blue precipitate of copper(II) hydroxide.",
+      "check": "Observe colour and solid separately."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Precipitation reaction",
+      "question": "Mix aqueous lead(II) nitrate and potassium iodide.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write balanced molecular equation.",
+          "marks": 3
+        },
+        {
+          "prompt": "Write net ionic and name spectators.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Lead iodide insoluble; KNO₃ soluble.",
+          "equation": "Pb(NO_3)_2(aq)+2KI(aq)→PbI_2(s)+2KNO_3(aq)"
+        },
+        {
+          "explanation": "(b) Cancel K⁺ and NO₃⁻.",
+          "equation": "Pb²⁺(aq)+2I⁻(aq)→PbI_2(s)"
+        }
+      ],
+      "answer": "(a) Balanced equation as shown. (b) Pb²⁺+2I⁻→PbI₂; K⁺/NO₃⁻.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 products; 1 coefficients; 1 states."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 species; 1 balance; 1 spectators."
+        }
+      ],
+      "check": "Yellow solid expected; lead salts are hazardous, classroom reasoning only."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Select a reagent",
+      "question": "A solution may contain sulfate. Add barium nitrate in appropriate controlled test.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Predict observation and write equation if sulfate present.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why precipitation alone not unique proof without controls.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Barium sulfate poorly soluble.",
+          "equation": "Ba²⁺(aq)+SO_4²⁻(aq)→BaSO_4(s)"
+        },
+        {
+          "explanation": "(b) Other anions may also precipitate barium; use suitable confirmatory conditions and reference/blank."
+        }
+      ],
+      "answer": "(a) White precipitate. (b) Potential interference.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 observation; 1 equation; 1 states."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 interference; 1 confirmation."
+        }
+      ],
+      "check": "Do not infer identity from colour alone."
+    }
+  ]
+}

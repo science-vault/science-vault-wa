@@ -1,0 +1,680 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w10-l1": [
+    {
+      "type": "Average gradient",
+      "title": "Gas volume data",
+      "question": "At t=10 s gas=25 mL, t=25 s gas=55 mL. Find average rate.",
+      "steps": [
+        {
+          "explanation": "Secant slope.",
+          "equation": "r=(55−25) / (25−10)=2.0 mL s⁻¹"
+        }
+      ],
+      "answer": "2.0 mL s⁻¹.",
+      "check": "Use time difference."
+    },
+    {
+      "type": "Instantaneous gradient",
+      "title": "Tangent points",
+      "question": "A tangent passes through (10 s,20 mL) and (30 s,60 mL). Find gradient.",
+      "steps": [
+        {
+          "explanation": "Use two points on tangent, not necessarily data observations.",
+          "equation": "r=(60−20) / (30−10)=2.0 mL s⁻¹"
+        }
+      ],
+      "answer": "2.0 mL s⁻¹.",
+      "check": "Tangent slope estimates rate at selected time."
+    },
+    {
+      "type": "Compare rate graphs",
+      "title": "Two curves same plateau",
+      "question": "A steeper early than B, both reach same final volume. Interpret.",
+      "steps": [
+        {
+          "explanation": "Initial slopes differ; A faster. Equal plateau means same final product amount under conditions."
+        }
+      ],
+      "answer": "A higher initial rate, equal final amount.",
+      "check": "Rate and yield different.",
+      "solutionDiagrams": [
+        {
+          "title": "Product volume against time",
+          "alt": "Two curves begin at zero, A rises more steeply than B but reach same plateau.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                485,
+                210
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                65,
+                210
+              ],
+              "b": [
+                65,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  65,
+                  210
+                ],
+                [
+                  110,
+                  130
+                ],
+                [
+                  155,
+                  75
+                ],
+                [
+                  220,
+                  48
+                ],
+                [
+                  300,
+                  40
+                ],
+                [
+                  480,
+                  40
+                ]
+              ],
+              "c": "field"
+            },
+            {
+              "t": "path",
+              "points": [
+                [
+                  65,
+                  210
+                ],
+                [
+                  130,
+                  172
+                ],
+                [
+                  195,
+                  125
+                ],
+                [
+                  260,
+                  87
+                ],
+                [
+                  325,
+                  60
+                ],
+                [
+                  390,
+                  43
+                ],
+                [
+                  480,
+                  40
+                ]
+              ],
+              "c": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                165,
+                55
+              ],
+              "text": "A",
+              "c": "field",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                235,
+                146
+              ],
+              "text": "B",
+              "c": "force",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                270,
+                240
+              ],
+              "text": "time",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                130,
+                15
+              ],
+              "text": "product volume",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Reciprocal time",
+      "title": "Same endpoint",
+      "question": "Reaction A reaches fixed turbidity in 20 s, B in 50 s. Compare 1/t.",
+      "steps": [
+        {
+          "explanation": "Rate proxy inverse of time.",
+          "equation": "A=1 / 20=0.050; B=1 / 50=0.020 s⁻¹"
+        },
+        {
+          "explanation": "Ratio.",
+          "equation": "A/B=2.5"
+        }
+      ],
+      "answer": "A 2.5× proxy.",
+      "check": "Only comparable fixed endpoint."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Graph calculation",
+      "question": "Product data t=0,10,20,30,50; volume=0,36,54,63,66 mL.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate average rate 0–10 and 20–30 s.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain slowing and plateau.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) First.",
+          "equation": "36 / 10=3.6"
+        },
+        {
+          "explanation": "Later.",
+          "equation": "(63−54) / 10=0.9"
+        },
+        {
+          "explanation": "(b) Consumption reduces reactant concentration and collision frequency; plateau suggests net production ceases."
+        }
+      ],
+      "answer": "(a) 3.6 and 0.9 mL/s. (b) Rate declines; near completion.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 method,1 result each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 concentration; 1 collision; 1 plateau."
+        }
+      ],
+      "check": "Slope, not total volume, measures rate."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Fixed endpoint",
+      "question": "Two experiments produce same colour endpoint at 15 and 45 s.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Determine reciprocal-time proxies.",
+          "marks": 2
+        },
+        {
+          "prompt": "Compare factor and explain limitation.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Invert each time.",
+          "equation": "r_A=1 / 15=0.0667; r_B=1 / 45=0.0222"
+        },
+        {
+          "explanation": "(b) Ratio 3; valid iff endpoint requires same amount of transformation under comparable conditions."
+        }
+      ],
+      "answer": "(a) 0.0667 and 0.0222 s⁻¹. (b) A 3 times proxy; fixed endpoint assumed.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ratio; 1 limitation."
+        }
+      ],
+      "check": "1/t is rate proxy, not absolute mol/s."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w10-l2": [
+    {
+      "type": "Evidence statement",
+      "title": "Initial rates",
+      "question": "Rates at 20°C and 40°C = 0.40 and 1.20 mL/s. Write quantitative conclusion.",
+      "steps": [
+        {
+          "explanation": "Compare values.",
+          "equation": "1.20 / 0.40=3.0"
+        }
+      ],
+      "answer": "Raising temperature from 20°C to 40°C increased measured rate threefold under conditions.",
+      "check": "Do not claim temperature doubled in kelvin."
+    },
+    {
+      "type": "Convert rates",
+      "title": "Mass loss",
+      "question": "Mass decreases 1.50 g in 30 s. Average gas loss rate.",
+      "steps": [
+        {
+          "explanation": "Use mass decrease magnitude.",
+          "equation": "r=1.50 / 30=0.050 g/s"
+        }
+      ],
+      "answer": "0.050 g s⁻¹.",
+      "check": "If only gas leaves."
+    },
+    {
+      "type": "Average vs instantaneous",
+      "title": "Why rates vary",
+      "question": "Reaction rate calculated over first 20s may differ from tangent at 20s. Explain.",
+      "steps": [
+        {
+          "explanation": "First 20s secant averages changing rates; tangent measures local slope at time."
+        }
+      ],
+      "answer": "Rates need not equal.",
+      "check": "Reactants often consumed over time."
+    },
+    {
+      "type": "Evidence limitation",
+      "title": "Reactant concentration and final gas",
+      "question": "Higher concentration produces more gas and faster curve. Does it isolate rate effect?",
+      "steps": [
+        {
+          "explanation": "Amount of limiting reagent may differ, increasing plateau; need compare initial slope and keep amount fixed or appropriately normalise."
+        }
+      ],
+      "answer": "Rate and yield both may change.",
+      "check": "Control reactant amounts/ratios."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Quantitative conclusion",
+      "question": "Experiment 1 rate 0.80 mL/s at 0.5 M; experiment 2 1.50 mL/s at 1.0 M, same temperature.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate ratio and percentage increase.",
+          "marks": 4
+        },
+        {
+          "prompt": "State conclusion and limitation.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Ratio.",
+          "equation": "1.50 / 0.80=1.875"
+        },
+        {
+          "explanation": "Increase.",
+          "equation": "(1.50−0.80) / 0.80×100=87.5%"
+        },
+        {
+          "explanation": "(b) Rate increased with concentration in measured range, but two data points do not establish universal proportionality."
+        }
+      ],
+      "answer": "(a) 1.88× and 87.5%. (b) Positive effect; not proof of direct proportionality.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each setup, 1 each answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 conclusion; 1 limitation."
+        }
+      ],
+      "check": "Quote data."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate claims",
+      "question": "A student states catalyst increases total gas because curve initially steeper. Curves have same final 70 mL.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Evaluate using evidence.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how catalyst affects reaction rate.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Steeper initial slope indicates faster formation. Both plateaus 70 mL, so no greater final amount."
+        },
+        {
+          "explanation": "(b) Alternate pathway with lower activation energy raises fraction of successful collisions."
+        }
+      ],
+      "answer": "(a) Catalyst speeds rate, not measured final yield. (b) Lower activation barrier.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 slope; 1 plateau numeric; 1 conclusion."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 pathway; 1 successful collision."
+        }
+      ],
+      "check": "Rate and amount distinguished."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w10-l3": [
+    {
+      "type": "Read secant",
+      "title": "Product rise",
+      "question": "Volume 12 mL at 5 s and 45 mL at 20 s. Find slope.",
+      "steps": [
+        {
+          "explanation": "Change 33 over15.",
+          "equation": "r=(45−12) / (20−5)=2.2"
+        }
+      ],
+      "answer": "2.2 mL/s.",
+      "check": "Units volume/time."
+    },
+    {
+      "type": "Compare plateaus",
+      "title": "Different masses",
+      "question": "Curves A plateau 100 mL, B 60 mL; both initial slopes 5 mL/s. Interpret.",
+      "steps": [
+        {
+          "explanation": "Initial rates equal, final amount different; likely limiting quantity differs."
+        }
+      ],
+      "answer": "Same initial rate, larger final product A.",
+      "check": "Do not rank rates by plateau."
+    },
+    {
+      "type": "Choose denominator",
+      "title": "Mass-specific reaction rate",
+      "question": "5.0 g catalyst yields 0.020 mol/min; 2.0 g yields 0.012 mol/min. Compare rate per gram.",
+      "steps": [
+        {
+          "explanation": "Normalize.",
+          "equation": "A=0.020 / 5.0=0.0040; B=0.012 / 2.0=0.0060"
+        }
+      ],
+      "answer": "B larger rate per gram: 0.0060 mol min⁻¹ g⁻¹.",
+      "check": "Assume valid normalization under conditions."
+    },
+    {
+      "type": "Rate proxy comparability",
+      "title": "Fixed endpoint changes",
+      "question": "Can 1/t compare tests with different amounts required for endpoint?",
+      "steps": [
+        {
+          "explanation": "Different change amounts mean 1/t may not reflect same rate magnitude; use amount/time or fixed endpoint."
+        }
+      ],
+      "answer": "Not directly comparable.",
+      "check": "Time to completion depends on amount and rate."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Graph comparison",
+      "question": "Curve A reaches 80 mL at 40 s and curve B at 80 mL at 80 s. Both start at zero.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate average rates to plateau.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain whether final yield differs.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A.",
+          "equation": "80 / 40=2.0"
+        },
+        {
+          "explanation": "B.",
+          "equation": "80 / 80=1.0"
+        },
+        {
+          "explanation": "(b) Same plateau volume at matched T/P means same final gas amount."
+        }
+      ],
+      "answer": "(a) 2.0 and 1.0 mL/s. (b) Equal final gas yield.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each calculation and answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 plateau; 1 condition."
+        }
+      ],
+      "check": "Instantaneous initial rates may differ from averages."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Experimental denominator",
+      "question": "Two solid samples produce gas: 2 g produces 20 mL in 10 s; 5 g produces 35 mL in 10 s.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate average rates.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate rate per gram and compare.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A=20/10; B=35/10."
+        },
+        {
+          "explanation": "(b) Divide by masses.",
+          "equation": "r_A=2.0 / 2=1.0; r_B=3.5 / 5=0.70"
+        }
+      ],
+      "answer": "(a) 2.0 and 3.5 mL/s. (b) A higher per gram, B higher total rate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each norm; 1 comparison."
+        }
+      ],
+      "check": "Different mass exposure can confound intrinsic comparisons."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w10-l4": [
+    {
+      "type": "Collision requirements",
+      "title": "Explain reaction",
+      "question": "Why not every collision leads to reaction?",
+      "steps": [
+        {
+          "explanation": "Reacting particles must collide with sufficient energy to overcome activation barrier and suitable orientation."
+        }
+      ],
+      "answer": "Energetic and correctly oriented collisions.",
+      "check": "Collision alone not enough."
+    },
+    {
+      "type": "Concentration effect",
+      "title": "Double solution concentration",
+      "question": "Explain common increase in rate.",
+      "steps": [
+        {
+          "explanation": "More reactant particles per unit volume; collision frequency increases."
+        }
+      ],
+      "answer": "More successful collisions per unit time.",
+      "check": "Does not necessarily double rate; depends on reaction model."
+    },
+    {
+      "type": "Gas compression",
+      "title": "Pressure effect on rate",
+      "question": "At fixed T, compress gas reactants. Explain.",
+      "steps": [
+        {
+          "explanation": "Higher number density; collisions between reactant molecules more frequent."
+        }
+      ],
+      "answer": "Rate often increases.",
+      "check": "Pressure effect relevant to gases, not ideal incompressible liquids."
+    },
+    {
+      "type": "Predict dilution",
+      "title": "Add water to acid reaction",
+      "question": "At constant temperature dilution lowers acid concentration. Explain rate change.",
+      "steps": [
+        {
+          "explanation": "Fewer acid species per unit volume means fewer encounters with reactant surface."
+        }
+      ],
+      "answer": "Usually slows rate.",
+      "check": "Keep other factors controlled."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Collision model",
+      "question": "A reaction is tested at 0.50 M and 1.00 M, same temperature, other reactant fixed.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain predicted rate increase.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why final product may stay same.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Higher concentration means more particles per volume, more frequent collisions, more successful collisions per second."
+        },
+        {
+          "explanation": "(b) If limiting reagent amount unchanged, product maximum depends on stoichiometry, not rate."
+        }
+      ],
+      "answer": "(a) Higher concentration usually faster. (b) Same amount possible with fixed limiting reagent.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each link."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 limiting reagent; 1 rate/yield distinction."
+        }
+      ],
+      "check": "Do not assume linear rate law."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Gas pressure comparison",
+      "question": "Same gas amounts at 298 K, volume halved before reaction.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State concentration change.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain increased rate using collision theory.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) c=n/V; V halves.",
+          "equation": "c_2 / c_1=V_1 / V_2=2"
+        },
+        {
+          "explanation": "(b) Greater number density leads to more collisions per time; same T means energy distribution unchanged, more successful collisions per time."
+        }
+      ],
+      "answer": "(a) Doubles. (b) Rate may rise.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 relationship; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 density; 1 collision frequency; 1 success per time."
+        }
+      ],
+      "check": "Effect depends on rate law."
+    }
+  ]
+}

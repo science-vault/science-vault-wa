@@ -1,0 +1,583 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w08-l1": [
+    {
+      "type": "Write net ionic",
+      "title": "FeCl₃+NaOH",
+      "question": "Predict precipitate and equation.",
+      "steps": [
+        {
+          "explanation": "Fe³⁺ combines with three OH⁻.",
+          "equation": "Fe³⁺(aq)+3OH⁻(aq)→Fe(OH)_3(s)"
+        }
+      ],
+      "answer": "Brown Fe(OH)₃ precipitate.",
+      "check": "Na⁺ and Cl⁻ spectators."
+    },
+    {
+      "type": "Calculate precipitate",
+      "title": "AgCl mass",
+      "question": "0.0200 mol Ag⁺ with excess Cl⁻. M(AgCl)=143.32.",
+      "steps": [
+        {
+          "explanation": "1:1 stoichiometry; n=0.0200 mol."
+        },
+        {
+          "explanation": "Multiply by molar mass.",
+          "equation": "m=0.0200×143.32=2.8664 g"
+        }
+      ],
+      "answer": "2.87 g.",
+      "check": "Theoretical yield."
+    },
+    {
+      "type": "Limiting ion",
+      "title": "BaSO₄",
+      "question": "0.0120 mol Ba²⁺ and 0.00750 mol SO₄²⁻. Find precipitate moles.",
+      "steps": [
+        {
+          "explanation": "Ratio 1:1; sulfate is smaller."
+        }
+      ],
+      "answer": "0.00750 mol BaSO₄.",
+      "check": "Barium excess 0.00450 mol."
+    },
+    {
+      "type": "Water treatment",
+      "title": "Remove ion by precipitation",
+      "question": "Explain how adding reagent to form insoluble ion compound can help.",
+      "steps": [
+        {
+          "explanation": "Target dissolved ions react with added counterions to form sparingly soluble solid; remove by sedimentation/filtration."
+        }
+      ],
+      "answer": "Precipitation then physical removal.",
+      "check": "Residual solubility and added reagent need management."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Precipitate from solutions",
+      "question": "Mix 50.0 mL 0.100 M AgNO₃ and 25.0 mL 0.100 M NaCl. M(AgCl)=143.32.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify limiting ion.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate mass of precipitate.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Find amounts.",
+          "equation": "n_Ag=0.0500×0.100=0.00500; n_Cl=0.0250×0.100=0.00250"
+        },
+        {
+          "explanation": "1:1 ratio, Cl limits."
+        },
+        {
+          "explanation": "(b) Product equals limiting chloride.",
+          "equation": "m=0.00250×143.32=0.3583"
+        }
+      ],
+      "answer": "(a) Cl⁻. (b) 0.358 g.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each amount; 1 limiting."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 stoichiometry; 1 mass."
+        }
+      ],
+      "check": "Assume essentially complete precipitation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Water treatment calculation",
+      "question": "Water contains 0.0150 mol dissolved Ca²⁺; carbonate added in excess.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write net ionic precipitation equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find theoretical precipitate mass, M=100.09.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain necessary further step.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) One each ion.",
+          "equation": "Ca²⁺(aq)+CO_3²⁻(aq)→CaCO_3(s)"
+        },
+        {
+          "explanation": "(b) 1:1 amount.",
+          "equation": "m=0.0150×100.09=1.50135"
+        },
+        {
+          "explanation": "(c) Remove suspended solid via suitable filtration/settling."
+        }
+      ],
+      "answer": "(a) CaCO₃ precipitate. (b) 1.50 g. (c) Physical separation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 species and coefficients; 1 states."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ratio; 1 mass."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 step."
+        }
+      ],
+      "check": "Residual equilibrium concentration remains."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w08-l2": [
+    {
+      "type": "Slight solubility",
+      "title": "AgCl residual",
+      "question": "Does adding enough chloride remove all silver ions exactly?",
+      "steps": [
+        {
+          "explanation": "AgCl sparingly soluble, so solid-liquid equilibrium leaves small dissolved ion concentration."
+        }
+      ],
+      "answer": "Not exactly all.",
+      "check": "Stoichiometry approximates precipitation when solubility low."
+    },
+    {
+      "type": "Observation vs prediction",
+      "title": "Mix Ba(NO₃)₂ and K₂SO₄",
+      "question": "Predict and state observation separately.",
+      "steps": [
+        {
+          "explanation": "Solubility rules predict BaSO₄ solid."
+        },
+        {
+          "explanation": "Observation: mixture becomes cloudy/white solid forms."
+        }
+      ],
+      "answer": "BaSO₄ predicted; white precipitate observed.",
+      "check": "Do not call spectator salts precipitates."
+    },
+    {
+      "type": "No reaction",
+      "title": "Mix nitrate salts",
+      "question": "Cu(NO₃)₂ and NaNO₃. Predict precipitate.",
+      "steps": [
+        {
+          "explanation": "All present salts nitrate soluble; no new poorly soluble pair."
+        }
+      ],
+      "answer": "No precipitation expected.",
+      "check": "Solution may be coloured due to Cu²⁺."
+    },
+    {
+      "type": "Select confirmatory test",
+      "title": "Chloride precipitation",
+      "question": "A white solid forms with Ag⁺. Is chloride conclusively identified?",
+      "steps": [
+        {
+          "explanation": "AgCl white precipitate consistent; other ions may precipitate. Control or confirm using appropriate tests."
+        }
+      ],
+      "answer": "Tentative evidence only.",
+      "check": "Observe colour, compare standards."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Solubility prediction",
+      "question": "Aqueous calcium nitrate and sodium carbonate are mixed.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Predict products and observation.",
+          "marks": 3
+        },
+        {
+          "prompt": "Write ionic equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why small dissolved concentrations remain.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Calcium carbonate poorly soluble; sodium nitrate stays aqueous."
+        },
+        {
+          "explanation": "(b) Cancel spectator ions.",
+          "equation": "Ca²⁺(aq)+CO_3²⁻(aq)→CaCO_3(s)"
+        },
+        {
+          "explanation": "(c) CaCO₃ has finite solubility."
+        }
+      ],
+      "answer": "(a) CaCO₃ white precipitate; NaNO₃ aqueous. (b) Equation balanced. (c) Slight solubility.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 solid; 1 observation; 1 soluble product."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 species; 1 charge/states."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 explanation."
+        }
+      ],
+      "check": "Not all ions removed exactly."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Predict multiple mixtures",
+      "question": "A: KCl+NaNO₃; B: Pb(NO₃)₂+KI.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Predict which precipitates and identify solid.",
+          "marks": 3
+        },
+        {
+          "prompt": "Write net ionic for B and identify spectator ions.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A all exchanged salts soluble. B PbI₂ poorly soluble."
+        },
+        {
+          "explanation": "(b) Balance iodine 2.",
+          "equation": "Pb²⁺(aq)+2I⁻(aq)→PbI_2(s)"
+        }
+      ],
+      "answer": "(a) A no; B PbI₂. (b) PbI₂ equation; K⁺ and NO₃⁻.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 A; 1 B; 1 solid."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 species; 1 balance; 1 spectators."
+        }
+      ],
+      "check": "Theoretical classroom interpretation."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w08-l3": [
+    {
+      "type": "Cancel spectators",
+      "title": "Molecular to ionic",
+      "question": "AgNO₃(aq)+KBr(aq)→AgBr(s)+KNO₃(aq). Write net ionic.",
+      "steps": [
+        {
+          "explanation": "Split soluble salts into ions; cancel K⁺ and NO₃⁻ on both sides.",
+          "equation": "Ag⁺(aq)+Br⁻(aq)→AgBr(s)"
+        }
+      ],
+      "answer": "Ag⁺+Br⁻→AgBr(s).",
+      "check": "Do not split solid AgBr."
+    },
+    {
+      "type": "Excess ion",
+      "title": "AgCl",
+      "question": "0.060 mol Ag⁺ and 0.040 mol Cl⁻. Find remaining Ag⁺.",
+      "steps": [
+        {
+          "explanation": "1:1 ratio chloride limiting.",
+          "equation": "n_Agleft=0.060−0.040=0.020 mol"
+        }
+      ],
+      "answer": "0.020 mol Ag⁺.",
+      "check": "Ignore slight solubility."
+    },
+    {
+      "type": "Concentration after reaction",
+      "title": "Mix AgNO₃ and NaCl",
+      "question": "50.0 mL 0.200 M AgNO₃ +50.0 mL 0.100 M NaCl. Find residual [Ag⁺].",
+      "steps": [
+        {
+          "explanation": "Initial Ag 0.0100, Cl 0.00500 mol. Ag remaining 0.00500."
+        },
+        {
+          "explanation": "Total volume 0.1000 L.",
+          "equation": "[Ag⁺]=0.00500 / 0.1000=0.0500"
+        }
+      ],
+      "answer": "0.0500 M.",
+      "check": "Assume volumes additive/complete precipitation."
+    },
+    {
+      "type": "Nonunity ratio",
+      "title": "PbI₂",
+      "question": "0.0100 mol Pb²⁺ and 0.0150 mol I⁻. Find precipitate and Pb left.",
+      "steps": [
+        {
+          "explanation": "Pb²⁺+2I⁻→PbI₂. I limits extent 0.0150/2=0.00750."
+        },
+        {
+          "explanation": "Pb remains.",
+          "equation": "n_left=0.0100−0.00750=0.00250"
+        }
+      ],
+      "answer": "0.00750 mol PbI₂; 0.00250 mol Pb²⁺.",
+      "check": "Use 2 iodide per product."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Solution limits",
+      "question": "Mix 0.100 L 0.100 M Pb(NO₃)₂ with 0.100 L 0.150 M KI.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write net ionic equation and limiting ion.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate remaining lead ion concentration.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Equation Pb²⁺+2I⁻→PbI₂(s). Initial Pb=0.0100 mol, I=0.0150 mol; I/2=0.00750."
+        },
+        {
+          "explanation": "(b) Remaining Pb.",
+          "equation": "n=0.0100−0.00750=0.00250"
+        },
+        {
+          "explanation": "Divide combined volume.",
+          "equation": "c=0.00250 / 0.200=0.0125"
+        }
+      ],
+      "answer": "(a) I⁻ limiting. (b) 0.0125 mol/L Pb²⁺.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 equation; 1 amounts/extent; 1 limiting."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 consumption; 1 total volume; 1 concentration."
+        }
+      ],
+      "check": "Assume negligible PbI₂ solubility."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ionic reactions",
+      "question": "Mix 30.0 mL 0.200 M BaCl₂ and 40.0 mL 0.100 M Na₂SO₄.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find theoretical amount BaSO₄.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find excess barium concentration.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Ba amount 0.00600; sulfate 0.00400; 1:1 sulfate limiting."
+        },
+        {
+          "explanation": "(b) Ba remaining=0.00600−0.00400=0.00200 mol."
+        },
+        {
+          "explanation": "Total volume=0.0700 L.",
+          "equation": "c=0.00200 / 0.0700=0.02857"
+        }
+      ],
+      "answer": "(a) 0.00400 mol. (b) 0.0286 M.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each amount; 1 product."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 leftover; 1 volume; 1 c."
+        }
+      ],
+      "check": "Spectator ions remain in solution."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w08-l4": [
+    {
+      "type": "Arrhenius acid",
+      "title": "HCl in water",
+      "question": "Describe HCl ionisation.",
+      "steps": [
+        {
+          "explanation": "HCl transfers proton to water, producing hydronium and chloride.",
+          "equation": "HCl(aq)+H_2O(l)→H_3O⁺(aq)+Cl⁻(aq)"
+        }
+      ],
+      "answer": "Strong acid increases H₃O⁺.",
+      "check": "H⁺ shorthand for hydrated proton."
+    },
+    {
+      "type": "Arrhenius base",
+      "title": "NaOH",
+      "question": "Write dissolution equation and identify pH effect.",
+      "steps": [
+        {
+          "explanation": "NaOH dissociates into sodium and hydroxide.",
+          "equation": "NaOH(s)→Na⁺(aq)+OH⁻(aq)"
+        }
+      ],
+      "answer": "Increases hydroxide; basic pH.",
+      "check": "Base strength not concentration."
+    },
+    {
+      "type": "Acid strength",
+      "title": "HCl vs ethanoic acid",
+      "question": "At equal formal concentration compare [H₃O⁺].",
+      "steps": [
+        {
+          "explanation": "Strong HCl essentially fully ionises; weak ethanoic acid partially ionises."
+        }
+      ],
+      "answer": "HCl greater hydronium concentration.",
+      "check": "Weak acid can still be concentrated."
+    },
+    {
+      "type": "Direct pH",
+      "title": "0.00100 M HCl",
+      "question": "Assuming complete ionisation at ordinary conditions, find pH.",
+      "steps": [
+        {
+          "explanation": "pH = −log₁₀[H₃O⁺].",
+          "equation": "pH=−log(0.00100)=3.000"
+        }
+      ],
+      "answer": "3.000.",
+      "check": "Three concentration significant figures give three pH decimal places."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare acids",
+      "question": "0.0100 M HCl and 0.0100 M CH₃COOH.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Define strong and weak acid difference.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate pH of HCl.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict relative pH of ethanoic acid.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Strong acid essentially completely ionises; weak partially ionises in water."
+        },
+        {
+          "explanation": "(b) [H₃O⁺]≈0.0100.",
+          "equation": "pH=−log(0.0100)=2.000"
+        },
+        {
+          "explanation": "(c) Less hydronium at equal formal c, higher pH."
+        }
+      ],
+      "answer": "(a) Extent of ionisation. (b) 2.000. (c) Higher than 2.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 concentration; 1 pH."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 prediction."
+        }
+      ],
+      "check": "No numerical weak pH without equilibrium data."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Acid/base indicator",
+      "question": "Solution X pH 2.0, Y pH 11.0, Z pH 7.0 at 25°C.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Classify each.",
+          "marks": 3
+        },
+        {
+          "prompt": "Compare [H₃O⁺] X and Z.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Below 7 acidic; above basic; 7 neutral at 25°C."
+        },
+        {
+          "explanation": "(b) Difference five pH units.",
+          "equation": "[H_3O⁺]_X / [H_3O⁺]_Z=10^5"
+        }
+      ],
+      "answer": "(a) X acidic, Y basic, Z neutral. (b) X 100,000× Z.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 logarithmic relationship; 1 ratio."
+        }
+      ],
+      "check": "Neutral pH depends on temperature."
+    }
+  ]
+}
