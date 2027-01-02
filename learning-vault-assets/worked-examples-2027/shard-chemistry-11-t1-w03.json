@@ -1,0 +1,1256 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w03-l1": [
+    {
+      "type": "Explain instrumentation",
+      "title": "Mass spectrometer stages",
+      "question": "Explain how an atomic mass spectrum can distinguish isotopes.",
+      "steps": [
+        {
+          "explanation": "Vaporised sample is ionised; ions are accelerated and separated according to mass-to-charge ratio."
+        },
+        {
+          "explanation": "Detector records relative signal at each m/z. For singly charged ions, numerical m/z approximates isotope mass."
+        }
+      ],
+      "answer": "Peak positions give isotope mass-to-charge; calibrated intensity supports abundance.",
+      "check": "Multiple charge states can complicate identification."
+    },
+    {
+      "type": "Read a spectrum",
+      "title": "Bromine isotope peaks",
+      "question": "Singly charged peaks m/z 79 and 81 have relative intensities 51 and 49. Estimate isotope average.",
+      "steps": [
+        {
+          "explanation": "Normalize intensities (total 100).",
+          "equation": "A_r=(79×51+81×49) / 100=79.98"
+        }
+      ],
+      "answer": "79.98.",
+      "check": "Mean between the peaks.",
+      "solutionDiagrams": [
+        {
+          "title": "Bromine mass spectrum",
+          "alt": "Mass spectrum: 79 with relative intensity 51, 81 with relative intensity 49",
+          "w": 520,
+          "h": 260,
+          "note": "Idealised singly charged ion peaks.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                70,
+                205
+              ],
+              "b": [
+                485,
+                205
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                70,
+                205
+              ],
+              "b": [
+                70,
+                25
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                235,
+                245
+              ],
+              "text": "mass-to-charge ratio",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                143,
+                18
+              ],
+              "text": "relative intensity",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "line",
+              "a": [
+                120,
+                205
+              ],
+              "b": [
+                120,
+                123.39999999999999
+              ],
+              "c": "field",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                220
+              ],
+              "text": "79",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                110.39999999999999
+              ],
+              "text": "51",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "line",
+              "a": [
+                440,
+                205
+              ],
+              "b": [
+                440,
+                126.6
+              ],
+              "c": "field",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                440,
+                220
+              ],
+              "text": "81",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                440,
+                113.6
+              ],
+              "text": "49",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Energy transitions",
+      "title": "Absorption or emission?",
+      "question": "An electron moves from E3 to E1. Is energy absorbed or emitted?",
+      "steps": [
+        {
+          "explanation": "E3 is higher energy; going down releases the energy difference as a photon."
+        },
+        {
+          "explanation": "The frequency corresponds to the energy difference, not its absolute level."
+        }
+      ],
+      "answer": "Emission of a photon.",
+      "check": "An upward transition requires absorption.",
+      "solutionDiagrams": [
+        {
+          "title": "Allowed energy levels",
+          "alt": "Three horizontal energy levels E1, E2 and E3. An arrow points downward from E3 to E1 showing photon emission.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                100,
+                205
+              ],
+              "b": [
+                450,
+                205
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                100,
+                120
+              ],
+              "b": [
+                450,
+                120
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                100,
+                55
+              ],
+              "b": [
+                450,
+                55
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                65,
+                205
+              ],
+              "text": "E₁",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                65,
+                120
+              ],
+              "text": "E₂",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                65,
+                55
+              ],
+              "text": "E₃",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                59
+              ],
+              "b": [
+                260,
+                198
+              ],
+              "c": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                370,
+                140
+              ],
+              "text": "emission",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Compare wavelengths",
+      "title": "Two emission lines",
+      "question": "Transition A has larger energy difference than B. Which gives shorter wavelength?",
+      "steps": [
+        {
+          "explanation": "Photon energy increases with frequency; frequency is inversely related to wavelength."
+        },
+        {
+          "explanation": "With larger energy gap the photon has shorter wavelength.",
+          "equation": "E=hν=hc / λ"
+        }
+      ],
+      "answer": "A gives shorter wavelength.",
+      "check": "Brightness is not determined solely by wavelength."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Spectrum interpretation",
+      "question": "A singly ionised element gives peaks at m/z 6 and 7, intensities 8 and 92.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Explain what the peak positions represent.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate relative atomic mass using idealised masses.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Each ion is singly charged; positions approximate isotope mass numbers 6 and 7 rather than abundance."
+        },
+        {
+          "explanation": "(b) Normalize by 100.",
+          "equation": "A_r=(6×8+7×92) / 100=6.92"
+        }
+      ],
+      "answer": "(a) Two isotope masses, at m/z 6 and 7. (b) 6.92.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 mass-to-charge; 1 interpret singly charged."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 weighted expression; 1 result."
+        }
+      ],
+      "check": "More abundant isotope draws mean towards 7.",
+      "questionDiagram": {
+        "title": "Two lithium isotope peaks",
+        "alt": "Mass spectrum: 6 with relative intensity 8, 7 with relative intensity 92",
+        "w": 520,
+        "h": 260,
+        "note": "Idealised singly charged ion peaks.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              70,
+              205
+            ],
+            "b": [
+              485,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              70,
+              205
+            ],
+            "b": [
+              70,
+              25
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              235,
+              245
+            ],
+            "text": "mass-to-charge ratio",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              143,
+              18
+            ],
+            "text": "relative intensity",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "line",
+            "a": [
+              120,
+              205
+            ],
+            "b": [
+              120,
+              192.2
+            ],
+            "c": "field",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              120,
+              220
+            ],
+            "text": "6",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              120,
+              179.2
+            ],
+            "text": "8",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "line",
+            "a": [
+              440,
+              205
+            ],
+            "b": [
+              440,
+              57.79999999999998
+            ],
+            "c": "field",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              440,
+              220
+            ],
+            "text": "7",
+            "c": "ink",
+            "align": "center",
+            "font": 16
+          },
+          {
+            "t": "text",
+            "at": [
+              440,
+              44.79999999999998
+            ],
+            "text": "92",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two optical transitions",
+      "question": "Energy levels are E1=0, E2=2 arbitrary units and E3=5 arbitrary units.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Compare photon energy for E3→E1 and E3→E2.",
+          "marks": 2
+        },
+        {
+          "prompt": "Identify the longer-wavelength emitted photon and explain.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract final from initial energy.",
+          "equation": "ΔE_31=5; ΔE_32=5−2=3"
+        },
+        {
+          "explanation": "(b) E3→E2 has smaller energy (3); because photon energy is inversely proportional to wavelength, this is longer wavelength."
+        }
+      ],
+      "answer": "(a) 5 and 3 energy units. (b) E3→E2.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each energy gap."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 choice; 1 energy-wavelength link."
+        }
+      ],
+      "check": "Only compare gaps, not absolute levels."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w03-l2": [
+    {
+      "type": "Flame test interpretation",
+      "title": "Flame colour evidence",
+      "question": "A sample gives a strong yellow flame consistent with sodium. Explain the atomic process.",
+      "steps": [
+        {
+          "explanation": "Thermal energy excites electrons to higher allowed levels."
+        },
+        {
+          "explanation": "As electrons return to lower levels, they emit photons at characteristic wavelengths."
+        }
+      ],
+      "answer": "Yellow emission supports sodium presence.",
+      "check": "Yellow contamination may mask other colours."
+    },
+    {
+      "type": "Experimental error",
+      "title": "Clean wire blank",
+      "question": "Every unknown produces yellow flame even when standards differ. Suggest a control.",
+      "steps": [
+        {
+          "explanation": "Sodium contamination can dominate visible emission."
+        },
+        {
+          "explanation": "Test cleaned loop and solvent blank alone; continue to clean or replace it until blank gives no characteristic colour."
+        }
+      ],
+      "answer": "Use blank and known standards.",
+      "check": "A negative blank supports but does not prove absence of contamination in later runs."
+    },
+    {
+      "type": "AAS principle",
+      "title": "Absorbed light",
+      "question": "Why does atomic absorption spectroscopy use light characteristic of the element?",
+      "steps": [
+        {
+          "explanation": "Gas-phase atoms absorb photons matching an allowed upward electronic transition."
+        },
+        {
+          "explanation": "A targeted wavelength is selectively attenuated; calibrated absorbance indicates concentration."
+        }
+      ],
+      "answer": "Element-selective absorption with standards.",
+      "check": "AAS measures attenuation, not flame brightness.",
+      "solutionDiagrams": [
+        {
+          "title": "AAS light path",
+          "alt": "Characteristic source sends light through atomised sample to wavelength selector and detector.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                25,
+                92
+              ],
+              "size": [
+                96,
+                70
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                181,
+                74
+              ],
+              "size": [
+                112,
+                106
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "rect",
+              "at": [
+                350,
+                92
+              ],
+              "size": [
+                145,
+                70
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                73,
+                125
+              ],
+              "text": "lamp",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                237,
+                110
+              ],
+              "text": "atomised",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                237,
+                134
+              ],
+              "text": "sample",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                423,
+                115
+              ],
+              "text": "detector and",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                423,
+                137
+              ],
+              "text": "selector",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                122,
+                126
+              ],
+              "b": [
+                178,
+                126
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                293,
+                126
+              ],
+              "b": [
+                348,
+                126
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                259,
+                219
+              ],
+              "text": "Selected wavelength is attenuated",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Method choice",
+      "title": "Identify vs quantify",
+      "question": "Compare flame colour and calibrated AAS for determining copper concentration.",
+      "steps": [
+        {
+          "explanation": "Flame colour is qualitative and may be masked by mixed species."
+        },
+        {
+          "explanation": "AAS uses standards, blank and selected wavelength to establish quantitative response within calibration range."
+        }
+      ],
+      "answer": "Use calibrated AAS for concentration; flame test as screening.",
+      "check": "Match calibration matrix and avoid extrapolation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Flame test validity",
+      "question": "A class finds all unknowns emit yellow after using a wire previously exposed to NaCl.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Explain why the conclusion that all contain sodium is not justified.",
+          "marks": 2
+        },
+        {
+          "prompt": "Describe two controls and expected outcomes.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Carry-over sodium may cause yellow emission; observed colour may not originate in the sample."
+        },
+        {
+          "explanation": "(b) Run cleaned-wire/reagent blank: no yellow characteristic emission. Test known sodium and a known alternative: sodium gives yellow; alternative provides comparison."
+        }
+      ],
+      "answer": "(a) Contamination is a competing explanation. (b) Blank and known standards.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 carry-over; 1 invalid inference."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each control; 1 each expected outcome."
+        }
+      ],
+      "check": "One colour cannot necessarily identify all ions in a mixture."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "AAS measurement",
+      "question": "An AAS instrument uses a copper-selective lamp, atomiser and detector.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Describe how copper atoms change the incoming light.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain two reasons to run a blank and standards.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Copper atoms absorb photons matching their allowed energy-level transitions; transmitted intensity decreases."
+        },
+        {
+          "explanation": "(b) Blank establishes background; series of known concentrations maps absorbance to concentration, allowing interpolation."
+        }
+      ],
+      "answer": "(a) Selective absorption reduces intensity. (b) Correct background and obtain calibration.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 energy match; 1 decreased intensity."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 blank purpose; 1 standards; 1 interpolation."
+        }
+      ],
+      "check": "AAS absorbance does not measure amount independently of a calibration model."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w03-l3": [
+    {
+      "type": "Read calibration",
+      "title": "Linear calibration",
+      "question": "A calibration line A=0.150c uses concentration in mg L⁻¹. An unknown gives absorbance 0.420. Find c.",
+      "steps": [
+        {
+          "explanation": "Rearrange the calibration relationship.",
+          "equation": "c=A / 0.150"
+        },
+        {
+          "explanation": "Insert response.",
+          "equation": "c=0.420 / 0.150=2.80"
+        }
+      ],
+      "answer": "2.80 mg L⁻¹.",
+      "check": "Absorbance is dimensionless."
+    },
+    {
+      "type": "Account for intercept",
+      "title": "Blank offset",
+      "question": "Calibration line is A=0.080c+0.020. Unknown A=0.260. Find concentration.",
+      "steps": [
+        {
+          "explanation": "Subtract offset before applying slope.",
+          "equation": "c=(A−0.020) / 0.080"
+        },
+        {
+          "explanation": "Calculate.",
+          "equation": "c=(0.260−0.020) / 0.080=3.00"
+        }
+      ],
+      "answer": "3.00 mg L⁻¹.",
+      "check": "Neglecting intercept would overestimate concentration."
+    },
+    {
+      "type": "Repeat readings",
+      "title": "Assess consistency",
+      "question": "A sample has absorbances 0.301, 0.305, 0.303. Find mean and half-range.",
+      "steps": [
+        {
+          "explanation": "Average readings.",
+          "equation": "mean=(0.301+0.305+0.303) / 3=0.303"
+        },
+        {
+          "explanation": "Estimate spread using half-range.",
+          "equation": "(0.305−0.301) / 2=0.002"
+        }
+      ],
+      "answer": "0.303 ± 0.002 using half-range as spread estimate.",
+      "check": "This is not a complete uncertainty budget."
+    },
+    {
+      "type": "Optical transition",
+      "title": "Emission compared with absorption",
+      "question": "Explain how an upward transition differs from a downward one.",
+      "steps": [
+        {
+          "explanation": "Upward: energy absorbed to reach higher electronic state."
+        },
+        {
+          "explanation": "Downward: photon emitted as lower state is reached; energy matches level difference."
+        }
+      ],
+      "answer": "Absorption raises energy; emission lowers energy.",
+      "check": "For same pair of levels photon energy magnitudes match."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Calibration and spread",
+      "question": "A linear calibration for zinc is A=0.125c+0.010, with c in mg L⁻¹. Unknown absorbances: 0.257, 0.260, 0.263.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Find mean absorbance.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate concentration and estimate concentration half-range.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Average repeats.",
+          "equation": "A_mean=(0.257+0.260+0.263) / 3=0.260"
+        },
+        {
+          "explanation": "(b) Subtract intercept and divide by slope.",
+          "equation": "c=(0.260−0.010) / 0.125=2.00"
+        },
+        {
+          "explanation": "Half-range in A is 0.003, convert by slope.",
+          "equation": "Δc=0.003 / 0.125=0.024"
+        }
+      ],
+      "answer": "(a) 0.260. (b) 2.00 mg L⁻¹; half-range 0.024 mg L⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 mean expression; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 intercept; 1 concentration; 1 half-range A; 1 convert spread."
+        }
+      ],
+      "check": "Half-range only measures repeatability."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Data range and reliability",
+      "question": "Standards cover 0 to 5.0 mg L⁻¹ and an unknown falls above highest standard.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why extrapolation is less reliable.",
+          "marks": 2
+        },
+        {
+          "prompt": "Propose a valid action and explain result conversion.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) The response may not stay linear beyond the tested range; estimated concentration lacks validation."
+        },
+        {
+          "explanation": "(b) Dilute with an accurately known dilution factor; measure within the calibrated range; multiply measured concentration by factor."
+        }
+      ],
+      "answer": "(a) Outside calibrated range linearity is untested. (b) Re-measure a measured dilution and correct.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 outside range; 1 untested linearity."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 dilution; 1 within range; 1 correction."
+        }
+      ],
+      "check": "Do not invent a concentration from unvalidated data."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w03-l4": [
+    {
+      "type": "Calibration slope",
+      "title": "Two standards",
+      "question": "A zeroed instrument gives A=0.100 at 2.00 mg L⁻¹ and A=0.300 at 6.00 mg L⁻¹. Find slope.",
+      "steps": [
+        {
+          "explanation": "Change in response divided by change in concentration.",
+          "equation": "m=(0.300−0.100) / (6.00−2.00)=0.0500"
+        }
+      ],
+      "answer": "0.0500 L mg⁻¹.",
+      "check": "Use change, not arbitrary one point if intercept unknown."
+    },
+    {
+      "type": "Dilution correction",
+      "title": "Quantify original sample",
+      "question": "A 10.0 mL aliquot is made to 50.0 mL and measures 2.40 mg L⁻¹. Find original concentration.",
+      "steps": [
+        {
+          "explanation": "Dilution conserves solute amount.",
+          "equation": "c_1 V_1=c_2 V_2"
+        },
+        {
+          "explanation": "Use equal volume units.",
+          "equation": "c_1=2.40×50.0 / 10.0=12.0"
+        }
+      ],
+      "answer": "12.0 mg L⁻¹.",
+      "check": "Original is more concentrated than diluted sample."
+    },
+    {
+      "type": "Propagate scale",
+      "title": "Calibration uncertainty",
+      "question": "A calibration A=0.200c gives A=0.500±0.010; ignore slope uncertainty. Find c and response-derived uncertainty.",
+      "steps": [
+        {
+          "explanation": "Divide both measured response and uncertainty by slope.",
+          "equation": "c=0.500 / 0.200=2.50; Δc=0.010 / 0.200=0.050"
+        }
+      ],
+      "answer": "2.50±0.05 mg L⁻¹.",
+      "check": "Does not include systematic or calibration slope uncertainty."
+    },
+    {
+      "type": "Quality of fit",
+      "title": "Bad calibration point",
+      "question": "At 0, 1, 2, 3 mg L⁻¹ responses are 0.00, 0.10, 0.24, 0.30. Is 2 mg L⁻¹ obviously an error to remove?",
+      "steps": [
+        {
+          "explanation": "Other points suggest approximate line A=0.10c; residual at 2 is +0.04."
+        },
+        {
+          "explanation": "Investigate preparation, instrument drift and repeat standards. Do not discard a point solely because it is inconvenient."
+        }
+      ],
+      "answer": "Flag for investigation and repeat.",
+      "check": "Calibration error can change inferred unknown concentrations."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Calibration graph",
+      "question": "Standards: concentrations 0, 2, 4, 6 mg L⁻¹; absorbances 0.02, 0.12, 0.22, 0.32. Unknown A=0.17.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find slope and intercept.",
+          "marks": 3
+        },
+        {
+          "prompt": "Calculate the unknown concentration.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use two widely spaced standards.",
+          "equation": "m=(0.32−0.02) / 6=0.05"
+        },
+        {
+          "explanation": "Zero-concentration response gives intercept 0.02."
+        },
+        {
+          "explanation": "(b) Rearrange.",
+          "equation": "c=(0.17−0.02) / 0.05=3.0"
+        }
+      ],
+      "answer": "(a) A=0.050c+0.020. (b) 3.0 mg L⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 slope expression; 1 slope; 1 intercept."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 rearrangement; 1 result."
+        }
+      ],
+      "check": "Interpolates between 2 and 4.",
+      "questionDiagram": {
+        "title": "Calibration plot",
+        "alt": "Standards at 0,2,4,6 mg per litre increase linearly from absorbance 0.02 to 0.32; unknown horizontal line at 0.17.",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              65,
+              215
+            ],
+            "b": [
+              470,
+              215
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              215
+            ],
+            "b": [
+              65,
+              25
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              205
+            ],
+            "b": [
+              445,
+              55
+            ],
+            "c": "field",
+            "dash": false
+          },
+          {
+            "t": "circle",
+            "at": [
+              65,
+              205
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              192,
+              155
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              319,
+              105
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              445,
+              55
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              65,
+              229
+            ],
+            "text": "0",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              191.7,
+              229
+            ],
+            "text": "2",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              318.4,
+              229
+            ],
+            "text": "4",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              445.1,
+              229
+            ],
+            "text": "6",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              270,
+              248
+            ],
+            "text": "concentration / mg L⁻¹",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              100,
+              24
+            ],
+            "text": "absorbance",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              130
+            ],
+            "b": [
+              470,
+              130
+            ],
+            "c": "dimension",
+            "dash": true
+          },
+          {
+            "t": "text",
+            "at": [
+              105,
+              120
+            ],
+            "text": "0.17",
+            "c": "dimension",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Dilution and uncertainty",
+      "question": "A 5.00 mL aliquot diluted to 25.00 mL gives 1.60±0.04 mg L⁻¹. Assume volume uncertainty negligible.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Determine original concentration.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine uncertainty and relative percentage uncertainty.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use conservation of dissolved amount.",
+          "equation": "c_1=1.60×25.00 / 5.00=8.00"
+        },
+        {
+          "explanation": "(b) Scale absolute uncertainty by same factor.",
+          "equation": "Δc=0.04×5=0.20"
+        },
+        {
+          "explanation": "Relative uncertainty is absolute divided by value.",
+          "equation": "%Δc=0.20 / 8.00 ×100=2.5%"
+        }
+      ],
+      "answer": "(a) 8.00 mg L⁻¹. (b) 8.00±0.20 mg L⁻¹; 2.5%.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 factor; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 scaled uncertainty; 1 percentage method; 1 result."
+        }
+      ],
+      "check": "Relative uncertainty unchanged under exact dilution factor."
+    }
+  ]
+}
