@@ -1,0 +1,1004 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w05-l1": [
+    {
+      "type": "Method choice",
+      "title": "Distil salt water",
+      "question": "Explain how to collect water from a salt solution.",
+      "steps": [
+        {
+          "explanation": "Heat solution so water vaporises; salt is nonvolatile under these conditions."
+        },
+        {
+          "explanation": "Pass vapour through a cooled condenser; collect liquid distillate."
+        }
+      ],
+      "answer": "Simple distillation.",
+      "check": "Do not confuse evaporation (no collection) with distillation.",
+      "solutionDiagrams": [
+        {
+          "title": "Simple distillation apparatus",
+          "alt": "Heated salt solution flask sends water vapour through downward-sloping condenser into collection vessel.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                115,
+                145
+              ],
+              "r": 55,
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "line",
+              "a": [
+                115,
+                90
+              ],
+              "b": [
+                115,
+                52
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                115,
+                52
+              ],
+              "b": [
+                203,
+                52
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                203,
+                52
+              ],
+              "b": [
+                396,
+                145
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                195,
+                69
+              ],
+              "b": [
+                388,
+                162
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arrow",
+              "a": [
+                238,
+                77
+              ],
+              "b": [
+                349,
+                132
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                375,
+                167
+              ],
+              "size": [
+                75,
+                70
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                396,
+                145
+              ],
+              "b": [
+                412,
+                165
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                115,
+                146
+              ],
+              "text": "salt solution",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                276,
+                45
+              ],
+              "text": "condenser",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                410,
+                205
+              ],
+              "text": "distillate",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                115,
+                218
+              ],
+              "text": "heat",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Density separation",
+      "title": "Oil and water",
+      "question": "Which layer is collected first through a separatory funnel outlet if oil density is 0.82 g mL⁻¹ and water 1.00 g mL⁻¹?",
+      "steps": [
+        {
+          "explanation": "Immiscible liquids form layers; denser water settles below oil."
+        },
+        {
+          "explanation": "Bottom outlet drains the lower aqueous layer first."
+        }
+      ],
+      "answer": "Water first.",
+      "check": "Avoid assuming all mixtures separate by density; liquids must be immiscible."
+    },
+    {
+      "type": "Chromatography calculation",
+      "title": "Retention factor",
+      "question": "A spot moves 3.2 cm; solvent front moves 6.4 cm from baseline. Calculate Rf.",
+      "steps": [
+        {
+          "explanation": "Use distance travelled by sample divided by solvent front distance.",
+          "equation": "R_f=3.2 / 6.4=0.50"
+        }
+      ],
+      "answer": "0.50, dimensionless.",
+      "check": "Both distances measured from same origin.",
+      "solutionDiagrams": [
+        {
+          "title": "Chromatography plate",
+          "alt": "A baseline at 200 pixels, solvent front at 40 pixels, spot midway between them.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                130,
+                25
+              ],
+              "size": [
+                260,
+                205
+              ],
+              "c": "ink",
+              "fill": "paper"
+            },
+            {
+              "t": "line",
+              "a": [
+                145,
+                200
+              ],
+              "b": [
+                375,
+                200
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "line",
+              "a": [
+                145,
+                40
+              ],
+              "b": [
+                375,
+                40
+              ],
+              "c": "field",
+              "dash": true
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                120
+              ],
+              "r": 8,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                216
+              ],
+              "text": "baseline",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                33
+              ],
+              "text": "solvent front",
+              "c": "field",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                308,
+                120
+              ],
+              "text": "spot",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Compare techniques",
+      "title": "Choose filtration or distillation",
+      "question": "A mixture contains dissolved sugar in water. Which method collects clean water?",
+      "steps": [
+        {
+          "explanation": "Sugar passes through filter pores when dissolved."
+        },
+        {
+          "explanation": "Water is more volatile; distillation collects the vapour as liquid."
+        }
+      ],
+      "answer": "Simple distillation.",
+      "check": "Avoid overheating sugar; nonvolatile residue remains."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Separating two liquids",
+      "question": "A mixture of water and ethanol forms one homogeneous liquid; normal boiling points are 100°C and 78°C respectively.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Choose an appropriate technique and explain why filtration fails.",
+          "marks": 3
+        },
+        {
+          "prompt": "State a limitation of assuming perfectly pure ethanol from distillation alone.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Fractional distillation uses different volatilities and repeated vapour-liquid equilibration. A filter does not separate miscible molecular liquids."
+        },
+        {
+          "explanation": "(b) The vapour can contain both components and ethanol-water forms an azeotrope; boiling-point difference is not guarantee of complete separation."
+        }
+      ],
+      "answer": "(a) Fractional distillation. (b) Distillate may remain mixed.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 method; 1 boiling/volatility difference; 1 filtration explanation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 limitation; 1 reason."
+        }
+      ],
+      "check": "Use temperature and composition evidence to evaluate purity."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ink comparison",
+      "question": "Ink sample spot travels 4.5 cm when the solvent front moves 7.5 cm. A reference spot travels 4.5 cm under identical conditions.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate Rf for sample.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the conclusion and limitation.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use distances from origin.",
+          "equation": "R_f=4.5 / 7.5=0.60"
+        },
+        {
+          "explanation": "(b) Equal Rf supports a match under identical conditions. Different compounds can share Rf, so more evidence or another solvent is needed."
+        }
+      ],
+      "answer": "(a) 0.60. (b) Possible same dye, not proof.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 value."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 matching Rf; 1 limitation; 1 confirmatory test."
+        }
+      ],
+      "check": "Rf has no units."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w05-l2": [
+    {
+      "type": "Plan a sequence",
+      "title": "Recover all components",
+      "question": "A mixture has sand, soluble salt and water. Design sequence to isolate all three.",
+      "steps": [
+        {
+          "explanation": "Filter to recover sand; rinse and dry it. Distil filtrate to collect water; recover salt crystals from concentrated remaining solution."
+        }
+      ],
+      "answer": "Filtration → distillation/crystallisation.",
+      "check": "Conserve target substances and avoid discarding filtrate."
+    },
+    {
+      "type": "Yield calculation",
+      "title": "Salt recovery",
+      "question": "Mixture initially contains 8.00 g salt. Recovered dry salt is 7.20 g. Find recovery percentage.",
+      "steps": [
+        {
+          "explanation": "Compare recovered to original target mass.",
+          "equation": "%recovery=7.20 / 8.00×100=90.0%"
+        }
+      ],
+      "answer": "90.0%.",
+      "check": "A recovery above 100% suggests moisture, contamination or mass error."
+    },
+    {
+      "type": "Diagnose error",
+      "title": "Wet crystals",
+      "question": "Crystals have apparent recovery 107%. Explain one likely cause and correction.",
+      "steps": [
+        {
+          "explanation": "Water trapped between or on crystals increases recorded mass."
+        },
+        {
+          "explanation": "Dry using suitable method to constant mass and check for contamination."
+        }
+      ],
+      "answer": "Apparent mass too high due to moisture.",
+      "check": "Recovery is not equivalent to purity."
+    },
+    {
+      "type": "Assess purity",
+      "title": "One chromatographic spot",
+      "question": "Does one TLC spot establish sample purity?",
+      "steps": [
+        {
+          "explanation": "A single spot suggests one detected component under chosen conditions."
+        },
+        {
+          "explanation": "Two compounds can co-migrate or be invisible to the detection method; change solvent or technique."
+        }
+      ],
+      "answer": "Supporting evidence, not definitive.",
+      "check": "No spot does not necessarily mean absence."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Recovery of salts",
+      "question": "A solution initially contains 12.00 g of soluble solid. After crystallisation, 10.80 g dry product is obtained.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate recovery.",
+          "marks": 2
+        },
+        {
+          "prompt": "Give two possible causes of material loss.",
+          "marks": 2
+        },
+        {
+          "prompt": "Identify an appropriate purity check.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use initial solute mass.",
+          "equation": "%recovery=10.80 / 12.00×100=90.0%"
+        },
+        {
+          "explanation": "(b) Some salt remains dissolved in mother liquor; some crystals lost during transfer or filtration."
+        },
+        {
+          "explanation": "(c) Measure a suitable characteristic property (e.g. melting behaviour if applicable) against reference or appropriate analytical test."
+        }
+      ],
+      "answer": "(a) 90.0%. (b) Solubility and transfer loss. (c) Compare relevant property with known reference.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 setup; 1 value."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each valid cause."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 method; 1 comparison."
+        }
+      ],
+      "check": "High recovery does not ensure high purity."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Protect the desired material",
+      "question": "A student attempts to recover a dissolved thermally unstable solute by heating solution strongly to dryness.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain why this is a poor method.",
+          "marks": 2
+        },
+        {
+          "prompt": "Suggest a gentler sequence.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Thermal decomposition can change product; loss of solvent alone does not guarantee preserved solute."
+        },
+        {
+          "explanation": "(b) Use reduced-temperature concentration (e.g. reduced pressure if available); cool to crystallise if suitable; collect and dry gently."
+        }
+      ],
+      "answer": "(a) High heat could decompose solute. (b) Gentle concentration and crystallisation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 thermal risk; 1 consequences."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 concentration; 1 crystallisation/recovery; 1 gentle conditions."
+        }
+      ],
+      "check": "Select method based on solubility and stability."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w05-l3": [
+    {
+      "type": "Surface area to volume",
+      "title": "Compare cubes",
+      "question": "Compare SA:V of cube edge 10 nm with cube edge 100 nm.",
+      "steps": [
+        {
+          "explanation": "Use S=6l² and V=l³.",
+          "equation": "S / V = 6 / l"
+        },
+        {
+          "explanation": "Substitute each length.",
+          "equation": "S/V_10=0.60 nm⁻¹; S/V_100=0.060 nm⁻¹"
+        }
+      ],
+      "answer": "10 nm cube has tenfold greater SA:V.",
+      "check": "Use consistent length units."
+    },
+    {
+      "type": "Same quantity comparison",
+      "title": "Divide a cube",
+      "question": "A 12 cm cube is cut into 8 identical 6 cm cubes. Compare total surface area.",
+      "steps": [
+        {
+          "explanation": "Initial surface area.",
+          "equation": "S_1=6×12²=864 cm²"
+        },
+        {
+          "explanation": "Eight new surfaces.",
+          "equation": "S_total=8×6×6²=1728 cm²"
+        }
+      ],
+      "answer": "Surface area doubles.",
+      "check": "Volume conserved: 8×6³=12³.",
+      "solutionDiagrams": [
+        {
+          "title": "Dividing cubes",
+          "alt": "One large cube is split into eight smaller cubes, exposing formerly internal faces.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                55,
+                80
+              ],
+              "size": [
+                130,
+                130
+              ],
+              "c": "object",
+              "fill": "paper"
+            },
+            {
+              "t": "line",
+              "a": [
+                120,
+                80
+              ],
+              "b": [
+                120,
+                210
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "line",
+              "a": [
+                55,
+                145
+              ],
+              "b": [
+                185,
+                145
+              ],
+              "c": "dimension",
+              "dash": true
+            },
+            {
+              "t": "text",
+              "at": [
+                120,
+                62
+              ],
+              "text": "one cube",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                205,
+                145
+              ],
+              "b": [
+                280,
+                145
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                300,
+                95
+              ],
+              "size": [
+                36,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                343,
+                95
+              ],
+              "size": [
+                36,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                386,
+                95
+              ],
+              "size": [
+                36,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                429,
+                95
+              ],
+              "size": [
+                36,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                300,
+                159
+              ],
+              "size": [
+                36,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                343,
+                159
+              ],
+              "size": [
+                36,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                386,
+                159
+              ],
+              "size": [
+                36,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "rect",
+              "at": [
+                429,
+                159
+              ],
+              "size": [
+                36,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                382,
+                234
+              ],
+              "text": "8 smaller cubes",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Explain property",
+      "title": "Nanoparticle catalyst",
+      "question": "Why can finely divided catalyst provide higher activity per gram?",
+      "steps": [
+        {
+          "explanation": "Smaller particles expose a greater fraction of surface atoms at equal total catalyst mass."
+        },
+        {
+          "explanation": "More active sites may be accessible to reactants, increasing reaction rate under suitable conditions."
+        }
+      ],
+      "answer": "Higher accessible surface area per mass.",
+      "check": "Not all surface sites are equally active; aggregation can reduce area."
+    },
+    {
+      "type": "Evaluate risk",
+      "title": "Nano sunscreen comparison",
+      "question": "Explain why a nanoscale material may have different risks from bulk form.",
+      "steps": [
+        {
+          "explanation": "Size affects surface area, reactivity, mobility and potential biological interactions."
+        },
+        {
+          "explanation": "Risk depends on exposure, dose, coating, route and persistence; measure relevant evidence."
+        }
+      ],
+      "answer": "Size can alter hazard/exposure, but does not prove harm.",
+      "check": "Separate intrinsic hazard from actual exposure."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Spherical model",
+      "question": "Assume spherical particles have radii 20 nm and 100 nm.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Derive S:V using sphere formulas.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate ratio for each and compare.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide sphere area by volume.",
+          "equation": "S / V=(4πr²) / ((4/3)πr³)=3 / r"
+        },
+        {
+          "explanation": "(b) Substitute each radius.",
+          "equation": "S/V_20=3 / 20=0.15 nm⁻¹; S/V_100=3 / 100=0.030 nm⁻¹"
+        },
+        {
+          "explanation": "Compare.",
+          "equation": "0.15 / 0.030=5"
+        }
+      ],
+      "answer": "(a) 3/r. (b) 0.15 and 0.030 nm⁻¹; small has 5× ratio.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 substitution; 1 simplification."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each ratio; 1 comparison."
+        }
+      ],
+      "check": "Smaller particle has larger ratio, not necessarily greater individual surface area."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Design a surface area test",
+      "question": "Same catalyst composition and total mass is used as powder or pellets.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Predict relative rate and explain.",
+          "marks": 3
+        },
+        {
+          "prompt": "Specify two controls and suitable rate measurement.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Powder generally exposes more surface area at equal mass, giving more accessible sites and more successful surface reactions per time."
+        },
+        {
+          "explanation": "(b) Keep temperature and reactant concentration constant; record product amount per unit time over initial stage."
+        }
+      ],
+      "answer": "(a) Powder likely faster. (b) Temperature, concentration; initial product rate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 prediction; 1 area; 1 accessible sites."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each control; 1 meaningful rate."
+        }
+      ],
+      "check": "Control aggregation and catalyst mass before making size inference."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w05-l4": [
+    {
+      "type": "Health evidence",
+      "title": "Compare nanoparticle test data",
+      "question": "Lab cultures exposed to a nanomaterial show reduced cell viability vs an unexposed control. Can a consumer product be declared harmful?",
+      "steps": [
+        {
+          "explanation": "A controlled lab result provides hazard evidence at specified dose and route."
+        },
+        {
+          "explanation": "Consumer risk also depends on actual exposure, formulation, absorption and dose. Further relevant evidence is needed."
+        }
+      ],
+      "answer": "Potential hazard, not conclusive consumer risk.",
+      "check": "Do not equate in-vitro concentration with real-world exposure."
+    },
+    {
+      "type": "Benefits mechanism",
+      "title": "Nanoscale coating",
+      "question": "Explain why a high-surface-area photocatalyst can degrade contaminants more rapidly.",
+      "steps": [
+        {
+          "explanation": "More exposed reactive sites per mass can interact with contaminants and light."
+        },
+        {
+          "explanation": "Under appropriate illumination, catalytic pathways can accelerate degradation."
+        }
+      ],
+      "answer": "Potential benefit: higher rate per mass.",
+      "check": "Compare catalyst composition and light exposure."
+    },
+    {
+      "type": "Compare surface ratio",
+      "title": "Changing radius",
+      "question": "Particle radius falls from 60 nm to 15 nm. By what factor does SA:V change?",
+      "steps": [
+        {
+          "explanation": "For spherical particles, ratio is inversely proportional to radius.",
+          "equation": "(S/V)_new / (S/V)_old=60 / 15=4"
+        }
+      ],
+      "answer": "Fourfold increase.",
+      "check": "The individual particle's area decreases."
+    },
+    {
+      "type": "Fair comparison",
+      "title": "Two nano-products",
+      "question": "Product A removes 70% pollutant in 10 min using 2 g; product B removes 85% using 5 g. Can B be called more effective per gram?",
+      "steps": [
+        {
+          "explanation": "A test uses different catalyst masses; percent pollutant removed is not normalised to mass and kinetics need not be linear."
+        },
+        {
+          "explanation": "Test equal mass, concentration, time, light and other conditions; compare initial rates per mass."
+        }
+      ],
+      "answer": "No fair inference per gram from removal alone.",
+      "check": "Do not assume mass effects scale linearly."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Benefits and limitations",
+      "question": "A nanoscale catalyst accelerates contaminant breakdown under UV light. Researchers want to use it in water treatment.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Explain a possible chemical benefit.",
+          "marks": 2
+        },
+        {
+          "prompt": "Propose two measurements before deployment.",
+          "marks": 4
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) High accessible area per mass may provide more sites for reaction; this can increase breakdown rate."
+        },
+        {
+          "explanation": "(b) Measure breakdown products to assess whether treatment creates harmful intermediates; measure nanoparticle release or recovery in treated water to assess exposure."
+        }
+      ],
+      "answer": "(a) Faster reaction per mass under suitable conditions. (b) Product identity and particle release.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 area; 1 reaction site/rate."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each measurement; 1 each justification."
+        }
+      ],
+      "check": "Disappearance of initial contaminant does not guarantee harmless products."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Experimental comparison",
+      "question": "A study reports that 10 nm particles removed more dye than 100 nm particles, but uses differing exposure times.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain the confounding factor.",
+          "marks": 2
+        },
+        {
+          "prompt": "Design a fair comparison and specify measured response.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Longer time allows greater reaction extent independent of size; size effect cannot be isolated."
+        },
+        {
+          "explanation": "(b) Same total mass and composition, same initial dye concentration and light intensity; compare initial dye concentration decrease per time."
+        }
+      ],
+      "answer": "(a) Different time confounds size. (b) Controlled conditions and initial rate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 identifies time; 1 consequence."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 equal catalyst mass/composition; 1 control relevant reactant/light; 1 rate."
+        }
+      ],
+      "check": "A reliable comparison includes replicate trials."
+    }
+  ]
+}

@@ -1,0 +1,2057 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w06-l1": [
+    {
+      "type": "Quantitative geometry",
+      "title": "Compare cube particles",
+      "question": "Particle edge reduces from 80 nm to 20 nm. Calculate SA:V and relative increase.",
+      "steps": [
+        {
+          "explanation": "Cube surface-area to volume ratio is 6/l.",
+          "equation": "(S/V)_80=6 / 80=0.075 nm⁻¹; (S/V)_20=6 / 20=0.30 nm⁻¹"
+        },
+        {
+          "explanation": "Compare.",
+          "equation": "0.30 / 0.075=4"
+        }
+      ],
+      "answer": "0.075 versus 0.30 nm⁻¹, fourfold.",
+      "check": "At equal mass smaller particles are more numerous."
+    },
+    {
+      "type": "Evidence evaluation",
+      "title": "Equal mass or equal number?",
+      "question": "Why compare equal mass of particles when testing size influence on catalytic activity?",
+      "steps": [
+        {
+          "explanation": "Equal particle count changes total material mass dramatically; mass and size both affect accessible area."
+        },
+        {
+          "explanation": "Equal mass and material composition isolate how dispersion/size changes accessible area, subject to aggregation."
+        }
+      ],
+      "answer": "Control catalyst mass and composition.",
+      "check": "Also control reaction conditions."
+    },
+    {
+      "type": "Trade-off",
+      "title": "Nanomaterial coating",
+      "question": "A nanoparticle coating is more effective per gram but may release particles to waterways. Identify benefit and risk evidence.",
+      "steps": [
+        {
+          "explanation": "Measure comparable performance per unit mass to quantify benefit."
+        },
+        {
+          "explanation": "Measure release rates and environmental concentrations or toxicity endpoints to judge risk under plausible conditions."
+        }
+      ],
+      "answer": "Trade-off needs benefit and exposure/effect evidence.",
+      "check": "Hazard data without exposure is insufficient for real-world risk."
+    },
+    {
+      "type": "Check conclusion",
+      "title": "Small is always better?",
+      "question": "Explain why increased nominal surface area may not produce proportionately faster reaction.",
+      "steps": [
+        {
+          "explanation": "Particles can aggregate, block surface sites, or change binding and transport."
+        },
+        {
+          "explanation": "Rate may depend on available reactants or light rather than catalyst area."
+        }
+      ],
+      "answer": "No guaranteed proportional rate effect.",
+      "check": "Use actual rate measurements under controlled conditions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Nanoparticle aggregation",
+      "question": "A sample contains dispersed 25 nm radius spheres. Another contains clumps with effective radius 100 nm, approximated as compact spheres.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Compare SA:V using spherical model.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why model may overestimate or underestimate actual accessible surface.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use 3/r.",
+          "equation": "S/V_25=3 / 25=0.12 nm⁻¹; S/V_100=3 / 100=0.030 nm⁻¹"
+        },
+        {
+          "explanation": "Ratio comparison.",
+          "equation": "0.12 / 0.030=4"
+        },
+        {
+          "explanation": "(b) Clumps may be porous allowing internal access, or contact can block some sites, so real accessible area need not equal smooth sphere geometry."
+        }
+      ],
+      "answer": "(a) 0.12 and 0.030 nm⁻¹; dispersed four times. (b) Geometry is simplified; porosity/contact matters.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each ratio; 1 comparison."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 limitation; 1 consequence."
+        }
+      ],
+      "check": "Do not confuse geometric with measured active area."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluate study design",
+      "question": "Two teams measure antibacterial action from same substance in bulk and nanoscale forms.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "State a testable hypothesis including measured quantity.",
+          "marks": 2
+        },
+        {
+          "prompt": "State three controls or quality checks.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) At same mass and conditions, nanoscale particles will reduce viable bacterial count more than bulk material after fixed time."
+        },
+        {
+          "explanation": "(b) Use same initial culture concentration, exposure time and substance mass; include suitable control and repeated trials for reliability."
+        }
+      ],
+      "answer": "(a) Explicit size effect and viable count. (b) Any three justified correct controls/checks.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 independent variable; 1 measurable dependent variable."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each of three."
+        }
+      ],
+      "check": "Controlled laboratory results do not automatically imply human safety."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w06-l2": [
+    {
+      "type": "Electrostatic attraction",
+      "title": "Formation of NaCl",
+      "question": "Explain ionic bonding between Na and Cl.",
+      "steps": [
+        {
+          "explanation": "Na can lose 3s electron to form Na⁺; Cl gains electron to form Cl⁻."
+        },
+        {
+          "explanation": "Oppositely charged ions attract electrostatically throughout extended lattice."
+        }
+      ],
+      "answer": "Ionic bond is electrostatic attraction of oppositely charged ions.",
+      "check": "Electron transfer forms ions; the attraction is the bond.",
+      "solutionDiagrams": [
+        {
+          "title": "Ionic lattice model",
+          "alt": "Alternating positive and negative ions in a two-dimensional slice of an ionic crystal.",
+          "w": 520,
+          "h": 260,
+          "note": "Two-dimensional slice; real lattice is three-dimensional.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                105,
+                48
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                48
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                181,
+                48
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                181,
+                48
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                257,
+                48
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                257,
+                48
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                333,
+                48
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                333,
+                48
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                409,
+                48
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                409,
+                48
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                105,
+                102
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                102
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                181,
+                102
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                181,
+                102
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                257,
+                102
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                257,
+                102
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                333,
+                102
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                333,
+                102
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                409,
+                102
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                409,
+                102
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                105,
+                156
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                156
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                181,
+                156
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                181,
+                156
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                257,
+                156
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                257,
+                156
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                333,
+                156
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                333,
+                156
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                409,
+                156
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                409,
+                156
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                105,
+                210
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                210
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                181,
+                210
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                181,
+                210
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                257,
+                210
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                257,
+                210
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                333,
+                210
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                333,
+                210
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                409,
+                210
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                409,
+                210
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Write formula from charges",
+      "title": "Magnesium phosphate",
+      "question": "Find formula for Mg²⁺ and PO₄³⁻.",
+      "steps": [
+        {
+          "explanation": "Least common multiple of charge magnitudes is 6.",
+          "equation": "3×(+2)+2×(−3)=0"
+        },
+        {
+          "explanation": "Use brackets around repeated polyatomic ion."
+        }
+      ],
+      "answer": "Mg₃(PO₄)₂.",
+      "check": "Charge and ion groups conserved."
+    },
+    {
+      "type": "Name from formula",
+      "title": "Fe₂O₃",
+      "question": "Find oxidation charge on iron and name compound.",
+      "steps": [
+        {
+          "explanation": "Oxide O²⁻: three contribute −6; two Fe must contribute +6.",
+          "equation": "2q=6; q=+3"
+        }
+      ],
+      "answer": "Iron(III) oxide.",
+      "check": "Roman numeral specifies cation charge, not count."
+    },
+    {
+      "type": "Chemical formula correction",
+      "title": "Aluminium sulfate",
+      "question": "Correct AlSO₄ written for Al³⁺ and SO₄²⁻.",
+      "steps": [
+        {
+          "explanation": "Need total charge zero. Two aluminium ions provide +6 and three sulfate ions −6."
+        }
+      ],
+      "answer": "Al₂(SO₄)₃.",
+      "check": "Do not change sulfate's internal O₄ subscript."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ionic formulae",
+      "question": "Use Ca²⁺, NH₄⁺, NO₃⁻ and CO₃²⁻.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write formula of calcium nitrate.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write formula and name of ammonium carbonate.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why compound formula is electrically neutral.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) One Ca²⁺ requires two nitrate ions.",
+          "equation": "+2+2(−1)=0"
+        },
+        {
+          "explanation": "(b) Two NH₄⁺ ions balance one CO₃²⁻."
+        },
+        {
+          "explanation": "(c) Total positive and negative ionic charges exactly balance in formula-unit ratio."
+        }
+      ],
+      "answer": "(a) Ca(NO₃)₂. (b) (NH₄)₂CO₃; ammonium carbonate. (c) Net charge zero.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 charge ratio; 1 formula."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 formula; 1 name."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 opposite contributions; 1 cancellation."
+        }
+      ],
+      "check": "Subscripts represent lowest ratio, not isolated molecule."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Unknown ionic compound",
+      "question": "An ionic compound has formula XCl₃; chloride is Cl⁻.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Determine charge of X.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write formula with X³⁺ and oxide O²⁻.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why an ionic substance contains extended structures.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Three chlorides total −3.",
+          "equation": "q_X+3(−1)=0; q_X=+3"
+        },
+        {
+          "explanation": "(b) Two X ions total +6 and three oxide ions −6."
+        },
+        {
+          "explanation": "(c) Every ion attracts oppositely charged neighbours in multiple directions; a network lattice forms."
+        }
+      ],
+      "answer": "(a) X³⁺. (b) X₂O₃. (c) Extended electrostatic lattice.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 charge equation; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ratio; 1 formula."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 attraction; 1 lattice."
+        }
+      ],
+      "check": "No separate XCl₃ molecules are required."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w06-l3": [
+    {
+      "type": "Lattice and melting point",
+      "title": "NaCl versus molecular substance",
+      "question": "Explain higher melting point of sodium chloride than solid iodine.",
+      "steps": [
+        {
+          "explanation": "In NaCl ionic lattice strong electrostatic attractions extend between many ions."
+        },
+        {
+          "explanation": "Iodine solid contains molecules held by dispersion forces; melting disrupts intermolecular attractions, not intramolecular I–I bond."
+        }
+      ],
+      "answer": "NaCl needs more energy to melt.",
+      "check": "Identify which interactions are overcome.",
+      "solutionDiagrams": [
+        {
+          "title": "Ionic lattice model",
+          "alt": "Alternating positive and negative ions in a two-dimensional slice of an ionic crystal.",
+          "w": 520,
+          "h": 260,
+          "note": "Two-dimensional slice; real lattice is three-dimensional.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                105,
+                48
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                48
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                181,
+                48
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                181,
+                48
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                257,
+                48
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                257,
+                48
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                333,
+                48
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                333,
+                48
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                409,
+                48
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                409,
+                48
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                105,
+                102
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                102
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                181,
+                102
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                181,
+                102
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                257,
+                102
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                257,
+                102
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                333,
+                102
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                333,
+                102
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                409,
+                102
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                409,
+                102
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                105,
+                156
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                156
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                181,
+                156
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                181,
+                156
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                257,
+                156
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                257,
+                156
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                333,
+                156
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                333,
+                156
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                409,
+                156
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                409,
+                156
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                105,
+                210
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                105,
+                210
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                181,
+                210
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                181,
+                210
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                257,
+                210
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                257,
+                210
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                333,
+                210
+              ],
+              "r": 22,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                333,
+                210
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            },
+            {
+              "t": "circle",
+              "at": [
+                409,
+                210
+              ],
+              "r": 22,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                409,
+                210
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Conductivity",
+      "title": "Solid versus molten NaCl",
+      "question": "Why does molten NaCl conduct but solid does not?",
+      "steps": [
+        {
+          "explanation": "Solid contains charged ions fixed in lattice positions; no mobile charge carriers."
+        },
+        {
+          "explanation": "Molten ionic compound contains mobile ions which migrate under electric field."
+        }
+      ],
+      "answer": "Molten conducts; solid does not.",
+      "check": "Do not say electrons are free in molten NaCl."
+    },
+    {
+      "type": "Mechanical property",
+      "title": "Ionic crystal fractures",
+      "question": "Explain brittleness when ionic layers shift.",
+      "steps": [
+        {
+          "explanation": "Initial alternating arrangement places opposite charges near each other."
+        },
+        {
+          "explanation": "Shear can bring like charges adjacent; strong repulsion promotes lattice fracture."
+        }
+      ],
+      "answer": "Ionic crystals are brittle.",
+      "check": "Ionic bond is not weak merely because crystal breaks.",
+      "solutionDiagrams": [
+        {
+          "title": "Layer displacement",
+          "alt": "Alternating ion rows before displacement; after one row moves alike charges align.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                120,
+                25
+              ],
+              "text": "initial",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                400,
+                25
+              ],
+              "text": "after shear",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                45,
+                75
+              ],
+              "r": 19,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                45,
+                75
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                94,
+                75
+              ],
+              "r": 19,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                94,
+                75
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                143,
+                75
+              ],
+              "r": 19,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                143,
+                75
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                192,
+                75
+              ],
+              "r": 19,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                192,
+                75
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                45,
+                139
+              ],
+              "r": 19,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                45,
+                139
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                94,
+                139
+              ],
+              "r": 19,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                94,
+                139
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                143,
+                139
+              ],
+              "r": 19,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                143,
+                139
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                192,
+                139
+              ],
+              "r": 19,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                192,
+                139
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                300,
+                75
+              ],
+              "r": 19,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                300,
+                75
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                349,
+                75
+              ],
+              "r": 19,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                349,
+                75
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                398,
+                75
+              ],
+              "r": 19,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                398,
+                75
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                447,
+                75
+              ],
+              "r": 19,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                447,
+                75
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                300,
+                139
+              ],
+              "r": 19,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                300,
+                139
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                349,
+                139
+              ],
+              "r": 19,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                349,
+                139
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                398,
+                139
+              ],
+              "r": 19,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                398,
+                139
+              ],
+              "text": "+",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "circle",
+              "at": [
+                447,
+                139
+              ],
+              "r": 19,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                447,
+                139
+              ],
+              "text": "−",
+              "c": "paper",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                299,
+                180
+              ],
+              "b": [
+                365,
+                180
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "text",
+              "at": [
+                400,
+                223
+              ],
+              "text": "like-charge repulsion",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Metallic conductivity",
+      "title": "Copper metal",
+      "question": "Describe charge carriers and why copper conducts electricity as solid.",
+      "steps": [
+        {
+          "explanation": "Positive metal ion cores are held by attraction to delocalised valence electrons."
+        },
+        {
+          "explanation": "Mobile delocalised electrons move through lattice in response to potential difference."
+        }
+      ],
+      "answer": "Electrons carry current.",
+      "check": "Metal nuclei do not migrate along solid conductor."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Identify bonding evidence",
+      "question": "Solid X has high melting point, is brittle and conducts electricity only when molten. Solid Y conducts as a solid and bends.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Infer bonding type for each and explain conductivity.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain X brittleness.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) X ionic: fixed ions in solid become mobile molten. Y metallic: delocalised electrons mobile in solid."
+        },
+        {
+          "explanation": "(b) Layer shift places like-charge ions near one another; repulsion fractures crystal."
+        }
+      ],
+      "answer": "(a) X ionic, Y metallic. (b) Repulsion after shift.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each type; 1 each explanation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 shift; 1 repulsion/fracture."
+        }
+      ],
+      "check": "Use converging properties, not only one."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Strength of lattice attractions",
+      "question": "Consider NaCl and MgO, with Mg²⁺ and O²⁻.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Compare charge products.",
+          "marks": 2
+        },
+        {
+          "prompt": "Predict which typically has higher melting point and explain with caveat.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Coulomb attraction magnitude scales with product of charge magnitudes at equal separation.",
+          "equation": "|z_+z_-|_NaCl=1; |z_+z_-|_MgO=4"
+        },
+        {
+          "explanation": "(b) MgO generally has stronger electrostatic lattice attraction from doubly charged ions; more energy needed to disrupt lattice. Ionic size and structure also affect strength."
+        }
+      ],
+      "answer": "(a) 1 versus 4. (b) MgO higher; charges and distance matter.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each charge product."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 prediction; 1 electrostatic reasoning; 1 caveat."
+        }
+      ],
+      "check": "Not exactly four times melting point."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w06-l4": [
+    {
+      "type": "Metal malleability",
+      "title": "Bending aluminium foil",
+      "question": "Explain why metals can bend without shattering.",
+      "steps": [
+        {
+          "explanation": "Layered positive metal ion cores shift relative to each other."
+        },
+        {
+          "explanation": "Delocalised electrons remain attracted to cores and help maintain non-directional bonding after rearrangement."
+        }
+      ],
+      "answer": "Layers slide while metallic bonding persists.",
+      "check": "Malleability differs from ductility (drawing into wires)."
+    },
+    {
+      "type": "Alloy structure",
+      "title": "Why brass can be harder than copper",
+      "question": "Use a substitutional alloy model to explain increased resistance to deformation.",
+      "steps": [
+        {
+          "explanation": "Different-sized metal atoms distort the regular crystal arrangement."
+        },
+        {
+          "explanation": "Dislocation motion and layer slip are hindered, so greater stress is needed."
+        }
+      ],
+      "answer": "Alloy may be harder.",
+      "check": "Alloy properties depend on composition and microstructure.",
+      "solutionDiagrams": [
+        {
+          "title": "Alloy distortion",
+          "alt": "Regular rows of similarly sized copper atoms with differently sized substitutional atoms interrupting rows.",
+          "w": 520,
+          "h": 260,
+          "note": "Larger differently coloured atoms represent alloying atoms.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                100,
+                46
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                180,
+                46
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                46
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                340,
+                46
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                420,
+                46
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                100,
+                100
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                180,
+                100
+              ],
+              "r": 26,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                100
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                340,
+                100
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                420,
+                100
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                100,
+                154
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                180,
+                154
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                154
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                340,
+                154
+              ],
+              "r": 26,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                420,
+                154
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                100,
+                208
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                180,
+                208
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                208
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                340,
+                208
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            },
+            {
+              "t": "circle",
+              "at": [
+                420,
+                208
+              ],
+              "r": 18,
+              "c": "object",
+              "fill": "fill"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Name ionic compound",
+      "title": "CuCl₂ and CuCl",
+      "question": "Name both compounds correctly.",
+      "steps": [
+        {
+          "explanation": "Each chloride is −1. In CuCl₂ copper is +2; in CuCl copper +1."
+        }
+      ],
+      "answer": "Copper(II) chloride; copper(I) chloride.",
+      "check": "Roman numeral is charge of copper ion."
+    },
+    {
+      "type": "Polyatomic formulae",
+      "title": "Aluminium hydroxide",
+      "question": "Write formula from Al³⁺ and OH⁻.",
+      "steps": [
+        {
+          "explanation": "Three hydroxide ions provide −3 and balance one Al³⁺.",
+          "equation": "1(+3)+3(−1)=0"
+        }
+      ],
+      "answer": "Al(OH)₃.",
+      "check": "Brackets keep polyatomic hydroxide intact."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare two metals",
+      "question": "A pure metal M can be drawn into wires. Alloy N contains two types of different-sized metal atoms and is harder.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Describe how metallic bonding permits ductility.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain N hardness.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Layers of positive cores rearrange; delocalised electrons maintain attraction; metal deforms without cleavage of all bonds."
+        },
+        {
+          "explanation": "(b) Size differences distort lattice, hindering dislocation motion/slip."
+        }
+      ],
+      "answer": "(a) Layer movement with bonding retained. (b) More resistance to slip.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 layer movement; 1 electrons; 1 maintained attraction."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 distortion; 1 restricted slip."
+        }
+      ],
+      "check": "A harder alloy need not have higher melting point."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ionic names and formulae",
+      "question": "Write answers for iron ions and common anions.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write formula of iron(III) carbonate.",
+          "marks": 2
+        },
+        {
+          "prompt": "Name FeSO₄, with sulfate SO₄²⁻.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why FeSO₄ is not iron(III) sulfate.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Fe³⁺ and CO₃²⁻ require 2:3 ratio.",
+          "equation": "2×3+3×(−2)=0"
+        },
+        {
+          "explanation": "(b) One sulfate contributes −2, so iron charge +2."
+        },
+        {
+          "explanation": "(c) Fe³⁺ plus one sulfate would have net +1; ratio would need two Fe³⁺ and three sulfate."
+        }
+      ],
+      "answer": "(a) Fe₂(CO₃)₃. (b) Iron(II) sulfate. (c) Charge mismatch; Fe₂(SO₄)₃ is iron(III) sulfate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 formula."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 charge; 1 name."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 mismatch; 1 correct formula."
+        }
+      ],
+      "check": "Always balance charges rather than guessing subscript."
+    }
+  ]
+}
