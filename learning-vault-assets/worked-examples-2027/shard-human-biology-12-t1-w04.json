@@ -16,7 +16,19 @@
         }
       ],
       "answer": "Blood calcium regulation protects cellular and tissue functions, distinct from total calcium stores.",
-      "check": "Blood concentration and skeletal mineral amount are not interchangeable."
+      "check": "Blood concentration and skeletal mineral amount are not interchangeable.",
+      "solutionImages": [
+        {
+          "title": "Parathyroid gland anatomy",
+          "alt": "Posterior thyroid surface and parathyroid gland positions.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/1814_The_Parathyroid_Glands.jpg/960px-1814_The_Parathyroid_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1814_The_Parathyroid_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     },
     {
       "type": "Trace a low-calcium response",
@@ -257,6 +269,18 @@
             }
           ]
         }
+      ],
+      "solutionImages": [
+        {
+          "title": "Parathyroid hormone and calcium",
+          "alt": "Illustration of PTH and calcium homeostasis via target tissues.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg/960px-1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
       ]
     },
     {
@@ -409,6 +433,154 @@
         }
       ],
       "check": "The unchanged filtered load assumption supports the reabsorption inference."
+    },
+    {
+      "type": "Identify glands on diagram",
+      "title": "Posterior thyroid surface",
+      "question": "A model shows several small endocrine nodules on the posterior thyroid surface. Identify them and give a distinct hormone and effect.",
+      "steps": [
+        {
+          "explanation": "They represent parathyroid glands, which are anatomically distinct from thyroid follicles."
+        },
+        {
+          "explanation": "They secrete PTH in response to falling ionised calcium."
+        },
+        {
+          "explanation": "PTH contributes to raised circulating calcium through kidney conservation, bone mobilisation and vitamin D."
+        }
+      ],
+      "answer": "Parathyroid glands; PTH; increase blood calcium.",
+      "check": "The glands lie on the thyroid but PTH is not thyroid hormone."
+    },
+    {
+      "type": "Distinguish pool and concentration",
+      "title": "Blood volume implication",
+      "question": "Two fictional organisms have the same amount of calcium in blood but different blood-fluid volumes. Can they have different calcium concentrations?",
+      "steps": [
+        {
+          "explanation": "Concentration is amount per volume, not total amount."
+        },
+        {
+          "explanation": "A larger volume with equal amount yields lower concentration."
+        },
+        {
+          "explanation": "Feedback responds to concentration of relevant circulating ionised calcium, not simply total body calcium stores."
+        }
+      ],
+      "answer": "Yes; equal amount can produce different concentrations.",
+      "check": "State the controlled variable as concentration."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Explain three calcium pathways",
+      "question": "Write a six-mark model answer explaining how low ionised blood calcium is restored by PTH.",
+      "marks": 11,
+      "parts": [
+        {
+          "prompt": "Explain stimulus, gland and hormone.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain body responses with three target routes.",
+          "marks": 6
+        },
+        {
+          "prompt": "Explain feedback following recovery.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) The fall in ionised blood calcium is detected by parathyroid cells, stimulating increased secretion of PTH into blood."
+        },
+        {
+          "explanation": "(b) PTH promotes mobilisation of calcium from bone, increasing circulating calcium. It increases renal calcium reabsorption, reducing urinary calcium loss. PTH also stimulates renal activation of vitamin D; active vitamin D increases intestinal calcium absorption."
+        },
+        {
+          "explanation": "(c) As calcium rises towards range, the original stimulus for PTH secretion diminishes and the corrective drive weakens."
+        }
+      ],
+      "answer": "(a) Decrease in calcium; parathyroid gland; increased PTH. (b) Bone mobilisation; renal retention; vitamin D–intestinal uptake. (c) Negative feedback closes the loop.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 6,
+          "criteria": "1 each named route/process; 1 each directional effect, including vitamin D link."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 concentration recovery; 1 reduced PTH."
+        }
+      ],
+      "check": "Name bone, kidney and intestine separately, and explain direction rather than merely listing targets.",
+      "solutionImages": [
+        {
+          "title": "Parathyroid hormone and calcium",
+          "alt": "Illustration of PTH and calcium homeostasis via target tissues.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg/960px-1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Calcium data table",
+      "question": "A model records ionised calcium 2.4, 2.1 and 2.35 units at times A, B, C. Relative PTH is 5, 13 and 6 units.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Describe the relationship using data.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how the pattern arises via negative feedback.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why correlation alone is insufficient to establish the target pathway.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Calcium falls from 2.4 to 2.1 as PTH rises from 5 to 13; calcium subsequently recovers to 2.35 as PTH declines to 6. Overall an opposing pattern is evident."
+        },
+        {
+          "explanation": "(b) Falling ionised calcium stimulates parathyroid PTH secretion; PTH-mediated responses raise calcium; rising calcium weakens further PTH stimulus."
+        },
+        {
+          "explanation": "(c) Bone, kidney or intestinal response was not directly measured."
+        }
+      ],
+      "answer": "(a) Inverse directional trend with evidence. (b) Low calcium → PTH ↑ → calcium restored → PTH drive ↓. (c) Target effectors were not independently measured.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 calcium data; 1 PTH data; 1 relationship."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each relationship."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 limitation."
+        }
+      ],
+      "check": "Use actual numbers to describe the pattern, then mechanism to explain."
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w04-l2": [
@@ -650,6 +822,18 @@
               "font": 14
             }
           ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Parathyroid hormone and calcium",
+          "alt": "Illustration of PTH and calcium homeostasis via target tissues.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg/960px-1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
         }
       ]
     },
@@ -964,6 +1148,157 @@
         }
       ],
       "check": "Loss of one downstream response does not imply loss of every PTH action."
+    },
+    {
+      "type": "Distinguish three fluxes",
+      "title": "Calcium movement across compartments",
+      "question": "A student writes that PTH increases blood calcium because it causes the body to create new calcium. Correct using three physiological fluxes.",
+      "steps": [
+        {
+          "explanation": "Bone resorption mobilises stored calcium into blood."
+        },
+        {
+          "explanation": "Renal reabsorption reduces urinary loss of calcium."
+        },
+        {
+          "explanation": "Through active vitamin D, more dietary calcium can enter blood from intestine; none of these processes creates the element."
+        }
+      ],
+      "answer": "Redistribution, reduced excretion and enhanced absorption, not calcium creation.",
+      "check": "Different fluxes affect the pool in different ways.",
+      "solutionImages": [
+        {
+          "title": "Parathyroid gland anatomy",
+          "alt": "Posterior thyroid surface and parathyroid gland positions.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/1814_The_Parathyroid_Glands.jpg/960px-1814_The_Parathyroid_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1814_The_Parathyroid_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Read quantitative balance",
+      "title": "Remaining calcium in a model",
+      "question": "In a simplified fixed-volume compartment 9 units enter from gut and bone while 4 units are lost. If baseline pool contains 20 units, determine final amount and percentage change.",
+      "steps": [
+        {
+          "explanation": "Net amount change.",
+          "equation": "9−4=5 units"
+        },
+        {
+          "explanation": "Add to starting amount.",
+          "equation": "20+5=25 units"
+        },
+        {
+          "explanation": "Relative increase.",
+          "equation": "5 / 20×100=25%"
+        }
+      ],
+      "answer": "25 units; increase 25%.",
+      "check": "Amount and concentration only change proportionally when fluid volume is fixed."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Selective transport defect model",
+      "question": "A model blocks renal calcium retention, but PTH secretion, bone mobilisation and intestinal absorption are retained.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Predict how urinary calcium excretion compares with a fully responsive low-calcium model.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how the remaining two pathways can still support calcium recovery.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why PTH drive may remain elevated.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Normally PTH increases renal reabsorption. The blocked pathway reduces this conservation, so urinary calcium loss would be greater than in the fully responsive model, assuming matched filtered load."
+        },
+        {
+          "explanation": "(b) PTH stimulates bone mobilisation, transferring calcium to blood. PTH stimulates active vitamin D production if that pathway is preserved; intestinal absorption increases calcium entry."
+        },
+        {
+          "explanation": "(c) If incomplete correction leaves calcium low, the stimulus to parathyroid secretion remains."
+        }
+      ],
+      "answer": "(a) Greater relative renal calcium loss. (b) Bone transfer and vitamin-D-associated intestinal uptake. (c) Persistent deviation maintains hormone drive.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 normal retention; 1 predicted comparison."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each pathway; 1 each directional effect."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 lack of restoration; 1 stimulus."
+        }
+      ],
+      "check": "Use the explicitly preserved and blocked pathways, not an assumed total kidney failure.",
+      "solutionImages": [
+        {
+          "title": "Parathyroid hormone and calcium",
+          "alt": "Illustration of PTH and calcium homeostasis via target tissues.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg/960px-1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Writing a complete negative-feedback answer",
+      "question": "A student's answer is 'PTH increases calcium. Once calcium is high, PTH decreases.' Improve it into a five-mark model answer.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Name the detector/source and directional stimulus.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain one corrective mechanism and the closing feedback.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Parathyroid cells detect falling ionised blood calcium and increase PTH secretion."
+        },
+        {
+          "explanation": "(b) PTH increases kidney calcium reabsorption so less calcium is lost and blood calcium can rise. As it returns towards range, the low-calcium stimulus to PTH secretion diminishes."
+        }
+      ],
+      "answer": "(a) Low calcium stimulates PTH from parathyroids. (b) Renal retention raises calcium; reduced deviation lowers PTH drive.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 stimulus; 1 gland/hormone."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 mechanism; 1 calcium increase; 1 closing feedback."
+        }
+      ],
+      "check": "A complete explain answer connects every named cause to its consequence."
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w04-l3": [
@@ -1001,7 +1336,29 @@
         }
       ],
       "answer": "Calcitonin: calcium-related action; thyroxine: metabolic regulation.",
-      "check": "One endocrine organ can secrete hormones with distinct roles."
+      "check": "One endocrine organ can secrete hormones with distinct roles.",
+      "solutionImages": [
+        {
+          "title": "Parathyroid gland anatomy",
+          "alt": "Posterior thyroid surface and parathyroid gland positions.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/1814_The_Parathyroid_Glands.jpg/960px-1814_The_Parathyroid_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1814_The_Parathyroid_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Thyroid gland anatomy",
+          "alt": "Thyroid location and internal structure with labelled anatomical features.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d2/1811_The_Thyroid_Gland.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1811_The_Thyroid_Gland.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     },
     {
       "type": "Evaluate a student model",
@@ -1138,6 +1495,154 @@
         }
       ],
       "check": "Blood concentration is not a direct measurement of bone mineral content."
+    },
+    {
+      "type": "Evaluate relative importance",
+      "title": "Calcitonin's role in adults",
+      "question": "Why can a diagram showing calcitonin and PTH as perfectly equivalent opposing responses be misleading?",
+      "steps": [
+        {
+          "explanation": "PTH and active vitamin D are major contributors to normal adult calcium regulation."
+        },
+        {
+          "explanation": "Calcitonin can inhibit osteoclast-mediated bone resorption and oppose some PTH-related actions."
+        },
+        {
+          "explanation": "Its smaller physiological contribution means an equal-strength seesaw is an oversimplification."
+        }
+      ],
+      "answer": "Opposing direction does not imply equal regulatory dominance.",
+      "check": "Do not omit the important caveat about adult physiology."
+    },
+    {
+      "type": "Anatomy and function pairing",
+      "title": "Two cells in the same thyroid region",
+      "question": "Identify the hormone released by thyroid parafollicular C cells and explain why it is different from follicular thyroid hormones.",
+      "steps": [
+        {
+          "explanation": "C cells secrete calcitonin, which can reduce bone resorption."
+        },
+        {
+          "explanation": "Follicular cells produce iodine-containing thyroid hormones that regulate metabolism."
+        },
+        {
+          "explanation": "Different cellular origins and target actions make them separate endocrine mechanisms."
+        }
+      ],
+      "answer": "C cells–calcitonin; follicular cells–thyroid hormone.",
+      "check": "Use exact cell type and action."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Full marks: PTH and calcitonin",
+      "question": "Explain the contrasting responses to low and high blood calcium, including an appropriate limitation of the simplified two-hormone model.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Explain response to low calcium.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain response to high calcium.",
+          "marks": 3
+        },
+        {
+          "prompt": "State a limitation of presenting these two hormones as equally important.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Parathyroid glands detect low calcium and secrete more PTH. PTH promotes kidney calcium retention and bone mobilisation, and through active vitamin D increases intestinal absorption."
+        },
+        {
+          "explanation": "(b) Higher calcium suppresses PTH. Thyroid C cells may release calcitonin, reducing osteoclast-mediated resorption and favouring lower circulating calcium."
+        },
+        {
+          "explanation": "(c) Calcitonin contributes less than PTH and active vitamin D to normal adult regulation."
+        }
+      ],
+      "answer": "(a) PTH increases calcium via three pathways. (b) Less PTH and possible anti-resorptive calcitonin effect. (c) Unequal normal adult contributions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 source/stimulus; 1 renal; 1 bone; 1 vitamin D/intestinal."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 PTH direction; 1 source/hormone; 1 bone action."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 limitation."
+        }
+      ],
+      "check": "Include appropriate qualifications; avoid implying the hormone roles are exactly symmetrical.",
+      "solutionImages": [
+        {
+          "title": "Parathyroid hormone and calcium",
+          "alt": "Illustration of PTH and calcium homeostasis via target tissues.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg/960px-1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1817_The_Role_of_Parathyroid_Hormone_in_Maintaining_Blood_Calcium_Homeostasis.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluating compartment data",
+      "question": "A fictional study reports the same circulating calcium level in groups A and B, but group B has 15% lower skeletal mineral content.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Describe the observed comparison.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why blood calcium homeostasis can coexist with different bone storage.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the data do not uniquely establish PTH caused the lower skeletal store.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Blood calcium concentrations are equal, while B has 15% lower skeletal mineral content than A."
+        },
+        {
+          "explanation": "(b) Feedback regulates circulating concentration. Bone exchange redistributes calcium; renal conservation and intestinal absorption change calcium balance, so circulating levels may remain regulated despite different skeletal stores."
+        },
+        {
+          "explanation": "(c) PTH was not measured and many factors can affect skeletal mineral, so the cross-sectional association cannot establish mechanism or causality."
+        }
+      ],
+      "answer": "(a) Same concentration, different stored mineral. (b) Calcium homeostasis and bone pool are distinct. (c) Unmeasured PTH and alternative influences.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each comparison."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 controlled variable; 1 bone exchange; 1 other regulatory process."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "For evaluate, separate the observation from untested explanations."
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w04-l4": [
@@ -1327,6 +1832,18 @@
               "font": 14
             }
           ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Adrenal gland anatomy and micrograph",
+          "alt": "Kidneys and adrenal gland cross-section with cortex and medulla.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/1818_The_Adrenal_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1818_The_Adrenal_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
         }
       ]
     },
@@ -1655,6 +2172,425 @@
         }
       ],
       "check": "The experimental blockade is a fictional model, not a medical procedure."
+    },
+    {
+      "type": "Distinguish anatomical location",
+      "title": "Cortex and medulla micrograph",
+      "question": "An adrenal cross-section shows a broad outer layer and central inner tissue. Provide labels and explain one hormone-related structural distinction.",
+      "steps": [
+        {
+          "explanation": "The peripheral layer is adrenal cortex; steroid-producing cells synthesise cortisol, aldosterone and other steroid hormones."
+        },
+        {
+          "explanation": "Central medulla contains chromaffin cells activated by sympathetic inputs, secreting catecholamines."
+        },
+        {
+          "explanation": "Anatomical regions therefore have distinct cell types, secretions and control."
+        }
+      ],
+      "answer": "Outer cortex; inner medulla.",
+      "check": "The kidney under the gland is a different organ.",
+      "solutionImages": [
+        {
+          "title": "Adrenal gland anatomy and micrograph",
+          "alt": "Kidneys and adrenal gland cross-section with cortex and medulla.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/1818_The_Adrenal_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1818_The_Adrenal_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Interpret simultaneous responses",
+      "title": "Two stress pathways",
+      "question": "A model shows heart activity rises quickly during a startle while metabolic gene activity changes later. Identify two plausible adrenal hormones and explain.",
+      "steps": [
+        {
+          "explanation": "Rapid heart response is consistent with adrenaline release from adrenal medulla via sympathetic input."
+        },
+        {
+          "explanation": "Later changes in metabolic gene expression are consistent with cortisol from adrenal cortex acting via intracellular receptors."
+        },
+        {
+          "explanation": "The timing alone is suggestive, not proof; direct hormone assays would strengthen evidence."
+        }
+      ],
+      "answer": "Adrenaline rapid; cortisol later metabolic effect.",
+      "check": "Name source region and mechanism for each."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Regional adrenal structure and function",
+      "question": "The image schematic shows an outer layer X and central region Y of a gland above the kidney. Students are asked for a linked structure-function answer.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Identify X and Y.",
+          "marks": 2
+        },
+        {
+          "prompt": "Compare two cortical hormones with one medullary hormone.",
+          "marks": 6
+        },
+        {
+          "prompt": "Explain why location within the gland is a useful distinguishing feature.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) The outer layer is cortex; central layer is medulla."
+        },
+        {
+          "explanation": "(b) Cortex produces cortisol, a steroid regulating metabolic processes, and aldosterone, a steroid promoting kidney sodium conservation. Medulla releases adrenaline under sympathetic input, increasing rapid cardiac activity and fuel mobilisation."
+        },
+        {
+          "explanation": "(c) The regions contain distinct secretory cell types and regulatory pathways."
+        }
+      ],
+      "answer": "(a) X cortex; Y medulla. (b) Cortisol–metabolism; aldosterone–sodium retention; adrenaline–rapid demand. (c) Distinct region-specific production.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 6,
+          "criteria": "1 each hormone; 1 associated effect each."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 linked explanation."
+        }
+      ],
+      "check": "For six marks, give a hormone–specific function pair for each requested hormone.",
+      "questionDiagram": {
+        "title": "Unknown adrenal regions",
+        "alt": "Adrenal gland cross-section has outer area X and central area Y",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "path",
+            "points": [
+              [
+                124,
+                178
+              ],
+              [
+                140,
+                98
+              ],
+              [
+                199,
+                52
+              ],
+              [
+                260,
+                34
+              ],
+              [
+                330,
+                58
+              ],
+              [
+                386,
+                115
+              ],
+              [
+                400,
+                178
+              ],
+              [
+                335,
+                202
+              ],
+              [
+                192,
+                202
+              ]
+            ],
+            "c": "dimension",
+            "close": true,
+            "fill": "fill"
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                214,
+                173
+              ],
+              [
+                215,
+                109
+              ],
+              [
+                258,
+                83
+              ],
+              [
+                304,
+                110
+              ],
+              [
+                311,
+                173
+              ],
+              [
+                264,
+                193
+              ]
+            ],
+            "c": "force",
+            "close": true,
+            "fill": "force"
+          },
+          {
+            "t": "arrow",
+            "a": [
+              72,
+              74
+            ],
+            "b": [
+              180,
+              92
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              58,
+              57
+            ],
+            "text": "X",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "arrow",
+            "a": [
+              450,
+              88
+            ],
+            "b": [
+              294,
+              137
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              465,
+              69
+            ],
+            "text": "Y",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              260,
+              240
+            ],
+            "text": "Cross-section, not to scale",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          }
+        ]
+      },
+      "solutionImages": [
+        {
+          "title": "Adrenal gland anatomy and micrograph",
+          "alt": "Kidneys and adrenal gland cross-section with cortex and medulla.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/1818_The_Adrenal_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1818_The_Adrenal_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Sodium balance experiment",
+      "question": "A synthetic kidney model treated with hormone H shows sodium reabsorption increasing from 40 to 60 relative units; an untreated control remains 40.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate the percentage increase in reabsorption.",
+          "marks": 2
+        },
+        {
+          "prompt": "Identify a plausible adrenal hormone and source region.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why increased sodium reabsorption can influence water balance but is distinct from ADH action.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Change divided by baseline.",
+          "equation": "(60−40) / 40×100=50%"
+        },
+        {
+          "explanation": "(b) Aldosterone from adrenal cortex is consistent with increased renal sodium conservation."
+        },
+        {
+          "explanation": "(c) Sodium retention contributes to osmotic solute balance and extracellular fluid volume. ADH instead increases water permeability in collecting ducts, allowing water to move by osmosis."
+        }
+      ],
+      "answer": "(a) 50%. (b) Aldosterone, adrenal cortex. (c) Solute reabsorption versus altered water permeability.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 calculation; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 3,
+          "criteria": "1 sodium; 1 fluid consequence; 1 ADH mechanism."
+        }
+      ],
+      "check": "Separate sodium handling from water permeability.",
+      "questionDiagram": {
+        "title": "Sodium reabsorption",
+        "alt": "Bars show Control: 40 Relative units; Hormone H: 60 Relative units",
+        "w": 520,
+        "h": 260,
+        "note": "Bars are proportional to the stated data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              495,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              55,
+              34
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              130,
+              18
+            ],
+            "text": "Relative units",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "rect",
+            "at": [
+              143,
+              116.42857142857143
+            ],
+            "size": [
+              44,
+              88.57142857142857
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              165,
+              104.42857142857143
+            ],
+            "text": "40",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              165,
+              222
+            ],
+            "text": "Control",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              363,
+              72.14285714285714
+            ],
+            "size": [
+              44,
+              132.85714285714286
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              60.14285714285714
+            ],
+            "text": "60",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              222
+            ],
+            "text": "Hormone H",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
     }
   ]
 }

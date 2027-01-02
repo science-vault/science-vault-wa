@@ -1,0 +1,2875 @@
+{
+  "Human Biology ATAR|12|hb-y12-t1-w05-l1": [
+    {
+      "type": "Match endocrine structures",
+      "title": "Three adrenal actions",
+      "question": "Match rapid cardiac response, longer-lasting metabolic support, and renal sodium conservation with adrenal hormones and regions.",
+      "steps": [
+        {
+          "explanation": "Adrenaline from medulla supports rapid increases in cardiac activity and fuel mobilisation."
+        },
+        {
+          "explanation": "Cortisol from cortex alters metabolic processes over longer demands."
+        },
+        {
+          "explanation": "Aldosterone from cortex increases renal sodium reabsorption."
+        }
+      ],
+      "answer": "Adrenaline–medulla; cortisol–cortex; aldosterone–cortex.",
+      "check": "Do not assign all three to the medulla.",
+      "solutionImages": [
+        {
+          "title": "Adrenal gland anatomy and micrograph",
+          "alt": "Kidneys and adrenal gland cross-section with cortex and medulla.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/1818_The_Adrenal_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1818_The_Adrenal_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Compare receptor types",
+      "title": "Cortisol and adrenaline",
+      "question": "Explain the difference between receptor locations and signal properties of cortisol and adrenaline.",
+      "steps": [
+        {
+          "explanation": "Cortisol is a steroid that can enter cells and bind intracellular receptors to influence transcription."
+        },
+        {
+          "explanation": "Adrenaline is a water-soluble catecholamine that binds cell-surface adrenergic receptors and activates intracellular signalling."
+        },
+        {
+          "explanation": "Both can affect metabolic activity, but their mechanisms of initiation differ."
+        }
+      ],
+      "answer": "Cortisol intracellular; adrenaline membrane receptor.",
+      "check": "A hormone's physiological effect does not alone establish receptor location."
+    },
+    {
+      "type": "Locate endocrine structures",
+      "title": "Pineal, thymus, gonads",
+      "question": "Give location, one secretion and one associated function for pineal gland, thymus and testes.",
+      "steps": [
+        {
+          "explanation": "Pineal gland is within brain; melatonin helps regulate circadian timing."
+        },
+        {
+          "explanation": "Thymus is in upper chest and produces local signals supporting T-cell development."
+        },
+        {
+          "explanation": "Testes are in scrotum and produce testosterone, involved in reproductive development and function."
+        }
+      ],
+      "answer": "Pineal–melatonin–timing; thymus–T-cell development; testes–testosterone–reproductive functions.",
+      "check": "Do not confuse thymus and thyroid."
+    },
+    {
+      "type": "Explain distinct pancreatic roles",
+      "title": "Islet and acinar cells",
+      "question": "Compare the blood-borne endocrine and duct-borne exocrine roles of pancreas.",
+      "steps": [
+        {
+          "explanation": "Beta and alpha cells in islets release insulin and glucagon into blood, regulating metabolism."
+        },
+        {
+          "explanation": "Exocrine acinar cells secrete digestive enzymes through ducts towards small intestine."
+        },
+        {
+          "explanation": "The same organ therefore contributes to regulation and digestion through different cell types."
+        }
+      ],
+      "answer": "Endocrine islets regulate blood glucose; exocrine cells help digestion.",
+      "check": "Insulin is not a digestive enzyme."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Matching hormone actions",
+      "question": "Model tissues display three responses: X increases cardiac activity rapidly; Y shows increased sodium reabsorption; Z alters metabolic gene expression over a longer interval.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Identify a plausible adrenal hormone for each response.",
+          "marks": 3
+        },
+        {
+          "prompt": "Identify the adrenal region of origin for each.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how the aldosterone response contributes to fluid regulation.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) X is consistent with adrenaline; Y aldosterone; Z cortisol."
+        },
+        {
+          "explanation": "(b) Adrenaline: medulla. Aldosterone and cortisol: cortex."
+        },
+        {
+          "explanation": "(c) Increased sodium reabsorption reduces sodium lost in urine and contributes to maintaining extracellular fluid volume."
+        }
+      ],
+      "answer": "(a) X adrenaline; Y aldosterone; Z cortisol. (b) Medulla; cortex; cortex. (c) Kidney sodium conservation influences volume.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 sodium conservation; 1 fluid-volume link."
+        }
+      ],
+      "check": "The observations are consistent with these hormones, not unique identifiers."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Signals from different organs",
+      "question": "Four labels mark endocrine structures P deep in brain, Q upper chest, R behind stomach and S within a typical male scrotum.",
+      "marks": 10,
+      "parts": [
+        {
+          "prompt": "Identify the structures.",
+          "marks": 4
+        },
+        {
+          "prompt": "Give a hormone or appropriate biological signal and associated function for P and S.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain the endocrine role of R.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) P pineal; Q thymus; R pancreas; S testes."
+        },
+        {
+          "explanation": "(b) P secretes melatonin involved in circadian timing. S secretes testosterone involved in reproductive function and development."
+        },
+        {
+          "explanation": "(c) Pancreatic islets release insulin and glucagon into blood, regulating blood glucose."
+        }
+      ],
+      "answer": "(a) P pineal; Q thymus; R pancreas; S testes. (b) Melatonin–timing; testosterone–reproductive function. (c) Blood-borne insulin/glucagon; glucose regulation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each signal and function."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 hormone source; 1 role."
+        }
+      ],
+      "check": "The thymus primarily supports immune-cell maturation; it is not the thyroid."
+    },
+    {
+      "type": "Distinguish endocrine roles",
+      "title": "Circadian and immune signals",
+      "question": "Compare pineal gland and thymus: location, associated signal and broad function.",
+      "steps": [
+        {
+          "explanation": "Pineal gland is deep in the brain; melatonin participates in circadian regulation."
+        },
+        {
+          "explanation": "Thymus is in the upper thorax; thymic signals support T lymphocyte development and selection."
+        },
+        {
+          "explanation": "Each organ's local secretory cells influence a specific biological system."
+        }
+      ],
+      "answer": "Pineal–melatonin–circadian timing; thymus–T-cell maturation.",
+      "check": "Do not confuse thymus with thyroid.",
+      "solutionImages": [
+        {
+          "title": "Anatomy of the endocrine system",
+          "alt": "Labelled endocrine organs in human anatomy.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/15/1801_The_Endocrine_System.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1801_The_Endocrine_System.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Interpret mixed tissue anatomy",
+      "title": "Pancreas and adrenal cross-sections",
+      "question": "Explain how a labelled anatomical or histological image can distinguish endocrine tissue in pancreas and adrenal gland.",
+      "steps": [
+        {
+          "explanation": "Pancreatic endocrine islets appear as groups of cells within surrounding exocrine acinar tissue and release signals to blood."
+        },
+        {
+          "explanation": "Adrenal cortex forms outer regions, with a medulla centrally; each region produces different hormone types."
+        },
+        {
+          "explanation": "A structural diagram supports identification, while direct functional evidence establishes specific secretions."
+        }
+      ],
+      "answer": "Pancreatic islet versus acinar tissue; adrenal cortex versus medulla.",
+      "check": "Location and morphology are not alone proof of what a cell secretes.",
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Adrenal gland anatomy and micrograph",
+          "alt": "Kidneys and adrenal gland cross-section with cortex and medulla.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/c/ca/1818_The_Adrenal_Glands.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1818_The_Adrenal_Glands.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Five hormone–function pairs",
+      "question": "Name the endocrine source and one function of melatonin, testosterone, cortisol, aldosterone and adrenaline.",
+      "marks": 10,
+      "parts": [
+        {
+          "prompt": "Complete the melatonin and testosterone pairs.",
+          "marks": 4
+        },
+        {
+          "prompt": "Complete the three adrenal hormone pairs.",
+          "marks": 6
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Melatonin is secreted by pineal gland and contributes to circadian timing. Testosterone is secreted by testes and supports reproductive development/function."
+        },
+        {
+          "explanation": "(b) Cortisol: adrenal cortex, alters metabolism during longer demands. Aldosterone: adrenal cortex, promotes sodium reabsorption. Adrenaline: adrenal medulla, supports rapid cardiac and fuel-mobilising responses."
+        }
+      ],
+      "answer": "(a) Pineal–timing; testes–reproductive function. (b) Cortisol–cortex–metabolism; aldosterone–cortex–renal sodium; adrenaline–medulla–rapid response.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 source and 1 function for each."
+        },
+        {
+          "part": "b",
+          "marks": 6,
+          "criteria": "1 source/region and 1 specific function each."
+        }
+      ],
+      "check": "For the maximum marks, keep the hormone, region and precise effect correctly paired."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Structure-function interpretation",
+      "question": "A labelled model shows an endocrine organ superior to a kidney and another behind the stomach. A student says both respond primarily by releasing insulin after a meal.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Identify both organs.",
+          "marks": 2
+        },
+        {
+          "prompt": "Evaluate the statement using specific cell and hormone examples.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain the endocrine route that both organs share.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Superior to kidney is adrenal gland; behind stomach is pancreas."
+        },
+        {
+          "explanation": "(b) Pancreatic beta cells in islets release insulin with elevated glucose. Adrenal cortex releases cortisol/aldosterone; medulla releases adrenaline/noradrenaline rather than insulin. Adrenal hormones can influence metabolism, but the gland is not the insulin source."
+        },
+        {
+          "explanation": "(c) Hormones enter tissue fluid and blood, circulate and act on compatible receptors at targets."
+        }
+      ],
+      "answer": "(a) Adrenal and pancreas. (b) Pancreatic beta cells secrete insulin; adrenals produce distinct hormones. (c) Blood transport and receptor-mediated response.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 pancreas/islet; 1 insulin; 1 adrenal region/hormone; 1 corrected distinction."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 transport; 1 target specificity."
+        }
+      ],
+      "check": "Use the precise region and secretion to distinguish the organs."
+    }
+  ],
+  "Human Biology ATAR|12|hb-y12-t1-w05-l2": [
+    {
+      "type": "Trace growth signalling",
+      "title": "Growth hormone and IGF-1",
+      "question": "Explain how anterior-pituitary growth hormone can affect growth indirectly.",
+      "steps": [
+        {
+          "explanation": "Growth hormone is secreted by anterior-pituitary cells under hypothalamic control."
+        },
+        {
+          "explanation": "GH acts on tissues including liver, promoting production of insulin-like growth factor 1 (IGF-1)."
+        },
+        {
+          "explanation": "IGF-1 and GH influence growth of target tissues; feedback adjusts hormone secretion."
+        }
+      ],
+      "answer": "GH can act directly and through downstream growth factors such as IGF-1.",
+      "check": "The pituitary is the GH source, not the exclusive site of growth.",
+      "solutionImages": [
+        {
+          "title": "Hormonal regulation of growth",
+          "alt": "Illustrated growth hormone and downstream growth-factor signalling.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/84/1809_Hormonal_Regulation_of_Growth.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1809_Hormonal_Regulation_of_Growth.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Compare reproductive hormones",
+      "title": "FSH, LH and gonadal output",
+      "question": "Describe the relationship between pituitary FSH/LH and gonadal hormones.",
+      "steps": [
+        {
+          "explanation": "Anterior pituitary releases FSH and LH under hypothalamic GnRH control."
+        },
+        {
+          "explanation": "FSH and LH act on ovaries or testes, regulating reproductive cell function and gonadal hormone production."
+        },
+        {
+          "explanation": "Gonadal hormone feedback can change hypothalamic and pituitary stimulation; feedback dynamics depend on reproductive context."
+        }
+      ],
+      "answer": "Hypothalamus → FSH/LH from anterior pituitary → gonads → hormonal feedback.",
+      "check": "Do not say the pituitary secretes all gonadal steroid hormones."
+    },
+    {
+      "type": "Connect source and function",
+      "title": "Melatonin versus growth hormone",
+      "question": "A model changes light exposure and records altered circadian timing, while a separate model changes growth signalling. Match the hormones and source.",
+      "steps": [
+        {
+          "explanation": "Melatonin from pineal gland contributes to circadian timing."
+        },
+        {
+          "explanation": "Growth hormone from anterior pituitary affects growth and metabolism, directly and via factors such as IGF-1."
+        },
+        {
+          "explanation": "The same broad endocrine system contains distinct signals targeting different processes."
+        }
+      ],
+      "answer": "Melatonin–pineal; GH–anterior pituitary.",
+      "check": "Association does not mean melatonin is the sole regulator of sleep timing."
+    },
+    {
+      "type": "Explain endocrine feedback",
+      "title": "Low gonadal hormone in a simplified negative-feedback axis",
+      "question": "Assume gonadal steroid concentration falls and the rest of a simplified negative-feedback reproductive axis remains responsive. Predict upstream drive.",
+      "steps": [
+        {
+          "explanation": "Lower gonadal steroids reduce inhibitory feedback at hypothalamic/pituitary levels."
+        },
+        {
+          "explanation": "GnRH and gonadotropin drive may rise, depending on the specific hormone, phase and regulatory context."
+        },
+        {
+          "explanation": "The increased upstream drive tends to support renewed gonadal activity."
+        }
+      ],
+      "answer": "Upstream stimulation can increase in the simplified model.",
+      "check": "Reproductive control is dynamic; some cycle phases involve positive feedback."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Growth-axis model",
+      "question": "A model records normal GH secretion but unusually low IGF-1 production by responsive liver tissue. Growth-related activity is reduced.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Identify the gland secreting GH and the factor downstream.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why reduced IGF-1 could reduce growth even when GH is present.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why measuring GH alone is insufficient to assess the whole pathway.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) GH comes from anterior pituitary; a downstream growth factor is IGF-1."
+        },
+        {
+          "explanation": "(b) GH normally signals to responsive liver and other tissues to produce IGF-1. IGF-1 acts on target tissues promoting growth-related activity. Reduced production diminishes this indirect pathway."
+        },
+        {
+          "explanation": "(c) It does not measure receptor responsiveness, IGF-1 or target-cell response."
+        }
+      ],
+      "answer": "(a) Anterior pituitary; IGF-1. (b) The downstream mediator is impaired. (c) Downstream function is not measured.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 GH action; 1 IGF-1 target effect; 1 reduced response."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 limitation."
+        }
+      ],
+      "check": "A synthetic growth-axis model cannot establish a clinical diagnosis."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "A reproductive control model",
+      "question": "The diagram shows hypothalamus, gland A and gonad B connected by circulating signals. The hypothalamus sends GnRH to A; A sends two signals to B.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Identify gland A and its two signals.",
+          "marks": 3
+        },
+        {
+          "prompt": "Name one hormone released from B and describe a role (choose ovary or testis).",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how a gonadal hormone can regulate the control axis.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A is anterior pituitary; it releases FSH and LH."
+        },
+        {
+          "explanation": "(b) For example, ovary releases oestrogens involved in reproductive cycle regulation; testis releases testosterone involved in reproductive development and function."
+        },
+        {
+          "explanation": "(c) Gonadal hormones feed back to hypothalamus and pituitary, altering secretion of upstream signals."
+        }
+      ],
+      "answer": "(a) Anterior pituitary, FSH, LH. (b) One valid gonadal hormone and role. (c) Feedback modifies stimulation.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 feedback target; 1 effect on secretion."
+        }
+      ],
+      "check": "Feedback direction depends on reproductive context.",
+      "questionDiagram": {
+        "title": "Reproductive control axis",
+        "alt": "Hypothalamus sends GnRH to unknown gland A, which sends two unspecified hormones to gonad B",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "rect",
+            "at": [
+              20,
+              86
+            ],
+            "size": [
+              135,
+              72
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              87.5,
+              122
+            ],
+            "text": "Hypothalamus",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              155,
+              122
+            ],
+            "b": [
+              193,
+              122
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              174,
+              92
+            ],
+            "text": "GnRH",
+            "c": "field",
+            "align": "center",
+            "font": 12
+          },
+          {
+            "t": "rect",
+            "at": [
+              193,
+              86
+            ],
+            "size": [
+              135,
+              72
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              260.5,
+              122
+            ],
+            "text": "Gland A",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              328,
+              111
+            ],
+            "b": [
+              365,
+              111
+            ],
+            "c": "field"
+          },
+          {
+            "t": "arrow",
+            "a": [
+              328,
+              133
+            ],
+            "b": [
+              365,
+              133
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              365,
+              86
+            ],
+            "size": [
+              135,
+              72
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              432.5,
+              122
+            ],
+            "text": "Gonad B",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              346,
+              92
+            ],
+            "text": "Signals",
+            "c": "field",
+            "align": "center",
+            "font": 12
+          }
+        ]
+      }
+    },
+    {
+      "type": "Identify a regulatory hierarchy",
+      "title": "GH versus IGF-1",
+      "question": "Explain why a downstream growth factor can be low even if pituitary growth hormone secretion is adequate.",
+      "steps": [
+        {
+          "explanation": "GH secretion is only the first signal."
+        },
+        {
+          "explanation": "Target tissue must respond to GH and produce IGF-1; a defect in GH receptor action or IGF-1 synthesis can reduce the downstream signal."
+        },
+        {
+          "explanation": "Consequently adequate circulating GH does not establish that the growth-related effect is adequate."
+        }
+      ],
+      "answer": "Growth depends on both upstream signal and downstream tissue responsiveness.",
+      "check": "Do not treat GH concentration as direct measurement of growth.",
+      "solutionImages": [
+        {
+          "title": "Hormonal regulation of growth",
+          "alt": "Illustrated growth hormone and downstream growth-factor signalling.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/84/1809_Hormonal_Regulation_of_Growth.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1809_Hormonal_Regulation_of_Growth.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Compare feedback in reproductive and growth control",
+      "title": "Where does feedback act?",
+      "question": "Describe a common organisational feature of the GH and reproductive axes and one important distinction.",
+      "steps": [
+        {
+          "explanation": "Both involve hypothalamic regulating signals modifying anterior-pituitary secretion, with downstream hormones influencing feedback."
+        },
+        {
+          "explanation": "Growth control involves GH and factors including IGF-1; reproductive control uses GnRH, gonadotropins FSH/LH and gonadal hormones."
+        },
+        {
+          "explanation": "Reproductive feedback can vary by cycle stage and hormone context."
+        }
+      ],
+      "answer": "Shared hierarchical signals and feedback; different signals and targets.",
+      "check": "Do not assert every reproductive feedback phase is negative."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Construct and explain a growth axis",
+      "question": "A schematic contains hypothalamus, anterior pituitary and liver with three arrows to tissue growth. No hormone labels appear.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Label anterior-pituitary output and a liver-derived mediator.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how the two signals contribute to tissue growth.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict one consequence if liver responsiveness to GH is reduced.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Growth hormone is secreted by anterior pituitary. IGF-1 is a downstream growth factor produced by liver and other tissues."
+        },
+        {
+          "explanation": "(b) GH binds responsive tissues and can have direct effects. It stimulates formation of IGF-1; IGF-1 acts on responsive tissues to promote growth-related activity."
+        },
+        {
+          "explanation": "(c) Reduced responsiveness may lower liver IGF-1 output and weaken the associated growth pathway."
+        }
+      ],
+      "answer": "(a) GH and IGF-1. (b) Direct GH action plus indirect IGF-1 pathway. (c) Lower IGF-1-mediated effect.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 direct; 1 stimulation; 1 downstream action."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 altered mediator; 1 effect."
+        }
+      ],
+      "check": "Source, target and action form a complete endocrine explanation.",
+      "questionDiagram": {
+        "title": "Growth-axis model",
+        "alt": "Hypo- thalamus then Anterior pituitary then Liver then Target tissues",
+        "w": 520,
+        "h": 260,
+        "note": "Arrows indicate the direction of the pathway.",
+        "elements": [
+          {
+            "t": "rect",
+            "at": [
+              20,
+              78
+            ],
+            "size": [
+              102,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              71,
+              114
+            ],
+            "text": "Hypo-",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              71,
+              132
+            ],
+            "text": "thalamus",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              122,
+              123
+            ],
+            "b": [
+              140,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              140,
+              78
+            ],
+            "size": [
+              102,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              191,
+              114
+            ],
+            "text": "Anterior",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              191,
+              132
+            ],
+            "text": "pituitary",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              242,
+              123
+            ],
+            "b": [
+              260,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              260,
+              78
+            ],
+            "size": [
+              102,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              311,
+              123
+            ],
+            "text": "Liver",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              362,
+              123
+            ],
+            "b": [
+              380,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              380,
+              78
+            ],
+            "size": [
+              102,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              431,
+              114
+            ],
+            "text": "Target",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "text",
+            "at": [
+              431,
+              132
+            ],
+            "text": "tissues",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          }
+        ]
+      },
+      "solutionImages": [
+        {
+          "title": "Hormonal regulation of growth",
+          "alt": "Illustrated growth hormone and downstream growth-factor signalling.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/8/84/1809_Hormonal_Regulation_of_Growth.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1809_Hormonal_Regulation_of_Growth.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Paired endocrine control",
+      "question": "In two fictional models, A loses anterior-pituitary gonadotropin output and B has a change in pineal melatonin timing.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Name two gonadotropins affected in A and their principal target.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why changes in A can influence gonadal hormone secretion.",
+          "marks": 3
+        },
+        {
+          "prompt": "Identify endocrine source and function affected in B.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) FSH and LH are anterior-pituitary hormones that act on gonads."
+        },
+        {
+          "explanation": "(b) FSH and LH stimulate functions of gonadal cells. Reduced gonadotropin signals can alter gonadal activity and reduce some steroid hormone output; downstream feedback may change."
+        },
+        {
+          "explanation": "(c) Melatonin comes from pineal gland and contributes to circadian timing."
+        }
+      ],
+      "answer": "(a) FSH, LH, gonads. (b) Altered stimulation changes gonadal function and feedback. (c) Pineal–circadian timing.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 target signals; 1 downstream effect; 1 feedback."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Do not attribute melatonin to anterior pituitary or reproductive hormone production."
+    }
+  ],
+  "Human Biology ATAR|12|hb-y12-t1-w05-l3": [
+    {
+      "type": "Identify variables and cells",
+      "title": "Glucose after a meal",
+      "question": "Explain why blood glucose rises after digestion and identify the pancreatic cells responding.",
+      "steps": [
+        {
+          "explanation": "Carbohydrates are digested into absorbable sugars; glucose enters blood from intestine."
+        },
+        {
+          "explanation": "Beta cells in pancreatic islets detect elevated glucose and increase insulin secretion."
+        },
+        {
+          "explanation": "Insulin promotes glucose uptake and storage while reducing hepatic glucose output."
+        }
+      ],
+      "answer": "Meal absorption raises blood glucose; beta cells release insulin.",
+      "check": "The signal is insulin, not glucose transfer by the pancreas.",
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Trace negative feedback",
+      "title": "Insulin response",
+      "question": "Explain how insulin helps oppose a rise in blood glucose and how the response weakens.",
+      "steps": [
+        {
+          "explanation": "Elevated glucose stimulates pancreatic beta cells."
+        },
+        {
+          "explanation": "Insulin binds receptors in responsive tissues, promoting uptake in muscle/adipose and glycogen synthesis in liver and muscle, while reducing hepatic glucose release."
+        },
+        {
+          "explanation": "As circulating glucose falls towards its range, stimulation of beta cells decreases."
+        }
+      ],
+      "answer": "Glucose ↑ → insulin ↑ → uptake/storage ↑, hepatic output ↓ → glucose falls; insulin drive falls.",
+      "check": "Do not imply every cell requires insulin to take up glucose.",
+      "solutionDiagrams": [
+        {
+          "title": "Post-meal glucose regulation",
+          "alt": "Glucose ↑ then Pancreatic beta cells then Insulin ↑ then Uptake / storage ↑ then Glucose ↓",
+          "w": 520,
+          "h": 260,
+          "note": "Hepatic glucose output also decreases; falling glucose reduces beta-cell stimulation.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                20,
+                78
+              ],
+              "size": [
+                78,
+                90
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                59,
+                123
+              ],
+              "text": "Glucose ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                98,
+                123
+              ],
+              "b": [
+                116,
+                123
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                116,
+                78
+              ],
+              "size": [
+                78,
+                90
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                155,
+                114
+              ],
+              "text": "Pancreatic",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                155,
+                132
+              ],
+              "text": "beta cells",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                194,
+                123
+              ],
+              "b": [
+                212,
+                123
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                212,
+                78
+              ],
+              "size": [
+                78,
+                90
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                251,
+                123
+              ],
+              "text": "Insulin ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                290,
+                123
+              ],
+              "b": [
+                308,
+                123
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                308,
+                78
+              ],
+              "size": [
+                78,
+                90
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                347,
+                114
+              ],
+              "text": "Uptake /",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                347,
+                132
+              ],
+              "text": "storage ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                386,
+                123
+              ],
+              "b": [
+                404,
+                123
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                404,
+                78
+              ],
+              "size": [
+                78,
+                90
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                443,
+                123
+              ],
+              "text": "Glucose ↓",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Interpret a data series",
+      "title": "Response to a model meal",
+      "question": "In a fictional model glucose is 5.0 mmol L⁻¹ before meal, 7.5 after 30 min, and 5.5 after 120 min. Calculate initial percentage rise and interpret recovery.",
+      "steps": [
+        {
+          "explanation": "Calculate rise relative to initial.",
+          "equation": "(7.5−5.0) / 5.0×100=50%"
+        },
+        {
+          "explanation": "The subsequent decrease towards baseline is consistent with glucose removal and reduced hepatic output under feedback regulation."
+        },
+        {
+          "explanation": "The graph cannot show insulin concentration unless insulin is separately measured."
+        }
+      ],
+      "answer": "50% initial rise, then recovery towards initial concentration.",
+      "check": "These are synthetic values, not clinical thresholds."
+    },
+    {
+      "type": "Distinguish storage from use",
+      "title": "Glycogen and glucose",
+      "question": "Explain how insulin's promotion of glycogen synthesis differs from cellular respiration as routes that reduce glucose availability.",
+      "steps": [
+        {
+          "explanation": "Glycogen synthesis converts glucose units into storage polysaccharides in liver and muscle."
+        },
+        {
+          "explanation": "Cellular respiration breaks down fuels and transfers energy to ATP."
+        },
+        {
+          "explanation": "Both can draw on glucose, but one stores carbon and the other transfers chemical energy."
+        }
+      ],
+      "answer": "Storage and energy release are distinct processes.",
+      "check": "Insulin does not itself convert glucose chemically; it regulates cellular pathways."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "A model meal time series",
+      "question": "The supplied graph depicts synthetic glucose values at baseline (5.0), 30 min (7.0), 60 min (6.0) and 120 min (5.1) mmol L⁻¹.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Calculate percentage increase at 30 min relative to baseline.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the pancreatic response to elevated glucose.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why insulin drive usually decreases as glucose approaches baseline.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Subtract baseline and divide by baseline.",
+          "equation": "(7.0−5.0) / 5.0×100=40%"
+        },
+        {
+          "explanation": "(b) Beta cells in pancreatic islets detect the rise and increase insulin secretion. Insulin promotes uptake in muscle/adipose and glycogen synthesis in liver and muscle, reducing blood glucose."
+        },
+        {
+          "explanation": "(c) The deviation becomes smaller; beta cells experience less glucose stimulation and reduce secretion."
+        }
+      ],
+      "answer": "(a) 40%. (b) Beta cells → insulin → uptake/storage → reduced glucose. (c) Less stimulus causes reduced insulin output.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 correct substitution; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 cell; 1 hormone; 1 target mechanism; 1 opposing effect."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 smaller deviation; 1 secretion change."
+        }
+      ],
+      "check": "Graph readings illustrate feedback, not diagnostic values.",
+      "questionDiagram": {
+        "title": "Model glucose after a meal",
+        "alt": "Glucose is 5.0 at 0 min, 7.0 at 30 min, 6.0 at 60 min and 5.1 at 120 min",
+        "w": 520,
+        "h": 260,
+        "note": "Truncated vertical scale; synthetic readings.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              65,
+              205
+            ],
+            "b": [
+              480,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              65,
+              205
+            ],
+            "b": [
+              65,
+              30
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              260,
+              245
+            ],
+            "text": "Time (min)",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              126,
+              18
+            ],
+            "text": "Glucose (mmol L⁻¹)",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              40,
+              180
+            ],
+            "text": "5.0",
+            "c": "ink",
+            "align": "center",
+            "font": 12
+          },
+          {
+            "t": "text",
+            "at": [
+              40,
+              110
+            ],
+            "text": "6.0",
+            "c": "ink",
+            "align": "center",
+            "font": 12
+          },
+          {
+            "t": "text",
+            "at": [
+              40,
+              40
+            ],
+            "text": "7.0",
+            "c": "ink",
+            "align": "center",
+            "font": 12
+          },
+          {
+            "t": "path",
+            "points": [
+              [
+                65,
+                180
+              ],
+              [
+                168.75,
+                40
+              ],
+              [
+                272.5,
+                110
+              ],
+              [
+                480,
+                173
+              ]
+            ],
+            "c": "field",
+            "close": false
+          },
+          {
+            "t": "circle",
+            "at": [
+              65,
+              180
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              168.75,
+              40
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              272.5,
+              110
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "circle",
+            "at": [
+              480,
+              173
+            ],
+            "r": 4,
+            "c": "field",
+            "fill": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              65,
+              222
+            ],
+            "text": "0",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              169,
+              222
+            ],
+            "text": "30",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              273,
+              222
+            ],
+            "text": "60",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          },
+          {
+            "t": "text",
+            "at": [
+              480,
+              222
+            ],
+            "text": "120",
+            "c": "ink",
+            "align": "center",
+            "font": 15
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Impaired target response",
+      "question": "Two cell cultures have identical insulin concentrations. Culture A shows increased membrane glucose transporters; B shows little transporter change and low glucose uptake.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Explain how insulin can increase glucose uptake in A.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why B does not necessarily indicate inadequate insulin secretion.",
+          "marks": 2
+        },
+        {
+          "prompt": "Suggest a measurement to distinguish receptor abundance and post-receptor signalling.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Insulin binds membrane receptors. Intracellular signalling increases GLUT4 transporter insertion in responsive muscle/adipose-type cells, increasing glucose entry."
+        },
+        {
+          "explanation": "(b) The insulin concentration is identical. A reduced receptor or downstream response could impair uptake."
+        },
+        {
+          "explanation": "(c) Quantify insulin receptors and compare activation of a downstream signalling protein or GLUT4 insertion."
+        }
+      ],
+      "answer": "(a) Receptor activation → GLUT4 insertion → uptake. (b) Reduced target-cell sensitivity is plausible. (c) Receptor measurement plus downstream readout.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 same concentration; 1 downstream limitation."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "The culture results distinguish supply from response, not clinical disease classifications."
+    },
+    {
+      "type": "Interpret a pancreatic micrograph",
+      "title": "Islets and acinar tissue",
+      "question": "A micrograph shows a pale cluster of endocrine cells among acini. Identify the cluster, name two relevant endocrine cell types and distinguish exocrine neighbours.",
+      "steps": [
+        {
+          "explanation": "The cluster is an islet of Langerhans, containing alpha and beta cells among other cell types."
+        },
+        {
+          "explanation": "Beta cells release insulin during elevated glucose; alpha cells release glucagon during declining glucose."
+        },
+        {
+          "explanation": "Acinar cells contribute digestive enzymes to ducts, rather than being the main insulin source."
+        }
+      ],
+      "answer": "Islet: beta/insulin and alpha/glucagon; acini: digestive secretion.",
+      "check": "A labelled image helps locate tissue; it does not independently determine hormone levels.",
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Correct a full-mark model",
+      "title": "Insulin locks away all glucose",
+      "question": "A student writes, 'The pancreas absorbs glucose and releases glycogen so that no glucose remains in blood.' Correct the biology.",
+      "steps": [
+        {
+          "explanation": "Pancreatic beta cells detect rising blood glucose and secrete insulin; they do not remove all circulating glucose."
+        },
+        {
+          "explanation": "Insulin acts at responsive tissues, increasing uptake and glycogen synthesis, while reducing hepatic glucose release."
+        },
+        {
+          "explanation": "Regulation maintains a workable range; glycogen is formed within cells as storage, not secreted to remove all blood glucose."
+        }
+      ],
+      "answer": "Beta cells release insulin; insulin promotes uptake/storage and lowers glucose towards range.",
+      "check": "Use insulin as the signal and glycogen as intracellular storage."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Where glucose goes",
+      "question": "An original six-mark question asks how blood glucose returns towards its regulated range after a meal.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Explain initial disturbance and pancreatic detection.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain two actions of insulin and their effects.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain how the response is regulated by feedback.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Digestion and intestinal absorption increase glucose entering blood; pancreatic beta cells detect the increase."
+        },
+        {
+          "explanation": "(b) Insulin stimulates receptors on muscle and adipose cells, increasing uptake, which removes glucose from blood. It promotes glycogen synthesis in liver/muscle or decreases hepatic glucose release, reducing circulating glucose."
+        },
+        {
+          "explanation": "(c) Falling glucose reduces beta-cell stimulation, so insulin secretion falls as glucose approaches range."
+        }
+      ],
+      "answer": "(a) Absorbed glucose rises; beta cells detect. (b) Increased uptake and storage/reduced hepatic output with effects. (c) Decreased glucose stimulates less insulin.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 process and 1 effect each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 reduced deviation; 1 secretion decrease."
+        }
+      ],
+      "check": "Aim for linked mechanisms rather than saying insulin just 'lowers sugar'.",
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpreting synthetic meal data",
+      "question": "Glucose in two cell-containing models is 5 units at baseline and 8 at 30 min. At 120 min A is 5.5 and B is 7.6 units. Identical starting conditions are stipulated.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate each decrease from 30 to 120 min.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain one possible insulin-related difference leading to these observations.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest measurements that distinguish insulin supply from response.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Model A.",
+          "equation": "8−5.5=2.5"
+        },
+        {
+          "explanation": "Model B.",
+          "equation": "8−7.6=0.4"
+        },
+        {
+          "explanation": "(b) A may have stronger insulin signalling, increasing uptake/storage or reducing hepatic glucose output. B may have reduced hormone secretion or target responsiveness, diminishing these corrective effects."
+        },
+        {
+          "explanation": "(c) Measure circulating insulin and a direct tissue-response marker such as glucose uptake or GLUT4 insertion."
+        }
+      ],
+      "answer": "(a) A decreases 2.5; B decreases 0.4 units. (b) Stronger corrective insulin pathway in A or weaker in B. (c) Insulin level and tissue-response marker.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 specific difference; 1 mechanism; 1 effect on glucose."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "Data show the outcome; they do not uniquely identify the mechanism.",
+      "questionDiagram": {
+        "title": "Glucose decrease",
+        "alt": "Bars show A: 2.5 Relative units; B: 0.4 Relative units",
+        "w": 520,
+        "h": 260,
+        "note": "Bars are proportional to the stated data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              495,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              55,
+              34
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              130,
+              18
+            ],
+            "text": "Relative units",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "rect",
+            "at": [
+              143,
+              75.83333333333334
+            ],
+            "size": [
+              44,
+              129.16666666666666
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              165,
+              63.83333333333334
+            ],
+            "text": "2.5",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              165,
+              222
+            ],
+            "text": "A",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              363,
+              184.33333333333334
+            ],
+            "size": [
+              44,
+              20.666666666666668
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              172.33333333333334
+            ],
+            "text": "0.4",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              222
+            ],
+            "text": "B",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    }
+  ],
+  "Human Biology ATAR|12|hb-y12-t1-w05-l4": [
+    {
+      "type": "Compare opposing hormones",
+      "title": "After a rise and after a fall",
+      "question": "Compare the pancreatic cell, hormone, stimulus and primary corrective effects for high and low blood glucose.",
+      "steps": [
+        {
+          "explanation": "High glucose stimulates beta cells to secrete insulin; it promotes uptake/storage and reduces hepatic output."
+        },
+        {
+          "explanation": "Low glucose promotes glucagon secretion from alpha cells; it acts especially on liver to promote glycogen breakdown and gluconeogenesis."
+        },
+        {
+          "explanation": "Both responses oppose the deviation; hormone drive diminishes as the variable recovers."
+        }
+      ],
+      "answer": "High: beta–insulin–lowers glucose; low: alpha–glucagon–raises glucose.",
+      "check": "Glucagon acts especially on liver; muscle glycogen is primarily used locally.",
+      "solutionDiagrams": [
+        {
+          "title": "Blood glucose opposing pathways",
+          "alt": "High glucose leads to beta cell insulin secretion and reduced glucose; low glucose leads to alpha cell glucagon secretion and increased glucose",
+          "w": 520,
+          "h": 260,
+          "note": "Arrows show opposing corrective pathways, not a strict two-hormone-only model.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                10,
+                42
+              ],
+              "size": [
+                117,
+                66
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                68.5,
+                66
+              ],
+              "text": "High blood",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                68.5,
+                84
+              ],
+              "text": "glucose",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                145,
+                42
+              ],
+              "size": [
+                110,
+                66
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                200,
+                66
+              ],
+              "text": "Beta cells",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                200,
+                84
+              ],
+              "text": "Insulin ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                273,
+                42
+              ],
+              "size": [
+                118,
+                66
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                332,
+                66
+              ],
+              "text": "Uptake /",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                332,
+                84
+              ],
+              "text": "storage ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                410,
+                42
+              ],
+              "size": [
+                100,
+                66
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                460,
+                66
+              ],
+              "text": "Blood",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                460,
+                84
+              ],
+              "text": "glucose ↓",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                127,
+                75
+              ],
+              "b": [
+                145,
+                75
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                255,
+                75
+              ],
+              "b": [
+                273,
+                75
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                391,
+                75
+              ],
+              "b": [
+                410,
+                75
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                10,
+                150
+              ],
+              "size": [
+                117,
+                66
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                68.5,
+                174
+              ],
+              "text": "Low blood",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                68.5,
+                192
+              ],
+              "text": "glucose",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                145,
+                150
+              ],
+              "size": [
+                110,
+                66
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                200,
+                174
+              ],
+              "text": "Alpha cells",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                200,
+                192
+              ],
+              "text": "Glucagon ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                273,
+                150
+              ],
+              "size": [
+                118,
+                66
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                332,
+                174
+              ],
+              "text": "Liver glucose",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                332,
+                192
+              ],
+              "text": "output ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                410,
+                150
+              ],
+              "size": [
+                100,
+                66
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                460,
+                174
+              ],
+              "text": "Blood",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                460,
+                192
+              ],
+              "text": "glucose ↑",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                127,
+                183
+              ],
+              "b": [
+                145,
+                183
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                255,
+                183
+              ],
+              "b": [
+                273,
+                183
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                391,
+                183
+              ],
+              "b": [
+                410,
+                183
+              ],
+              "c": "field"
+            }
+          ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Explain mobilisation",
+      "title": "Glucagon and liver glucose output",
+      "question": "A model person has declining blood glucose between meals. Explain how glucagon increases blood glucose.",
+      "steps": [
+        {
+          "explanation": "Pancreatic alpha cells increase glucagon secretion in response to low glucose."
+        },
+        {
+          "explanation": "Glucagon signals liver cells to increase glycogenolysis and glucose production from other substrates."
+        },
+        {
+          "explanation": "Liver releases glucose into blood; rise towards the regulated range reduces the original stimulus."
+        }
+      ],
+      "answer": "Glucagon promotes hepatic glucose output.",
+      "check": "Glycogenolysis releases stored glucose units; gluconeogenesis forms glucose from other substrates."
+    },
+    {
+      "type": "Compare adrenaline and glucagon",
+      "title": "Demand versus low-glucose feedback",
+      "question": "Explain how adrenaline can contribute to increased glucose availability and why it is not identical to glucagon.",
+      "steps": [
+        {
+          "explanation": "Adrenal medullary adrenaline rises with sympathetic demand, supporting fuel mobilisation and increased cardiac activity."
+        },
+        {
+          "explanation": "Pancreatic glucagon is a major counter-regulatory signal responding to low glucose, acting especially on liver."
+        },
+        {
+          "explanation": "Both can promote hepatic glucose output but have differing sources and triggers."
+        }
+      ],
+      "answer": "Adrenaline–medulla/sympathetic demand; glucagon–alpha cells/low glucose.",
+      "check": "Do not say only the pancreas influences glucose availability."
+    },
+    {
+      "type": "Interpret liver balance",
+      "title": "Model glucose exchange",
+      "question": "During a short interval, liver releases 12 glucose units to blood while other tissues take up 9 units. Ignore other flows. Determine net blood-pool change.",
+      "steps": [
+        {
+          "explanation": "Inputs minus outputs gives change in blood-pool amount.",
+          "equation": "12−9=+3 units"
+        },
+        {
+          "explanation": "The blood pool increases, consistent with hepatic output exceeding utilisation."
+        }
+      ],
+      "answer": "+3 units.",
+      "check": "Concentration change would also require blood volume."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Two-trial model",
+      "question": "Trial A begins after a standard model meal and glucose rises. Trial B occurs between meals with declining glucose.",
+      "marks": 10,
+      "parts": [
+        {
+          "prompt": "Identify the pancreatic cell type and hormone responding in each.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain one corrective liver response in each.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain the shared feedback principle.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A: beta cells release insulin. B: alpha cells release glucagon."
+        },
+        {
+          "explanation": "(b) Insulin promotes glycogen storage and reduces hepatic glucose production, lowering blood glucose. Glucagon promotes glycogen breakdown or gluconeogenesis and increases liver glucose release."
+        },
+        {
+          "explanation": "(c) Each response opposes the initial change. As glucose recovers towards range, its drive diminishes."
+        }
+      ],
+      "answer": "(a) A beta/insulin; B alpha/glucagon. (b) Storage/reduced output versus mobilisation/output. (c) Negative feedback.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each cell and hormone."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each liver process; 1 each effect."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 opposition; 1 decreased stimulus."
+        }
+      ],
+      "check": "The same target organ can respond differently to different hormones."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Fuel mobilisation during a demand",
+      "question": "A model records glucose release by liver as 3 units min⁻¹ at baseline, rising to 7 units min⁻¹ during a demand when adrenaline increases.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate the percentage increase in hepatic glucose output.",
+          "marks": 2
+        },
+        {
+          "prompt": "Name adrenaline's source and explain a mechanism increasing glucose availability.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the findings do not establish that blood glucose must rise.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use baseline as reference.",
+          "equation": "(7−3) / 3×100=133.3%"
+        },
+        {
+          "explanation": "(b) Adrenal medulla secretes adrenaline under sympathetic stimulation. It can stimulate liver glycogen breakdown, increasing release of glucose into blood."
+        },
+        {
+          "explanation": "(c) Blood glucose also depends on cellular uptake, intestinal input and other flows. During demand increased utilisation may match or exceed hepatic output."
+        }
+      ],
+      "answer": "(a) Approximately 133%. (b) Medulla; glycogenolysis; hepatic glucose release. (c) Net blood concentration depends on inputs minus removal.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 calculation; 1 percentage."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 other flow; 1 balance explanation."
+        }
+      ],
+      "check": "Hepatic output is a rate; it is not itself blood glucose concentration."
+    },
+    {
+      "type": "Construct opposing pathways",
+      "title": "Two pancreatic cell types",
+      "question": "Draw a diagram contrasting beta-cell and alpha-cell responses to changes in glucose.",
+      "steps": [
+        {
+          "explanation": "Start with high versus low circulating glucose as two opposing stimuli."
+        },
+        {
+          "explanation": "High activates beta cells/insulin, promoting uptake and storage. Low activates alpha cells/glucagon, promoting hepatic glucose output."
+        },
+        {
+          "explanation": "Arrows return the variable toward regulated range, reducing secretion stimulus."
+        }
+      ],
+      "answer": "Two correctly labelled negative-feedback paths.",
+      "check": "Do not interchange alpha and beta cells.",
+      "solutionDiagrams": [
+        {
+          "title": "Opposing endocrine paths",
+          "alt": "Pancreatic beta cells release insulin in high glucose, and pancreatic alpha cells release glucagon in low glucose",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                20,
+                30
+              ],
+              "size": [
+                143,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                91.5,
+                59
+              ],
+              "text": "High glucose",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                189,
+                30
+              ],
+              "size": [
+                142,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                50
+              ],
+              "text": "Beta cells",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                68
+              ],
+              "text": "Insulin",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                357,
+                30
+              ],
+              "size": [
+                143,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                428.5,
+                50
+              ],
+              "text": "Uptake / storage",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                428.5,
+                68
+              ],
+              "text": "glucose falls",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                163,
+                59
+              ],
+              "b": [
+                189,
+                59
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                331,
+                59
+              ],
+              "b": [
+                357,
+                59
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                20,
+                172
+              ],
+              "size": [
+                143,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                91.5,
+                201
+              ],
+              "text": "Low glucose",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                189,
+                172
+              ],
+              "size": [
+                142,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                192
+              ],
+              "text": "Alpha cells",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                210
+              ],
+              "text": "Glucagon",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                357,
+                172
+              ],
+              "size": [
+                143,
+                58
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                428.5,
+                192
+              ],
+              "text": "Liver output",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                428.5,
+                210
+              ],
+              "text": "glucose rises",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                163,
+                201
+              ],
+              "b": [
+                189,
+                201
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                331,
+                201
+              ],
+              "b": [
+                357,
+                201
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                173,
+                109
+              ],
+              "size": [
+                174,
+                43
+              ],
+              "c": "motion",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                130.5
+              ],
+              "text": "Regulated range",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                428,
+                88
+              ],
+              "b": [
+                347,
+                129
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                428,
+                172
+              ],
+              "b": [
+                347,
+                132
+              ],
+              "c": "motion"
+            }
+          ]
+        }
+      ],
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Differentiate biochemical processes",
+      "title": "Glycogenolysis and gluconeogenesis",
+      "question": "Explain two processes stimulated by glucagon in liver and how each supports blood glucose.",
+      "steps": [
+        {
+          "explanation": "Glycogenolysis breaks down stored glycogen, allowing liver to release glucose into blood."
+        },
+        {
+          "explanation": "Gluconeogenesis synthesises glucose from non-carbohydrate precursors, helping sustain glucose production when stores are limited."
+        },
+        {
+          "explanation": "Both contribute to hepatic glucose output rather than uptake into storage."
+        }
+      ],
+      "answer": "Breakdown of glycogen and synthesis of new glucose from precursors.",
+      "check": "Do not equate glycogenolysis with glycogen synthesis."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Six-mark comparison",
+      "question": "Compare insulin and glucagon by initial stimulus, source cell and corrective target effect.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "State contrasting stimulus and secreting cell.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain opposing corrective effects.",
+          "marks": 4
+        },
+        {
+          "prompt": "State why both are examples of negative feedback.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) An increase in glucose stimulates pancreatic beta cells to secrete insulin. A decrease promotes glucagon secretion from pancreatic alpha cells."
+        },
+        {
+          "explanation": "(b) Insulin promotes glucose uptake by responsive tissues and storage as glycogen/reduces hepatic output, decreasing blood glucose. Glucagon promotes hepatic glycogenolysis and glucose production, increasing blood glucose."
+        },
+        {
+          "explanation": "(c) Each counteracts the original deviation rather than amplifying it."
+        }
+      ],
+      "answer": "(a) High/beta/insulin versus low/alpha/glucagon. (b) Insulin reduces; glucagon raises glucose through named processes. (c) Both oppose the initial change.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each stimulus and 1 each cell."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 mechanism and 1 direction per hormone."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 definition applied."
+        }
+      ],
+      "check": "Use matched contrasts for stimulus, cell and target; each hormone needs its own mechanism.",
+      "solutionImages": [
+        {
+          "title": "Endocrine and exocrine pancreas",
+          "alt": "Pancreatic tissue anatomy including islets and acinar cells.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/a/ac/2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:2424_Exocrine_and_Endocrine_Pancreas.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Counter-regulation and source differentiation",
+      "question": "A synthetic stress model shows hepatic glucose release rises despite unchanged glucagon concentration, and adrenaline increases.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "State the likely gland region secreting the increased hormone.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain its possible contribution to increased glucose release.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why unchanged glucagon does not rule out endocrine control of glucose.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Adrenaline is released from the adrenal medulla, the inner adrenal gland region."
+        },
+        {
+          "explanation": "(b) Sympathetic activation promotes adrenaline secretion; adrenaline acts on liver receptors, stimulating glycogen breakdown and hepatic glucose output."
+        },
+        {
+          "explanation": "(c) Other hormones such as adrenaline also influence glucose availability. Glucagon concentration is only one component of regulation."
+        }
+      ],
+      "answer": "(a) Adrenal medulla. (b) Sympathetic–adrenal activation, liver effect, increased glucose availability. (c) Multiple endocrine regulators contribute.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 gland; 1 region."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 alternate hormone; 1 distinction."
+        }
+      ],
+      "check": "Do not infer blood concentration solely from hepatic production rate."
+    }
+  ]
+}

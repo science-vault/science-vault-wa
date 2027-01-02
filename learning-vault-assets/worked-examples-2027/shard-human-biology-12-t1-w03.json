@@ -16,7 +16,19 @@
         }
       ],
       "answer": "Synthesised in hypothalamus; released from posterior pituitary; targets kidneys.",
-      "check": "Distinguish release site from manufacture."
+      "check": "Distinguish release site from manufacture.",
+      "solutionImages": [
+        {
+          "title": "Posterior pituitary",
+          "alt": "Hypothalamic neurosecretory axons and posterior pituitary hormone release.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/7/70/1807_The_Posterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1807_The_Posterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     },
     {
       "type": "Explain feedback",
@@ -545,6 +557,603 @@
           }
         ]
       }
+    },
+    {
+      "type": "Distinguish source and target",
+      "title": "Anterior pituitary hormone table",
+      "question": "Classify ADH, oxytocin, ACTH, TSH, FSH and LH by synthesis and release sites, and give the targets of ADH and ACTH.",
+      "steps": [
+        {
+          "explanation": "ADH and oxytocin are made in hypothalamic neurons, stored in posterior terminals and released into circulation."
+        },
+        {
+          "explanation": "ACTH, TSH, FSH and LH are synthesised/released by anterior pituitary cells in response to regulating signals."
+        },
+        {
+          "explanation": "ADH targets renal collecting ducts; ACTH targets adrenal cortex."
+        }
+      ],
+      "answer": "Hypothalamic synthesis/posterior release for ADH/oxytocin; anterior synthesis/release for the other four.",
+      "check": "Use source, release site and target as three different columns.",
+      "solutionImages": [
+        {
+          "title": "Hypothalamus and pituitary",
+          "alt": "Location and anatomical relationship of hypothalamus and both pituitary lobes.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/1/1c/1806_The_Hypothalamus-Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1806_The_Hypothalamus-Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Construct a feedback model",
+      "title": "Identify missing inhibition arrows",
+      "question": "A thyroid axis shows TRH → TSH → thyroid hormone but omits feedback. Add appropriate feedback links and explain their direction.",
+      "steps": [
+        {
+          "explanation": "Identify thyroid hormone as the downstream output."
+        },
+        {
+          "explanation": "Draw inhibitory links from circulating thyroid hormone to both hypothalamic TRH and anterior-pituitary TSH secretion."
+        },
+        {
+          "explanation": "When thyroid hormone rises, inhibitory feedback reduces the drive for further hormone secretion."
+        }
+      ],
+      "answer": "Thyroid hormone inhibits hypothalamus and anterior pituitary.",
+      "check": "Inhibitory links differ from stimulatory arrows.",
+      "solutionDiagrams": [
+        {
+          "title": "Thyroid-axis feedback",
+          "alt": "Forward TRH–TSH signals stimulate thyroid; thyroid hormone inhibits hypothalamic and pituitary stimulation",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                25,
+                29
+              ],
+              "size": [
+                139,
+                67
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                94.5,
+                62.5
+              ],
+              "text": "Hypothalamus",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                192,
+                29
+              ],
+              "size": [
+                139,
+                67
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                261.5,
+                53.5
+              ],
+              "text": "Anterior",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                261.5,
+                71.5
+              ],
+              "text": "pituitary",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "rect",
+              "at": [
+                360,
+                29
+              ],
+              "size": [
+                139,
+                67
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                429.5,
+                62.5
+              ],
+              "text": "Thyroid",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                164,
+                63
+              ],
+              "b": [
+                192,
+                63
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                331,
+                63
+              ],
+              "b": [
+                360,
+                63
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                178,
+                19
+              ],
+              "text": "TRH",
+              "c": "field",
+              "align": "center",
+              "font": 11
+            },
+            {
+              "t": "text",
+              "at": [
+                345,
+                19
+              ],
+              "text": "TSH",
+              "c": "field",
+              "align": "center",
+              "font": 11
+            },
+            {
+              "t": "arrow",
+              "a": [
+                430,
+                96
+              ],
+              "b": [
+                430,
+                150
+              ],
+              "c": "field"
+            },
+            {
+              "t": "rect",
+              "at": [
+                342,
+                150
+              ],
+              "size": [
+                158,
+                62
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                421,
+                172
+              ],
+              "text": "Thyroid",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "text",
+              "at": [
+                421,
+                190
+              ],
+              "text": "hormone",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "line",
+              "a": [
+                342,
+                181
+              ],
+              "b": [
+                94,
+                181
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                94,
+                181
+              ],
+              "b": [
+                94,
+                104
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                84,
+                104
+              ],
+              "b": [
+                104,
+                104
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                262,
+                181
+              ],
+              "b": [
+                262,
+                104
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                252,
+                104
+              ],
+              "b": [
+                272,
+                104
+              ],
+              "c": "force",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                202,
+                236
+              ],
+              "text": "Inhibition (red blunt ends)",
+              "c": "force",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Pituitary hormone mechanisms",
+      "question": "A four-part question tests hormone origin, transport and target. A model preserves anterior portal vessels but blocks neural firing at posterior terminals.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Name two hormones released from posterior terminals.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain how these hormones reach the posterior pituitary.",
+          "marks": 3
+        },
+        {
+          "prompt": "Predict the direct effect of blocked neural firing.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why anterior TSH may still be controlled normally in this ideal model.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) ADH and oxytocin are released by hypothalamic neuronal terminals in posterior pituitary."
+        },
+        {
+          "explanation": "(b) They are synthesised in hypothalamic neuron cell bodies, transported in vesicles down axons and stored in terminals."
+        },
+        {
+          "explanation": "(c) Neural activity normally triggers vesicle fusion and hormone release; blockade limits stimulus-dependent release."
+        },
+        {
+          "explanation": "(d) Portal vessels are intact; hypothalamic TRH can still stimulate anterior-pituitary TSH secretion."
+        }
+      ],
+      "answer": "(a) ADH and oxytocin. (b) Synthesis, vesicular axon transport, terminal storage. (c) Reduced release into blood. (d) Preserved vascular regulatory route.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 mechanism; 1 direction."
+        },
+        {
+          "part": "d",
+          "marks": 2,
+          "criteria": "1 portal; 1 TSH response."
+        }
+      ],
+      "check": "Separate manufacture from release and mention the stipulated preserved route.",
+      "solutionImages": [
+        {
+          "title": "Anterior pituitary and portal system",
+          "alt": "Anatomy of neurosecretory cells, portal vasculature and anterior pituitary.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/e/ef/1808_The_Anterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1808_The_Anterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Posterior pituitary",
+          "alt": "Hypothalamic neurosecretory axons and posterior pituitary hormone release.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/7/70/1807_The_Posterior_Pituitary_Complex.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1807_The_Posterior_Pituitary_Complex.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Hormone-output comparison",
+      "question": "Fictional pituitary cultures show TSH of 20 units at baseline, 32 with TRH, and 9 after addition of high thyroid hormone while TRH is present.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate percentage change from baseline with TRH alone.",
+          "marks": 2
+        },
+        {
+          "prompt": "Interpret the effect of high thyroid hormone using numerical evidence.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the experiment cannot directly measure hypothalamic feedback.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Compare increase to baseline.",
+          "equation": "(32−20) / 20×100=60%"
+        },
+        {
+          "explanation": "(b) With TRH present, high thyroid hormone decreases TSH from 32 to 9 units, a fall of 23 units. This is consistent with inhibition at the pituitary."
+        },
+        {
+          "explanation": "(c) The experiment uses pituitary culture rather than an intact hypothalamus or TRH secretion measurement."
+        }
+      ],
+      "answer": "(a) 60% increase. (b) TSH decreases by 23 units, consistent with inhibitory feedback. (c) The hypothalamus is not measured.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 substitution; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 both values; 1 change; 1 feedback interpretation."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 evidence limitation."
+        }
+      ],
+      "check": "A controlled culture supports a specific site of feedback, not every part of the axis.",
+      "questionDiagram": {
+        "title": "TSH culture response",
+        "alt": "Bars show Baseline: 20 TSH units; +TRH: 32 TSH units; +T₄: 9 TSH units",
+        "w": 520,
+        "h": 260,
+        "note": "Bars are proportional to the stated data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              495,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              55,
+              34
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              130,
+              18
+            ],
+            "text": "TSH units",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "rect",
+            "at": [
+              106.33333333333331,
+              127.5
+            ],
+            "size": [
+              44,
+              77.5
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              128.33333333333331,
+              115.5
+            ],
+            "text": "20",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              128.33333333333331,
+              222
+            ],
+            "text": "Baseline",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              253,
+              81
+            ],
+            "size": [
+              44,
+              124
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              275,
+              69
+            ],
+            "text": "32",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              275,
+              222
+            ],
+            "text": "+TRH",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              399.66666666666663,
+              170.125
+            ],
+            "size": [
+              44,
+              34.875
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              421.66666666666663,
+              158.125
+            ],
+            "text": "9",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              421.66666666666663,
+              222
+            ],
+            "text": "+T₄",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w03-l2": [
@@ -564,7 +1173,19 @@
         }
       ],
       "answer": "The thyroid influences whole-body metabolic activity and heat production.",
-      "check": "Thyroid hormones are regulators, not fuels."
+      "check": "Thyroid hormones are regulators, not fuels.",
+      "solutionImages": [
+        {
+          "title": "Thyroid axis feedback",
+          "alt": "Illustrated hypothalamic, pituitary and thyroid hormone feedback.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1813_A_Classic_Negative_Feedback_Loop.jpg/960px-1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     },
     {
       "type": "Sequence an endocrine axis",
@@ -1099,6 +1720,343 @@
           }
         ]
       }
+    },
+    {
+      "type": "Relate anatomical structure to function",
+      "title": "Thyroid follicles",
+      "question": "Identify the thyroid in the neck and describe the cell type associated with thyroid-hormone synthesis.",
+      "steps": [
+        {
+          "explanation": "The thyroid lies anterior to the upper trachea, below the larynx."
+        },
+        {
+          "explanation": "Its follicular cells synthesise thyroid hormones using iodine, with hormone precursors stored in follicles."
+        },
+        {
+          "explanation": "Circulating thyroid hormones act on responsive tissues to alter metabolic activity."
+        }
+      ],
+      "answer": "Thyroid follicular cells produce thyroid hormones affecting metabolic function.",
+      "check": "Do not identify parathyroid PTH with thyroid follicular production.",
+      "solutionImages": [
+        {
+          "title": "Thyroid gland anatomy",
+          "alt": "Thyroid location and internal structure with labelled anatomical features.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d2/1811_The_Thyroid_Gland.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1811_The_Thyroid_Gland.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Read an intervention pathway",
+      "title": "Inhibiting TSH action",
+      "question": "Predict the effect of a selective blocker of thyroid-cell TSH receptors in a theoretical axis.",
+      "steps": [
+        {
+          "explanation": "TSH normally activates thyroid follicular cells, stimulating hormone synthesis and release."
+        },
+        {
+          "explanation": "Selective blockade reduces thyroid responsiveness; final hormone may decline."
+        },
+        {
+          "explanation": "Lower final hormone weakens upstream feedback, potentially increasing TRH/TSH despite limited thyroid response."
+        }
+      ],
+      "answer": "Lower thyroid output and possible increased upstream drive.",
+      "check": "Increased TSH cannot overcome complete receptor blockade in the stipulated model."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Complete a thyroid-axis diagram",
+      "question": "A schematic contains three labels A (brain control region), B (endocrine relay), C (neck gland); arrows represent stimulatory hormones.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Identify A, B, C and the signals between them.",
+          "marks": 5
+        },
+        {
+          "prompt": "Explain how the final hormone provides negative feedback.",
+          "marks": 3
+        },
+        {
+          "prompt": "Name one biological process influenced by the final hormone.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A hypothalamus secretes TRH to B, anterior pituitary; B secretes TSH to C, thyroid."
+        },
+        {
+          "explanation": "(b) Thyroid hormone reduces TRH drive at hypothalamus and TSH drive at anterior pituitary; reduced TSH limits additional thyroid stimulation."
+        },
+        {
+          "explanation": "(c) Metabolic rate, growth or development."
+        }
+      ],
+      "answer": "(a) A hypothalamus; B anterior pituitary; C thyroid; TRH and TSH. (b) Inhibit both upstream sites and reduce further secretion. (c) One valid process.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 5,
+          "criteria": "1 each structure; 1 each hormone."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 each site; 1 consequence."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 process."
+        }
+      ],
+      "check": "Label each signal at its source and destination.",
+      "questionDiagram": {
+        "title": "Unlabelled endocrine axis",
+        "alt": "A then Signal 1 then B then Signal 2 then C",
+        "w": 520,
+        "h": 260,
+        "note": "Arrows represent positive stimulation; feedback links omitted.",
+        "elements": [
+          {
+            "t": "rect",
+            "at": [
+              20,
+              78
+            ],
+            "size": [
+              78,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              59,
+              123
+            ],
+            "text": "A",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              98,
+              123
+            ],
+            "b": [
+              116,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              116,
+              78
+            ],
+            "size": [
+              78,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              155,
+              123
+            ],
+            "text": "Signal 1",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              194,
+              123
+            ],
+            "b": [
+              212,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              212,
+              78
+            ],
+            "size": [
+              78,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              251,
+              123
+            ],
+            "text": "B",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              290,
+              123
+            ],
+            "b": [
+              308,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              308,
+              78
+            ],
+            "size": [
+              78,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              347,
+              123
+            ],
+            "text": "Signal 2",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              386,
+              123
+            ],
+            "b": [
+              404,
+              123
+            ],
+            "c": "field"
+          },
+          {
+            "t": "rect",
+            "at": [
+              404,
+              78
+            ],
+            "size": [
+              78,
+              90
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              443,
+              123
+            ],
+            "text": "C",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          }
+        ]
+      },
+      "solutionImages": [
+        {
+          "title": "Thyroid axis feedback",
+          "alt": "Illustrated hypothalamic, pituitary and thyroid hormone feedback.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1813_A_Classic_Negative_Feedback_Loop.jpg/960px-1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Thyroid output and metabolism",
+      "question": "A controlled model provides two groups with thyroid-hormone levels of 5 and 10 units. Relative resting metabolic activity is 60 and 95 units.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Describe the trend using specific numerical evidence.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain a biological mechanism linking hormone and metabolism.",
+          "marks": 3
+        },
+        {
+          "prompt": "State why results do not establish a directly proportional relationship.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Higher thyroid hormone (10 versus 5 units) is associated with higher metabolic activity (95 versus 60), a 35-unit increase."
+        },
+        {
+          "explanation": "(b) Thyroid hormone enters responsive cells and acts via nuclear receptors, influencing transcription of metabolic genes and protein production, altering metabolic activity/energy turnover."
+        },
+        {
+          "explanation": "(c) Hormone doubles but metabolic activity does not double; only two levels were tested."
+        }
+      ],
+      "answer": "(a) Positive association; 35 activity-unit difference. (b) Receptor-mediated gene expression affects metabolism. (c) No proportional relationship proven.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 hormone comparison; 1 activity comparison; 1 trend/change."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 receptor; 1 transcription/protein; 1 metabolic consequence."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 justified limitation."
+        }
+      ],
+      "check": "Use data for describe and physiology for explain."
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w03-l3": [
@@ -1118,7 +2076,19 @@
         }
       ],
       "answer": "Low thyroid hormone with increased TSH is consistent with primary thyroid underactivity.",
-      "check": "This educational pattern is not a diagnosis from a single test."
+      "check": "This educational pattern is not a diagnosis from a single test.",
+      "solutionImages": [
+        {
+          "title": "Thyroid axis feedback",
+          "alt": "Illustrated hypothalamic, pituitary and thyroid hormone feedback.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1813_A_Classic_Negative_Feedback_Loop.jpg/960px-1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     },
     {
       "type": "Compare primary and central disruption",
@@ -1537,6 +2507,283 @@
         }
       ],
       "check": "This is a synthetic educational model, not dosing guidance."
+    },
+    {
+      "type": "Use paired hormone evidence",
+      "title": "Locating primary versus secondary failure",
+      "question": "Given low final thyroid hormone with high TSH in A, low final thyroid hormone with low TSH in B, explain how comparing two variables improves interpretation.",
+      "steps": [
+        {
+          "explanation": "Low final output alone cannot locate the defect."
+        },
+        {
+          "explanation": "A has increased pituitary drive despite low thyroid output, indicating a likely final-gland response problem in a simple model."
+        },
+        {
+          "explanation": "B lacks adequate upstream stimulation; this is consistent with a central control problem."
+        }
+      ],
+      "answer": "The upstream hormone helps distinguish likely failure sites in a simplified system.",
+      "check": "Do not treat theoretical patterns as clinical diagnostic rules."
+    },
+    {
+      "type": "Explain the role of iodine",
+      "title": "Substrate versus hormonal signal",
+      "question": "Distinguish iodine's role in thyroid-hormone production from TSH's role.",
+      "steps": [
+        {
+          "explanation": "Iodine supplies atoms needed to synthesise iodinated thyroid hormones."
+        },
+        {
+          "explanation": "TSH is a regulatory hormone that stimulates follicular cell synthesis and release."
+        },
+        {
+          "explanation": "Increased TSH stimulation cannot substitute for a missing required chemical constituent."
+        }
+      ],
+      "answer": "Iodine is a synthesis requirement; TSH is a regulatory signal.",
+      "check": "Iodine is not itself a pituitary releasing hormone.",
+      "solutionImages": [
+        {
+          "title": "Thyroid gland anatomy",
+          "alt": "Thyroid location and internal structure with labelled anatomical features.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d2/1811_The_Thyroid_Gland.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1811_The_Thyroid_Gland.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Evaluating fictional hormone values",
+      "question": "A simplified axis table: control TSH 4, final hormone 9; X TSH 11, final hormone 3; Y TSH 1, final hormone 3.",
+      "marks": 8,
+      "parts": [
+        {
+          "prompt": "Compare models X and Y with control using the values.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain the most likely failure site for X and Y.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain one limitation of locating exact cause from this table.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Both have final hormone 3 rather than 9; X TSH is elevated (11 versus 4); Y TSH is reduced (1 versus 4)."
+        },
+        {
+          "explanation": "(b) X retains increased pituitary stimulation because reduced final hormone weakens feedback; low output despite this suggests primary thyroid impairment. Y has inadequate TSH despite low final hormone, consistent with an upstream hypothalamic/pituitary disruption."
+        },
+        {
+          "explanation": "(c) TRH, receptor function, timing and other factors are unmeasured."
+        }
+      ],
+      "answer": "(a) Low downstream hormone in both; contrasting upstream drive. (b) X thyroid; Y central stimulation. (c) Exact cause cannot be established by two values.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 final hormone; 1 X TSH; 1 Y TSH."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 each site; 1 each evidence/mechanism."
+        },
+        {
+          "part": "c",
+          "marks": 1,
+          "criteria": "1 valid limitation."
+        }
+      ],
+      "check": "Answer both parts with paired data and feedback reasoning."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Restore a disrupted model",
+      "question": "In a model with primary thyroid underproduction, a researcher provides external thyroid hormone. Final hormone rises from 2 to 8 units; TSH drops from 14 to 5.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate the percentage increase in final hormone.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain the TSH decline with reference to negative feedback.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why the data do not show that the thyroid gland has recovered.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use 2 units as original.",
+          "equation": "(8−2) / 2×100=300%"
+        },
+        {
+          "explanation": "(b) External hormone raises the final circulating concentration. Increased feedback at hypothalamus and anterior pituitary reduces TRH and TSH drive."
+        },
+        {
+          "explanation": "(c) Final hormone is supplied externally, and endogenous synthesis was not measured. The same feedback pattern can occur with continued primary gland impairment."
+        }
+      ],
+      "answer": "(a) 300% increase. (b) More negative feedback, less TSH stimulation. (c) External supply masks endogenous output.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 calculation; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 hormone rise; 1 inhibition; 1 TSH decrease."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 external source; 1 evidence gap."
+        }
+      ],
+      "check": "The model illustrates replacement and feedback, not treatment instructions.",
+      "questionDiagram": {
+        "title": "TSH response",
+        "alt": "Bars show Before: 14 Relative units; After: 5 Relative units",
+        "w": 520,
+        "h": 260,
+        "note": "Bars are proportional to the stated data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              495,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              55,
+              34
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              130,
+              18
+            ],
+            "text": "Relative units",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "rect",
+            "at": [
+              143,
+              69.375
+            ],
+            "size": [
+              44,
+              135.625
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              165,
+              57.375
+            ],
+            "text": "14",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              165,
+              222
+            ],
+            "text": "Before",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              363,
+              156.5625
+            ],
+            "size": [
+              44,
+              48.4375
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              144.5625
+            ],
+            "text": "5",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              385,
+              222
+            ],
+            "text": "After",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      },
+      "solutionImages": [
+        {
+          "title": "Thyroid axis feedback",
+          "alt": "Illustrated hypothalamic, pituitary and thyroid hormone feedback.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1813_A_Classic_Negative_Feedback_Loop.jpg/960px-1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
     }
   ],
   "Human Biology ATAR|12|hb-y12-t1-w03-l4": [
@@ -1832,6 +3079,328 @@
           }
         ]
       }
+    },
+    {
+      "type": "Compare metabolic clues",
+      "title": "A contrast using table structure",
+      "question": "Organise heat-production tendency, final hormone level and TSH drive for simple primary deficiency and primary autonomous excess.",
+      "steps": [
+        {
+          "explanation": "In primary deficiency final hormone falls; weak feedback tends to raise TSH. Reduced metabolism tends to decrease heat production."
+        },
+        {
+          "explanation": "Autonomous excess raises final hormone; stronger feedback tends to lower TSH. Increased metabolism tends to increase heat production."
+        },
+        {
+          "explanation": "Pair each feature rather than presenting two disconnected lists."
+        }
+      ],
+      "answer": "Deficiency: low hormone, high TSH, lower metabolic heat; excess: high hormone, low TSH, higher metabolic heat.",
+      "check": "This is a simplified theoretical comparison.",
+      "solutionImages": [
+        {
+          "title": "Thyroid gland anatomy",
+          "alt": "Thyroid location and internal structure with labelled anatomical features.",
+          "src": "https://upload.wikimedia.org/wikipedia/commons/d/d2/1811_The_Thyroid_Gland.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1811_The_Thyroid_Gland.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        },
+        {
+          "title": "Thyroid axis feedback",
+          "alt": "Illustrated hypothalamic, pituitary and thyroid hormone feedback.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1813_A_Classic_Negative_Feedback_Loop.jpg/960px-1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Evaluate a proposed explanation",
+      "title": "More hormone always better?",
+      "question": "A model's goal is a workable final hormone range of 6–9 units. Explain why raising its final hormone from 7 to 12 is not improved regulation.",
+      "steps": [
+        {
+          "explanation": "The initial 7 units is inside the stipulated range."
+        },
+        {
+          "explanation": "A rise to 12 units moves the variable outside the range and may cause excessive target-tissue action."
+        },
+        {
+          "explanation": "Homeostasis is assessed relative to the regulated range, not maximisation."
+        }
+      ],
+      "answer": "The change is a larger deviation, not improved regulation.",
+      "check": "Synthetic target ranges are not clinical reference ranges."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Three model output states",
+      "question": "Model A final hormone 3, TSH 10; B final hormone 8, TSH 4; C final hormone 15, TSH 1. The stipulated regulated final-hormone range is 6–9 units.",
+      "marks": 9,
+      "parts": [
+        {
+          "prompt": "Classify the output state of each using values.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain the opposite TSH patterns in A and C.",
+          "marks": 4
+        },
+        {
+          "prompt": "State a general physiological aim for correcting A and C.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) A is below range, B is within range, C above range."
+        },
+        {
+          "explanation": "(b) A's low final hormone weakens negative-feedback inhibition of hypothalamus and pituitary, increasing TSH drive. C's high hormone strengthens inhibition and reduces TSH."
+        },
+        {
+          "explanation": "(c) Increase deficient hormone availability in A; reduce excessive hormone action in C towards the range."
+        }
+      ],
+      "answer": "(a) A deficient; B in range; C excessive. (b) Weak inhibition/high TSH versus strong inhibition/low TSH. (c) Restore range from either direction.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 4,
+          "criteria": "1 feedback status and 1 TSH direction each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "The stated range is fictional and should not be used for diagnosis.",
+      "questionDiagram": {
+        "title": "Final thyroid hormone model",
+        "alt": "Bars show A: 3 Relative units; B: 8 Relative units; C: 15 Relative units",
+        "w": 520,
+        "h": 260,
+        "note": "Bars are proportional to the stated data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              495,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              55,
+              205
+            ],
+            "b": [
+              55,
+              34
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              130,
+              18
+            ],
+            "text": "Relative units",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "rect",
+            "at": [
+              106.33333333333331,
+              175.9375
+            ],
+            "size": [
+              44,
+              29.0625
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              128.33333333333331,
+              163.9375
+            ],
+            "text": "3",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              128.33333333333331,
+              222
+            ],
+            "text": "A",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              253,
+              127.5
+            ],
+            "size": [
+              44,
+              77.5
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              275,
+              115.5
+            ],
+            "text": "8",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              275,
+              222
+            ],
+            "text": "B",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              399.66666666666663,
+              59.6875
+            ],
+            "size": [
+              44,
+              145.3125
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              421.66666666666663,
+              47.6875
+            ],
+            "text": "15",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              421.66666666666663,
+              222
+            ],
+            "text": "C",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      },
+      "solutionImages": [
+        {
+          "title": "Thyroid axis feedback",
+          "alt": "Illustrated hypothalamic, pituitary and thyroid hormone feedback.",
+          "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/1813_A_Classic_Negative_Feedback_Loop.jpg/960px-1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:1813_A_Classic_Negative_Feedback_Loop.jpg",
+          "author": "OpenStax College",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "note": "Unmodified source illustration."
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Critiquing an assay conclusion",
+      "question": "A model with excessive endogenous output is changed so less thyroid tissue functions. The final hormone decreases from 13 to 4 units (defined range 6–9); a student claims this proves homeostasis is fully restored.",
+      "marks": 7,
+      "parts": [
+        {
+          "prompt": "Calculate absolute change and identify its direction.",
+          "marks": 2
+        },
+        {
+          "prompt": "Use evidence to evaluate the student's claim.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain how upstream TSH drive may respond over time.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Final minus initial.",
+          "equation": "4−13=−9 units"
+        },
+        {
+          "explanation": "(b) Output fell but final value 4 remains outside the specified range and is below its lower bound 6. The intervention overshot; reduced excess is not equivalent to restored homeostasis."
+        },
+        {
+          "explanation": "(c) Lower final hormone reduces inhibitory feedback, so TSH can rise in an otherwise responsive axis."
+        }
+      ],
+      "answer": "(a) Decrease of 9 units. (b) Claim unsupported: final value below range. (c) TSH rises through reduced feedback.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 calculation; 1 direction."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 direction; 1 compare to range; 1 judgement."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 reduced inhibition; 1 increase."
+        }
+      ],
+      "check": "For evaluation, compare with the target range rather than assuming any decrease is beneficial."
     }
   ]
 }
