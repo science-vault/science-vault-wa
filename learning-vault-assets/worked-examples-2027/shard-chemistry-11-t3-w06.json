@@ -1,0 +1,658 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w06-l1": [
+    {
+      "type": "Molecular solute",
+      "title": "Dissolving sugar",
+      "question": "Why sugar dissolves without forming ions?",
+      "steps": [
+        {
+          "explanation": "Sugar O–H groups interact by hydrogen bonding with water; molecules separate from solid but retain covalent structure."
+        }
+      ],
+      "answer": "Molecular aqueous solute.",
+      "check": "Not ionic dissociation."
+    },
+    {
+      "type": "Saturation",
+      "title": "Add solute",
+      "question": "At temperature T, maximum 35 g in 100 g water; actual 25 g. Classify and calculate more soluble mass.",
+      "steps": [
+        {
+          "explanation": "Below saturation limit.",
+          "equation": "m_add=35−25=10 g"
+        }
+      ],
+      "answer": "Unsaturated; 10 g more at same conditions.",
+      "check": "Assume fixed water mass."
+    },
+    {
+      "type": "Supersaturation",
+      "title": "Cooling solution",
+      "question": "A solution holds 50 g solute/100 g water at high T; at lower T equilibrium solubility 30 g. If no crystals form, classify.",
+      "steps": [
+        {
+          "explanation": "Dissolved amount exceeds equilibrium capacity; metastable supersaturated solution."
+        }
+      ],
+      "answer": "Supersaturated.",
+      "check": "If crystallisation proceeds 20 g may precipitate."
+    },
+    {
+      "type": "Solubility curve",
+      "title": "Cooling crystallisation",
+      "question": "80 g dissolved in 100 g water at high T; lower T solubility 45 g. Calculate expected solid.",
+      "steps": [
+        {
+          "explanation": "Subtract final capacity.",
+          "equation": "m_crystals=80−45=35 g"
+        }
+      ],
+      "answer": "35 g.",
+      "check": "No water loss assumed.",
+      "solutionDiagrams": [
+        {
+          "title": "Solubility at two temperatures",
+          "alt": "Bar chart: hot = 80; cool = 45. Vertical axis: g / 100 g water",
+          "w": 520,
+          "h": 260,
+          "note": "Bar heights proportional to listed data.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                485,
+                205
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                60,
+                35
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                18
+              ],
+              "text": "g / 100 g water",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                161,
+                85
+              ],
+              "size": [
+                48,
+                120
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                185,
+                220
+              ],
+              "text": "hot",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                185,
+                75
+              ],
+              "text": "80",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                351,
+                137.5
+              ],
+              "size": [
+                48,
+                67.5
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                375,
+                220
+              ],
+              "text": "cool",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                375,
+                127.5
+              ],
+              "text": "45",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Solubility calculation",
+      "question": "At 60°C solubility 72 g per 100 g water; at 20°C 34 g. A saturated solution uses 150 g water.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find solute dissolved at 60°C.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find mass crystallised on cooling.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Scale to water mass.",
+          "equation": "m_hot=72×150 / 100=108 g"
+        },
+        {
+          "explanation": "(b) Final solute.",
+          "equation": "m_cool=34×150 / 100=51 g"
+        },
+        {
+          "explanation": "Subtract.",
+          "equation": "m_crystals=108−51=57 g"
+        }
+      ],
+      "answer": "(a) 108 g. (b) 57 g.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 final capacity; 1 difference; 1 answer."
+        }
+      ],
+      "check": "Assume no evaporation."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Classify dissolved systems",
+      "question": "At 25°C solubility is 40 g per 100 g water. Three solutions contain 30,40,45 g dissolved respectively.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Classify A,B,C.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain what happens if seed crystal introduced into C.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Below, equal to and above equilibrium amount."
+        },
+        {
+          "explanation": "(b) May trigger crystallisation of excess solute, approaching saturation."
+        }
+      ],
+      "answer": "(a) Unsaturated, saturated, supersaturated. (b) About 5 g may precipitate.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 crystallisation; 1 return toward saturation."
+        }
+      ],
+      "check": "Supersaturation metastable."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w06-l2": [
+    {
+      "type": "Hydrate cation",
+      "title": "Mg²⁺",
+      "question": "Explain orientation of water molecule near Mg²⁺.",
+      "steps": [
+        {
+          "explanation": "O partial negative attracts full positive charge. Multiple water molecules surround cation."
+        }
+      ],
+      "answer": "O ends face Mg²⁺.",
+      "check": "Ion–dipole, not covalent bond."
+    },
+    {
+      "type": "Hydrate anion",
+      "title": "NO₃⁻",
+      "question": "Explain water orientation around nitrate.",
+      "steps": [
+        {
+          "explanation": "Hydrogen partial positive ends orient toward negatively charged regions of nitrate."
+        }
+      ],
+      "answer": "H ends face anion.",
+      "check": "Nitrate ion remains polyatomic."
+    },
+    {
+      "type": "Dissociation vs molecular",
+      "title": "Compare KBr and sucrose",
+      "question": "Write dissolution descriptions.",
+      "steps": [
+        {
+          "explanation": "KBr dissociates into K⁺ and Br⁻; sucrose molecules become surrounded by water without ion formation."
+        }
+      ],
+      "answer": "KBr(s)→K⁺(aq)+Br⁻(aq); sucrose molecules aqueous.",
+      "check": "Both may dissolve but conductivity differs."
+    },
+    {
+      "type": "Conductivity evidence",
+      "title": "Equal molar solutions",
+      "question": "Compare NaCl and glucose electrical conductivity.",
+      "steps": [
+        {
+          "explanation": "NaCl releases mobile ions; glucose dissolves as neutral molecules."
+        }
+      ],
+      "answer": "NaCl conducts well; glucose weakly/nonconducting compared.",
+      "check": "Pure water background possible."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Particle equation",
+      "question": "Al(NO₃)₃ fully dissolves.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write balanced dissociation equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find ion moles from 0.200 mol salt.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why ions hydrated.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) One Al³⁺ and three nitrate anions.",
+          "equation": "Al(NO_3)_3(s)→Al³⁺(aq)+3NO_3⁻(aq)"
+        },
+        {
+          "explanation": "(b) Use coefficients.",
+          "equation": "n_Al=0.200; n_NO3=0.600 mol"
+        },
+        {
+          "explanation": "(c) Water polar; opposite partial charge ends surround each ion."
+        }
+      ],
+      "answer": "(a) Al(NO₃)₃(s)→Al³⁺(aq)+3NO₃⁻(aq). (b) 0.200,0.600 mol. (c) Ion–dipole attractions.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 species; 1 coefficient/states."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 polarity; 1 orientation."
+        }
+      ],
+      "check": "Net charge zero."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Soluble non-electrolyte",
+      "question": "Two clear solutions X and Y conduct differently; X conducts strongly, Y negligible.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain particle model of X vs Y.",
+          "marks": 3
+        },
+        {
+          "prompt": "Suggest a control for conductivity test.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) X likely has mobile ions; Y may contain neutral dissolved molecules (or very low ion concentration)."
+        },
+        {
+          "explanation": "(b) Use same concentration, temperature and electrode geometry; compare pure water blank or known standard."
+        }
+      ],
+      "answer": "(a) Ionic species in X; neutral/low ions in Y. (b) Controlled conditions and reference.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 mobile carriers; 1 X; 1 qualified Y."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 control; 1 reference."
+        }
+      ],
+      "check": "Conductivity alone does not identify compound."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w06-l3": [
+    {
+      "type": "Solvent polarity",
+      "title": "Short alcohol and oil",
+      "question": "Which more soluble in water and why?",
+      "steps": [
+        {
+          "explanation": "Small alcohol has polar OH and hydrogen bonds with water; oil mostly nonpolar and interactions less favourable."
+        }
+      ],
+      "answer": "Alcohol generally more soluble.",
+      "check": "Long-chain alcohol may be less soluble."
+    },
+    {
+      "type": "Solubility exception",
+      "title": "Silver chloride",
+      "question": "Why AgCl poorly soluble despite water polarity?",
+      "steps": [
+        {
+          "explanation": "Ion–dipole hydration competes with lattice interactions; net thermodynamic balance disfavors extensive dissolution."
+        }
+      ],
+      "answer": "Most AgCl remains solid.",
+      "check": "Slightly soluble does not mean none."
+    },
+    {
+      "type": "Solubility estimate",
+      "title": "0.20 g/100 mL",
+      "question": "Solubility at given T is 0.20 g per 100 mL water, 500 mL available. Max mass?",
+      "steps": [
+        {
+          "explanation": "Scale volume.",
+          "equation": "m=0.20×500 / 100=1.0 g"
+        }
+      ],
+      "answer": "1.0 g.",
+      "check": "At same temperature."
+    },
+    {
+      "type": "Predict with evidence",
+      "title": "Unknown organic liquid",
+      "question": "Liquid A miscible with water but B forms layer. What evidence can infer?",
+      "steps": [
+        {
+          "explanation": "A interacts favourably enough with water to mix. B may have nonpolar character but miscibility also depends on full structure."
+        }
+      ],
+      "answer": "Evidence consistent with different polarity/interactions, not definitive identity.",
+      "check": "Do not use one test as proof."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare solutes",
+      "question": "Ethanol and hexane mixed separately with water.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Predict miscibility and explain.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain why larger alcohol chains often reduce solubility.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Ethanol small polar OH donor/acceptor forms H bonds; hexane nonpolar mostly dispersion, mixing with water less favourable."
+        },
+        {
+          "explanation": "(b) Nonpolar part grows relative to hydroxyl, lowering favourable overall interaction."
+        }
+      ],
+      "answer": "(a) Ethanol miscible; hexane separates. (b) Long nonpolar chain effect.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 each prediction; 1 each force explanation."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 chain; 1 balance."
+        }
+      ],
+      "check": "Not all polar compounds fully dissolve."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ionic vs molecular substances",
+      "question": "A solid dissolves but solution does not conduct appreciably.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Suggest a likely structural explanation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why inference not conclusive and suggest more evidence.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) May be neutral molecular solute that dissolves while remaining molecules, not forming mobile ions."
+        },
+        {
+          "explanation": "(b) Very dilute ionic or weakly ionising substances may also show low conductance; measure at known concentration or test ion formation."
+        }
+      ],
+      "answer": "(a) Non-electrolyte plausible. (b) Confirm by concentration/other tests.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 molecular; 1 mobile ions absent."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 limitation; 1 evidence."
+        }
+      ],
+      "check": "Avoid absolute classification from one measurement."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w06-l4": [
+    {
+      "type": "Molar concentration",
+      "title": "0.250 mol in 500 mL",
+      "question": "Find c.",
+      "steps": [
+        {
+          "explanation": "Convert V=0.500 L.",
+          "equation": "c=n / V=0.250 / 0.500=0.500"
+        }
+      ],
+      "answer": "0.500 mol L⁻¹.",
+      "check": "Use solution volume."
+    },
+    {
+      "type": "Find amount",
+      "title": "Solution aliquot",
+      "question": "25.0 mL 0.200 mol/L NaCl contains how many moles?",
+      "steps": [
+        {
+          "explanation": "Convert and multiply.",
+          "equation": "n=cV=0.200×0.0250=0.00500"
+        }
+      ],
+      "answer": "0.00500 mol.",
+      "check": "Volume in litres."
+    },
+    {
+      "type": "Mass concentration",
+      "title": "Dissolved mass",
+      "question": "2.50 g in 250.0 mL solution.",
+      "steps": [
+        {
+          "explanation": "Use solute mass divided by solution volume.",
+          "equation": "γ=2.50 / 0.2500=10.0"
+        }
+      ],
+      "answer": "10.0 g L⁻¹.",
+      "check": "Mass concentration not molar concentration."
+    },
+    {
+      "type": "PPM mass basis",
+      "title": "Trace contaminant",
+      "question": "0.012 g solute in 2.00 kg solution. Find mass ppm.",
+      "steps": [
+        {
+          "explanation": "Convert 0.012 g to 12 mg.",
+          "equation": "ppm=12 mg / 2.00 kg=6.0 mg kg⁻¹"
+        }
+      ],
+      "answer": "6.0 ppm by mass.",
+      "check": "mg/L only approximately ppm for dilute water density ~1."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Prepare solution",
+      "question": "5.844 g NaCl M=58.44 made up to 250.0 mL.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find molar concentration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find mass concentration.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Amount.",
+          "equation": "n=5.844 / 58.44=0.10000"
+        },
+        {
+          "explanation": "Volume and ratio.",
+          "equation": "c=0.10000 / 0.2500=0.4000"
+        },
+        {
+          "explanation": "(b) Direct mass/solution volume.",
+          "equation": "γ=5.844 / 0.2500=23.376"
+        }
+      ],
+      "answer": "(a) 0.4000 mol L⁻¹. (b) 23.38 g L⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 amount; 1 volume; 1 c."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ratio; 1 answer."
+        }
+      ],
+      "check": "Mass concentration = molarity × M."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Trace measurement",
+      "question": "Water sample of mass 2.50 kg contains 7.50 mg dissolved contaminant. Treat dilute solution density as 1.00 kg/L.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Calculate ppm by mass.",
+          "marks": 2
+        },
+        {
+          "prompt": "Estimate mg/L and explain assumption.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) mg/kg.",
+          "equation": "ppm=7.50 / 2.50=3.00"
+        },
+        {
+          "explanation": "(b) 2.50 kg≈2.50 L at given density; 7.50/2.50=3.00 mg/L."
+        }
+      ],
+      "answer": "(a) 3.00 ppm. (b) 3.00 mg L⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 result; 1 density assumption."
+        }
+      ],
+      "check": "Equivalence not universal for concentrated solution."
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "Chemistry ATAR|11|chem-y11-t3-w05-l1": [
+    {
+      "type": "Combined gas conditions",
+      "title": "Transfer gas",
+      "question": "Gas 1.00 L at 100 kPa, 300 K changes to 120 kPa, 360 K. Find V.",
+      "steps": [
+        {
+          "explanation": "Fixed n, P₁V₁/T₁=P₂V₂/T₂.",
+          "equation": "V_2=100×1.00×360 / (300×120)=1.00"
+        }
+      ],
+      "answer": "1.00 L.",
+      "check": "Pressure and temperature ratios cancel."
+    },
+    {
+      "type": "Density gas",
+      "title": "CO₂ density",
+      "question": "At 100 kPa, 298 K, M=44.01, R=8.314 find density.",
+      "steps": [
+        {
+          "explanation": "n/V=P/(RT); multiply by molar mass.",
+          "equation": "ρ=PM / (RT)=100×44.01 / (8.314×298)=1.776"
+        }
+      ],
+      "answer": "1.78 g L⁻¹.",
+      "check": "Use kPa, L and grams."
+    },
+    {
+      "type": "Units error",
+      "title": "Volume in mL",
+      "question": "P=100 kPa, V=250 mL, T=300 K, R=8.314. Calculate n.",
+      "steps": [
+        {
+          "explanation": "Convert V=0.250 L.",
+          "equation": "n=100×0.250 / (8.314×300)=0.01002"
+        }
+      ],
+      "answer": "0.0100 mol.",
+      "check": "If V left mL result 1000× too large."
+    },
+    {
+      "type": "Temperature units",
+      "title": "Find volume",
+      "question": "0.100 mol at 27°C and 100 kPa, R=8.314.",
+      "steps": [
+        {
+          "explanation": "T=27+273.15=300.15 K."
+        },
+        {
+          "explanation": "Calculate.",
+          "equation": "V=0.100×8.314×300.15 / 100=2.4954"
+        }
+      ],
+      "answer": "2.50 L.",
+      "check": "Kelvin not 27."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Gas molar mass",
+      "question": "0.880 g gas occupies 0.480 L at 100 kPa and 288 K; R=8.314.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find n.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find molar mass.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use ideal equation.",
+          "equation": "n=100×0.480 / (8.314×288)=0.02005"
+        },
+        {
+          "explanation": "(b) M=m/n.",
+          "equation": "M=0.880 / 0.02005=43.89"
+        }
+      ],
+      "answer": "(a) 0.0200 mol. (b) 43.9 g mol⁻¹.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 formula; 1 substitution; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 calculation; 1 result."
+        }
+      ],
+      "check": "Near 44 but identity requires evidence."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Change gas conditions",
+      "question": "Gas P₁=102 kPa, V₁=0.700 L, T₁=293 K. Later V₂=0.500 L, T₂=303 K.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Determine final pressure.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain both contributions.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Combined law.",
+          "equation": "P_2=102×0.700×303 / (293×0.500)=147.67"
+        },
+        {
+          "explanation": "(b) Compression increases impact frequency; higher T increases average energy and momentum transfer."
+        }
+      ],
+      "answer": "(a) 148 kPa. (b) Both changes increase pressure.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 formula; 1 substitution; 1 answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 compression; 1 heating."
+        }
+      ],
+      "check": "No gas lost."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w05-l2": [
+    {
+      "type": "Mass to volume",
+      "title": "Carbon dioxide",
+      "question": "4.00 g CaCO₃, M=100.09, gives CO₂ 1:1, 100 kPa and 298 K.",
+      "steps": [
+        {
+          "explanation": "Convert mass.",
+          "equation": "n=4.00 / 100.09=0.039964"
+        },
+        {
+          "explanation": "Use gas law.",
+          "equation": "V=0.039964×8.314×298 / 100=0.9901"
+        }
+      ],
+      "answer": "0.990 L CO₂.",
+      "check": "Assume excess acid and complete conversion."
+    },
+    {
+      "type": "Gas to reactant mass",
+      "title": "Hydrogen from zinc",
+      "question": "0.500 L dry H₂ at 100 kPa, 298 K. Find Zn mass, M=65.38; 1:1 mol ratio.",
+      "steps": [
+        {
+          "explanation": "Calculate gas moles.",
+          "equation": "n=100×0.500 / (8.314×298)=0.02018"
+        },
+        {
+          "explanation": "Convert zinc.",
+          "equation": "m=0.02018×65.38=1.319"
+        }
+      ],
+      "answer": "1.32 g Zn.",
+      "check": "Balance Zn+2H⁺→Zn²⁺+H₂."
+    },
+    {
+      "type": "Wet gas pressure",
+      "title": "Subtract water",
+      "question": "Total 105 kPa, water 2.8 kPa. Dry pressure?",
+      "steps": [
+        {
+          "explanation": "Dalton partial pressures.",
+          "equation": "P_gas=105−2.8=102.2"
+        }
+      ],
+      "answer": "102.2 kPa (nominal).",
+      "check": "Measurement precision may limit reporting."
+    },
+    {
+      "type": "Error direction",
+      "title": "Ignore vapour",
+      "question": "Why ignoring water vapour overestimates dry gas moles?",
+      "steps": [
+        {
+          "explanation": "Total pressure includes gas and water vapour; PV/RT assigns both to product if uncorrected."
+        }
+      ],
+      "answer": "Dry gas n too high.",
+      "check": "Subtract water partial pressure."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Wet oxygen volume",
+      "question": "2H₂O₂→2H₂O+O₂. Collect 0.750 L wet O₂ at 100.0 kPa, 298 K; water vapour 3.17 kPa, R=8.314.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find dry oxygen amount.",
+          "marks": 3
+        },
+        {
+          "prompt": "Find amount H₂O₂ decomposed.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Correct pressure 96.83 kPa."
+        },
+        {
+          "explanation": "n_O2=PV/(RT).",
+          "equation": "n_O2=96.83×0.750 / (8.314×298)=0.02931"
+        },
+        {
+          "explanation": "(b) Ratio 2 H₂O₂ per O₂.",
+          "equation": "n_H2O2=2×0.02931=0.05862"
+        }
+      ],
+      "answer": "(a) 0.0293 mol. (b) 0.0586 mol.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 correction; 1 substitution; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 ratio; 1 result."
+        }
+      ],
+      "check": "Assume no oxygen loss."
+    },
+    {
+      "type": "Exam-style question",
+      "title": " gas stoichiometry",
+      "question": "0.200 mol Al reacts with excess acid, 2Al+6H⁺→2Al³⁺+3H₂. Conditions 95.0 kPa and 300 K.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find H₂ moles.",
+          "marks": 2
+        },
+        {
+          "prompt": "Find volume and explain different result if collected at STP.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Ratio 3/2.",
+          "equation": "n_H2=0.200×1.5=0.300"
+        },
+        {
+          "explanation": "(b) Ideal gas law.",
+          "equation": "V=0.300×8.314×300 / 95.0=7.876"
+        },
+        {
+          "explanation": "At STP lower T, higher P gives smaller volume."
+        }
+      ],
+      "answer": "(a) 0.300 mol. (b) 7.88 L; STP smaller.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 ratio; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 equation; 1 volume; 1 comparison."
+        }
+      ],
+      "check": "Use current gas conditions."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w05-l3": [
+    {
+      "type": "Water polarity",
+      "title": "Explain net dipole",
+      "question": "Why water polar?",
+      "steps": [
+        {
+          "explanation": "O more electronegative than H. Bent shape prevents opposing cancellation."
+        }
+      ],
+      "answer": "O side δ⁻, H side δ⁺.",
+      "check": "Bond and molecular polarity distinguish.",
+      "solutionDiagrams": [
+        {
+          "title": "Water dipole",
+          "alt": "Bent H–O–H with two bond dipole arrows pointing to oxygen.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                260,
+                65
+              ],
+              "text": "Oδ⁻",
+              "c": "ink",
+              "align": "center",
+              "font": 24
+            },
+            {
+              "t": "text",
+              "at": [
+                125,
+                180
+              ],
+              "text": "Hδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                395,
+                180
+              ],
+              "text": "Hδ⁺",
+              "c": "ink",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "line",
+              "a": [
+                245,
+                80
+              ],
+              "b": [
+                143,
+                163
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                275,
+                80
+              ],
+              "b": [
+                377,
+                163
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arrow",
+              "a": [
+                130,
+                140
+              ],
+              "b": [
+                228,
+                75
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                390,
+                140
+              ],
+              "b": [
+                292,
+                75
+              ],
+              "c": "field"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Ice density",
+      "title": "Why floats",
+      "question": "Explain density of ice lower than liquid water.",
+      "steps": [
+        {
+          "explanation": "Hydrogen bonds form relatively open ordered lattice; liquid structure partially collapses with closer average packing."
+        }
+      ],
+      "answer": "Greater volume for same mass; lower density.",
+      "check": "Water molecule mass unchanged."
+    },
+    {
+      "type": "Surface tension",
+      "title": "Water droplet",
+      "question": "Explain surface tension using hydrogen bonding.",
+      "steps": [
+        {
+          "explanation": "Surface molecules experience net inward cohesive attractions; creating additional surface requires energy."
+        }
+      ],
+      "answer": "Strong cohesion lowers surface area.",
+      "check": "Molecules at surface not in complete lattice."
+    },
+    {
+      "type": "Density calculation",
+      "title": "Mass and volume",
+      "question": "Ice 50.0 g occupies 54.5 mL. Find density.",
+      "steps": [
+        {
+          "explanation": "Use density.",
+          "equation": "ρ=m / V=50.0 / 54.5=0.9174"
+        }
+      ],
+      "answer": "0.917 g mL⁻¹.",
+      "check": "Less than liquid water near 1 g/mL."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Water properties",
+      "question": "Water is bent and has relatively strong intermolecular attraction.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain polarity.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain high surface tension.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Electronegative O attracts bonding electrons; bent vectors do not cancel."
+        },
+        {
+          "explanation": "(b) Hydrogen bonds create strong cohesion; surface formation costs energy."
+        }
+      ],
+      "answer": "(a) Water has net dipole. (b) Strong cohesion.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 electronegativity; 1 bent; 1 net dipole."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 H bonding; 1 energy/cohesion."
+        }
+      ],
+      "check": "Covalent bonds remain intact."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Density comparison",
+      "question": "Same 100.0 g water has volume 100.0 mL liquid and 109.0 mL ice.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Calculate both densities.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain structural difference.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Liquid.",
+          "equation": "ρ=100.0 / 100.0=1.000"
+        },
+        {
+          "explanation": "Ice.",
+          "equation": "ρ=100.0 / 109.0=0.9174"
+        },
+        {
+          "explanation": "(b) Ice hydrogen-bonded open lattice takes more space for same mass."
+        }
+      ],
+      "answer": "(a) 1.000 and 0.9174 g/mL. (b) Lower density because open lattice.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "1 method and 1 each result, 1 units."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 lattice; 1 volume link."
+        }
+      ],
+      "check": "Ice floats in liquid water."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t3-w05-l4": [
+    {
+      "type": "Explain ice",
+      "title": "Why lakes freeze at top",
+      "question": "Explain floating ice in terms of density.",
+      "steps": [
+        {
+          "explanation": "Open hydrogen-bonded ice structure has larger volume at same mass, hence lower density."
+        }
+      ],
+      "answer": "Ice floats and may insulate water below.",
+      "check": "Do not claim every solid floats."
+    },
+    {
+      "type": "Dissociation equation",
+      "title": "Sodium sulfate in water",
+      "question": "Write dissolution equation with ions.",
+      "steps": [
+        {
+          "explanation": "Separate ionic lattice into hydrated ions in formula ratio 2:1.",
+          "equation": "Na_2SO_4(s)→2Na⁺(aq)+SO_4²⁻(aq)"
+        }
+      ],
+      "answer": "Na₂SO₄(s)→2Na⁺(aq)+SO₄²⁻(aq).",
+      "check": "Charge 2−2=0."
+    },
+    {
+      "type": "Hydration orientation",
+      "title": "Calcium and chloride",
+      "question": "Orient water around Ca²⁺ and Cl⁻.",
+      "steps": [
+        {
+          "explanation": "Oxygen partially negative end aligns toward Ca²⁺. Hydrogen partial positive ends toward Cl⁻."
+        }
+      ],
+      "answer": "O toward cation; H toward anion.",
+      "check": "Ion–dipole attraction stabilises ions."
+    },
+    {
+      "type": "Solubility limitations",
+      "title": "Dissolving ionic compounds",
+      "question": "Why not all ionic solids soluble?",
+      "steps": [
+        {
+          "explanation": "Water must overcome lattice attraction and rearrange solvent; hydration stabilises ions, entropy also matters."
+        }
+      ],
+      "answer": "Solubility depends on net free-energy balance.",
+      "check": "Ion–dipole attraction alone insufficient."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Dissolve MgCl₂",
+      "question": "0.150 mol MgCl₂ fully dissolves.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Write dissociation equation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Calculate ion amounts.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain hydration orientation.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) One Mg²⁺, two chloride ions.",
+          "equation": "MgCl_2(s)→Mg²⁺(aq)+2Cl⁻(aq)"
+        },
+        {
+          "explanation": "(b) Use coefficients.",
+          "equation": "n_Mg=0.150; n_Cl=2×0.150=0.300 mol"
+        },
+        {
+          "explanation": "(c) O ends to Mg²⁺; H ends to Cl⁻."
+        }
+      ],
+      "answer": "(a) MgCl₂(s)→Mg²⁺(aq)+2Cl⁻(aq). (b) 0.150 mol Mg²⁺; 0.300 mol Cl⁻. (c) Ion–dipole orientations.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 species; 1 balance/states."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 each."
+        }
+      ],
+      "check": "No covalent decomposition of water."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Ice and water properties",
+      "question": "Liquid water strongly interacts with ions and has unusual density behaviour.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Explain ice lower density.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain water as solvent for soluble ionic compounds.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Hydrogen bonding creates open lattice; more volume for same mass."
+        },
+        {
+          "explanation": "(b) Water polar dipoles orient opposite partial charges toward ions, stabilising separated ions."
+        }
+      ],
+      "answer": "(a) Open lattice. (b) Hydration via ion–dipole attraction.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 H bonding; 1 density link."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 polarity; 1 orientation; 1 stabilization."
+        }
+      ],
+      "check": "Dissolution also depends on lattice and thermodynamics."
+    }
+  ]
+}
