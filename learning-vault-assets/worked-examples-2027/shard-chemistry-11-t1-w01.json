@@ -1,0 +1,1567 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w01-l1": [
+    {
+      "type": "Particle accounting",
+      "title": "Calcium ion",
+      "question": "For ⁴⁴₂₀Ca²⁺ find each subatomic particle count.",
+      "steps": [
+        {
+          "explanation": "Atomic number identifies protons.",
+          "equation": "p = Z = 20"
+        },
+        {
+          "explanation": "Mass number counts protons plus neutrons.",
+          "equation": "n = A − Z = 44 − 20 = 24"
+        },
+        {
+          "explanation": "A 2+ charge means two electrons were lost.",
+          "equation": "e = Z − 2 = 18"
+        }
+      ],
+      "answer": "20 p, 24 n, 18 e.",
+      "check": "20 positive charges minus 18 negative charges gives +2.",
+      "solutionDiagrams": [
+        {
+          "title": "Isotope notation",
+          "alt": "Mass number 44, atomic number 20, element Ca, charge 2+",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                235,
+                95
+              ],
+              "text": 44,
+              "c": "dimension",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                235,
+                159
+              ],
+              "text": 20,
+              "c": "dimension",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                280,
+                130
+              ],
+              "text": "Ca",
+              "c": "ink",
+              "align": "center",
+              "font": 38
+            },
+            {
+              "t": "text",
+              "at": [
+                326,
+                96
+              ],
+              "text": "2+",
+              "c": "force",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "arrow",
+              "a": [
+                90,
+                95
+              ],
+              "b": [
+                213,
+                95
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                85,
+                72
+              ],
+              "text": "mass number",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                90,
+                160
+              ],
+              "b": [
+                213,
+                160
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                85,
+                184
+              ],
+              "text": "atomic number",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Reverse particle identity",
+      "title": "An unknown anion",
+      "question": "A particle has 16 protons, 18 neutrons and 18 electrons. Give its nuclide symbol.",
+      "steps": [
+        {
+          "explanation": "Proton count identifies sulfur.",
+          "equation": "Z = 16"
+        },
+        {
+          "explanation": "Add nucleons.",
+          "equation": "A = 16 + 18 = 34"
+        },
+        {
+          "explanation": "Charge is the signed difference.",
+          "equation": "q = 16 − 18 = −2"
+        }
+      ],
+      "answer": "³⁴₁₆S²⁻.",
+      "check": "The nucleus has not gained electrons.",
+      "solutionDiagrams": [
+        {
+          "title": "Isotope notation",
+          "alt": "Mass number 34, atomic number 16, element S, charge 2−",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "text",
+              "at": [
+                235,
+                95
+              ],
+              "text": 34,
+              "c": "dimension",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                235,
+                159
+              ],
+              "text": 16,
+              "c": "dimension",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "text",
+              "at": [
+                280,
+                130
+              ],
+              "text": "S",
+              "c": "ink",
+              "align": "center",
+              "font": 38
+            },
+            {
+              "t": "text",
+              "at": [
+                326,
+                96
+              ],
+              "text": "2−",
+              "c": "force",
+              "align": "center",
+              "font": 20
+            },
+            {
+              "t": "arrow",
+              "a": [
+                90,
+                95
+              ],
+              "b": [
+                213,
+                95
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                85,
+                72
+              ],
+              "text": "mass number",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            },
+            {
+              "t": "arrow",
+              "a": [
+                90,
+                160
+              ],
+              "b": [
+                213,
+                160
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                85,
+                184
+              ],
+              "text": "atomic number",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Representations",
+      "title": "Three descriptions of sodium chloride",
+      "question": "A white crystalline solid dissolves. Distinguish macroscopic, particle and symbolic explanations of sodium chloride dissolving.",
+      "steps": [
+        {
+          "explanation": "Visible crystals disappear; this is a macroscopic observation."
+        },
+        {
+          "explanation": "Water surrounds separated Na⁺ and Cl⁻ ions, which move through solution; this is a particle explanation."
+        },
+        {
+          "explanation": "Write a symbolic dissolution equation.",
+          "equation": "NaCl(s) → Na⁺(aq) + Cl⁻(aq)"
+        }
+      ],
+      "answer": "Observation: solid disappears; particles: hydrated ions; symbol: dissolution equation.",
+      "check": "Dissolving does not destroy atoms or imply neutral Na and Cl atoms."
+    },
+    {
+      "type": "Error analysis",
+      "title": "Neutrality is not particle absence",
+      "question": "A learner says a neutral magnesium atom has no charged particles. Correct the statement.",
+      "steps": [
+        {
+          "explanation": "Mg has 12 protons and 12 electrons."
+        },
+        {
+          "explanation": "Individual protons are positive and electrons negative; their total charges cancel. Neutrons are uncharged."
+        }
+      ],
+      "answer": "A neutral atom has zero net charge, not zero charged particles.",
+      "check": "If it loses 2 electrons, Mg²⁺ has 10 electrons."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Iron identity",
+      "question": "An iron sample contains ⁵⁶₂₆Fe and ⁵⁷₂₆Fe³⁺.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Determine the protons, neutrons and electrons of the second particle.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain which feature makes both iron and why their masses differ.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Atomic number fixes protons; subtract Z from A for neutrons.",
+          "equation": "p = 26; n = 57 − 26 = 31"
+        },
+        {
+          "explanation": "Remove three electrons relative to neutral iron.",
+          "equation": "e = 26 − 3 = 23"
+        },
+        {
+          "explanation": "(b) 26 protons in both define iron. Different neutron numbers create different isotopes."
+        }
+      ],
+      "answer": "(a) 26, 31, 23. (b) Same proton count; different neutron count.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 each correct particle count."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 identity by proton count; 1 neutron difference."
+        }
+      ],
+      "check": "Ion charge and isotope mass are independent.",
+      "questionDiagram": {
+        "title": "Isotope notation",
+        "alt": "Mass number 57, atomic number 26, element Fe, charge 3+",
+        "w": 520,
+        "h": 260,
+        "note": "Schematic; not to scale.",
+        "elements": [
+          {
+            "t": "text",
+            "at": [
+              235,
+              95
+            ],
+            "text": 57,
+            "c": "dimension",
+            "align": "center",
+            "font": 20
+          },
+          {
+            "t": "text",
+            "at": [
+              235,
+              159
+            ],
+            "text": 26,
+            "c": "dimension",
+            "align": "center",
+            "font": 20
+          },
+          {
+            "t": "text",
+            "at": [
+              280,
+              130
+            ],
+            "text": "Fe",
+            "c": "ink",
+            "align": "center",
+            "font": 38
+          },
+          {
+            "t": "text",
+            "at": [
+              326,
+              96
+            ],
+            "text": "3+",
+            "c": "force",
+            "align": "center",
+            "font": 20
+          },
+          {
+            "t": "arrow",
+            "a": [
+              90,
+              95
+            ],
+            "b": [
+              213,
+              95
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              85,
+              72
+            ],
+            "text": "mass number",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          },
+          {
+            "t": "arrow",
+            "a": [
+              90,
+              160
+            ],
+            "b": [
+              213,
+              160
+            ],
+            "c": "field"
+          },
+          {
+            "t": "text",
+            "at": [
+              85,
+              184
+            ],
+            "text": "atomic number",
+            "c": "ink",
+            "align": "center",
+            "font": 14
+          }
+        ]
+      }
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Identify a mystery particle",
+      "question": "A species has 35 p, 46 n and 36 e.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write its nuclide and ionic charge.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain what changes if it becomes neutral.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Identify bromine from Z.",
+          "equation": "Z = 35"
+        },
+        {
+          "explanation": "Add nucleons and subtract electrons from protons.",
+          "equation": "A = 35+46 = 81; q = 35−36 = −1"
+        },
+        {
+          "explanation": "(b) It loses one electron; the nucleus remains 35 protons and 46 neutrons."
+        }
+      ],
+      "answer": "(a) ⁸¹₃₅Br⁻. (b) One electron removed; nucleus unchanged.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 element; 1 mass number; 1 charge."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 electron change; 1 nucleus unchanged."
+        }
+      ],
+      "check": "Mass number remains 81."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w01-l2": [
+    {
+      "type": "Isotope comparison",
+      "title": "Neon-20 and neon-22",
+      "question": "Compare the particles and chemical properties of neutral ²⁰Ne and ²²Ne.",
+      "steps": [
+        {
+          "explanation": "Both have Z=10 and 10 electrons, giving the same electronic arrangement."
+        },
+        {
+          "explanation": "Find neutron numbers.",
+          "equation": "n_20 = 20 − 10 = 10; n_22 = 22 − 10 = 12"
+        },
+        {
+          "explanation": "The different mass leads to some physical differences; ordinary chemistry is similar."
+        }
+      ],
+      "answer": "Both have 10 p and 10 e; 10 or 12 neutrons.",
+      "check": "Isotopes never differ in proton number."
+    },
+    {
+      "type": "Direct weighted mean",
+      "title": "Chlorine isotope average",
+      "question": "Using idealised masses 35 and 37 with abundances 76% and 24%, find relative atomic mass.",
+      "steps": [
+        {
+          "explanation": "Convert percentages to fractions and multiply by each mass.",
+          "equation": "A_r = (35 × 0.76) + (37 × 0.24)"
+        },
+        {
+          "explanation": "Sum the contributions.",
+          "equation": "A_r = 26.60 + 8.88 = 35.48"
+        }
+      ],
+      "answer": "35.48 (dimensionless).",
+      "check": "Near 35 since that isotope predominates.",
+      "solutionDiagrams": [
+        {
+          "title": "Chlorine isotopic abundance",
+          "alt": "Bar chart: 35 = 76; 37 = 24. Vertical axis: % abundance",
+          "w": 520,
+          "h": 260,
+          "note": "Bar heights proportional to listed data.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                485,
+                205
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                60,
+                35
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                18
+              ],
+              "text": "% abundance",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                161,
+                91
+              ],
+              "size": [
+                48,
+                114
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                185,
+                220
+              ],
+              "text": "35",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                185,
+                81
+              ],
+              "text": "76",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                351,
+                169
+              ],
+              "size": [
+                48,
+                36
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                375,
+                220
+              ],
+              "text": "37",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                375,
+                159
+              ],
+              "text": "24",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "From mass to charge",
+      "title": "Isotope versus ion",
+      "question": "Is ³⁷Cl⁻ a different isotope from ³⁵Cl? Explain the two differences.",
+      "steps": [
+        {
+          "explanation": "Both have 17 protons. The isotope with mass 37 has 20 neutrons; mass 35 has 18."
+        },
+        {
+          "explanation": "The negative ion has one extra electron: 18 instead of 17."
+        }
+      ],
+      "answer": "Yes; different neutron counts; ionic charge also differs.",
+      "check": "An isotope can be neutral or charged."
+    },
+    {
+      "type": "Interpret mean",
+      "title": "Why decimal atomic mass?",
+      "question": "A table gives atomic mass 63.55 for copper. Explain why the decimal is not a fractional neutron.",
+      "steps": [
+        {
+          "explanation": "A nuclide has an integer number of nuclear particles."
+        },
+        {
+          "explanation": "A sample contains isotopes; relative atomic mass is the mean of their masses weighted by abundance."
+        }
+      ],
+      "answer": "63.55 is an average, not the mass number of an atom.",
+      "check": "Do not use it to compute neutrons of a specified isotope."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Boron sample",
+      "question": "A sample is 20% ¹⁰B and 80% ¹¹B. Use idealised isotope masses.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Determine its relative atomic mass.",
+          "marks": 2
+        },
+        {
+          "prompt": "Compare nuclear composition of the isotopes, Z=5.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Use fractional abundances.",
+          "equation": "A_r = 10×0.20 + 11×0.80 = 10.80"
+        },
+        {
+          "explanation": "(b) Equal Z; subtract protons from mass numbers.",
+          "equation": "n_10=10−5=5; n_11=11−5=6"
+        }
+      ],
+      "answer": "(a) 10.80. (b) 5 protons each; 5 and 6 neutrons.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 weighted substitution; 1 correct result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 proton counts; 1 neutron counts."
+        }
+      ],
+      "check": "Mean lies within 10–11."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Magnesium isotopes",
+      "question": "A sample contains 79% ²⁴Mg, 10% ²⁵Mg, and 11% ²⁶Mg.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate the weighted relative atomic mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why a Mg²⁺ ion can still be magnesium-26.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Weighted sum with all fractions.",
+          "equation": "A_r = 24×0.79 + 25×0.10 + 26×0.11"
+        },
+        {
+          "explanation": "Evaluate without early rounding.",
+          "equation": "A_r = 18.96 + 2.50 + 2.86 = 24.32"
+        },
+        {
+          "explanation": "(b) Ion formation removes electrons; isotope is defined by its nucleus. Both retain 12 protons and 14 neutrons for magnesium-26."
+        }
+      ],
+      "answer": "(a) 24.32. (b) Same nucleus, two fewer electrons.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 fractions; 1 substitution; 1 correct answer."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 charge involves electrons; 1 nuclear identity unchanged."
+        }
+      ],
+      "check": "Abundances total 100%.",
+      "questionDiagram": {
+        "title": "Magnesium abundance",
+        "alt": "Bar chart: 24 = 79; 25 = 10; 26 = 11. Vertical axis: % abundance",
+        "w": 520,
+        "h": 260,
+        "note": "Bar heights proportional to listed data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              60,
+              205
+            ],
+            "b": [
+              485,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              60,
+              205
+            ],
+            "b": [
+              60,
+              35
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              135,
+              18
+            ],
+            "text": "% abundance",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              129.33333333333334,
+              86.5
+            ],
+            "size": [
+              48,
+              118.5
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              153.33333333333334,
+              220
+            ],
+            "text": "24",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              153.33333333333334,
+              76.5
+            ],
+            "text": "79",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              256,
+              190
+            ],
+            "size": [
+              48,
+              15
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              280,
+              220
+            ],
+            "text": "25",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              280,
+              180
+            ],
+            "text": "10",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              382.6666666666667,
+              188.5
+            ],
+            "size": [
+              48,
+              16.5
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              406.6666666666667,
+              220
+            ],
+            "text": "26",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              406.6666666666667,
+              178.5
+            ],
+            "text": "11",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w01-l3": [
+    {
+      "type": "Weighted mean",
+      "title": "Three silicon isotopes",
+      "question": "Use idealised masses 28, 29, 30 and 92%, 5%, 3% to find Aᵣ.",
+      "steps": [
+        {
+          "explanation": "Use each fraction separately.",
+          "equation": "A_r=28×0.92+29×0.05+30×0.03"
+        },
+        {
+          "explanation": "Evaluate.",
+          "equation": "A_r=25.76+1.45+0.90=28.11"
+        }
+      ],
+      "answer": "28.11.",
+      "check": "Near 28, the abundant isotope."
+    },
+    {
+      "type": "Reverse weighted mean",
+      "title": "Find isotope abundance",
+      "question": "A two-isotope sample has masses 79 and 81: mean 79.90. Find percent mass-81.",
+      "steps": [
+        {
+          "explanation": "Let x be the fraction of 81; the other fraction is 1−x.",
+          "equation": "79(1−x)+81x=79.90"
+        },
+        {
+          "explanation": "Rearrange.",
+          "equation": "2x=0.90; x=0.45"
+        },
+        {
+          "explanation": "Change fraction to percentage.",
+          "equation": "0.45×100=45%"
+        }
+      ],
+      "answer": "45% mass-81; 55% mass-79.",
+      "check": "79×0.55+81×0.45=79.90."
+    },
+    {
+      "type": "Normalise intensities",
+      "title": "Mass spectrum ratio",
+      "question": "Two singly charged isotopes have mass 63 and 65; relative peak heights 100 and 40. Determine the mean, assuming height proportional to abundance.",
+      "steps": [
+        {
+          "explanation": "Total intensities are 140, so fractions are 100/140 and 40/140."
+        },
+        {
+          "explanation": "Weight and normalise.",
+          "equation": "A_r=(63×100+65×40) / 140=63.5714"
+        }
+      ],
+      "answer": "63.57.",
+      "check": "Peak heights are not automatically percentages.",
+      "solutionDiagrams": [
+        {
+          "title": "Mass spectrum data",
+          "alt": "Bar chart: 63 = 100; 65 = 40. Vertical axis: relative height",
+          "w": 520,
+          "h": 260,
+          "note": "Bar heights proportional to listed data.",
+          "elements": [
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                485,
+                205
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "line",
+              "a": [
+                60,
+                205
+              ],
+              "b": [
+                60,
+                35
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "text",
+              "at": [
+                135,
+                18
+              ],
+              "text": "relative height",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                161,
+                55
+              ],
+              "size": [
+                48,
+                150
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                185,
+                220
+              ],
+              "text": "63",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                185,
+                45
+              ],
+              "text": "100",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "rect",
+              "at": [
+                351,
+                145
+              ],
+              "size": [
+                48,
+                60
+              ],
+              "c": "field",
+              "fill": "fill"
+            },
+            {
+              "t": "text",
+              "at": [
+                375,
+                220
+              ],
+              "text": "65",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            },
+            {
+              "t": "text",
+              "at": [
+                375,
+                135
+              ],
+              "text": "40",
+              "c": "ink",
+              "align": "center",
+              "font": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Check reasoning",
+      "title": "Catch a mistaken arithmetic mean",
+      "question": "A student averages 10 and 11 to get 10.50 despite abundances 10% and 90%. Correct them.",
+      "steps": [
+        {
+          "explanation": "Equal arithmetic weights are inappropriate.",
+          "equation": "A_r=10×0.10+11×0.90=10.90"
+        },
+        {
+          "explanation": "The result is nearer 11 because most atoms are mass-11."
+        }
+      ],
+      "answer": "10.90.",
+      "check": "A simple mean works only for equal fractions."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Estimate an isotope mixture",
+      "question": "Two isotopes have masses 20 and 22. The weighted mean is 20.30.",
+      "marks": 4,
+      "parts": [
+        {
+          "prompt": "Calculate both percentage abundances.",
+          "marks": 3
+        },
+        {
+          "prompt": "State one quantitative check of your answer.",
+          "marks": 1
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Let x be fraction of heavier isotope.",
+          "equation": "20(1−x)+22x=20.30"
+        },
+        {
+          "explanation": "Solve and convert to percent.",
+          "equation": "x=0.30 / 2=0.15; (1−x)=0.85"
+        },
+        {
+          "explanation": "(b) Substitute the fractions.",
+          "equation": "20×0.85+22×0.15=20.30"
+        }
+      ],
+      "answer": "(a) 15% heavy and 85% light. (b) Substitution reproduces mean.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 model; 1 solution; 1 both percentages."
+        },
+        {
+          "part": "b",
+          "marks": 1,
+          "criteria": "1 valid check."
+        }
+      ],
+      "check": "Mean is between 20 and 22."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Interpreting three peaks",
+      "question": "Singly charged isotope peaks at 24, 25, 26 have areas 80, 10, 10 arbitrary units; assume proportional response.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Calculate the relative atomic mass.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain why a peak at 24 is not the same as a mean of 24.30.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Total area 100; weight with fractions.",
+          "equation": "A_r=(24×80+25×10+26×10) / 100"
+        },
+        {
+          "explanation": "Evaluate.",
+          "equation": "A_r=24.30"
+        },
+        {
+          "explanation": "(b) Peak position represents mass-to-charge of a particular ion; mean is an abundance-weighted value across isotopes."
+        }
+      ],
+      "answer": "(a) 24.30. (b) Mode or isotope mass is not the weighted mean.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 areas normalised; 1 weighted expression; 1 result."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 peak meaning; 1 mean meaning."
+        }
+      ],
+      "check": "Result between all listed masses.",
+      "questionDiagram": {
+        "title": "Relative mass peaks",
+        "alt": "Bar chart: 24 = 80; 25 = 10; 26 = 10. Vertical axis: peak area",
+        "w": 520,
+        "h": 260,
+        "note": "Bar heights proportional to listed data.",
+        "elements": [
+          {
+            "t": "line",
+            "a": [
+              60,
+              205
+            ],
+            "b": [
+              485,
+              205
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "line",
+            "a": [
+              60,
+              205
+            ],
+            "b": [
+              60,
+              35
+            ],
+            "c": "ink",
+            "dash": false
+          },
+          {
+            "t": "text",
+            "at": [
+              135,
+              18
+            ],
+            "text": "peak area",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              129.33333333333334,
+              85
+            ],
+            "size": [
+              48,
+              120
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              153.33333333333334,
+              220
+            ],
+            "text": "24",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              153.33333333333334,
+              75
+            ],
+            "text": "80",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              256,
+              190
+            ],
+            "size": [
+              48,
+              15
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              280,
+              220
+            ],
+            "text": "25",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              280,
+              180
+            ],
+            "text": "10",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "rect",
+            "at": [
+              382.6666666666667,
+              190
+            ],
+            "size": [
+              48,
+              15
+            ],
+            "c": "field",
+            "fill": "fill"
+          },
+          {
+            "t": "text",
+            "at": [
+              406.6666666666667,
+              220
+            ],
+            "text": "26",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          },
+          {
+            "t": "text",
+            "at": [
+              406.6666666666667,
+              180
+            ],
+            "text": "10",
+            "c": "ink",
+            "align": "center",
+            "font": 13
+          }
+        ]
+      }
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w01-l4": [
+    {
+      "type": "Model comparison",
+      "title": "Dalton versus Thomson",
+      "question": "Why did cathode-ray deflection challenge Dalton’s indivisible atom?",
+      "steps": [
+        {
+          "explanation": "Dalton’s atom had no internal charged constituents."
+        },
+        {
+          "explanation": "Cathode rays deflected towards positive plates, indicating negatively charged particles independent of electrode material."
+        },
+        {
+          "explanation": "Thomson introduced electrons embedded in diffuse positive charge."
+        }
+      ],
+      "answer": "Evidence for a negatively charged constituent challenged indivisibility.",
+      "check": "Thomson did not propose a compact nucleus."
+    },
+    {
+      "type": "Evidence interpretation",
+      "title": "Alpha scattering",
+      "question": "Most alpha particles passed through gold foil; a small number deflected sharply. Explain.",
+      "steps": [
+        {
+          "explanation": "Most of an atom is open space, so most alpha particles meet little deflecting charge."
+        },
+        {
+          "explanation": "Large deflections require strong repulsion by a concentrated positive region."
+        },
+        {
+          "explanation": "A tiny dense nucleus explains rare high-angle deflections."
+        }
+      ],
+      "answer": "A small positive nucleus with mostly empty space.",
+      "check": "Positive alpha particles repel the nucleus.",
+      "solutionDiagrams": [
+        {
+          "title": "Scattering paths",
+          "alt": "Most alpha paths pass straight; one near the small positive nucleus bends away.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                245,
+                35
+              ],
+              "size": [
+                15,
+                180
+              ],
+              "c": "muted",
+              "fill": "paper"
+            },
+            {
+              "t": "circle",
+              "at": [
+                255,
+                125
+              ],
+              "r": 9,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                35,
+                60
+              ],
+              "b": [
+                470,
+                60
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                35,
+                180
+              ],
+              "b": [
+                470,
+                180
+              ],
+              "c": "field"
+            },
+            {
+              "t": "line",
+              "a": [
+                35,
+                105
+              ],
+              "b": [
+                219,
+                105
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arrow",
+              "a": [
+                219,
+                105
+              ],
+              "b": [
+                140,
+                30
+              ],
+              "c": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                235
+              ],
+              "text": "gold foil",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "text",
+              "at": [
+                420,
+                103
+              ],
+              "text": "rare large deflection",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Historical development",
+      "title": "Chadwick's neutral particle",
+      "question": "Explain why an electrically neutral nuclear particle resolves an atomic mass discrepancy.",
+      "steps": [
+        {
+          "explanation": "Proton number equals nuclear positive charge."
+        },
+        {
+          "explanation": "For many atoms, nucleus mass exceeds the number of protons."
+        },
+        {
+          "explanation": "Neutrons contribute substantial mass without adding electric charge."
+        }
+      ],
+      "answer": "Neutrons account for extra mass while preserving nuclear charge.",
+      "check": "Neutrons are not uncharged electrons."
+    },
+    {
+      "type": "Model limitation",
+      "title": "Thomson prediction",
+      "question": "Predict what Thomson’s diffuse positive charge model would suggest for heavy alpha particles.",
+      "steps": [
+        {
+          "explanation": "Positive charge is spread throughout the atom, so no concentrated repulsion is available."
+        },
+        {
+          "explanation": "Small deflections may occur, but rare near-backscattering is not predicted."
+        }
+      ],
+      "answer": "Mostly straight or weakly deflected paths.",
+      "check": "Rutherford’s observation required a more localised nuclear charge."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Compare explanatory power",
+      "question": "Two models describe an atom: A has a uniform positive sphere and embedded electrons; B has a tiny dense positive nucleus.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Name A and B.",
+          "marks": 2
+        },
+        {
+          "prompt": "Use scattering data (most straight, very few large deflections) to justify B.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Diffuse positive charge with embedded electrons describes Thomson. The nuclear model describes Rutherford."
+        },
+        {
+          "explanation": "(b) Most pass through open space; a few approach the nucleus; concentrated positive charge repels positive alpha particles strongly."
+        }
+      ],
+      "answer": "(a) A Thomson; B Rutherford. (b) B explains both observations.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 each."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 open space; 1 concentrated positive nucleus; 1 repulsion and large deflection."
+        }
+      ],
+      "check": "Both models include electrons; location of positive charge differs."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Construct a timeline",
+      "question": "Dalton, Thomson, Rutherford and Chadwick proposed or refined atomic models.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Order them and state a distinguishing change for Thomson and Rutherford.",
+          "marks": 4
+        },
+        {
+          "prompt": "Explain how neutrons account for two isotopes of an element.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Dalton precedes the discovery of electrons (Thomson); Rutherford localises positive charge into a tiny nucleus; Chadwick adds the neutron."
+        },
+        {
+          "explanation": "(b) Protons fix Z; different neutron counts change mass without changing charge."
+        }
+      ],
+      "answer": "(a) Dalton → Thomson → Rutherford → Chadwick; electrons; nucleus. (b) Same Z, different neutron counts.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 4,
+          "criteria": "2 correct chronological sequence; 1 Thomson; 1 Rutherford."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 same proton count; 1 different neutrons."
+        }
+      ],
+      "check": "A scientific model may be revised in response to evidence."
+    }
+  ]
+}

@@ -1,0 +1,932 @@
+{
+  "Chemistry ATAR|11|chem-y11-t1-w02-l1": [
+    {
+      "type": "Observation to inference",
+      "title": "Rare scattering",
+      "question": "Out of 10,000 alpha particles, 9,990 travel roughly straight and 10 scatter at large angles. What features follow?",
+      "steps": [
+        {
+          "explanation": "Compute large-angle proportion.",
+          "equation": "10 / 10000 ×100 = 0.10%"
+        },
+        {
+          "explanation": "Most pass through mostly open atomic volume; rare scattering suggests a tiny concentrated region of positive charge."
+        }
+      ],
+      "answer": "0.10%, supporting a small nucleus.",
+      "check": "Numbers are hypothetical, not a measurement of exact nuclear radius."
+    },
+    {
+      "type": "Direction reasoning",
+      "title": "Positive particle approaches nucleus",
+      "question": "Explain the deflection if a positive alpha particle passes near a positive nucleus.",
+      "steps": [
+        {
+          "explanation": "Like charges repel; the alpha particle accelerates away from the nucleus."
+        },
+        {
+          "explanation": "Closer approach gives a stronger electric interaction, so deflection may be larger."
+        }
+      ],
+      "answer": "Trajectory bends away from nucleus.",
+      "check": "Not all particles approach the nucleus.",
+      "solutionDiagrams": [
+        {
+          "title": "Alpha deflection",
+          "alt": "A positive alpha particle passes above the positive nucleus and bends upward, away from the nucleus.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                255,
+                155
+              ],
+              "r": 14,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                255,
+                188
+              ],
+              "text": "+ nucleus",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "line",
+              "a": [
+                50,
+                100
+              ],
+              "b": [
+                210,
+                100
+              ],
+              "c": "ink",
+              "dash": false
+            },
+            {
+              "t": "arrow",
+              "a": [
+                210,
+                100
+              ],
+              "b": [
+                374,
+                40
+              ],
+              "c": "motion"
+            },
+            {
+              "t": "text",
+              "at": [
+                90,
+                78
+              ],
+              "text": "α particle",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            },
+            {
+              "t": "arrow",
+              "a": [
+                246,
+                100
+              ],
+              "b": [
+                246,
+                55
+              ],
+              "c": "force"
+            },
+            {
+              "t": "text",
+              "at": [
+                300,
+                80
+              ],
+              "text": "repulsion",
+              "c": "ink",
+              "align": "center",
+              "font": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Nuclear mass",
+      "title": "Nucleus of aluminium-27",
+      "question": "Explain how ²⁷Al has charge +13e yet a mass number of 27.",
+      "steps": [
+        {
+          "explanation": "Z=13 protons supply nuclear charge.",
+          "equation": "q_nucleus=+13e"
+        },
+        {
+          "explanation": "Remaining nucleons are neutrons.",
+          "equation": "n=27−13=14"
+        }
+      ],
+      "answer": "13 protons, 14 neutrons.",
+      "check": "Do not count electrons as nucleons."
+    },
+    {
+      "type": "Evidence limitation",
+      "title": "Does scattering prove neutron existence?",
+      "question": "A student says Rutherford scattering showed exactly how many neutrons are present. Evaluate.",
+      "steps": [
+        {
+          "explanation": "Scattering predominantly probes charge and atomic structure; high-angle deflection supports concentrated positive charge."
+        },
+        {
+          "explanation": "It does not uniquely determine neutral nuclear constituents. Additional evidence and mass measurements were necessary."
+        }
+      ],
+      "answer": "The conclusion exceeds the scattering evidence.",
+      "check": "A model explains observations without revealing every detail."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Scatter and evaluate",
+      "question": "A simulated foil experiment records 19,950 straight paths and 50 significant deflections.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Find the percentage deflected.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why the result conflicts with diffuse positive charge.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Divide deflected count by total.",
+          "equation": "% = 50 / (19950+50)×100=0.25%"
+        },
+        {
+          "explanation": "(b) Most particles pass through open space. Significant deflections arise near a tiny concentrated positive nucleus; diffuse charge lacks a strongly localised repulsion."
+        }
+      ],
+      "answer": "(a) 0.25%. (b) Concentrated nucleus explains the rare events.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 correct fraction; 1 percentage."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 empty space; 1 concentrated charge; 1 repulsive interaction."
+        }
+      ],
+      "check": "A small fraction alone does not measure nuclear size."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Nuclear identities",
+      "question": "An atom has 19 protons, 20 neutrons and 19 electrons.",
+      "marks": 6,
+      "parts": [
+        {
+          "prompt": "Give mass number and chemical symbol.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why adding one neutron changes isotope but not element.",
+          "marks": 2
+        },
+        {
+          "prompt": "Compare this with losing one electron.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Atomic number 19 identifies potassium.",
+          "equation": "A=19+20=39"
+        },
+        {
+          "explanation": "(b) Nuclear charge stays at +19e and proton count identifies K. The mass number rises to 40."
+        },
+        {
+          "explanation": "(c) Loss creates K⁺; the nucleus stays ³⁹K if starting from the original atom."
+        }
+      ],
+      "answer": "(a) ³⁹K. (b) Potassium-40; proton count unchanged. (c) K⁺, with 18 electrons and same mass number.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 symbol; 1 mass."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 unchanged identity; 1 changed mass."
+        },
+        {
+          "part": "c",
+          "marks": 2,
+          "criteria": "1 charge/electron; 1 nucleus."
+        }
+      ],
+      "check": "Isotope and ionic charge describe different properties."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w02-l2": [
+    {
+      "type": "Evidence mapping",
+      "title": "From cathode rays to electrons",
+      "question": "A beam consistently bends towards a positive plate even when electrodes change. Infer a conclusion and limit.",
+      "steps": [
+        {
+          "explanation": "Opposite charge attraction indicates negative particles. Occurrence with different electrodes supports a common constituent."
+        },
+        {
+          "explanation": "The observation does not establish a nucleus or precise electron arrangement."
+        }
+      ],
+      "answer": "Evidence supports electrons, not a complete atom model.",
+      "check": "Distinguish direct observation from inference."
+    },
+    {
+      "type": "Model prediction",
+      "title": "Test diffuse charge",
+      "question": "Which predicts near-backscattering better: positive charge spread through a sphere or a small positive nucleus?",
+      "steps": [
+        {
+          "explanation": "Spread-out charge gives weak distributed interactions."
+        },
+        {
+          "explanation": "Strong localised repulsion close to the nucleus can produce a large deflection."
+        }
+      ],
+      "answer": "Nuclear model.",
+      "check": "Rare paths matter even if most paths agree with both models."
+    },
+    {
+      "type": "Evaluate diagram",
+      "title": "Atom as miniature solar system",
+      "question": "Assess a picture with electrons on circular tracks around the nucleus.",
+      "steps": [
+        {
+          "explanation": "It illustrates nucleus and electron regions; useful for simplified arrangement and discrete shell ideas."
+        },
+        {
+          "explanation": "Actual electrons are described by probability distributions rather than definite classical planet-like paths."
+        }
+      ],
+      "answer": "Useful model, limited representation of electron motion.",
+      "check": "A diagram is not a photograph.",
+      "solutionDiagrams": [
+        {
+          "title": "Two modelling scales",
+          "alt": "A small nucleus at centre with two circles representing simplified electron shells; tracks are not physical orbits.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "circle",
+              "at": [
+                260,
+                130
+              ],
+              "r": 14,
+              "c": "force",
+              "fill": "force"
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                130
+              ],
+              "r": 51,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                130
+              ],
+              "r": 94,
+              "c": "muted"
+            },
+            {
+              "t": "circle",
+              "at": [
+                311,
+                130
+              ],
+              "r": 6,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "circle",
+              "at": [
+                260,
+                36
+              ],
+              "r": 6,
+              "c": "field",
+              "fill": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                246
+              ],
+              "text": "simplified shells, not literal orbits",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Competing evidence",
+      "title": "Line spectra",
+      "question": "Explain why discrete emission lines require more than a classical continuous-energy model.",
+      "steps": [
+        {
+          "explanation": "Distinct colours correspond to photons with specific energies."
+        },
+        {
+          "explanation": "Only definite energy differences appear; electrons transition between quantised states."
+        }
+      ],
+      "answer": "Evidence for quantised energy levels.",
+      "check": "No continuous rainbow for isolated atomic lines."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Revise a model",
+      "question": "An unknown model predicts all alpha particles should travel straight through foil. Experiment detects rare strong deflection.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Describe the evidence that falsifies that prediction.",
+          "marks": 2
+        },
+        {
+          "prompt": "Propose a structural modification and connect it to both common and rare paths.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) The model predicts zero strong deflections, yet reproducible large-angle scattering occurs."
+        },
+        {
+          "explanation": "(b) Place positive charge in a tiny dense centre; most paths miss it in open space; nearby paths are strongly repelled."
+        }
+      ],
+      "answer": "(a) Rare large-angle deflections contradict the prediction. (b) Small concentrated positive nucleus.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 prediction; 1 observation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 structural modification; 1 straight paths; 1 repulsion."
+        }
+      ],
+      "check": "A successful revision must retain previously explained observations."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Representation under new evidence",
+      "question": "A diagram shows a solid uniform atom with electrons embedded throughout it. New measurements show isolated atomic emission lines.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify the atom model and one previously explained observation.",
+          "marks": 2
+        },
+        {
+          "prompt": "Explain why quantised energies improve an explanation of the new evidence.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Thomson model includes electrons, consistent with cathode-ray evidence."
+        },
+        {
+          "explanation": "(b) An excited electron falls to a lower allowed energy. Photon energy equals the difference; discrete allowed differences yield discrete wavelengths."
+        }
+      ],
+      "answer": "(a) Thomson; negative charged particles. (b) Discrete energy-level gaps explain discrete lines.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 name; 1 observation."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 transition; 1 photon-energy gap; 1 discrete lines."
+        }
+      ],
+      "check": "An absorption line corresponds to an upward, not downward transition."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w02-l3": [
+    {
+      "type": "Shell configuration",
+      "title": "Phosphorus",
+      "question": "Write shell arrangement and valence electron count of P (Z=15).",
+      "steps": [
+        {
+          "explanation": "Neutral atom has 15 electrons; place 2 in first shell and 8 in second, then 5 in third."
+        }
+      ],
+      "answer": "2,8,5; 5 valence electrons.",
+      "check": "Shell populations sum to 15."
+    },
+    {
+      "type": "Subshell configuration",
+      "title": "Sulfur atom",
+      "question": "Write full ground-state electron configuration of sulfur (Z=16).",
+      "steps": [
+        {
+          "explanation": "Fill 1s (2), 2s (2), 2p (6), 3s (2), then 3p with remaining 4 electrons."
+        }
+      ],
+      "answer": "1s² 2s² 2p⁶ 3s² 3p⁴.",
+      "check": "Exponents sum 16; a p subshell holds at most 6."
+    },
+    {
+      "type": "Ion formation",
+      "title": "Aluminium ion",
+      "question": "Write Al³⁺ electron configuration from neutral aluminium (Z=13).",
+      "steps": [
+        {
+          "explanation": "Neutral Al: 1s² 2s² 2p⁶ 3s² 3p¹."
+        },
+        {
+          "explanation": "Remove the three outer electrons (3p then 3s)."
+        }
+      ],
+      "answer": "1s² 2s² 2p⁶ (10 electrons).",
+      "check": "Al³⁺ does not have 16 electrons."
+    },
+    {
+      "type": "Orbital interpretation",
+      "title": "Hund's rule",
+      "question": "Draw a 2p³ orbital occupancy diagram.",
+      "steps": [
+        {
+          "explanation": "Three degenerate p orbitals each receive one electron with parallel spins before any pairing."
+        }
+      ],
+      "answer": "[↑] [↑] [↑].",
+      "check": "No orbital has more than two electrons.",
+      "solutionDiagrams": [
+        {
+          "title": "2p³ orbital occupancy",
+          "alt": "Three individual p orbitals each contain one upward pointing electron arrow.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                120,
+                90
+              ],
+              "size": [
+                70,
+                78
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "rect",
+              "at": [
+                225,
+                90
+              ],
+              "size": [
+                70,
+                78
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "rect",
+              "at": [
+                330,
+                90
+              ],
+              "size": [
+                70,
+                78
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                155,
+                151
+              ],
+              "b": [
+                155,
+                106
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                151
+              ],
+              "b": [
+                260,
+                106
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                365,
+                151
+              ],
+              "b": [
+                365,
+                106
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                207
+              ],
+              "text": "2p orbitals",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Phosphide ion",
+      "question": "Phosphorus has Z=15 and can form P³⁻.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write neutral subshell configuration.",
+          "marks": 2
+        },
+        {
+          "prompt": "Write anion configuration and name an isoelectronic noble gas.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Fill subshells in ground-state order until 15 electrons are assigned."
+        },
+        {
+          "explanation": "(b) Add three electrons to 3p; total 18, same as argon."
+        },
+        {
+          "explanation": "Complete shell gives 3p⁶."
+        }
+      ],
+      "answer": "(a) 1s² 2s² 2p⁶ 3s² 3p³. (b) 1s² 2s² 2p⁶ 3s² 3p⁶; Ar.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 core; 1 valence subshells."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 add electrons; 1 correct arrangement; 1 Ar."
+        }
+      ],
+      "check": "Nuclear charge remains +15e."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Calcium configurations",
+      "question": "Calcium has Z=20.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Write the neutral configuration.",
+          "marks": 2
+        },
+        {
+          "prompt": "Determine Ca²⁺ configuration and explain which electrons were removed.",
+          "marks": 3
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Fill subshells through argon core, then 4s²."
+        },
+        {
+          "explanation": "(b) Cation loses two outer 4s electrons; 18 electrons remain."
+        }
+      ],
+      "answer": "(a) 1s² 2s² 2p⁶ 3s² 3p⁶ 4s². (b) [Ar]; remove 4s electrons.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 2,
+          "criteria": "1 Ar core; 1 4s²."
+        },
+        {
+          "part": "b",
+          "marks": 3,
+          "criteria": "1 electron count; 1 configuration; 1 outer shell."
+        }
+      ],
+      "check": "Calcium ion remains element calcium."
+    }
+  ],
+  "Chemistry ATAR|11|chem-y11-t1-w02-l4": [
+    {
+      "type": "Reverse configuration",
+      "title": "Unknown species",
+      "question": "A 2− ion has 1s² 2s² 2p⁶ 3s² 3p⁶. Identify its element.",
+      "steps": [
+        {
+          "explanation": "Count electrons.",
+          "equation": "e=2+2+6+2+6=18"
+        },
+        {
+          "explanation": "Anion has two more electrons than protons.",
+          "equation": "Z=18−2=16"
+        }
+      ],
+      "answer": "S²⁻.",
+      "check": "Sulfur neutral contains 16 electrons."
+    },
+    {
+      "type": "Detect occupancy error",
+      "title": "Oxygen 2p",
+      "question": "A learner draws 2p⁴ as two paired orbitals and one empty. Correct it.",
+      "steps": [
+        {
+          "explanation": "Fill three p orbitals singly first, then pair the fourth electron."
+        },
+        {
+          "explanation": "The ground state has one pair and two unpaired electrons."
+        }
+      ],
+      "answer": "[↑↓] [↑] [↑].",
+      "check": "Two electrons in one orbital must have opposite spins.",
+      "solutionDiagrams": [
+        {
+          "title": "Oxygen 2p⁴",
+          "alt": "The first p box has opposite-spin arrows; the remaining two each have one upward arrow.",
+          "w": 520,
+          "h": 260,
+          "note": "Schematic; not to scale.",
+          "elements": [
+            {
+              "t": "rect",
+              "at": [
+                120,
+                90
+              ],
+              "size": [
+                70,
+                78
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "rect",
+              "at": [
+                225,
+                90
+              ],
+              "size": [
+                70,
+                78
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "rect",
+              "at": [
+                330,
+                90
+              ],
+              "size": [
+                70,
+                78
+              ],
+              "c": "ink"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                145,
+                151
+              ],
+              "b": [
+                145,
+                106
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                165,
+                106
+              ],
+              "b": [
+                165,
+                151
+              ],
+              "c": "force"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                260,
+                151
+              ],
+              "b": [
+                260,
+                106
+              ],
+              "c": "field"
+            },
+            {
+              "t": "arrow",
+              "a": [
+                365,
+                151
+              ],
+              "b": [
+                365,
+                106
+              ],
+              "c": "field"
+            },
+            {
+              "t": "text",
+              "at": [
+                260,
+                207
+              ],
+              "text": "three 2p orbitals",
+              "c": "ink",
+              "align": "center",
+              "font": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Isoelectronic comparison",
+      "title": "F⁻, Na⁺ and Ne",
+      "question": "Explain why these have the same arrangement but are not identical.",
+      "steps": [
+        {
+          "explanation": "F⁻: 9+1=10 electrons; Na⁺: 11−1=10; Ne: 10."
+        },
+        {
+          "explanation": "Each fills 1s² 2s² 2p⁶. Different proton numbers and net charges produce different attractions and chemical behaviour."
+        }
+      ],
+      "answer": "All isoelectronic but different species.",
+      "check": "Isoelectronic does not mean equal radius."
+    },
+    {
+      "type": "Cation order",
+      "title": "Potassium",
+      "question": "Explain why K⁺ has 3p⁶ rather than 4s¹ 3p⁵.",
+      "steps": [
+        {
+          "explanation": "Neutral K has [Ar]4s¹. The outer 4s electron is removed first."
+        },
+        {
+          "explanation": "The filled inner argon-like core remains."
+        }
+      ],
+      "answer": "K⁺ = [Ar].",
+      "check": "Do not remove an inner electron first."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Electron bookkeeping",
+      "question": "An ion X³⁺ has 10 electrons.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Identify X and the neutral configuration.",
+          "marks": 3
+        },
+        {
+          "prompt": "Explain its isoelectronic relationship with F⁻.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) Positive charge means 3 fewer electrons than protons.",
+          "equation": "Z=10+3=13"
+        },
+        {
+          "explanation": "Element aluminium fills [Ne]3s²3p¹."
+        },
+        {
+          "explanation": "(b) F⁻ has 9+1=10 electrons; both share [Ne], but protons and charge differ."
+        }
+      ],
+      "answer": "(a) Al; [Ne]3s²3p¹. (b) Same electron configuration, distinct nuclei and charges.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 Z; 1 identity; 1 configuration."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 equal arrangement; 1 difference."
+        }
+      ],
+      "check": "Ion charge is independent of nuclear identity."
+    },
+    {
+      "type": "Exam-style question",
+      "title": "Orbital occupancy and removal",
+      "question": "Nitrogen Z=7 and sodium Z=11.",
+      "marks": 5,
+      "parts": [
+        {
+          "prompt": "Draw the nitrogen 2p orbital configuration and state the number of unpaired electrons.",
+          "marks": 3
+        },
+        {
+          "prompt": "Give the Na⁺ configuration and compare with neutral N.",
+          "marks": 2
+        }
+      ],
+      "steps": [
+        {
+          "explanation": "(a) N has 1s²2s²2p³. Hund's rule fills each equivalent orbital singly with parallel spins."
+        },
+        {
+          "explanation": "(b) Na loses 3s¹ giving [Ne], ten electrons. N has seven electrons and partially occupied 2p."
+        }
+      ],
+      "answer": "(a) [↑] [↑] [↑]; three unpaired. (b) Na⁺: 1s²2s²2p⁶; N has 2p³.",
+      "marking": [
+        {
+          "part": "a",
+          "marks": 3,
+          "criteria": "1 correct number of p electrons; 1 correct separate occupancy; 1 unpaired count."
+        },
+        {
+          "part": "b",
+          "marks": 2,
+          "criteria": "1 Na⁺; 1 comparison."
+        }
+      ],
+      "check": "Do not confuse a subshell with one orbital."
+    }
+  ]
+}
